@@ -1,0 +1,40 @@
+version: "3.8"
+
+services:
+  # MongoDB service
+  db:
+    image: mongo:latest
+    container_name: shamanism_db
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${DB_USER}
+      MONGO_INITDB_ROOT_PASSWORD: ${DB_PASSWORD}
+      MONGO_INITDB_DATABASE: ${DB_NAME}
+    volumes:
+      - shamanismMongodata:/data/db
+    ports:
+      - "${DB_PORT}:27017"
+
+  # Express application service
+  app:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: shamanism_backend
+    environment:
+      MONGO_URI: mongodb://${DB_USER}:${DB_PASSWORD}@db:27017/${DB_NAME}?authSource=admin
+    ports:
+      - "${PORT}:${PORT}"
+    depends_on:
+      - db
+  frontend:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+    container_name: shamanism_frontend
+    ports:
+      - "${FRONTEND_PORT}:${FRONTEND_PORT}"
+    depends_on:
+      - app
+
+volumes:
+  shamanismMongodata:

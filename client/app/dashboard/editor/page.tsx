@@ -1,0 +1,524 @@
+"use client";
+
+import React, { useState } from "react";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+} from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import { FaTrash, FaTrashAlt } from "react-icons/fa";
+import { RxCrossCircled } from "react-icons/rx";
+import axios from "axios";
+
+export interface ContentBlock {
+  title?: string;
+  paragraph?: string;
+  imageUrl?: string;
+  visibleFields: {
+    title: boolean;
+    paragraph: boolean;
+    image: boolean;
+  };
+}
+
+export interface ArticleFormData {
+  backgroundImageUrl: string;
+  heading: string;
+  subHeading: string;
+  category: string;
+  author: string;
+  authorInfo: string;
+  authorBookImgUrl?: string;
+  content: ContentBlock[];
+  quote?: string;
+}
+
+const initialData = {
+  backgroundImageUrl: "",
+  heading: "",
+  subHeading: "",
+  category: "",
+  author: "",
+  authorInfo: "",
+  authorBookImgUrl: "",
+  content: [],
+  quote: "",
+};
+
+const ArticleForm: React.FC = () => {
+  const [formData, setFormData] = useState<ArticleFormData>(initialData);
+  const [isLoading, setIsLoading] = useState(false);
+
+  const [backgroundFile, setBackgroundFile] = useState<File | null>(null);
+  const [contentFiles, setContentFiles] = useState<(File | null)[]>([]);
+  const [authorBookFile, setAuthorBookFile] = useState<File | null>(null);
+
+  const uploadFile = async (file: File) => {
+    const formData = new FormData();
+    formData.append("articleImage", file);
+
+    const response = await fetch(
+      "http://localhost:8000/api/articles/fileupload",
+      {
+        method: "POST",
+        body: formData,
+      }
+    );
+
+    const { filePath } = await response.json();
+    return filePath;
+  };
+
+  const handleBackgroundFileChange = async (
+    e: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      setBackgroundFile(file);
+      try {
+        const url = await uploadFile(file);
+        setFormData((prev) => ({
+          ...prev,
+          backgroundImageUrl: url,
+        }));
+      } catch (error) {
+        console.error("Error uploading file:", error);
+      }
+    }
+  };
+
+  const handleAuthorBookFileChange = async (
+    e: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      setAuthorBookFile(file);
+      try {
+        const url = await uploadFile(file);
+        setFormData((prev) => ({
+          ...prev,
+          authorBookImgUrl: url,
+        }));
+      } catch (error) {
+        console.error("Error uploading file:", error);
+      }
+    }
+  };
+
+  const handleContentFileChange = async (
+    index: number,
+    e: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      setContentFiles((prev) => {
+        const newFiles = [...prev];
+        newFiles[index] = file;
+        return newFiles;
+      });
+
+      try {
+        const url = await uploadFile(file);
+        handleContentChange(index, "imageUrl", url);
+      } catch (error) {
+        console.error("Error uploading file:", error);
+      }
+    }
+  };
+
+  const addContentBlock = () => {
+    setFormData((prev) => ({
+      ...prev,
+      content: [
+        ...prev.content,
+        {
+          visibleFields: {
+            title: true,
+            paragraph: true,
+            image: true,
+            quote: true,
+          },
+        },
+      ],
+    }));
+    setContentFiles((prev) => [...prev, null]);
+  };
+
+  const removeContentBlock = (index: number) => {
+    setFormData((prev) => ({
+      ...prev,
+      content: prev.content.filter((_, i) => i !== index),
+    }));
+    setContentFiles((prev) => prev.filter((_, i) => i !== index));
+  };
+
+  const toggleField = (
+    index: number,
+    field: keyof ContentBlock["visibleFields"]
+  ) => {
+    setFormData((prev) => ({
+      ...prev,
+      content: prev.content.map((item, i) => {
+        if (i === index) {
+          const newItem = { ...item };
+          newItem.visibleFields[field] = false;
+          // Clear the field value when hiding it
+          if (field === "image") {
+            delete newItem.imageUrl;
+            // Also clear the file
+            setContentFiles((prev) => {
+              const newFiles = [...prev];
+              newFiles[index] = null;
+              return newFiles;
+            });
+          } else {
+            delete newItem[field.toLowerCase() as keyof ContentBlock];
+          }
+          return newItem;
+        }
+        return item;
+      }),
+    }));
+  };
+
+  const handleContentChange = (
+    index: number,
+    field: keyof Omit<ContentBlock, "visibleFields">,
+    value: string
+  ) => {
+    setFormData((prev) => ({
+      ...prev,
+      content: prev.content.map((item, i) =>
+        i === index ? { ...item, [field]: value } : item
+      ),
+    }));
+  };
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    console.log(formData);
+    setIsLoading(true);
+
+    try {
+      const response = await axios.post(
+        "http://localhost:8000/api/articles/create",
+        formData
+      );
+      if (response.status === 200) {
+        console.log("Article created successfully:", response.data);
+        setFormData(initialData); // Reset formData to initial state
+      } else {
+        console.error("Failed to create article:", response.statusText);
+      }
+    } catch (error) {
+      console.error("Error creating article:", error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return (
+    <Card className="w-full max-w-3xl mx-auto">
+      <CardHeader>
+        <CardTitle>Create Article</CardTitle>
+        <CardDescription>Fill in the details for your article</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <form onSubmit={handleSubmit} className="space-y-6">
+          <div className="space-y-6">
+            <Card className="p-4 space-y-4">
+              <div className="grid w-full max-w-full items-center gap-1.5">
+                <Label>Background Image</Label>
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-4">
+                    <Input
+                      type="file"
+                      accept="image/*"
+                      onChange={handleBackgroundFileChange}
+                      className="cursor-pointer"
+                    />
+                  </div>
+                  <div className="flex-1 ml-2">
+                    <Input
+                      disabled
+                      value={formData.backgroundImageUrl}
+                      onChange={(e) =>
+                        setFormData((prev) => ({
+                          ...prev,
+                          backgroundImageUrl: e.target.value,
+                        }))
+                      }
+                      placeholder="Background image URL"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <Label>Heading</Label>
+                <Input
+                  value={formData.heading}
+                  onChange={(e) =>
+                    setFormData((prev) => ({
+                      ...prev,
+                      heading: e.target.value,
+                    }))
+                  }
+                  placeholder="Enter heading"
+                  className="mt-1"
+                />
+              </div>
+
+              <div>
+                <Label>Sub-heading</Label>
+                <Input
+                  value={formData.subHeading}
+                  onChange={(e) =>
+                    setFormData((prev) => ({
+                      ...prev,
+                      subHeading: e.target.value,
+                    }))
+                  }
+                  placeholder="Enter sub-heading"
+                  className="mt-1"
+                />
+              </div>
+
+              <div>
+                <Label>Category</Label>
+                <Input
+                  value={formData.category}
+                  onChange={(e) =>
+                    setFormData((prev) => ({
+                      ...prev,
+                      category: e.target.value,
+                    }))
+                  }
+                  placeholder="Enter article category"
+                  className="mt-1"
+                />
+              </div>
+            </Card>
+
+            <Card className="p-4 mt-12 space-y-4">
+              <div>
+                <Label>Author</Label>
+                <Input
+                  value={formData.author}
+                  onChange={(e) =>
+                    setFormData((prev) => ({ ...prev, author: e.target.value }))
+                  }
+                  placeholder="Enter author name"
+                  className="mt-1"
+                />
+              </div>
+
+              <div className="relative">
+                <Label>Author Information</Label>
+                <Textarea
+                  value={formData.authorInfo}
+                  onChange={(e) =>
+                    setFormData((prev) => ({
+                      ...prev,
+                      authorInfo: e.target.value,
+                    }))
+                  }
+                  placeholder="Enter author information"
+                  className="mt-1"
+                />
+              </div>
+
+              <div className="grid w-full max-w-full items-center gap-1.5">
+                <Label>Author Book Image</Label>
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-4">
+                    <Input
+                      type="file"
+                      accept="image/*"
+                      onChange={handleAuthorBookFileChange}
+                      className="cursor-pointer"
+                    />
+                  </div>
+                  <div className="flex-1 ml-2">
+                    <Input
+                      disabled
+                      value={formData.authorBookImgUrl}
+                      onChange={(e) =>
+                        setFormData((prev) => ({
+                          ...prev,
+                          authorBookImgUrl: e.target.value,
+                        }))
+                      }
+                      placeholder="Author book image URL"
+                    />
+                  </div>
+                </div>
+              </div>
+            </Card>
+
+            <div className="relative mt-8">
+              <Label>Quote</Label>
+              <Textarea
+                value={formData.quote}
+                onChange={(e) =>
+                  setFormData((prev) => ({
+                    ...prev,
+                    quote: e.target.value,
+                  }))
+                }
+                placeholder="Enter quote if any"
+                className="mt-1"
+              />
+            </div>
+
+            {formData.content.map((content, index) => (
+              <React.Fragment key={index}>
+                <p className="font-polysans font-medium text-xl text-right">
+                  Article Content - {index + 1}
+                </p>
+                <Card key={index} className="p-4 relative shadow-lg">
+                  <div className="space-y-4">
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon"
+                      className="absolute right-2 top-2"
+                      onClick={() => removeContentBlock(index)}
+                    >
+                      <RxCrossCircled className="w-8 h-12 text-red-700" />
+                    </Button>
+                    {content.visibleFields.title && (
+                      <div className="relative">
+                        <Label>Title</Label>
+                        <div className="flex gap-2">
+                          <Input
+                            value={content.title || ""}
+                            onChange={(e) =>
+                              handleContentChange(
+                                index,
+                                "title",
+                                e.target.value
+                              )
+                            }
+                            placeholder="Enter content title"
+                            className="mt-1"
+                          />
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            size="icon"
+                            className="mt-1"
+                            onClick={() => toggleField(index, "title")}
+                          >
+                            <FaTrashAlt className="h-4 w-4 text-red-600" />
+                          </Button>
+                        </div>
+                      </div>
+                    )}
+
+                    {content.visibleFields.paragraph && (
+                      <div className="relative">
+                        <Label>Paragraph</Label>
+                        <div className="flex gap-2">
+                          <Textarea
+                            value={content.paragraph || ""}
+                            onChange={(e) =>
+                              handleContentChange(
+                                index,
+                                "paragraph",
+                                e.target.value
+                              )
+                            }
+                            placeholder="Enter paragraph"
+                            className="mt-1"
+                          />
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            size="icon"
+                            className="mt-1"
+                            onClick={() => toggleField(index, "paragraph")}
+                          >
+                            <FaTrashAlt className="h-4 w-4 text-red-600" />
+                          </Button>
+                        </div>
+                      </div>
+                    )}
+
+                    {content.visibleFields.image && (
+                      <div className="relative">
+                        <Label>Image</Label>
+                        <div className="flex justify-between">
+                          <div className="flex items-center gap-4">
+                            <Input
+                              type="file"
+                              accept="image/*"
+                              onChange={(e) =>
+                                handleContentFileChange(index, e)
+                              }
+                              className="cursor-pointer"
+                            />
+                            {contentFiles[index] && (
+                              <p className="text-sm text-gray-500">
+                                {contentFiles[index]?.name}
+                              </p>
+                            )}
+                          </div>
+                          <div className="flex-1 ml-2">
+                            <Input
+                              disabled
+                              value={content.imageUrl || ""}
+                              onChange={(e) =>
+                                handleContentChange(
+                                  index,
+                                  "imageUrl",
+                                  e.target.value
+                                )
+                              }
+                              placeholder="Image URL"
+                            />
+                          </div>
+                          <div>
+                            <Button
+                              type="button"
+                              variant="ghost"
+                              size="icon"
+                              onClick={() => toggleField(index, "image")}
+                            >
+                              <FaTrashAlt className="h-4 w-4 text-red-600" />
+                            </Button>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </Card>
+              </React.Fragment>
+            ))}
+
+            <Button
+              type="button"
+              variant="outline"
+              onClick={addContentBlock}
+              className="w-full"
+            >
+              Add Content Block
+            </Button>
+
+            <Button type="submit" className="w-full">
+              Submit
+            </Button>
+          </div>
+        </form>
+      </CardContent>
+    </Card>
+  );
+};
+
+export default ArticleForm;
