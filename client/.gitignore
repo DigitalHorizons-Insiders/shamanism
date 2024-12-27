@@ -1,5 +1,4 @@
 /node_modules
 .DS_Store
-*lock.json 
-public/images
+*lock.json  
 .next

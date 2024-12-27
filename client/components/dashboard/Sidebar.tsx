@@ -61,16 +61,6 @@ export function Sidebar() {
                 Subscribers
               </Link>
             </Button>
-            <Button
-              variant="ghost"
-              className="w-full hover:bg-white hover:bg-opacity-10 hover:text-white  justify-start"
-              asChild
-            >
-              <Link href="/dashboard/settings">
-                <Settings className="mr-2 h-4 w-4" />
-                Settings
-              </Link>
-            </Button>
           </div>
         </ScrollArea>
         <div className="p-4">

@@ -12,9 +12,11 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { FaTrash, FaTrashAlt } from "react-icons/fa";
+import { FaTrashAlt } from "react-icons/fa";
 import { RxCrossCircled } from "react-icons/rx";
 import axios from "axios";
+import { Progress } from "@/components/ui/progress";
+import { ClipLoader } from "react-spinners";
 
 export interface ContentBlock {
   title?: string;
@@ -58,21 +60,64 @@ const ArticleForm: React.FC = () => {
   const [backgroundFile, setBackgroundFile] = useState<File | null>(null);
   const [contentFiles, setContentFiles] = useState<(File | null)[]>([]);
   const [authorBookFile, setAuthorBookFile] = useState<File | null>(null);
+  const [imageUrl, setImageUrl] = useState("");
 
   const uploadFile = async (file: File) => {
+    setIsLoading(true);
     const formData = new FormData();
-    formData.append("articleImage", file);
+    formData.append("file", file);
+    formData.append("type", "article");
 
-    const response = await fetch(
-      "http://localhost:8000/api/articles/fileupload",
-      {
-        method: "POST",
-        body: formData,
+    let uploadedUrl: string | undefined;
+
+    try {
+      const response = await fetch(
+        `${process.env.BACKEND_BASE_URL}/file/upload`,
+        {
+          method: "POST",
+          body: formData,
+          headers: {
+            Accept: "text/event-stream",
+          },
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error("Network response was not ok");
       }
-    );
 
-    const { filePath } = await response.json();
-    return filePath;
+      const reader = response.body?.getReader();
+      const decoder = new TextDecoder("utf-8");
+
+      while (true) {
+        const { done, value } = await reader!.read();
+        if (done) break;
+
+        const chunk = decoder.decode(value, { stream: true });
+        const lines = chunk.split("\n\n");
+        lines.forEach((line) => {
+          if (line.startsWith("data: ")) {
+            const data = JSON.parse(line.slice(6));
+            if (data.status === "complete") {
+              uploadedUrl = data.url;
+              setIsLoading(false);
+            } else if (data.status === "error") {
+              setIsLoading(false);
+              console.error(data.message);
+            }
+          }
+        });
+      }
+    } catch (error) {
+      setIsLoading(false);
+      if (error instanceof Error) {
+        console.error(`Upload failed: ${error.message}`);
+      } else {
+        console.error(`Upload failed: ${error}`);
+      }
+    }
+
+    return uploadedUrl;
   };
 
   const handleBackgroundFileChange = async (
@@ -83,10 +128,15 @@ const ArticleForm: React.FC = () => {
       setBackgroundFile(file);
       try {
         const url = await uploadFile(file);
-        setFormData((prev) => ({
-          ...prev,
-          backgroundImageUrl: url,
-        }));
+
+        if (url) {
+          console.log(url);
+          console.log(formData);
+          setFormData((prev) => ({
+            ...prev,
+            backgroundImageUrl: url,
+          }));
+        }
       } catch (error) {
         console.error("Error uploading file:", error);
       }
@@ -101,10 +151,12 @@ const ArticleForm: React.FC = () => {
       setAuthorBookFile(file);
       try {
         const url = await uploadFile(file);
-        setFormData((prev) => ({
-          ...prev,
-          authorBookImgUrl: url,
-        }));
+        if (url) {
+          setFormData((prev) => ({
+            ...prev,
+            authorBookImgUrl: url,
+          }));
+        }
       } catch (error) {
         console.error("Error uploading file:", error);
       }
@@ -207,7 +259,7 @@ const ArticleForm: React.FC = () => {
 
     try {
       const response = await axios.post(
-        "http://localhost:8000/api/articles/create",
+        `${process.env.BACKEND_BASE_URL}/api/articles/create`,
         formData
       );
       if (response.status === 200) {
@@ -247,7 +299,9 @@ const ArticleForm: React.FC = () => {
                   <div className="flex-1 ml-2">
                     <Input
                       disabled
-                      value={formData.backgroundImageUrl}
+                      value={
+                        isLoading ? "Loading..." : formData.backgroundImageUrl
+                      }
                       onChange={(e) =>
                         setFormData((prev) => ({
                           ...prev,
@@ -348,7 +402,9 @@ const ArticleForm: React.FC = () => {
                   <div className="flex-1 ml-2">
                     <Input
                       disabled
-                      value={formData.authorBookImgUrl}
+                      value={
+                        isLoading ? "Loading..." : formData.authorBookImgUrl
+                      }
                       onChange={(e) =>
                         setFormData((prev) => ({
                           ...prev,
@@ -511,8 +567,12 @@ const ArticleForm: React.FC = () => {
               Add Content Block
             </Button>
 
-            <Button type="submit" className="w-full">
-              Submit
+            <Button type="submit" className="w-full" disabled={isLoading}>
+              {isLoading ? (
+                <ClipLoader color="white" size={16} />
+              ) : (
+                "Submit Article"
+              )}
             </Button>
           </div>
         </form>

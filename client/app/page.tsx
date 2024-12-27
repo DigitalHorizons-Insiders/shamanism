@@ -1,25 +1,25 @@
 "use client";
 
-import { Card, CardTitle, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-
 import Image from "next/image";
 
 import { useEffect, useState } from "react";
 import { FaCircle, FaLongArrowAltRight } from "react-icons/fa";
 import { GoBook } from "react-icons/go";
 import { CiBookmarkCheck } from "react-icons/ci";
-import { FiBookOpen } from "react-icons/fi";
 import { AiOutlineSound } from "react-icons/ai";
+import ZodiacSign from "@/components/astrology/zodiacSign";
 
 export default function Home() {
   const [latestMagazine, setLatestMagazine] = useState(null);
   const [magazines, setMagazines] = useState([{ title: "Loading..." }]);
   const [error, setError] = useState<string | null>(null);
+
   useEffect(() => {
     const fetchMagazines = async () => {
       try {
-        const response = await fetch("http://localhost:8000/magazine/all");
+        const response = await fetch(
+          `${process.env.BACKEND_BASE_URL}/magazine/all`
+        );
         const data = await response.json();
         setMagazines(data);
       } catch (error) {
@@ -37,7 +37,9 @@ export default function Home() {
   useEffect(() => {
     const fetchLatestMagazine = async () => {
       try {
-        const response = await fetch("http://localhost:8000/magazine/latest");
+        const response = await fetch(
+          `${process.env.BACKEND_BASE_URL}/magazine/latest`
+        );
         if (!response.ok) throw new Error("Failed to fetch magazine");
         const data = await response.json();
         setLatestMagazine(data);
@@ -57,36 +59,34 @@ export default function Home() {
   return (
     <div className="flex flex-col min-h-screen w-full overflow-x-hidden">
       {/** Hero image */}
-      <section className="relative w-full h-screen flex justify-center ">
+      <section className="relative w-full min-h-screen flex justify-center">
         <Image
-          src="/images/homepage/shamanism.png"
+          src="/images/homepage/shamanism.jpg"
           alt="hero"
           fill
           className="object-cover inset-0"
         />
-
         {/* Content */}
-        <div className="container z-10 flex justify-between mx-auto  px-4 sm:px-6 lg:px-8 max-w-[100rem]">
-          <div className="flex justify-between w-[50%] items-end mb-12">
-            <div>
-              <h2 className="text-muted-foreground font-polysans font-extrabold xl:text-[6rem] sm:text-[3.75rem] md:text-[5rem] lg:text-[6.25rem] leading-[6.875rem] tracking-[0.084rem] text-left text-white">
-                PATH TO SHAMANISM
+        <div className="container z-10 flex flex-col lg:flex-row justify-between mx-auto px-4 sm:px-6 lg:px-8 max-w-[100rem] py-8 lg:py-0">
+          <div className="flex justify-between w-full lg:w-[50%] items-center lg:items-end mb-12 lg:mb-18">
+            <div className="mb-8 lg:mb-[2rem]">
+              <h2 className="text-white font-polysans text-4xl sm:text-6xl md:text-7xl lg:text-9xl font-extrabold">
+                Path to Shamanism
               </h2>
-              <p className="text-muted-foreground font-polysans text-[1.5rem] font-[700] leading-[6.875rem] text-left text-white">
+              <p className="font-polysans text-base sm:text-lg md:text-2xl lg:text-4xl text-gray-200 mt-4">
                 Exploring Ancient Wisdom for Modern Times
               </p>
             </div>
           </div>
-          <div className="flex flex-col justify-center items-center gap-10">
-            {/* <MonthlyReleases /> */}
+          <div className="flex flex-col justify-center items-center gap-6 lg:gap-10">
             <Image
               alt="magazine-monthly"
               height={800}
               width={800}
               src="/images/homepage/book_4.png"
-              className="w-[384px] h-[537px]"
+              className="w-[280px] h-[400px] lg:w-[384px] lg:h-[537px]"
             />
-            <button className="bg-[#F2842D] hover:bg-[#F2842D] text-[24px] font-polysans font-bold w-[384px] h-[80px]  backdrop-blur-[20px] rounded-t-[5px] flex items-center justify-center  text-white gap-1">
+            <button className="bg-[#F2842D] hover:bg-[#F2842D] text-lg lg:text-[24px] font-polysans font-medium w-[280px] lg:w-[384px] h-[60px] lg:h-[80px] backdrop-blur-[20px] rounded-t-[5px] flex items-center justify-center text-white gap-1">
               <span className="pb-1">This Month's issue</span>
               <FaLongArrowAltRight className="h-4 w-4" />
             </button>
@@ -96,17 +96,17 @@ export default function Home() {
 
       <div>
         {/** Shamanism */}
-        <section className="w-full flex items-center h-screen bg-gray-50 py-[2rem]">
-          <div className="flex flex-row justify-between items-center h-[80vh] w-[80%] mx-auto ">
-            <div className="flex flex-col items-start flex-1 pr-[8rem]">
-              <h2 className="text-5xl font-polysans mb-4 text-gray-800 leading-[3.5rem]">
+        <section className="w-full flex items-center min-h-screen bg-gray-50 py-8 lg:py-[2rem]">
+          <div className="flex flex-col lg:flex-row justify-between items-center h-auto  w-[90%] lg:w-[80%] mx-auto gap-8 lg:gap-0">
+            <div className="flex flex-col items-start flex-1 lg:pr-[8rem]">
+              <h2 className="text-3xl lg:text-5xl font-polysans mb-4 text-gray-800 leading-tight lg:leading-[3.5rem]">
                 <span className="font-extrabold">
                   Exploring Ancient Wisdom for{" "}
                 </span>
                 <span className="italic">Modern </span>
                 <span className="font-bold">Times</span>
               </h2>
-              <p className="text-lg my-[1rem] font-inter tracking-[-0.25px] text-gray-500">
+              <p className="text-base lg:text-lg my-[1rem] font-inter tracking-[-0.25px] text-gray-500">
                 At its heart, shamanism embraces the concept of healing and
                 harmony. Shamans, often referred to as "spiritual
                 intermediaries," . In shamanic belief, the soul is seen as the
@@ -117,7 +117,7 @@ export default function Home() {
                 disconnection.
               </p>
 
-              <p className="text-lg my-[1rem] text-gray-500">
+              <p className="text-base lg:text-lg my-[1rem] text-gray-500">
                 We are proud to present The Shamanic Path, a monthly magazine
                 founded by renowned yogi and spiritual teacher,{" "}
                 <span className="font-inter font-bold">Yogi Maharaj</span>, who
@@ -128,20 +128,20 @@ export default function Home() {
                 awakening.
               </p>
 
-              <div className="flex items-start my-[1rem]">
-                <span className="flex items-center mr-8 font-medium text-lg tracking-[-0.25px]">
+              <div className="flex flex-col sm:flex-row items-start my-[1rem] gap-4 sm:gap-8">
+                <span className="flex items-center font-medium text-base lg:text-lg tracking-[-0.25px]">
                   <GoBook size={18} />
                   <span className="font-inter text-md pl-2">Monthly Issue</span>
                 </span>
 
-                <span className="flex items-center font-medium text-lg tracking-[-0.25px] mr-8">
+                <span className="flex items-center font-medium text-base lg:text-lg tracking-[-0.25px]">
                   <CiBookmarkCheck size={18} />
                   <span className="font-inter text-md pl-2">
                     Always Accessible
                   </span>
                 </span>
 
-                <span className="flex items-center font-medium text-lg tracking-[-0.25px]">
+                <span className="flex items-center font-medium text-base lg:text-lg tracking-[-0.25px]">
                   <AiOutlineSound />
                   <span className="font-inter text-md pl-2">
                     Completely Free
@@ -150,7 +150,7 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="flex justify-end w-[35vw] h-full relative bg-red-300 rounded-lg overflow-hidden">
+            <div className="flex justify-end w-full lg:w-[30vw] h-[70vh] relative bg-red-300 rounded-lg overflow-hidden">
               <Image
                 fill
                 src="/images/homepage/homepage_ancient_wisdom.jpg"
@@ -161,7 +161,7 @@ export default function Home() {
 
               <div className="absolute bg-gradient-to-b from-gray-100/0 to-gray-900/100 w-full h-full"></div>
               <div className="absolute bottom-5 left-5 text-gray-50">
-                <p className="font-inter text-2xl font-bold text-gray-200">
+                <p className="font-inter text-xl lg:text-2xl font-bold text-gray-200">
                   Sacred Earth
                 </p>
                 <p className="font-inter text-sm text-gray-200">
@@ -174,20 +174,23 @@ export default function Home() {
         </section>
 
         {/** Articles Content */}
-        <section className="grid grid-cols-[70%_30%] w-[80%] mx-auto my-[10rem]">
+        <section className="grid grid-cols-1 lg:grid-cols-[70%_30%] w-[90%] lg:w-[80%] mx-auto my-[5rem] lg:my-[10rem] gap-8 lg:gap-0">
           {/** Left column */}
-          <div className="flex flex-col pr-[8rem]">
+          <div className="flex flex-col lg:pr-[8rem]">
             {[1, 2].map((_, index) => (
-              <div className="flex items-start mb-8" key={index}>
+              <div
+                className="flex flex-col sm:flex-row items-start mb-8"
+                key={index}
+              >
                 <Image
                   width={200}
                   height={200}
                   src="/images/homepage/homepage_1.jpg"
                   alt="Shamanic Wisdom"
-                  className="w-[50%] h-[200px] object-cover rounded-md"
+                  className="w-full sm:w-[50%] h-[200px] object-cover rounded-md"
                 />
-                <div className="ml-4">
-                  <h3 className="text-2xl font-polysans font-medium mb-4">
+                <div className="mt-4 sm:mt-0 sm:ml-4">
+                  <h3 className="text-xl lg:text-2xl font-polysans font-medium mb-4">
                     Honoring the Forgotten Spirits
                   </h3>
 
@@ -198,7 +201,7 @@ export default function Home() {
                     </span>
                     <span className="block">September 8th, Sunday</span>
                   </p>
-                  <p className="text-base font-inter text-gray-600">
+                  <p className="text-sm lg:text-base font-inter text-gray-600">
                     Navigating the flow of spiritual energies can be
                     challenging. While seeking harmony, one may encounter
                     moments of discomfort and contemplation. Yet, every journey
@@ -212,8 +215,8 @@ export default function Home() {
           {/** Right column */}
           <div className="flex flex-col justify-start items-center">
             {[1, 2, 3, 4].map((_, index) => (
-              <div key={index}>
-                <div className="flex items-center" key={index}>
+              <div key={index} className="w-full">
+                <div className="flex items-center">
                   <Image
                     width={400}
                     height={400}
@@ -229,7 +232,7 @@ export default function Home() {
                       </span>
                       <span className="block">September 8th, Sunday</span>
                     </p>
-                    <h3 className="text-lg font-polysans font-medium mt-2 text-gray-700 tracking-tight">
+                    <h3 className="text-base lg:text-lg font-polysans font-medium mt-2 text-gray-700 tracking-tight">
                       Believing in Sacred Guidance and Support
                     </h3>
                   </div>
@@ -239,6 +242,9 @@ export default function Home() {
             ))}
           </div>
         </section>
+
+        {/** Astrology Component */}
+        <ZodiacSign />
       </div>
     </div>
   );

@@ -16,32 +16,32 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useState, useRef } from "react";
 import { Plus, Upload, FileImage, FileText } from "lucide-react";
-import FileUploadButton from "@/components/magazine/FileUploadButton";
+import axios from "axios";
+import { Progress } from "@/components/ui/progress";
+
+const initialMagazineFileUploadStatus = {
+  upload: false,
+  progress: 0,
+};
 
 export default function MagazinesPage() {
+  const [isLoading, setIsLoading] = useState(false);
+
   const [title, setTitle] = useState("");
   const [category, setCategory] = useState("");
   const [description, setDescription] = useState("");
   const [price, setPrice] = useState("");
+  const [coverImageUrl, setCoverImageUrl] = useState("");
+  const [magazinePdfFileUrl, setMagazinePdfFileUrl] = useState("");
+  const [magazineFileUploadStatus, setMagazineFileUploadStatus] = useState(
+    initialMagazineFileUploadStatus
+  );
+
   const [coverImageFile, setCoverImageFile] = useState<File | null>(null);
   const [pdfFile, setPdfFile] = useState<File | null>(null);
 
   const coverImageRef = useRef<HTMLInputElement>(null);
   const pdfRef = useRef<HTMLInputElement>(null);
-
-  const handleFileChange = (
-    type: "cover" | "pdf",
-    event: React.ChangeEvent<HTMLInputElement>
-  ) => {
-    const file = event.target.files?.[0];
-    if (file) {
-      if (type === "cover") {
-        setCoverImageFile(file);
-      } else {
-        setPdfFile(file);
-      }
-    }
-  };
 
   const handlePublish = async () => {
     if (!title || !description || !coverImageFile || !pdfFile) {
@@ -49,30 +49,26 @@ export default function MagazinesPage() {
       return;
     }
 
-    const formData = new FormData();
-    formData.append("title", title);
-    formData.append("category", category);
-    formData.append("description", description);
-    formData.append("price", price);
-    formData.append("coverImage", coverImageFile);
-    formData.append("magazineFile", pdfFile);
+    const formData = {
+      title,
+      category,
+      description,
+      price: 123,
+      magazineS3Url: coverImageUrl,
+      coverImageS3Url: magazinePdfFileUrl,
+    };
 
     try {
-      const response = await fetch(
-        "http://localhost:8000/magazine/upload_magazines",
-        {
-          method: "POST",
-          body: formData,
-        }
+      const response = await axios.post(
+        `${process.env.BACKEND_BASE_URL}/magazine/create`,
+        formData
       );
 
-      if (response.ok) {
-        const data = await response.json();
-        alert(data.message || "Magazine uploaded successfully!");
+      if (response.status === 200) {
+        alert(response.data.message || "Magazine uploaded successfully!");
         resetForm();
       } else {
-        const errorData = await response.json();
-        alert(errorData.error || "Failed to upload magazine.");
+        alert(response.data.error || "Failed to upload magazine.");
       }
     } catch (error) {
       console.error("Error uploading magazine:", error);
@@ -89,6 +85,122 @@ export default function MagazinesPage() {
     setPdfFile(null);
     if (coverImageRef.current) coverImageRef.current.value = "";
     if (pdfRef.current) pdfRef.current.value = "";
+  };
+
+  const handleCoverImageChange = async (
+    e: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      setCoverImageFile(file);
+      try {
+        const url = await uploadFile(file, false);
+        if (url) {
+          setCoverImageUrl(url);
+        }
+      } catch (error) {
+        console.error("Error uploading file:", error);
+      }
+    }
+  };
+
+  const handleMagazinePdfFileUrlChange = async (
+    e: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      setPdfFile(file);
+      try {
+        const url = await uploadFile(file, true);
+        if (url) {
+          setMagazinePdfFileUrl(url);
+        }
+      } catch (error) {
+        console.error("Error uploading file:", error);
+      }
+    }
+  };
+
+  const uploadFile = async (file: File, isPdf: boolean) => {
+    // Progress bar only for magazine pdf file
+    if (isPdf) {
+      setMagazineFileUploadStatus({
+        ...magazineFileUploadStatus,
+        upload: true,
+      });
+    }
+    const formData = new FormData();
+    formData.append("file", file);
+    formData.append("type", "magazine");
+
+    let uploadedUrl: string | undefined;
+
+    try {
+      const response = await fetch(
+        `${process.env.BACKEND_BASE_URL}/file/upload`,
+        {
+          method: "POST",
+          body: formData,
+          headers: {
+            Accept: "text/event-stream",
+          },
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error("Network response was not ok");
+      }
+
+      const reader = response.body?.getReader();
+      const decoder = new TextDecoder("utf-8");
+
+      while (true) {
+        const { done, value } = await reader!.read();
+        if (done) break;
+
+        const chunk = decoder.decode(value, { stream: true });
+        const lines = chunk.split("\n\n");
+        lines.forEach((line) => {
+          if (line.startsWith("data: ")) {
+            const data = JSON.parse(line.slice(6));
+            if (data.status === "complete") {
+              uploadedUrl = data.url;
+
+              if (isPdf) {
+                setMagazineFileUploadStatus(initialMagazineFileUploadStatus);
+              }
+
+              console.log(uploadedUrl);
+            } else if (data.status === "error") {
+              if (isPdf) {
+                setMagazineFileUploadStatus(initialMagazineFileUploadStatus);
+              }
+              console.error(data.message);
+            } else {
+              if (isPdf) {
+                setMagazineFileUploadStatus({
+                  upload: true,
+                  progress: Number(data.progress),
+                });
+              }
+              console.log(data.progress);
+            }
+          }
+        });
+      }
+    } catch (error) {
+      if (isPdf) {
+        setMagazineFileUploadStatus(initialMagazineFileUploadStatus);
+      }
+      setIsLoading(false);
+      if (error instanceof Error) {
+        console.error(`Upload failed: ${error.message}`);
+      } else {
+        console.error(`Upload failed: ${error}`);
+      }
+    }
+
+    return uploadedUrl;
   };
 
   return (
@@ -160,24 +272,39 @@ export default function MagazinesPage() {
                 />
               </div>
 
-              <div className="space-y-2">
-                <Label>Cover Image</Label>
-                <FileUploadButton
-                  type="cover"
-                  file={coverImageFile}
-                  ref={coverImageRef}
-                  onChange={(e) => handleFileChange("cover", e)}
-                />
+              {/** Cover Image */}
+              <div className="grid w-full max-w-full items-center gap-1.5">
+                <Label>Upload your Cover Image</Label>
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-4">
+                    <Input
+                      type="file"
+                      accept="image/*"
+                      onChange={handleCoverImageChange}
+                      className="cursor-pointer"
+                    />
+                  </div>
+                </div>
               </div>
 
-              <div className="space-y-2">
-                <Label>PDF File</Label>
-                <FileUploadButton
-                  type="pdf"
-                  file={pdfFile}
-                  ref={pdfRef}
-                  onChange={(e) => handleFileChange("pdf", e)}
-                />
+              <div className="grid w-full max-w-full items-center gap-1.5">
+                <Label>Upload your Magazine Pdf</Label>
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-4">
+                    <Input
+                      disabled={magazineFileUploadStatus.upload}
+                      type="file"
+                      onChange={handleMagazinePdfFileUrlChange}
+                      className="cursor-pointer"
+                    />
+                    {magazineFileUploadStatus.upload && (
+                      <>
+                        <Progress value={magazineFileUploadStatus.progress} />
+                        {`${Math.round(magazineFileUploadStatus.progress)}%`}
+                      </>
+                    )}
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -185,7 +312,13 @@ export default function MagazinesPage() {
               <Button
                 onClick={handlePublish}
                 className="w-full flex items-center justify-center"
-                disabled={!title || !description || !coverImageFile || !pdfFile}
+                disabled={
+                  !title ||
+                  !description ||
+                  !coverImageFile ||
+                  !pdfFile ||
+                  magazineFileUploadStatus.upload
+                }
               >
                 <Upload className="mr-2 h-5 w-5" /> Publish Magazine
               </Button>

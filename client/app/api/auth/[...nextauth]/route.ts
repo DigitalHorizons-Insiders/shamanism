@@ -29,7 +29,7 @@ const handler = NextAuth({
       async authorize(credentials) {
         try {
           const response = await axios.post(
-            `http://localhost:8000/auth/admin`,
+            `${process.env.BACKEND_BASE_URL}/auth/admin`,
             {
               email: credentials?.email,
               password: credentials?.password,
@@ -65,12 +65,15 @@ const handler = NextAuth({
     async signIn({ account, profile }) {
       if (account?.provider === "google") {
         try {
-          const response = await axios.post(`http://localhost:8000/auth/user`, {
-            email: profile?.email,
-            googleId: profile?.sub,
-            name: profile?.name,
-            provider: "google",
-          });
+          const response = await axios.post(
+            `${process.env.BACKEND_BASE_URL}/auth/user`,
+            {
+              email: profile?.email,
+              googleId: profile?.sub,
+              name: profile?.name,
+              provider: "google",
+            }
+          );
           if (response.status === 200) {
             const { token } = response.data;
             account.access_token = token;

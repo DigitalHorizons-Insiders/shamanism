@@ -103,9 +103,9 @@ const HamburgerMenu = () => {
         }`}
       >
         <nav className="flex flex-col items-start justify-center h-full p-8 md:p-16 gap-8 md:gap-16">
-          <Link href="/about">
+          <Link href="/ourshamans">
             <div className="text-lg md:text-xl font-inter hover:text-orange-500 transition-colors">
-              Our Faith
+              Our Shamans
             </div>
           </Link>
           <Link href="/articles">
@@ -123,20 +123,16 @@ const HamburgerMenu = () => {
               Shamanic Retreats
             </div>
           </Link>
-          {status === "authenticated" ? (
-            <div
-              onClick={signOut}
-              className="text-lg md:text-xl font-inter hover:text-orange-500 transition-colors cursor-pointer"
-            >
-              Logout
+          <Link href="/hot">
+            <div className="text-lg md:text-xl font-inter hover:text-orange-500 transition-colors">
+              What's Hot
             </div>
-          ) : (
-            <Link href={"/signin"}>
-              <div className="text-lg md:text-xl font-inter hover:text-orange-500 transition-colors">
-                Login
-              </div>
-            </Link>
-          )}
+          </Link>
+          <Link href="/astrology">
+            <div className="text-lg md:text-xl font-inter hover:text-orange-500 transition-colors">
+              Astrology
+            </div>
+          </Link>
         </nav>
       </div>
     </div>

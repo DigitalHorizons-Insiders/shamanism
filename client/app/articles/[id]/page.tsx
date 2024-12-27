@@ -26,7 +26,7 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
     const fetchArticle = async () => {
       setIsLoading(true);
       const response = await axios.get(
-        `http://localhost:8000/api/articles/${articleId}`
+        `${process.env.BACKEND_BASE_URL}/api/articles/${articleId}`
       );
       if (response.status === 200) {
         setArticleInfo(response.data);
@@ -66,7 +66,7 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
         <section
           style={{
             position: "relative",
-            background: `url('http://localhost:8000/uploads/articleImages/${backgroundImageUrl}')`,
+            background: `${backgroundImageUrl}`,
             backgroundSize: "cover",
             backgroundPosition: "center",
             backgroundAttachment: "fixed",
@@ -96,52 +96,55 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
         {/* Article Section */}
         <section className="flex ml-40 mt-[3rem] mb-[5rem]">
           <div className="flex flex-col px-4 sm:px-6 lg:px-8 max-w-[70%] relative z-10">
-            {content.map((item, index) => {
-              const { title, paragraph, imageUrl, visibleFields } = item;
+            {content &&
+              content.length > 0 &&
+              content.map((item, index) => {
+                const { title, paragraph, imageUrl, visibleFields } = item;
 
-              return (
-                <>
-                  {title && (
-                    <h2 className="font-inter text-xl text-orange-600 font-bold">
-                      {title}
-                    </h2>
-                  )}
-
-                  {!title && <p className="my-4"></p>}
-
-                  {quote &&
-                    content.length > 2 &&
-                    index === 1 && ( //todo: need to change logic
-                      <div className="flex gap-2 text-gray-500 w-[80%] my-[3rem]">
-                        <FaQuoteLeft className="w-8 h-8" />
-                        <h1 className="font-cookie font-extralight text-[4rem] leading-[1]">
-                          Lorem ipsum dolor sit amet massa varius porta viverra
-                          lobortis justo magna donec gravida mattis dictum.
-                        </h1>
-                      </div>
+                return (
+                  <React.Fragment key={index}>
+                    {title && (
+                      <h2 className="font-inter text-xl text-orange-600 font-bold">
+                        {title}
+                      </h2>
                     )}
 
-                  {paragraph && (
-                    <p className="font-inter text-lg tracking-tight mt-3 mr-[8rem]">
-                      {paragraph}
-                    </p>
-                  )}
+                    {!title && <p className="my-4"></p>}
 
-                  {imageUrl && (
-                    <div className="rounded-sm overflow-hidden mt-8 w-[600px] h-[400px]">
-                      <Image
-                        loading="lazy"
-                        src={`http://localhost:8000/uploads/articleImages/${authorBookImgUrl}`}
-                        alt="avatar"
-                        width={800}
-                        height={800}
-                        className=""
-                      />
-                    </div>
-                  )}
-                </>
-              );
-            })}
+                    {quote && // change logic
+                      content.length > 2 &&
+                      index === 1 && ( //todo: need to change logic
+                        <div className="flex gap-2 text-gray-500 w-[80%] my-[3rem]">
+                          <FaQuoteLeft className="w-8 h-8" />
+                          <h1 className="font-cookie font-extralight text-[4rem] leading-[1]">
+                            Lorem ipsum dolor sit amet massa varius porta
+                            viverra lobortis justo magna donec gravida mattis
+                            dictum.
+                          </h1>
+                        </div>
+                      )}
+
+                    {paragraph && (
+                      <p className="font-inter text-lg tracking-tight mt-3 mr-[8rem]">
+                        {paragraph}
+                      </p>
+                    )}
+
+                    {imageUrl && (
+                      <div className="rounded-sm overflow-hidden mt-8 w-[600px] h-[400px]">
+                        <Image
+                          loading="lazy"
+                          src={`${imageUrl}`}
+                          alt="avatar"
+                          width={800}
+                          height={800}
+                          className=""
+                        />
+                      </div>
+                    )}
+                  </React.Fragment>
+                );
+              })}
           </div>
         </section>
 
@@ -149,12 +152,8 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
 
         {/** Author Information */}
         <section className="flex flex-col md:flex-row gap-10 ml-40 my-[4rem] w-[90%]">
-          <div className="shadow-xl rounded-sm overflow-hidden w-[400] h-[180] rotate-[-10deg] hover:scale-110 transition-transform duration-500 ease-in-out">
-            <Image
-              src={`http://localhost:8000/uploads/articleImages/${authorBookImgUrl}`}
-              alt="avatar"
-              fill
-            />
+          <div className="shadow-xl rounded-sm overflow-hidden w-[200] h-[250] rotate-[-10deg] hover:scale-110 transition-transform duration-500 ease-in-out">
+            <Image src={`${authorBookImgUrl}`} alt="avatar" fill />
           </div>
           <div>
             <h1 className="font-polysans font-medium text-gray-700 mb-5 text-[24px] leading-[26.5px]">
@@ -165,29 +164,6 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
             </p>
           </div>
         </section>
-
-        {/* Latest Articles */}
-        {/* <section className="py-20 bg-white">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-[90rem]">
-          <div className="flex justify-between items-center mb-12">
-            <div>
-              <h2 className="text-[42px] font-[500] font-montserrat text-black leading-[50px] mb-2">
-                Our Latest Blog Posts
-              </h2>
-            </div>
-            <Button
-              variant="outline"
-              className="rounded-[10px]  bg-[#F2842D] w-[240px] h-[50px] leading-[25.94px] text-white border-none font-titilliumWeb  font-[500]"
-              asChild
-            >
-              <Link href="/articles" className="text-[24px] py-2">
-                SEE ALL ARTICLES
-              </Link>
-            </Button>
-          </div>
-          <LatestArticles />
-        </div>
-      </section> */}
       </React.Fragment>
     );
   }

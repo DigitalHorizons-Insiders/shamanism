@@ -9,6 +9,7 @@ import ClientWrapper from "@/components/ClientWrapper";
 import { FaFacebook, FaTwitter, FaYoutube } from "react-icons/fa";
 import HamburgerMenu from "@/components/HamburgerMenu";
 import HoverEffect from "@/components/HoverEffect";
+import NewsletterSubscriptionSticky from "@/components/NewsletterSubscriptionSticky";
 import { usePathname } from "next/navigation";
 
 export default function RootLayout({
@@ -102,6 +103,7 @@ export default function RootLayout({
               </footer>
             </ClientWrapper>
           )}
+          <NewsletterSubscriptionSticky />
         </body>
       </html>
     </SessionProvider>

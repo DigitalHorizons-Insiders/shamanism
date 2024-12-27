@@ -19,7 +19,7 @@ const Retreats = () => {
   return (
     <div className="shamanic-retreats-container w-full">
       {/** Hero section */}
-      <section className="relative w-full h-screen flex justify-center snap-start">
+      <section className="relative h-screen w-full flex justify-center snap-start">
         <div
           className="absolute inset-0 w-full h-full"
           style={{
@@ -32,16 +32,17 @@ const Retreats = () => {
           {/* Overlay */}
           <div className="absolute inset-0 bg-gradient-to-b from-gray-950/40 to-black"></div>
         </div>
-
         {/* Content */}
         <div className="z-10 mx-auto px-4">
           <div className="mt-[12rem]"></div>
 
           <div className="absolute left-[50%] translate-x-[-50%] w-[70%] bottom-[15%]">
             <h2 className=" text-white md:text-5xl lg:text-6xl mb-[4rem] uppercase text-center">
-              <span className="font-polysans text-7xl">Shamanic</span>
+              <span className="font-polysans text-4xl md:text-7xl">
+                Shamanic
+              </span>
               <br />
-              <span className="font-polysans font-extrabold text-8xl">
+              <span className="font-polysans text-4xl font-extrabold md:text-8xl">
                 Retreats
               </span>
             </h2>
@@ -59,7 +60,7 @@ const Retreats = () => {
 
             <br />
 
-            <p className="font-polysans-slim text-gray-200 text-center leading-relaxed text-lg font-inter">
+            <p className="font-polysans-slim text-gray-200 hidden md:block text-center leading-relaxed text-lg font-inter">
               These American retreats are designed to offer a sanctuary where
               you can escape the noise and chaos of daily life, and instead
               immerse yourself in sacred rituals, ancient ceremonies, and
@@ -144,7 +145,7 @@ const Retreats = () => {
 
                   {/* Second Row - Left Aligned */}
                   <div className="w-full">
-                    <div className="flex items-center justify-between w-[40%] bg-[#F4B582] px-[2rem] py-[2rem]">
+                    <div className="flex items-center justify-between md:w-[40%] bg-[#F4B582] px-[2rem] py-[2rem]">
                       <p className="font-polysans-median text-sm text-gray-900">
                         <span>The Inn at Whistler</span>
                         <br />

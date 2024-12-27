@@ -8,7 +8,7 @@ const AboutUs: React.FC = () => {
   return (
     <div className="overflow-hidden w-full">
       <ClientWrapper>
-        <section className="relative h-screen w-full flex justify-center snap-start">
+        <section className="relative h-[40vh] w-full flex justify-center snap-start">
           <div
             className="absolute inset-0 w-full"
             style={{
@@ -25,9 +25,9 @@ const AboutUs: React.FC = () => {
           {/* Content */}
           <div className="z-10 mx-auto px-4">
             <div className="absolute left-[50%] translate-x-[-50%] w-[70%] bottom-[15%]">
-              <h2 className=" text-white md:text-5xl lg:text-6xl mb-6 uppercase"></h2>
-              <h2 className=" text-white md:text-5xl lg:text-6xl mb-[4rem] uppercase text-center">
-                <span className="font-polysans text-5xl font-extrabold md:text-8xl">
+              <h2 className=" text-white md:text-5xl lg:text-5xl mb-6 uppercase"></h2>
+              <h2 className=" text-white md:text-3xl lg:text-5xl mb-[4rem] uppercase text-center">
+                <span className="font-polysans text-3xl font-extrabold md:text-6xl">
                   About Us
                 </span>
               </h2>

@@ -78,16 +78,6 @@ export function MobileSidebar({ toggle, setToggle }: ToggleProps) {
                   Users
                 </Link>
               </Button>
-              <Button
-                variant="ghost"
-                className="w-full justify-start hover:bg-[#1A1A1D] hover:text-white"
-                asChild
-              >
-                <Link href="/dashboard/settings">
-                  <Settings className="mr-2 h-4 w-4" />
-                  Settings
-                </Link>
-              </Button>
             </div>
           </ScrollArea>
           <div className="p-4">

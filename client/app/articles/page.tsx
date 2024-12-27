@@ -44,7 +44,9 @@ const Articles = () => {
   useEffect(() => {
     const fetchArticles = async () => {
       try {
-        const response = await axios.get("http://localhost:8000/api/articles");
+        const response = await axios.get(
+          `${process.env.BACKEND_BASE_URL}/api/articles`
+        );
         setArticles(response.data.articles);
       } catch (error) {
         console.error("Error fetching articles:", error);
@@ -87,6 +89,7 @@ const Articles = () => {
                   author,
                   createdAt,
                   category,
+                  backgroundImageUrl,
                 } = article;
 
                 return (
@@ -99,9 +102,10 @@ const Articles = () => {
                       <div className="w-full flex flex-col items-center rounded-md overflow-hidden">
                         {/* Top Image */}
                         <Image
+                          loading="lazy"
                           height={700}
                           width={700}
-                          src="/images/articles/article_2.jpg" // todo: fix
+                          src={backgroundImageUrl}
                           alt=""
                           className="w-full object-center object-cover"
                           style={{
@@ -138,7 +142,8 @@ const Articles = () => {
                             {heading} - {subHeading}
                           </h2>
                           <p className="mt-4 text-sm text-gray-200">
-                            {content[0].visibleFields.paragraph &&
+                            {content.length > 0 &&
+                              content[0].visibleFields.paragraph &&
                               content[0].paragraph?.slice(0, 320)}
                             ...more
                           </p>
@@ -151,60 +156,6 @@ const Articles = () => {
                   </Link>
                 );
               })}
-          </Masonry>
-
-          <Masonry columnsCount={1}>
-            {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
-              .slice(0, articlesToShow)
-              .map((_, index) => (
-                <div
-                  key={index}
-                  className="lg:hidden"
-                  style={{ margin: "1rem" }}
-                >
-                  <div className="w-full flex flex-col items-center rounded-md overflow-hidden">
-                    {/* Top Image */}
-                    <Image
-                      height={700}
-                      width={700}
-                      src="/images/articles/article_2.jpg"
-                      alt=""
-                      className="w-full object-center object-cover"
-                      style={{
-                        height: `${index % 2 === 0 ? evenHeight : oddHeight}`,
-                      }}
-                    />
-
-                    {/* Bottom content */}
-                    <div
-                      className="button-content px-4 pt-8 pb-10"
-                      style={{
-                        backgroundColor: bgColors[index % bgColors.length],
-                        height: `${
-                          index % 2 === 0 ? evenBottomHeight : oddBottomHeight
-                        }`,
-                      }}
-                    >
-                      <p className="flex items-center text-xs text-gray-300 font-polysans">
-                        <span className="block pr-2">Rajesh Basnet</span>
-                        <span className="block pr-2">
-                          <FaCircle size={4} />
-                        </span>
-                        <span className="block">September 8th, Sunday</span>
-                      </p>
-                      <h2 className="text-gray-100 mt-4 text-xl font-polysans font-semibold">
-                        Exploring Shamanic Traditions: A Deep Dive into Ancient
-                        Practices and Modern Interpretations
-                      </h2>
-                      <p className="mt-4 text-sm text-gray-200">
-                        The journey into shamanism delves beyond spiritual
-                        rituals. Here’s a closer look at the timeless practices
-                        and how they are being embraced in today’s world...
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              ))}
           </Masonry>
 
           <div className="flex justify-center py-12">
