@@ -41,15 +41,16 @@ const handler = async (event) => {
 
       let successEmails = [];
       let errorEmails = [];
-      let errorMessages = [];
 
       try {
         const response = await sendEmail(batch, emailContent);
         successEmails = batch.map((subscriber) => subscriber.email);
         console.log(`[${new Date().toISOString()}] SES response:`, response);
       } catch (error) {
-        errorEmails = batch.map((subscriber) => subscriber.email);
-        errorMessages.push(error.message);
+        errorEmails = batch.map((subscriber) => ({
+          email: subscriber.email,
+          error: error.message,
+        }));
         console.log(
           `[${new Date().toISOString()}] Error sending emails:`,
           error.message
@@ -69,7 +70,6 @@ const handler = async (event) => {
           status,
           successEmails,
           errorEmails,
-          errorMessages,
         }
       );
     }
