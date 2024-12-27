@@ -98,7 +98,6 @@ export const updateBatchStatusInDB = async (
   jobId,
   batchId,
   status,
-  successEmails,
   errorEmails
 ) => {
   await EmailJob.updateOne(
@@ -106,9 +105,7 @@ export const updateBatchStatusInDB = async (
     {
       $set: {
         "batches.$.status": status,
-        "batches.$.successCount": successEmails.length,
         "batches.$.errorCount": errorEmails.length,
-        "batches.$.successEmails": successEmails,
         "batches.$.errorEmails": errorEmails,
       },
     }

@@ -39,12 +39,10 @@ const handler = async (event) => {
       const { jobId, batchId, batch, emailContent } = JSON.parse(record.body);
       console.log(`[${new Date().toISOString()}] Processing batch: ${batchId}`);
 
-      let successEmails = [];
       let errorEmails = [];
 
       try {
         const response = await sendEmail(batch, emailContent);
-        successEmails = batch.map((subscriber) => subscriber.email);
         console.log(`[${new Date().toISOString()}] SES response:`, response);
       } catch (error) {
         errorEmails = batch.map((subscriber) => ({
@@ -68,7 +66,6 @@ const handler = async (event) => {
           jobId,
           batchId,
           status,
-          successEmails,
           errorEmails,
         }
       );

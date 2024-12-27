@@ -47,16 +47,10 @@ export const resetProcessStatus = async (req, res) => {
 };
 
 export const updateBatchStatus = async (req, res) => {
-  const { jobId, batchId, status, successEmails, errorEmails } = req.body;
+  const { jobId, batchId, status, errorEmails } = req.body;
 
   try {
-    await updateBatchStatusInDB(
-      jobId,
-      batchId,
-      status,
-      successEmails,
-      errorEmails
-    );
+    await updateBatchStatusInDB(jobId, batchId, status, errorEmails);
     res.status(200).json({ message: "Batch status updated successfully." });
   } catch (err) {
     logger.error(`Error occurred while updating batch status: ${err.message}`);

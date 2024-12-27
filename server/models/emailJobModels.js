@@ -10,10 +10,6 @@ const batchSchema = new mongoose.Schema({
     enum: ["processing", "completed", "failed"],
     default: "pprocessing",
   },
-  successEmails: {
-    type: [String],
-    default: [],
-  },
   errorEmails: {
     type: [
       {
