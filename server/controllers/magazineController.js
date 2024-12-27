@@ -61,33 +61,20 @@ export const getMagazinesById = async (req, res) => {
 export const createMagazine = async (req, res) => {
   try {
     if (!req.body.title || !req.body.description) {
-      res.write(
-        `data: ${JSON.stringify({
-          error: "Title and description required",
-        })}\n\n`
-      );
-      return res.end();
+      return res.status(400).json({
+        error: "Title and description required",
+      });
     }
-    // Save magazine with progress tracking
-    const newMagazine = await saveMagazine(req, sendProgress);
 
-    // Send completion event
-    res.write(
-      `data: ${JSON.stringify({
-        status: "complete",
-        message: "Magazine uploaded successfully!",
-        data: newMagazine,
-      })}\n\n`
-    );
-    res.end();
+    await saveMagazine(req);
+    return res.status(200).json({
+      status: "complete",
+      message: "Magazine uploaded successfully!",
+    });
   } catch (error) {
-    res.write(
-      `data: ${JSON.stringify({
-        status: "error",
-        message: error.message,
-      })}\n\n`
-    );
-    res.end();
+    return res.status(500).json({
+      error: error.message,
+    });
   }
 };
 

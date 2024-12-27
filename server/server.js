@@ -10,6 +10,7 @@ import subscriberRoutes from "./routes/subscriberRoutes.js";
 import authRoutes from "./routes/authRoutes.js";
 import articleRoutes from "./routes/articleRoutes.js";
 import magazineEmailRoutes from "./routes/magazineEmailRoutes.js";
+import qnaRoutes from "./routes/qnaRoutes.js";
 import fileRoutes from "./routes/fileRoutes.js";
 import userRoutes from "./routes/userRoutes.js";
 import connectDB from "./config/database.js";
@@ -17,7 +18,6 @@ import loggerMiddleware, {
   errorLoggerMiddleware,
   logger,
 } from "./middleware/loggerMiddleware.js";
-import protectedRoute from "./routes/protectedRoute.js";
 import { dirname } from "path";
 import { fileURLToPath } from "url";
 import morgan from "morgan";
@@ -43,35 +43,29 @@ app.use(morgan("dev"));
 
 // Connect to database
 connectDB().then(async () => {
-  logger.info("Creating admin user");
-  if (!(await Admin.findOne({ email: admin_email }))) {
-    await Admin.insertMany([{ email: admin_email, password: hashed_password }]);
+  if (!(await Admin.findOne({ email: process.env.ADMIN_EMAIL }))) {
+    logger.info("Creating admin user: " + process.env.ADMIN_EMAIL);
+    const admin_password = await bcrypt.hash(process.env.ADMIN_PASSWORD, 10);
+    await Admin.insertMany([
+      {
+        email: process.env.ADMIN_EMAIL,
+        password: admin_password,
+      },
+    ]);
   }
 });
 
 // Add other routes
-app.use("/magazine", magazineRoutes);
-app.use("/user", userRoutes);
-app.use("/subscribers", subscriberRoutes);
-app.use("/auth", authRoutes);
+app.use("/api/magazine", magazineRoutes);
+app.use("/api/user", userRoutes);
+app.use("/api/subscribers", subscriberRoutes);
+app.use("/api/auth", authRoutes);
 app.use("/api/articles", articleRoutes);
-app.use("/api", protectedRoute);
-app.use("/email", magazineEmailRoutes);
-app.use("/file", fileRoutes);
-
-// Admin seed
-const admin_email = "pandeyajit233@gmail.com";
-const admin_password = "admin123";
-
-const hashPassword = async (password) => {
-  return await bcrypt.hash(password, 10);
-};
-const hashed_password = await hashPassword(admin_password);
+app.use("/api/email", magazineEmailRoutes);
+app.use("/api/file", fileRoutes);
+app.use("/api/qna", qnaRoutes);
 
 app.get("/", async (req, res) => {
-  if (!(await Admin.findOne({ email: admin_email }))) {
-    await Admin.insertMany([{ email: admin_email, password: hashed_password }]);
-  }
   res.json({ message: "Welcome to the Shamanism" });
 });
 

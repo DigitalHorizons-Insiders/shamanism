@@ -16,15 +16,19 @@ const userSchema = new Schema(
       type: String,
       sparse: true,
       unique: true,
+      required: false,
     },
     name: {
       type: String,
+      required: false,
     },
     avatar: {
       type: String,
+      required: false,
     },
     locale: {
       type: String,
+      required: false,
     },
   },
   {

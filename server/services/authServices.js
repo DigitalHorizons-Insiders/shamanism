@@ -9,7 +9,6 @@ dotenv.config();
 
 export const loginAdmin = async (email, password) => {
   const admin = await findAdminByEmail(email);
-  console.log("hello");
   if (!admin) {
     throw new Error("Admin not found");
   }

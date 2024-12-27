@@ -15,6 +15,8 @@ const magazineSchema = new mongoose.Schema(
     },
     isActive: { type: Boolean, default: true },
     publishDate: { type: Date, default: Date.now },
+    emailHtmlContent: { type: String, required: false },
+    emailSubject: { type: String, required: false },
   },
   { timestamps: true }
 );

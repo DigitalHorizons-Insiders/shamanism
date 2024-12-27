@@ -1,12 +1,13 @@
 import { logger } from "../middleware/loggerMiddleware.js";
 import {
-  getBulkEmailStatus,
+  processEmailBatches,
   resetBulkEmailStatus,
-  sendEmails,
+  getBulkEmailStatus,
+  updateBatchStatusInDB,
 } from "../services/magazineEmailService.js";
 
 export const sendBulkEmails = async (req, res) => {
-  const { mode, testEmails } = req.body;
+  const { mode, testEmails, magazineId } = req.body;
 
   if (!["production", "test"].includes(mode)) {
     return res
@@ -24,20 +25,11 @@ export const sendBulkEmails = async (req, res) => {
   }
 
   try {
-    sendEmails(mode, testEmails)
-      .then((result) => {
-        logger.info(result.message);
-      })
-      .catch((err) => {
-        logger.error(`Error occured while sending bulk email: ${err.message}`);
-        resetBulkEmailStatus();
-      });
-    res.status(202).json({
-      message: "Email processing started in the background.",
-      status: "Processing",
-    });
+    const response = await processEmailBatches(mode, testEmails, magazineId);
+    res.status(202).json(response);
   } catch (err) {
-    console.error(err);
+    logger.error(`Error occurred while sending bulk email: ${err.message}`);
+    await resetBulkEmailStatus();
     res.status(500).json({ message: err.message });
   }
 };
@@ -52,4 +44,22 @@ export const checkProcessingStatus = async (req, res) => {
 export const resetProcessStatus = async (req, res) => {
   await resetBulkEmailStatus();
   res.status(200).json({ message: "Bulk email progress has been reset." });
+};
+
+export const updateBatchStatus = async (req, res) => {
+  const { jobId, batchId, status, successEmails, errorEmails } = req.body;
+
+  try {
+    await updateBatchStatusInDB(
+      jobId,
+      batchId,
+      status,
+      successEmails,
+      errorEmails
+    );
+    res.status(200).json({ message: "Batch status updated successfully." });
+  } catch (err) {
+    logger.error(`Error occurred while updating batch status: ${err.message}`);
+    res.status(500).json({ message: err.message });
+  }
 };

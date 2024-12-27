@@ -1,112 +1,70 @@
-import BulkEmailLog from "../models/bulkEmailLogModels.js";
-import BulkEmailStatus from "../models/bulkEmailStatusModels.js";
+import EmailJob from "../models/emailJobModels.js";
 import Subscriber from "../models/subscriberModels.js";
-import { ses } from "../config/awsConfig.js";
-import { logger } from "../middleware/loggerMiddleware.js";
+import { findMagazineById } from "../repositories/magazineRepository.js";
+import { sqs } from "../config/awsConfig.js";
+import { v4 as uuidv4 } from "uuid";
 
-const BATCH_SIZE = 50;
-const MAX_EMAILS_PER_SECOND = 10;
+const BATCH_SIZE = 1;
 
-export const sendEmails = async (mode, testEmails) => {
-  let status = await BulkEmailStatus.findOne();
-  if (!status) {
-    status = new BulkEmailStatus({ isProcessing: false });
-    await status.save();
+export const processEmailBatches = async (mode, testEmails, magazineId) => {
+  const existingJob = await EmailJob.findOne({ isProcessing: true });
+  if (existingJob) {
+    throw new Error("An email job is already in progress.");
   }
-  if (status.isProcessing) {
-    throw new Error("Email sending is already in progress.");
-  }
-
-  status.isProcessing = true;
-  status.lastStartedAt = new Date();
-  await status.save();
 
   const subscribers = await getSubscribers(mode, testEmails);
   const totalSubscribers = subscribers.length;
 
   if (totalSubscribers === 0) {
-    status.isProcessing = false;
-    await status.save();
     throw new Error("No subscribers found to send emails to.");
   }
+  const magazine = await findMagazineById(magazineId);
+  if (!magazine) {
+    throw new Error("Magazine not found");
+  }
 
-  const results = await processEmailBatches(subscribers, mode);
-  const successCount = results.filter((result) => result.success).length;
-  const failureCount = results.filter((result) => !result.success).length;
-  const sentEmails = results
-    .filter((result) => result.success)
-    .map((result) => result.email);
-  const failedEmails = results
-    .filter((result) => !result.success)
-    .map((result) => ({ email: result.email, error: result.error }));
+  const emailContent = {
+    subject: magazine.emailSubject,
+    htmlBody: magazine.emailHtmlContent,
+  };
 
-  const emailLog = new BulkEmailLog({
-    totalEmails: totalSubscribers,
-    successCount,
-    failureCount,
-    sentEmails,
-    failedEmails,
+  const jobId = uuidv4();
+  const batches = createBatches(subscribers);
+  const batchStatuses = batches.map((batch, index) => ({
+    batchId: `${jobId}-${index}`,
+    status: "processing",
+  }));
+
+  const emailJob = new EmailJob({
+    jobId,
+    isProcessing: true,
+    lastStartedAt: new Date(),
+    batches: batchStatuses,
   });
-  await emailLog.save();
 
-  status.isProcessing = false;
-  status.lastCompletedAt = new Date();
-  await status.save();
+  await emailJob.save();
+
+  await sendBatchesToSQS(batches, emailContent, jobId);
 
   return {
-    message: `Email sending completed. Success: ${successCount}, Failures: ${failureCount}.`,
-    logId: emailLog._id,
+    message: `Email Batches sent to queue.`,
+    jobId,
   };
 };
 
-const sendEmail = async (subscribers, mode) => {
-  try {
-    const destinations = subscribers.map((subscriber) => ({
-      Destination: { ToAddresses: [subscriber.email] },
-      ReplacementTemplateData: JSON.stringify({
-        name: subscriber.email.split("@")[0], // Use email username as name
-        email: subscriber.email,
+const sendBatchesToSQS = async (batches, emailContent, jobId) => {
+  for (const [index, batch] of batches.entries()) {
+    const params = {
+      MessageBody: JSON.stringify({
+        jobId,
+        batchId: `${jobId}-${index}`,
+        batch,
+        emailContent,
       }),
-    }));
-
-    const response = await ses
-      .sendBulkTemplatedEmail({
-        Source: process.env.SES_FROM_EMAIL || "sironshakya10@gmail.com",
-        Template: process.env.SES_TEMPLATE_NAME || "MagazineTemplate",
-        DefaultTemplateData: JSON.stringify({
-          name: "Subscriber",
-          email: "",
-        }),
-        Destinations: destinations,
-      })
-      .promise();
-
-    // Track results
-    const results = response.Status.map((status, index) => ({
-      email: subscribers[index].email,
-      success: status.Status === "Success",
-      error: status.Error || null,
-      messageId: status.MessageId,
-    }));
-
-    return results;
-  } catch (err) {
-    logger.error(`Bulk email sending failed: ${err.message}`);
-    throw err;
+      QueueUrl: process.env.SQS_QUEUE_URL,
+    };
+    // await sqs.sendMessage(params).promise();
   }
-};
-
-const processEmailBatches = async (subscribers, mode) => {
-  const batches = createBatches(subscribers);
-  const results = [];
-
-  for (const batch of batches) {
-    const batchResults = await sendEmail(batch, mode);
-    results.push(...batchResults);
-    await delay();
-  }
-
-  return results;
 };
 
 const getSubscribers = async (mode, testEmails) => {
@@ -123,18 +81,36 @@ const createBatches = (subscribers) => {
   return batches;
 };
 
-const delay = () =>
-  new Promise((resolve) =>
-    setTimeout(resolve, (1000 / MAX_EMAILS_PER_SECOND) * BATCH_SIZE)
-  );
-
 export const resetBulkEmailStatus = async () => {
-  const status = await BulkEmailStatus.findOne();
-  status.isProcessing = false;
-  await status.save();
+  const status = await EmailJob.findOne();
+  if (status) {
+    status.isProcessing = false;
+    await status.save();
+  }
 };
 
 export const getBulkEmailStatus = async () => {
-  const status = await BulkEmailStatus.findOne();
+  const status = await EmailJob.findOne();
   return status || { isProcessing: false };
+};
+
+export const updateBatchStatusInDB = async (
+  jobId,
+  batchId,
+  status,
+  successEmails,
+  errorEmails
+) => {
+  await EmailJob.updateOne(
+    { jobId, "batches.batchId": batchId },
+    {
+      $set: {
+        "batches.$.status": status,
+        "batches.$.successCount": successEmails.length,
+        "batches.$.errorCount": errorEmails.length,
+        "batches.$.successEmails": successEmails,
+        "batches.$.errorEmails": errorEmails,
+      },
+    }
+  );
 };

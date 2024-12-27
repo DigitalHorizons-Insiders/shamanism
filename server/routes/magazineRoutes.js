@@ -10,7 +10,7 @@ import { getLatestMagazine } from "../services/magazineService.js";
 
 const router = express.Router();
 
-router.post("/upload_magazines", createMagazine);
+router.post("/create", createMagazine);
 router.get("/all", getAllMagazinesController);
 router.get("/get_magazine/:filename", getMagazines);
 router.get("/get_magazine/:id", getMagazinesById);
