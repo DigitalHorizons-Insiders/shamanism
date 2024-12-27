@@ -20,7 +20,7 @@ interface ZodiacSign {
   description: string;
 }
 
-const : Record<string, any> = {
+const zodiacSymbols: Record<string, any> = {
   Aries: "/images/astrology/symbol/aries.png",
   Taurus: "/images/astrology/symbol/taurus.png",
   Gemini: "/images/astrology/symbol/gemini.png",
