@@ -20,7 +20,7 @@ interface ZodiacSign {
   description: string;
 }
 
-const zodiacSymbols: Record<string, any> = {
+const : Record<string, any> = {
   Aries: "/images/astrology/symbol/aries.png",
   Taurus: "/images/astrology/symbol/taurus.png",
   Gemini: "/images/astrology/symbol/gemini.png",
@@ -36,17 +36,17 @@ const zodiacSymbols: Record<string, any> = {
 };
 
 let zodiacSign: Record<string, any> = {
-  Aries: "/images/astrology/sign/aries.png",
-  Taurus: "/images/astrology/sign/taurus.png",
-  Gemini: "/images/astrology/sign/gemini.png",
-  Cancer: "/images/astrology/sign/cancer.png",
-  Leo: "/images/astrology/sign/leo.png",
-  Virgo: "/images/astrology/sign/virgo.png",
-  Libra: "/images/astrology/sign/libra.png",
-  Scorpio: "/images/astrology/sign/scorpio.png",
+  Aries: "/images/astrology/sign/Aries.png",
+  Taurus: "/images/astrology/sign/Taurus.png",
+  Gemini: "/images/astrology/sign/Gemini.png",
+  Cancer: "/images/astrology/sign/Cancer.png",
+  Leo: "/images/astrology/sign/Leo.png",
+  Virgo: "/images/astrology/sign/Virgo.png",
+  Libra: "/images/astrology/sign/Libra.png",
+  Scorpio: "/images/astrology/sign/Scorpio.png",
   Sagittarius: "/images/astrology/sign/Sagittarius.png",
-  Capricorn: "/images/astrology/sign/capricorn.png",
-  Aquarius: "/images/astrology/sign/aquarius.png",
+  Capricorn: "/images/astrology/sign/Capricorn.png",
+  Aquarius: "/images/astrology/sign/Aquarius.png",
   Pisces: "/images/astrology/sign/Pisces.png",
 };
 
