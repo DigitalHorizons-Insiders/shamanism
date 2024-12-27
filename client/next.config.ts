@@ -11,6 +11,9 @@ const nextConfig: NextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
+  env: {
+    BACKEND_BASE_URL: "https://shamanism.thedigitalhorizons.com/api",
+  },
 };
 
 export default nextConfig;
