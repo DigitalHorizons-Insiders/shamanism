@@ -4,7 +4,7 @@ import { findMagazineById } from "../repositories/magazineRepository.js";
 import { sqs } from "../config/awsConfig.js";
 import { v4 as uuidv4 } from "uuid";
 
-const BATCH_SIZE = 1;
+const BATCH_SIZE = process.env.EMAIL_BATCH_SIZE || 10;
 
 export const processEmailBatches = async (mode, testEmails, magazineId) => {
   const existingJob = await EmailJob.findOne({ isProcessing: true });
