@@ -61,7 +61,7 @@ const sendBatchesToSQS = async (batches, emailContent, jobId) => {
         batch,
         emailContent,
       }),
-      QueueUrl: process.env.SQS_QUEUE_URL,
+      QueueUrl: process.env.AWS_SQS_QUEUE_URL,
     };
     await sqs.sendMessage(params).promise();
   }
