@@ -2,7 +2,7 @@ import Magazine from "../models/magazinesModels.js";
 
 export const fetchMagazines = async () => {
   try {
-    const magazines = await Magazine.find().lean();
+    const magazines = await Magazine.find().sort({ createdAt: -1 }).lean();
     return magazines;
   } catch (error) {
     throw new Error("Error fetching the magazines from the database");
