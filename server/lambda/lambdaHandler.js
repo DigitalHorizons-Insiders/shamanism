@@ -82,8 +82,8 @@ const handler = async (event) => {
   } catch (error) {
     console.error("Error processing event:", error);
     return {
-      statusCode: 500,
-      body: JSON.stringify("Internal Server Error"),
+      statusCode: 400,
+      body: JSON.stringify("Error processing event" + error.message),
     };
   }
 };
