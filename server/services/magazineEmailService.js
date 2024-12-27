@@ -63,7 +63,7 @@ const sendBatchesToSQS = async (batches, emailContent, jobId) => {
       }),
       QueueUrl: process.env.SQS_QUEUE_URL,
     };
-    // await sqs.sendMessage(params).promise();
+    await sqs.sendMessage(params).promise();
   }
 };
 
