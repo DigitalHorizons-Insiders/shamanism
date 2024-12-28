@@ -5,14 +5,19 @@ AWS.config.update({ region: "us-east-1" });
 
 const ses = new AWS.SES();
 
-const sendEmail = async (subscribers, emailContent) => {
+const sendEmail = async (subscriber, emailContent) => {
   const params = {
     Destination: {
-      BccAddresses: subscribers.map((subscriber) => subscriber.email),
+      ToAddresses: [subscriber.email],
     },
     Message: {
       Body: {
-        Html: { Data: emailContent.htmlBody },
+        Html: {
+          Data: emailContent.htmlBody.replace(
+            "{{name}}",
+            subscriber.email.split("@")[0]
+          ),
+        },
       },
       Subject: { Data: emailContent.subject },
     },
@@ -39,34 +44,44 @@ const handler = async (event) => {
       const { jobId, batchId, batch, emailContent } = JSON.parse(record.body);
       console.log(`[${new Date().toISOString()}] Processing batch: ${batchId}`);
 
+      const startTime = Date.now();
       let errorEmails = [];
 
-      try {
-        const response = await sendEmail(batch, emailContent);
-        console.log(`[${new Date().toISOString()}] SES response:`, response);
-      } catch (error) {
-        errorEmails = batch.map((subscriber) => ({
-          email: subscriber.email,
-          error: error.message,
-        }));
-        console.log(
-          `[${new Date().toISOString()}] Error sending emails:`,
-          error.message
-        );
+      for (const subscriber of batch) {
+        try {
+          const response = await sendEmail(subscriber, emailContent);
+          console.log(`[${new Date().toISOString()}] SES response:`, response);
+        } catch (error) {
+          errorEmails.push({
+            email: subscriber.email,
+            error: error.message,
+          });
+          console.log(
+            `[${new Date().toISOString()}] Error sending email to ${
+              subscriber.email
+            }:`,
+            error.message
+          );
+        }
       }
 
+      const endTime = Date.now();
+      const totalTime = endTime - startTime;
       const status = errorEmails.length === 0 ? "completed" : "failed";
       console.log(
-        `[${new Date().toISOString()}] Batch ${batchId} status: ${status}`
+        `[${new Date().toISOString()}] Batch ${batchId} status: ${status}, total time taken: ${
+          totalTime / 1000
+        }s`
       );
 
       await axios.post(
-        "https://shamanism.thedigitalhorizons.com/api/email/update-batch-status",
+        "https://theshamanicpath.co.uk/api/email/update-batch-status",
         {
           jobId,
           batchId,
           status,
           errorEmails,
+          totalTime,
         }
       );
     }
