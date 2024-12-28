@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter,usePathname } from "next/navigation";
 
 import { Sidebar } from "@/components/dashboard/Sidebar";
 import { MobileSidebar } from "@/components/dashboard/MobileSidebar";
@@ -14,6 +14,7 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }) {
   const router = useRouter();
+  const pathname = usePathname();
   const { data: session, status } = useSession(); // Using useSession to check for active session
   const [toggle, setToggle] = useState(false);
   const [isClient, setIsClient] = useState(false);
@@ -24,16 +25,13 @@ export default function DashboardLayout({
 
   // If the user is already authenticated, redirect to the requested path
   useEffect(() => {
-    if (router.isReady) {
-      if (status === "authenticated") {
-        const requestedPath =
-          router.asPath === "/signin" ? "/dashboard" : router.asPath;
-        router.push(requestedPath);
-      } else {
-        router.push("/signin");
-      }
+    if (status === "authenticated") {
+      const requestedPath = pathname === "/signin" ? "/dashboard" : pathname;
+      router.push(requestedPath);
+    } else {
+      router.push("/signin");
     }
-  }, [status, router.isReady, router.asPath, router]);
+  }, [status, pathname, router]);
 
   // Prevent rendering until client-side hydration
   if (!isClient) {
