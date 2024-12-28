@@ -285,9 +285,6 @@ const AskShaman = () => {
                           {answer}
                         </span>
                       </p>
-                      <p className="font-mono uppercase text-gray-400 text-xs mt-4">
-                        {firstname}, {lastname}
-                      </p>
                     </div>
                   </div>
                 </Card>
