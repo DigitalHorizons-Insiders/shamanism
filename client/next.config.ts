@@ -12,7 +12,7 @@ const nextConfig: NextConfig = {
     ignoreBuildErrors: true,
   },
   env: {
-    BACKEND_BASE_URL: "https://theshamanicpath.co.uk/api",
+    BACKEND_BASE_URL: "https://theshamanicpath.co.uk/server/api",
   },
 };
 
