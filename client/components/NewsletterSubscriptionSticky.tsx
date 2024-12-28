@@ -1,8 +1,8 @@
 import React, { useState, ChangeEvent, FormEvent } from "react";
-import { X } from "lucide-react";
 import axios from "axios";
 import { usePathname } from "next/navigation";
 import { toast, Toaster } from "sonner";
+import { MdOutlineCancel } from "react-icons/md";
 
 export interface SubscriptionStatus {
   message: string;
@@ -56,11 +56,14 @@ const NewsletterSubscriptionSticky: React.FC = () => {
         toast.error("Subscription failed. Error: " + response?.data?.message);
       }
       setStatus({
-        message: "The spirits have acknowledged your presence. Thank you for subscribing!",
+        message:
+          "The spirits have acknowledged your presence. Thank you for subscribing!",
         type: "success",
       });
       toast.dismiss();
-      toast.success("The spirits have acknowledged your presence. Thank you for subscribing!");
+      toast.success(
+        "The spirits have acknowledged your presence. Thank you for subscribing!"
+      );
     } catch (error) {
       setStatus({
         message: "Subscription failed. Please try again.",
@@ -82,7 +85,7 @@ const NewsletterSubscriptionSticky: React.FC = () => {
   if (!isVisible) return null;
 
   return (
-    <div className="fixed z-10 hidden md:block font-polysans bottom-0 left-0 border-none right-0 p-4 bg-gray-600 shadow-lg">
+    <div className="fixed z-10 hidden md:block font-polysans bottom-0 left-0 border-none right-0 bg-gray-700 shadow-lg py-2">
       <Toaster
         expand={true}
         richColors
@@ -93,10 +96,10 @@ const NewsletterSubscriptionSticky: React.FC = () => {
       />
       <button
         onClick={() => setIsVisible(false)}
-        className="absolute top-1/2 -translate-y-1/2 right-0 p-2 mr-2 rounded-full bg-gray-100 hover:bg-gray-200"
+        className="absolute top-1/2 -translate-y-1/2 right-0 p-2 mr-2 "
         aria-label="Close newsletter subscription"
       >
-        <X size={16} />
+        <MdOutlineCancel className="text-white w-6 h-6" size={16} />
       </button>
       <div
         className={`max-w-4xl ${
@@ -107,7 +110,7 @@ const NewsletterSubscriptionSticky: React.FC = () => {
           onSubmit={handleSubmit}
           className="flex flex-col items-center sm:flex-row gap-2"
         >
-          <p className="text-xl mr-2 text-white">
+          <p className="text-base mr-2 text-white">
             Subscribe to our newsletter for the latest updates
           </p>
           <input
@@ -115,12 +118,12 @@ const NewsletterSubscriptionSticky: React.FC = () => {
             placeholder="Your Email Address"
             value={email}
             onChange={handleEmailChange}
-            className="flex-1 px-4 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="flex-1 px-4 py-1 border rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
             required
           />
           <button
             type="submit"
-            className="px-6 py-2 rounded-sm bg-[#F2842D] hover:bg-[#F2842D] text-white roundedtransition-colors"
+            className="px-6 py-1 rounded-sm bg-[#F2842D] hover:bg-[#F2842D] text-white roundedtransition-colors"
             disabled={isSubmitting}
           >
             {isSubmitting ? "Subscribing..." : "Subscribe"}

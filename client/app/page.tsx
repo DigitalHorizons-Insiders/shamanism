@@ -123,7 +123,7 @@ const PageContent = () => {
                 <span className="block">The</span>
                 <span className="block">Shamanic Path</span>
               </h2>
-              <p className="font-polysans text-base sm:text-lg md:text-2xl lg:text-4xl text-gray-200 mt-4">
+              <p className="font-polysans text-base sm:text-lg md:text-2xl lg:text-[2.5rem] text-gray-200 mt-4 xl:text-justify leading-relaxed">
                 Exploring Ancient Wisdom for Modern Times
               </p>
             </div>

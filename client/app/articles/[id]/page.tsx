@@ -26,7 +26,7 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
     const fetchArticle = async () => {
       setIsLoading(true);
       const response = await axios.get(
-        `${process.env.BACKEND_BASE_URL}/api/articles/${articleId}`
+        `${process.env.BACKEND_BASE_URL}/articles/${articleId}`
       );
       if (response.status === 200) {
         setArticleInfo(response.data);

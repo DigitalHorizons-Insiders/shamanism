@@ -82,7 +82,7 @@ const Retreats = () => {
       </section>
 
       {/** Retreats section */}
-      <section className="py-[8rem]">
+      <section className="pt-[3rem] pb-[6rem]">
         <div className="pt-[2rem] flex justify-center">
           <img
             src="/images/retreats/retreats_dancing_icon.png"
@@ -91,7 +91,7 @@ const Retreats = () => {
           />
         </div>
         <div className="w-[70%] mx-auto">
-          <p className="font-cookie font-bold text-8xl text-center mt-[2rem] text-gray-700">
+          <p className="font-satisfy font-light text-6xl text-center mt-[2rem] text-gray-700">
             Want to try <span className="text-red-800">something new?</span>
           </p>
           <p className="mt-[1rem] text-center font-inter text-lg text-gray-700">
@@ -116,19 +116,20 @@ const Retreats = () => {
               <div key={index} className="relative w-full h-full flex-shrink-0">
                 {/* Background Image */}
                 <div
-                  className="absolute inset-0 w-full"
+                  className="absolute inset-0 w-full h-full bg-cover bg-center"
                   style={{
                     backgroundImage: `url('/images/retreats/retreats_1.jpg')`,
-                    backgroundSize: "cover",
-                    backgroundPosition: "center",
                   }}
                 ></div>
+                <div
+                  className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent to-black/100"
+                ></div>
 
-                {/* Slide Content */}
+                {/* Slide Content */}}
                 <div className="relative z-10 h-full flex flex-col justify-evenly">
                   {/* First Row - Right Aligned */}
                   <div className="w-full">
-                    <p className="font-polysans-slim text-white text-sm ml-auto w-[60%] text-left pr-[2rem]">
+                    <p className="font-polysans-slim text-white text-base ml-auto w-[60%] text-left pr-[2rem]">
                       <span className="block mb-4">
                         Located in the heart of the Whistler Blackcomb resort
                         area, this eco-friendly retreat is part of the Coast
@@ -146,7 +147,7 @@ const Retreats = () => {
                   {/* Second Row - Left Aligned */}
                   <div className="w-full">
                     <div className="flex items-center justify-between md:w-[40%] bg-[#F4B582] px-[2rem] py-[2rem]">
-                      <p className="font-polysans-median text-sm text-gray-900">
+                      <p className="font-polysans-median text-base text-gray-900">
                         <span>The Inn at Whistler</span>
                         <br />
                         <span>(Whistler, British Columbia, Canada)</span>
@@ -168,7 +169,7 @@ const Retreats = () => {
 
                   {/* Third Row - Right Aligned */}
                   <div className="w-full">
-                    <p className="font-polysans-slim text-white text-sm ml-auto w-[60%] text-left pr-[2rem]">
+                    <p className="font-polysans-slim text-white text-base ml-auto w-[60%] text-left pr-[2rem]">
                       <span className="block mb-4">
                         The region is known for its breathtaking mountains,
                         alpine lakes, and diverse wildlife. There are several

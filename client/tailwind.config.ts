@@ -87,6 +87,7 @@ const config: Config = {
         inter: ["Inter", "sans-serif"],
         polysans: ["Polysans", "sans-serif"],
         cookie: ["Cookie", "cursive"],
+        satisfy: ["satisfy", "cursive"],
       },
     },
   },

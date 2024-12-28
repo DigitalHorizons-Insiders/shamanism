@@ -1,10 +1,10 @@
 "use client";
 
-import {  FaSpinner } from "react-icons/fa";
+import { FaSpinner } from "react-icons/fa";
 import React, { useEffect, useState } from "react";
 import { Card } from "@/components/ui/card";
 import axios from "axios";
-import { Toaster,toast } from "sonner";
+import { Toaster, toast } from "sonner";
 
 interface AskShaman {
   firstname: string;

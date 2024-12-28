@@ -165,8 +165,8 @@ const OurShamans: React.FC = () => {
                         {paragraph}
                       </p>
                     ))}
-                    <blockquote className="mt-6 italic text-[#d99d6e] font-cookie text-2xl">
-                      "{selectedShaman.quote}"
+                    <blockquote className="mt-6 italic text-[#d99d6e] font-satisfy text-3xl">
+                      " {selectedShaman.quote}"
                     </blockquote>
                   </div>
                 </div>
