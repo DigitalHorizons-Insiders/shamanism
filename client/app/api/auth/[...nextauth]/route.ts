@@ -82,7 +82,7 @@ const handler = NextAuth({
       }
       return true;
     },
-    async jwt({ token, user, account }) {
+    async jwt({ token, user}) {
       if (user) {
         token.accessToken = user.token;
         token.email = user.email;
@@ -103,6 +103,11 @@ const handler = NextAuth({
     },
   },
   secret: `${process.env.SESSION_SECRET}`,
+  session: {
+    strategy: "jwt",
+    maxAge: 30 * 24 * 60 * 60, // 30 days
+    updateAge: 1 * 24 * 60 * 60, // 1 days
+  },
 });
 
 export { handler as GET, handler as POST };
