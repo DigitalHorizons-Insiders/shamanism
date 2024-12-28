@@ -64,7 +64,7 @@ const PageContent = () => {
       try {
         toast.loading("Unsubscribing...");
         const response = await fetch(
-          `${process.env.BACKEND_BASE_URL}/unsubscribe`,
+          `${process.env.BACKEND_BASE_URL}/subscribers/unsubscribe`,
           {
             method: "POST",
             headers: {

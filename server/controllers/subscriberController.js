@@ -1,9 +1,10 @@
 import {
   addSubscribers,
   filterSubscribers,
+  unsubscribeService,
 } from "../services/subscriberService.js";
 
-export const add_Subscriber = async (req, res) => {
+export const addSubscriber = async (req, res) => {
   try {
     const { email, type } = req.body;
     if (!email) {
@@ -19,7 +20,7 @@ export const add_Subscriber = async (req, res) => {
   }
 };
 
-export const filter_Subscribers = async (req, res) => {
+export const filterSubscribers = async (req, res) => {
   try {
     const {
       pageNumber = 1,
@@ -39,6 +40,20 @@ export const filter_Subscribers = async (req, res) => {
 
     return res.status(200).json(result);
   } catch (error) {
-    return res.status(500).json({ message: error.message });
+    return res.status(400).json({ message: error.message });
+  }
+};
+
+export const unsubscribeSubscriber = async (req, res) => {
+  try {
+    const { email } = req.body;
+    if (!email) {
+      return res.status(400).json({ message: "Email is required" });
+    }
+
+    await unsubscribeService(email);
+    return res.status(200).json({ message: "Unsubscribed successfully" });
+  } catch (error) {
+    return res.status(400).json({ message: error.message });
   }
 };
