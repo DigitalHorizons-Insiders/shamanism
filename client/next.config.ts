@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   images: {
-    domains: ["localhost","shamanism.thedigitalhorizons.com"],
+    domains: ["localhost","theshamanicpath.co.uk"],
   },
   eslint: {
     ignoreDuringBuilds: true,
@@ -12,7 +12,7 @@ const nextConfig: NextConfig = {
     ignoreBuildErrors: true,
   },
   env: {
-    BACKEND_BASE_URL: "https://shamanism.thedigitalhorizons.com/api",
+    BACKEND_BASE_URL: "https://theshamanicpath.co.uk/api",
   },
 };
 
