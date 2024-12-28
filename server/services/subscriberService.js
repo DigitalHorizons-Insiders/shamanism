@@ -1,8 +1,5 @@
 import Subscriber from "../models/subscriberModels.js";
-import {
-  getAllSubscribers,
-  addSubscriber,
-} from "../repositories/subscriberRepository.js";
+import { addSubscriber } from "../repositories/subscriberRepository.js";
 
 export const addSubscribers = async (email, type) => {
   try {
@@ -16,6 +13,28 @@ export const addSubscribers = async (email, type) => {
   }
 };
 
+export const unsubscribeService = async (email) => {
+  try {
+    const result = await Subscriber.findOneAndUpdate(
+      {
+        email,
+      },
+      {
+        $set: {
+          isDeleted: false,
+        },
+      },
+      { new: true }
+    );
+
+    if (!result) {
+      throw new Error("Subscriber not found");
+    }
+  } catch (error) {
+    throw new Error(error.message);
+  }
+};
+
 export const filterSubscribers = async (
   pageNumber,
   pageSize,
@@ -24,7 +43,7 @@ export const filterSubscribers = async (
   searchQuery
 ) => {
   try {
-    const query = {};
+    const query = { isDeleted: false };
 
     if (filter) {
       if (filter.startDate) {
@@ -59,5 +78,3 @@ export const filterSubscribers = async (
     throw new Error(error.message);
   }
 };
-
-export default { addSubscribers, filterSubscribers };

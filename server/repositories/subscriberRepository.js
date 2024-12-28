@@ -15,7 +15,7 @@ export const addSubscriber = async (email, type) => {
 
 export const getAllSubscribers = async () => {
   try {
-    return await Subscriber.find();
+    return await Subscriber.find({ isDeleted: false });
   } catch (error) {
     throw new Error("Error fetching subscribers: " + error.message);
   }
