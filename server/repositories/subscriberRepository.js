@@ -1,8 +1,11 @@
 import Subscriber from "../models/subscriberModels.js";
-
-export const addSubscriber = async (email) => {
+export const addSubscriber = async (email, type) => {
   try {
-    const subscriber = new Subscriber({ email });
+    let subscriberData = { email };
+    if (type) {
+      subscriberData.type = type;
+    }
+    const subscriber = new Subscriber(subscriberData);
     await subscriber.save();
     return subscriber;
   } catch (error) {

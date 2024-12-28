@@ -81,7 +81,7 @@ const sendBatchesToSQS = async (batches, emailContent, jobId) => {
 
 const getSubscribers = async (mode, testEmails) => {
   return mode === "production"
-    ? await Subscriber.find({ isSent: false }).exec()
+    ? await Subscriber.find({}).exec()
     : testEmails.map((email) => ({ email }));
 };
 
