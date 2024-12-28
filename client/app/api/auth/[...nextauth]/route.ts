@@ -29,7 +29,7 @@ const handler = NextAuth({
       async authorize(credentials) {
         try {
           const response = await axios.post(
-            `http://app:8000/auth/admin`,
+            `${process.env.BACKEND_BASE_URL}/auth/admin`,
             {
               email: credentials?.email,
               password: credentials?.password,
@@ -49,11 +49,6 @@ const handler = NextAuth({
           return null; // Return null in case of an error
         }
       },
-    }),
-    GoogleProvider({
-      clientId:
-        "20361284562-3qjt3g0f3njkot818slldg8c191251hb.apps.googleusercontent.com",
-      clientSecret: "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",
     }),
   ],
   pages: {
@@ -94,17 +89,6 @@ const handler = NextAuth({
         token.id = user.id;
         token.role = user.role;
       }
-
-      if (account?.provider === "google") {
-        const accessToken = account.access_token;
-        if (accessToken) {
-          const decoded = jwtDecode<CustomJwtPayload>(accessToken);
-          token.accessToken = accessToken;
-          token.email = decoded.email;
-          token.id = decoded.id;
-          token.role = decoded.role;
-        }
-      }
       return token;
     },
     async session({ session, token }) {
@@ -118,7 +102,7 @@ const handler = NextAuth({
       return session;
     },
   },
-  secret: "T5cB0PfSXR/DNmE7z8ZcY2sROn3VsXB4oXPbS5u0+90=",
+  secret: `${process.env.SESSION_SECRET}`,
 });
 
 export { handler as GET, handler as POST };

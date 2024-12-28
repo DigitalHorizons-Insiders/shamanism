@@ -26,7 +26,8 @@ export default function DashboardLayout({
   useEffect(() => {
     if (router.isReady) {
       if (status === "authenticated") {
-        const requestedPath = router.asPath === "/signin" ? "/dashboard" : router.asPath;
+        const requestedPath =
+          router.asPath === "/signin" ? "/dashboard" : router.asPath;
         router.push(requestedPath);
       } else {
         router.push("/signin");

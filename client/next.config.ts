@@ -17,6 +17,7 @@ const nextConfig: NextConfig = {
   },
   env: {
     BACKEND_BASE_URL: "http://localhost:8000/server/api",
+    SESSION_SECRET: "T5cB0PfSXR/DNmE7z8ZcY2sROn3VsXB4oXPbS5u0+90=",
   },
 };
 
