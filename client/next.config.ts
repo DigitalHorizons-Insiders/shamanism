@@ -13,6 +13,8 @@ const nextConfig: NextConfig = {
   },
   env: {
     BACKEND_BASE_URL: "https://theshamanicpath.co.uk/server/api",
+    NEXTAUTH_URL: "https://theshamanicpath.co.uk",
+
   },
 };
 
