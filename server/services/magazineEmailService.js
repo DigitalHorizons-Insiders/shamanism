@@ -62,6 +62,7 @@ const sendBatchesToSQS = async (batches, emailContent, jobId) => {
         emailContent,
       }),
       QueueUrl: process.env.AWS_SQS_QUEUE_URL,
+      MessageGroupId: jobId, // Required for FIFO queues
     };
     await sqs.sendMessage(params).promise();
   }
