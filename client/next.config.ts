@@ -6,7 +6,6 @@ const nextConfig: NextConfig = {
     domains: [
       "localhost",
       "theshamanicpath.co.uk",
-      "shamanism-bucket.s3.us-east-1.amazonaws.com",
     ],
   },
   eslint: {
@@ -16,7 +15,7 @@ const nextConfig: NextConfig = {
     ignoreBuildErrors: true,
   },
   env: {
-    BACKEND_BASE_URL: "http://localhost:8000/server/api",
+    BACKEND_BASE_URL: "https://theshamanicpath.co.uk/server/api",
   },
 };
 
