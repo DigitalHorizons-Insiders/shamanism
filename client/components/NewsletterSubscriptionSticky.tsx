@@ -2,7 +2,7 @@ import React, { useState, ChangeEvent, FormEvent } from "react";
 import { X } from "lucide-react";
 import axios from "axios";
 import { usePathname } from "next/navigation";
-import { toast,Toaster } from "sonner";
+import { toast, Toaster } from "sonner";
 
 interface SubscriptionStatus {
   message: string;
@@ -69,7 +69,7 @@ const NewsletterSubscriptionSticky: React.FC = () => {
 
   return (
     <div className="fixed z-10 hidden md:block font-polysans bottom-0 left-0 border-none right-0 p-4 bg-gray-600 shadow-lg">
-       <Toaster
+      <Toaster
         expand={true}
         richColors
         position="top-center"
