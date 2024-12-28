@@ -16,7 +16,7 @@ import { usePathname } from "next/navigation";
 const navItems = [
   { name: "Home", path: "/" },
   { name: "Our Shamans", path: "/ourshamans" },
-  { name: "Wisdom & Articles", path: "/articles" },
+  { name: "Shamanic Wisdom", path: "/articles" },
   { name: "Ask The Shaman", path: "/ask" },
   { name: "Shamanic Retreats", path: "/retreats" },
   { name: "What's Hot", path: "/hot" },
@@ -77,11 +77,14 @@ export default function RootLayout({
                   <nav className="w-full mt-6 md:mt-12 mb-4 md:mb-9">
                     <ul className="flex justify-center gap-12 md:gap-8 text-xs md:text-sm text-[#0A142F] flex-wrap">
                       {navItems.map((item) => (
-                        <li key={item.name} className="w-1/3 md:w-auto text-center">
+                        <li
+                          key={item.name}
+                          className="w-1/3 md:w-auto text-center"
+                        >
                           <Link href={item.path}>
-                            <a className="hover:text-orange-500 transition-colors">
+                            <span className="hover:text-orange-500 transition-colors">
                               {item.name}
-                            </a>
+                            </span>
                           </Link>
                         </li>
                       ))}
