@@ -104,33 +104,39 @@ const HamburgerMenu = () => {
       >
         <nav className="flex flex-col items-start justify-center h-full p-8 md:p-16 gap-8 md:gap-16">
           <Link href="/ourshamans">
-            <div className="text-lg md:text-xl font-inter hover:text-orange-500 transition-colors">
+            <div className="text-lg md:text-xl font-inter hover:text-orange-500 transition-colors" 
+            onClick={toggleMenu}>
               Our Shamans
             </div>
           </Link>
           <Link href="/articles">
-            <div className="text-lg md:text-xl font-inter hover:text-orange-500 transition-colors">
+            <div className="text-lg md:text-xl font-inter hover:text-orange-500 transition-colors" 
+            onClick={toggleMenu}>
               Wisdom & Articles
             </div>
           </Link>
           <Link href="/ask">
-            <div className="text-lg md:text-xl font-inter hover:text-orange-500 transition-colors">
-              Ask Shaman
+            <div className="text-lg md:text-xl font-inter hover:text-orange-500 transition-colors"
+            onClick={toggleMenu}>
+              Ask The Shaman
             </div>
           </Link>
           <Link href="/retreats">
-            <div className="text-lg md:text-xl font-inter hover:text-orange-500 transition-colors">
+            <div className="text-lg md:text-xl font-inter hover:text-orange-500 transition-colors"
+            onClick={toggleMenu}>
               Shamanic Retreats
             </div>
           </Link>
           <Link href="/hot">
-            <div className="text-lg md:text-xl font-inter hover:text-orange-500 transition-colors">
+            <div className="text-lg md:text-xl font-inter hover:text-orange-500 transition-colors"
+            onClick={toggleMenu}>
               What's Hot
             </div>
           </Link>
           <Link href="/astrology">
-            <div className="text-lg md:text-xl font-inter hover:text-orange-500 transition-colors">
-              Astrology
+            <div className="text-lg md:text-xl font-inter hover:text-orange-500 transition-colors"
+            onClick={toggleMenu}>
+              Shamanic Astrology
             </div>
           </Link>
         </nav>
