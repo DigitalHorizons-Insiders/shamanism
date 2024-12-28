@@ -13,15 +13,15 @@ import HoverEffect from "@/components/HoverEffect";
 import NewsletterSubscriptionSticky from "@/components/NewsletterSubscriptionSticky";
 import { usePathname } from "next/navigation";
 
-const navItems = [
-  { name: "Home", path: "/" },
-  { name: "Our Shamans", path: "/ourshamans" },
-  { name: "Shamanic Wisdom", path: "/articles" },
-  { name: "Ask The Shaman", path: "/ask" },
-  { name: "Shamanic Retreats", path: "/retreats" },
-  { name: "What's Hot", path: "/hot" },
-  { name: "Shamanic Astrology", path: "/astrology" },
-];
+const footerLinks = {
+  Home: "/",
+  "Our Shamans": "/ourshamans",
+  "Shamanic Wisdom": "/articles",
+  "Ask The Shaman": "/ask",
+  "Shamanic Retreats": "/retreats",
+  "What's Hot": "/hot",
+  "Shamanic Astrology": "/astrology",
+};
 
 export default function RootLayout({
   children,
@@ -76,18 +76,18 @@ export default function RootLayout({
                 <div>
                   <nav className="w-full mt-6 md:mt-12 mb-4 md:mb-9">
                     <ul className="flex justify-center gap-12 md:gap-8 text-xs md:text-sm text-[#0A142F] flex-wrap">
-                      {navItems.map((item) => (
-                        <li
-                          key={item.name}
-                          className="w-1/3 md:w-auto text-center"
-                        >
-                          <Link href={item.path}>
-                            <span className="hover:text-orange-500 transition-colors">
-                              {item.name}
-                            </span>
-                          </Link>
-                        </li>
-                      ))}
+                      {Object.entries(footerLinks).map(([key, value]) => {
+                        return (
+                          <li key={key} className="w-1/3 md:w-auto text-center">
+                            <a
+                              href={`${value}`}
+                              className="hover:text-orange-500 transition-colors"
+                            >
+                              {key}
+                            </a>
+                          </li>
+                        );
+                      })}
                     </ul>
                   </nav>
                 </div>

@@ -45,12 +45,7 @@ app.use(morgan("dev"));
 connectDB().then(async () => {
   if (!(await Admin.findOne({ email: process.env.ADMIN_EMAIL }))) {
     logger.info("Creating admin user: " + process.env.ADMIN_EMAIL);
-
-    if (!process.env.ADMIN_PASSWORD) {
-      throw new Error("ADMIN_PASSWORD is not defined in environment variables");
-    }
-
-    const admin_password = await bcrypt.hash(process.env.ADMIN_PASSWORD, 10);
+    const admin_password = bcrypt.hash(process.env.ADMIN_PASSWORD, 10);
     await Admin.insertMany([
       {
         email: process.env.ADMIN_EMAIL,

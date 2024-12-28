@@ -22,14 +22,13 @@ export const whatshotItems: HotItem[] = [
   {
     id: 1,
     month: "JANUARY",
-    year: "2024",
+    year: "2025",
     title:
       "Exploring Shamanic Traditions: A Guide to Essential Tools and Resources",
     description:
       "A comprehensive guide to shamanic tools, books, and resources for practitioners at all levels.",
     body: "For those interested in exploring shamanism, a variety of books and tools are available to deepen understanding and practice. Below is a curated selection of products to help you on your shamanic journey.",
-    coverImage:
-      "https://i.pinimg.com/736x/90/d0/56/90d05671ca18ac7eaa0d244c701c5ee1.jpg",
+    coverImage: "/images/hot/whatshot_first_image.jpg",
     sections: [
       {
         title: "The Way of the Shaman",
