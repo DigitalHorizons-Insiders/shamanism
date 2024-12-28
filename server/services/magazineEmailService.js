@@ -3,6 +3,7 @@ import Subscriber from "../models/subscriberModels.js";
 import { findMagazineById } from "../repositories/magazineRepository.js";
 import { sqs } from "../config/awsConfig.js";
 import { v4 as uuidv4 } from "uuid";
+import { logger } from "../middleware/loggerMiddleware.js";
 
 const BATCH_SIZE = process.env.EMAIL_BATCH_SIZE || 10;
 
@@ -53,6 +54,12 @@ export const processEmailBatches = async (mode, testEmails, magazineId) => {
 };
 
 const sendBatchesToSQS = async (batches, emailContent, jobId) => {
+  const startTime = new Date();
+  logger.info(
+    `Sending ${
+      batches.length
+    } batches to SQS. Timestamp: ${new Date().toISOString()}`
+  );
   for (const [index, batch] of batches.entries()) {
     const params = {
       MessageBody: JSON.stringify({
@@ -64,6 +71,11 @@ const sendBatchesToSQS = async (batches, emailContent, jobId) => {
       QueueUrl: process.env.AWS_SQS_QUEUE_URL,
     };
     await sqs.sendMessage(params).promise();
+    const endTime = new Date();
+    logger.info(
+      `Batch ${index} sent to SQS. Timestamp: ${new Date().toISOString()}`
+    );
+    logger.info(`Time taken: ${(endTime - startTime) / 1000}s`);
   }
 };
 
