@@ -25,10 +25,6 @@ const articleSchema = new mongoose.Schema({
     type: String,
     required: false,
   },
-  quote: {
-    type: String,
-    required: false,
-  },
   content: {
     type: [],
     required: false,

@@ -15,7 +15,6 @@ import { Label } from "@/components/ui/label";
 import { FaTrashAlt } from "react-icons/fa";
 import { RxCrossCircled } from "react-icons/rx";
 import axios from "axios";
-import { Progress } from "@/components/ui/progress";
 import { ClipLoader } from "react-spinners";
 import { useSession } from "next-auth/react";
 
@@ -61,7 +60,6 @@ const ArticleForm: React.FC = () => {
   const [backgroundFile, setBackgroundFile] = useState<File | null>(null);
   const [contentFiles, setContentFiles] = useState<(File | null)[]>([]);
   const [authorBookFile, setAuthorBookFile] = useState<File | null>(null);
-  const [imageUrl, setImageUrl] = useState("");
   const { data: session } = useSession();
 
   const uploadFile = async (file: File) => {
@@ -262,7 +260,7 @@ const ArticleForm: React.FC = () => {
 
     try {
       const response = await axios.post(
-        `${process.env.BACKEND_BASE_URL}/api/articles/create`,
+        `${process.env.BACKEND_BASE_URL}/articles/create`,
         formData,
         {
           headers: {
@@ -426,21 +424,6 @@ const ArticleForm: React.FC = () => {
               </div>
             </Card>
 
-            <div className="relative mt-8">
-              <Label>Quote</Label>
-              <Textarea
-                value={formData.quote}
-                onChange={(e) =>
-                  setFormData((prev) => ({
-                    ...prev,
-                    quote: e.target.value,
-                  }))
-                }
-                placeholder="Enter quote if any"
-                className="mt-1"
-              />
-            </div>
-
             {formData.content.map((content, index) => (
               <React.Fragment key={index}>
                 <p className="font-polysans font-medium text-xl text-right">
@@ -508,6 +491,35 @@ const ArticleForm: React.FC = () => {
                             size="icon"
                             className="mt-1"
                             onClick={() => toggleField(index, "paragraph")}
+                          >
+                            <FaTrashAlt className="h-4 w-4 text-red-600" />
+                          </Button>
+                        </div>
+                      </div>
+                    )}
+
+                    {content.visibleFields.quote && (
+                      <div className="relative">
+                        <Label>Quote</Label>
+                        <div className="flex gap-2">
+                          <Textarea
+                            value={content.quote || ""}
+                            onChange={(e) =>
+                              handleContentChange(
+                                index,
+                                "quote",
+                                e.target.value
+                              )
+                            }
+                            placeholder="Enter paragraph"
+                            className="mt-1"
+                          />
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            size="icon"
+                            className="mt-1"
+                            onClick={() => toggleField(index, "quote")}
                           >
                             <FaTrashAlt className="h-4 w-4 text-red-600" />
                           </Button>
