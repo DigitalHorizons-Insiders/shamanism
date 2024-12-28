@@ -112,12 +112,18 @@ const HamburgerMenu = () => {
             </div>
           </Link>
           <Link href="/articles">
-            <div className="text-lg md:text-xl font-inter hover:text-orange-500 transition-colors">
+            <div
+              className="text-lg md:text-xl font-inter hover:text-orange-500 transition-colors"
+              onClick={toggleMenu}
+            >
               Shamanic Wisdom
             </div>
           </Link>
           <Link href="/ask">
-            <div className="text-lg md:text-xl font-inter hover:text-orange-500 transition-colors">
+            <div
+              className="text-lg md:text-xl font-inter hover:text-orange-500 transition-colors"
+              onClick={toggleMenu}
+            >
               Ask The Shaman
             </div>
           </Link>
@@ -138,7 +144,10 @@ const HamburgerMenu = () => {
             </div>
           </Link>
           <Link href="/astrology">
-            <div className="text-lg md:text-xl font-inter hover:text-orange-500 transition-colors">
+            <div
+              className="text-lg md:text-xl font-inter hover:text-orange-500 transition-colors"
+              onClick={toggleMenu}
+            >
               Shamanic Astrology
             </div>
           </Link>

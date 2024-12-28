@@ -10,13 +10,19 @@ function ZodiacSign() {
       <div className="max-w-[90rem] mx-auto px-4">
         <header className="text-center mb-16">
           <h1 className="font-polysans text-xl md:text-5xl font-medium mb-3 tracking-tight">
-            Choose your zodiac sign
+            What's your zodiac sign?
           </h1>
           <p className="md:text-xl text-gray-500 font-light tracking-tight mt-6">
-            The twelve astrological signs form a celestial coordinate system, or
-            even more specifically an ecliptic coordinate system, which takes
-            the ecliptic as the origin of latitude and the Sun’s position at
-            vernal equinox as the origin of longitude.
+            Shamanic astrology blends traditional astrological principles with
+            shamanic practices, focusing on the spiritual connection between
+            individuals and the cosmos. It views the stars and planets not only
+            as celestial bodies but as spiritual guides influencing personal
+            growth and transformation. This approach emphasises the importance
+            of aligning with natural rhythms, cycles, and archetypal energies,
+            using them to deepen self-awareness, healing, and connection to the
+            earth and the universe. Shamanic astrology is often used as a tool
+            for understanding one's purpose, spirit animal totems, and life
+            path.
           </p>
         </header>
 

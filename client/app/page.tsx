@@ -148,15 +148,38 @@ const PageContent = () => {
           <div className="flex flex-col lg:flex-row justify-between items-center h-auto  w-[90%] lg:w-[80%] mx-auto gap-8 lg:gap-0">
             <div className="flex flex-col items-start flex-1 lg:pr-[8rem]">
               <h2 className="xl:text-4xl lg:text-3xl font-polysans mb-4 text-gray-800 leading-tight lg:leading-[3.5rem]">
-                <span className="font-extrabold">
-                  Exploring Ancient Wisdom for{" "}
+                <span className="font-light">
+                  We are proud to present{" "}
+                  <span className="font-medium">The Shamanic Path</span>
                 </span>
-                <span className="italic">Modern </span>
-                <span className="font-bold">Times</span>
               </h2>
+
+              <div className="flex flex-col sm:flex-row items-start mb-[1rem] mt-[2rem] gap-4 sm:gap-8">
+                <span className="flex items-center font-medium text-base lg:text-lg tracking-[-0.25px]">
+                  <GoBook size={18} />
+                  <span className="font-inter text-md pl-2">
+                    Monthly Magazine
+                  </span>
+                </span>
+                <span className="flex items-center font-medium text-base lg:text-lg tracking-[-0.25px]">
+                  <CiBookmarkCheck size={18} />
+                  <span className="font-inter text-md pl-2">
+                    Always Accessible
+                  </span>
+                </span>
+                <span className="flex items-center font-medium text-base lg:text-lg tracking-[-0.25px]">
+                  <AiOutlineSound />
+                  <span className="font-inter text-md pl-2">
+                    Completely{" "}
+                    <span className="bg-gray-900 text-gray-200 font-mono px-2 py-1 rounded-xl">
+                      FREE!
+                    </span>
+                  </span>
+                </span>
+              </div>
+
               <p className="text-base lg:text-lg my-[1rem] font-inter tracking-[-0.25px] text-gray-500">
-                We are proud to present The Shamanic Path, a monthly magazine
-                founded by renowned yogi and spiritual teacher,{" "}
+                This is founded by renowned yogi and spiritual teacher,{" "}
                 <span className="font-inter font-bold">Yogi Maharaj</span>, who
                 also serves as the Editor. Our publication is dedicated to
                 exploring the transformative and sacred practices of shamanism
@@ -184,29 +207,10 @@ const PageContent = () => {
                   your inbox each month. Stay connected with a community that
                   celebrates the spirit of the earth and the magic within.
                 </p>
-                <Button className="font-mono uppercase rounded-lg text-lg mt-2 mb-4 bg-[#F2842D] hover:bg-[#F2842D]">
+                <Button className="font-mono uppercase rounded-lg text-lg mt-2 bg-[#F2842D] hover:bg-[#F2842D]">
                   {/** todo: open stickynewsletter */}
                   Subscribe Today
                 </Button>
-              </div>
-
-              <div className="flex flex-col sm:flex-row items-start my-[1rem] gap-4 sm:gap-8">
-                <span className="flex items-center font-medium text-base lg:text-lg tracking-[-0.25px]">
-                  <GoBook size={18} />
-                  <span className="font-inter text-md pl-2">Monthly Issue</span>
-                </span>
-                <span className="flex items-center font-medium text-base lg:text-lg tracking-[-0.25px]">
-                  <CiBookmarkCheck size={18} />
-                  <span className="font-inter text-md pl-2">
-                    Always Accessible
-                  </span>
-                </span>
-                <span className="flex items-center font-medium text-base lg:text-lg tracking-[-0.25px]">
-                  <AiOutlineSound />
-                  <span className="font-inter text-md pl-2">
-                    Completely Free
-                  </span>
-                </span>
               </div>
             </div>
 

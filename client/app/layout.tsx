@@ -96,7 +96,11 @@ export default function RootLayout({
     <SessionProvider>
       <html lang="en" className="h-full overflow-x-hidden">
         <head>
-          <link rel="icon" href="/favicon.png" type="image/png" />
+          <link
+            rel="icon"
+            href="/images/shared/primary_logo.png"
+            type="image/png"
+          />
           <meta name="viewport" content="width=device-width, initial-scale=1" />
         </head>
         <body className="font-inter min-h-screen flex flex-col relative">
