@@ -23,10 +23,12 @@ export interface ContentBlock {
   title?: string;
   paragraph?: string;
   imageUrl?: string;
+  quote?: string;
   visibleFields: {
     title: boolean;
     paragraph: boolean;
     image: boolean;
+    quote: boolean;
   };
 }
 
@@ -39,7 +41,6 @@ export interface ArticleFormData {
   authorInfo: string;
   authorBookImgUrl?: string;
   content: ContentBlock[];
-  quote?: string;
 }
 
 const initialData = {
@@ -51,7 +52,6 @@ const initialData = {
   authorInfo: "",
   authorBookImgUrl: "",
   content: [],
-  quote: "",
 };
 
 const ArticleForm: React.FC = () => {
