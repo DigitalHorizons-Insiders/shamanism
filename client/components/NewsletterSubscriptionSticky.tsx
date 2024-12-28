@@ -4,7 +4,7 @@ import axios from "axios";
 import { usePathname } from "next/navigation";
 import { toast,Toaster } from "sonner";
 
-interface SubscriptionStatus {
+export interface SubscriptionStatus {
   message: string;
   type: "success" | "error" | "";
 }
@@ -30,10 +30,10 @@ const NewsletterSubscriptionSticky: React.FC = () => {
     const emailRegex = /^[^\s@]+@gmail\.com$/;
     if (!emailRegex.test(email)) {
       setStatus({
-        message: "Please enter a valid gmail address",
+        message: "Please enter a valid email address",
         type: "error",
       });
-      toast.error("Please enter a valid gmail address");
+      toast.error("Please enter a valid email address");
       return;
     }
 
@@ -41,18 +41,32 @@ const NewsletterSubscriptionSticky: React.FC = () => {
     toast.loading("Subscribing...");
 
     try {
-      const response = await axios.post("/api/subscribe", { email });
+      const response = await axios.post<{ message: string }>(
+        `${process.env.BACKEND_BASE_URL}/subscribers/add_subscriber`,
+        { email },
+        {
+          headers: {
+            "Content-Type": "application/json",
+          },
+        }
+      );
+      setEmail("");
+
+      if (response.status !== 200) {
+        toast.error("Subscription failed. Error: " + response?.data?.message);
+      }
       setStatus({
-        message: "Subscribed successfully!",
+        message: "The spirits have acknowledged your presence. Thank you for subscribing!",
         type: "success",
       });
-      setEmail("");
-      toast.success("Subscribed successfully!");
+      toast.dismiss();
+      toast.success("The spirits have acknowledged your presence. Thank you for subscribing!");
     } catch (error) {
       setStatus({
         message: "Subscription failed. Please try again.",
         type: "error",
       });
+      toast.dismiss();
       toast.error("Subscription failed. Please try again.");
     } finally {
       setIsSubmitting(false);
@@ -61,7 +75,7 @@ const NewsletterSubscriptionSticky: React.FC = () => {
   };
 
   // Don't render the component if the URL contains /dashboard
-  if (pathname.includes("/dashboard")) {
+  if (pathname.includes("/dashboard") || status.type === "success") {
     return null;
   }
 

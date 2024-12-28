@@ -1,9 +1,10 @@
 "use client";
 
-import { FaLongArrowAltRight, FaSpinner } from "react-icons/fa";
+import {  FaSpinner } from "react-icons/fa";
 import React, { useEffect, useState } from "react";
 import { Card } from "@/components/ui/card";
 import axios from "axios";
+import { Toaster,toast } from "sonner";
 
 interface AskShaman {
   firstname: string;
@@ -41,28 +42,37 @@ const AskShaman = () => {
   };
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
-    setIsLoading(true);
     event.preventDefault();
+    setIsLoading(true);
+    toast.loading("Submitting your question...");
 
-    const response = await axios.post<AskShaman>(
-      `${process.env.BACKEND_BASE_URL}/qna`,
-      formData
-    );
+    try {
+      const response = await axios.post<AskShaman>(
+        `${process.env.BACKEND_BASE_URL}/qna`,
+        formData
+      );
 
-    if (response.status === 200) {
+      if (response.status === 201) {
+        await fetchQnas();
+        toast.dismiss();
+        toast.success("Question submitted. You will be answered.");
+        console.log("Question submitted. You will be answered");
+      } else {
+        toast.dismiss();
+        toast.error("Failed to submit your question. Please try again.");
+      }
+    } catch (error) {
+      toast.dismiss();
+      toast.error("An error occurred. Please try again.");
+      console.error("Error submitting question:", error);
+    } finally {
       setIsLoading(false);
-      await fetchQnas();
-      console.log("Question submitted. You will be answered");
-    } else {
-      console.error("Error occured");
-      setIsLoading(false);
+      setFormData(initalData);
     }
-    setFormData;
   };
 
   const fetchQnas = async () => {
     const response = await axios.get(`${process.env.BACKEND_BASE_URL}/qna/`);
-    console.log(response);
     if (response.status === 200) {
       setQnas(response.data);
     }

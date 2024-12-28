@@ -12,6 +12,8 @@ import HamburgerMenu from "@/components/HamburgerMenu";
 import HoverEffect from "@/components/HoverEffect";
 import NewsletterSubscriptionSticky from "@/components/NewsletterSubscriptionSticky";
 import { usePathname } from "next/navigation";
+import axios from "axios";
+import { toast,Toaster } from "sonner";
 
 const navItems = [
   { name: "Home", path: "/" },
@@ -28,9 +30,63 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const [email, setEmail] = React.useState<string>("");
+  const [isButtonDisabled, setIsButtonDisabled] = React.useState<boolean>(false);
+  const [status, setStatus] = React.useState<{
+    message: string;
+    type: "success" | "error" | "";
+  }>({
+    message: "",
+    type: "",
+  });
+
   const pathname = usePathname();
   const showNavAndFooter =
     !pathname?.includes("/dashboard") && !pathname?.includes("/signin");
+
+    const handleSubmit = async (): Promise<void> => {
+      console.log("Submitting email:", email);
+  
+      // Email validation
+      const emailRegex = /^[^\s@]+@gmail\.com$/;
+      if (!emailRegex.test(email)) {
+        toast.error("Please enter a valid gmail address");
+        return;
+      }
+  
+      setIsButtonDisabled(true);
+      toast.loading("Subscribing...");
+  
+      try {
+        const response = await axios.post<{ message: string }>(
+          `${process.env.BACKEND_BASE_URL}/subscribers/add_subscriber`,
+          { email },
+          {
+            headers: {
+              "Content-Type": "application/json",
+            },
+          }
+        );
+        setEmail("");
+  
+        if (response.status !== 200) {
+          toast.dismiss();
+          toast.error("Subscription failed. Error: " + response?.data?.message);
+        }
+        toast.dismiss();
+        toast.success("The spirits have acknowledged your presence. Thank you for subscribing!");
+        setStatus({
+          message: "The spirits have acknowledged your presence. Thank you for subscribing!",
+          type: "success",
+        });
+      } catch (error) {
+        toast.dismiss();
+        toast.error("Subscription failed. Please try again.");
+      } finally {
+        setIsButtonDisabled(false);
+        toast.dismiss();
+      }
+    };
 
   return (
     <SessionProvider>
@@ -55,15 +111,27 @@ export default function RootLayout({
           </main>
           {showNavAndFooter && (
             <ClientWrapper>
+              <Toaster
+              expand={true}
+              richColors
+              position="top-center"
+              toastOptions={{
+              style: { height: "80px", width: "400px" },
+              }}
+              />
               <footer className="relative font-polysans w-full flex flex-col justify-center bg-gray-100 min-h-[35rem] p-8 gap-20">
                 <div className="relative flex w-full items-center justify-center">
                   <div className="relative flex items-center w-full max-w-[400px]">
                     <input
                       type="text"
                       placeholder="Enter your mail to subscribe"
+                      onChange={(e) => setEmail(e.target.value)}
+                      value={email}
                       className="font-polysans outline-none border-none rounded-full py-4 pr-20 text-lg pl-5 w-full bg-white"
                     />
-                    <button className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white rounded-full">
+                    <button className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white rounded-full"
+                      disabled={isButtonDisabled}
+                      onClick={handleSubmit}>
                       <img
                         src={"/images/footer/sendIcon.png"}
                         alt="sendIcon"
