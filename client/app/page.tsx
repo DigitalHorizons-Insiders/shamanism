@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, Suspense } from "react";
 import { useSearchParams } from "next/navigation"; // Use useSearchParams from next/navigation
 import { Toaster, toast } from "sonner";
 import Image from "next/image";
@@ -10,7 +10,7 @@ import { CiBookmarkCheck } from "react-icons/ci";
 import { AiOutlineSound } from "react-icons/ai";
 import ZodiacSign from "@/components/astrology/zodiacSign";
 
-const Page = () => {
+const PageContent = () => {
   const searchParams = useSearchParams();
   const [latestMagazine, setLatestMagazine] = useState(null);
   const [magazines, setMagazines] = useState([{ title: "Loading..." }]);
@@ -28,34 +28,12 @@ const Page = () => {
         if (error instanceof Error) {
           toast.error(error.message);
         } else {
-           toast.error("An unknown error occurred.");
+          toast.error("An unknown error occurred.");
         }
       }
     };
 
     fetchMagazines();
-  }, []);
-
-  useEffect(() => {
-    const fetchLatestMagazine = async () => {
-      try {
-        const response = await fetch(
-          `${process.env.BACKEND_BASE_URL}/magazine/latest`
-        );
-        if (!response.ok) throw new Error("Failed to fetch magazine");
-        const data = await response.json();
-        setLatestMagazine(data);
-      } catch (error) {
-        if (error instanceof Error) {
-          setError(error.message);
-          console.error("Error fetching latest magazine:", error);
-        } else {
-           toast.error("An unknown error occurred.");
-        }
-      }
-    };
-
-    fetchLatestMagazine();
   }, []);
 
   useEffect(() => {
@@ -74,19 +52,19 @@ const Page = () => {
         );
         if (!response.ok) throw new Error("Failed to unsubscribe");
         toast.dismiss();
-        toast.success("You have successfully unsubscribed from our newsletter.");
+        toast.success("Unsubscribed successfully!");
       } catch (error) {
         toast.dismiss();
         if (error instanceof Error) {
-          toast.error(`An error occurred while unsubscribing: ${error.message}`);
+          toast.error(`Error: ${error.message}`);
         } else {
-          toast.error("An unknown error occurred while unsubscribing.");
+          toast.error("An unknown error occurred.");
         }
       }
     };
 
-
     const unsubscribe = searchParams.get("unsubscribe");
+    console.log("Unsubscribe query:", unsubscribe);
     if (unsubscribe && typeof unsubscribe === "string") {
       unsubscribeEmail(unsubscribe);
     }
@@ -95,7 +73,7 @@ const Page = () => {
   return (
     <div className="flex flex-col min-h-screen w-full overflow-x-hidden">
       <Toaster
-        expand={true}
+        expand={false}
         richColors
         position="top-center"
         toastOptions={{
@@ -130,167 +108,18 @@ const Page = () => {
               src="/images/homepage/book_4.png"
               className="w-[280px] h-[400px] lg:w-[384px] lg:h-[537px]"
             />
-            <button className="bg-[#F2842D] hover:bg-[#F2842D] text-lg lg:text-[24px] font-polysans font-medium w-[280px] lg:w-[384px] h-[60px] lg:h-[80px] backdrop-blur-[20px] rounded-t-[5px] flex items-center justify-center text-white gap-1">
-              <span className="pb-1">This Month's issue</span>
-              <FaLongArrowAltRight className="h-4 w-4" />
-            </button>
           </div>
         </div>
       </section>
-
-      <div>
-        {/** Shamanism */}
-        <section className="w-full flex items-center min-h-screen bg-gray-50 py-8 lg:py-[2rem]">
-          <div className="flex flex-col lg:flex-row justify-between items-center h-auto  w-[90%] lg:w-[80%] mx-auto gap-8 lg:gap-0">
-            <div className="flex flex-col items-start flex-1 lg:pr-[8rem]">
-              <h2 className="text-3xl lg:text-5xl font-polysans mb-4 text-gray-800 leading-tight lg:leading-[3.5rem]">
-                <span className="font-extrabold">
-                  Exploring Ancient Wisdom for{" "}
-                </span>
-                <span className="italic">Modern </span>
-                <span className="font-bold">Times</span>
-              </h2>
-              <p className="text-base lg:text-lg my-[1rem] font-inter tracking-[-0.25px] text-gray-500">
-                At its heart, shamanism embraces the concept of healing and
-                harmony. Shamans, often referred to as "spiritual
-                intermediaries," . In shamanic belief, the soul is seen as the
-                vital essence of a person—their emotional, spiritual, and
-                psychological center. Soul retrieval is a healing practice aimed
-                at recovering parts of the soul that are believed to have been
-                lost due to traumatic experiences, emotional pain, or spiritual
-                disconnection.
-              </p>
-
-              <p className="text-base lg:text-lg my-[1rem] text-gray-500">
-                We are proud to present The Shamanic Path, a monthly magazine
-                founded by renowned yogi and spiritual teacher,{" "}
-                <span className="font-inter font-bold">Yogi Maharaj</span>, who
-                also serves as the Editor. Our publication is dedicated to
-                exploring the transformative and sacred practices of shamanism
-                from around the world. Each month, we offer a deep dive into the
-                mystical realms of healing, self-discovery, and spiritual
-                awakening.
-              </p>
-
-              <div className="flex flex-col sm:flex-row items-start my-[1rem] gap-4 sm:gap-8">
-                <span className="flex items-center font-medium text-base lg:text-lg tracking-[-0.25px]">
-                  <GoBook size={18} />
-                  <span className="font-inter text-md pl-2">Monthly Issue</span>
-                </span>
-
-                <span className="flex items-center font-medium text-base lg:text-lg tracking-[-0.25px]">
-                  <CiBookmarkCheck size={18} />
-                  <span className="font-inter text-md pl-2">
-                    Always Accessible
-                  </span>
-                </span>
-
-                <span className="flex items-center font-medium text-base lg:text-lg tracking-[-0.25px]">
-                  <AiOutlineSound />
-                  <span className="font-inter text-md pl-2">
-                    Completely Free
-                  </span>
-                </span>
-              </div>
-            </div>
-
-            <div className="flex justify-end w-full lg:w-[30vw] h-[70vh] relative bg-red-300 rounded-lg overflow-hidden">
-              <Image
-                fill
-                src="/images/homepage/homepage_ancient_wisdom.jpg"
-                alt="Shamanic Wisdom"
-                className="object-cover"
-                priority
-              />
-
-              <div className="absolute bg-gradient-to-b from-gray-100/0 to-gray-900/100 w-full h-full"></div>
-              <div className="absolute bottom-5 left-5 text-gray-50">
-                <p className="font-inter text-xl lg:text-2xl font-bold text-gray-200">
-                  Sacred Earth
-                </p>
-                <p className="font-inter text-sm text-gray-200">
-                  Connecting with nature's rhythms and celebrating Earth's
-                  awakening
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/** Articles Content */}
-        <section className="grid grid-cols-1 lg:grid-cols-[70%_30%] w-[90%] lg:w-[80%] mx-auto my-[5rem] lg:my-[10rem] gap-8 lg:gap-0">
-          {/** Left column */}
-          <div className="flex flex-col lg:pr-[8rem]">
-            {[1, 2].map((_, index) => (
-              <div
-                className="flex flex-col sm:flex-row items-start mb-8"
-                key={index}
-              >
-                <Image
-                  width={200}
-                  height={200}
-                  src="/images/homepage/homepage_1.jpg"
-                  alt="Shamanic Wisdom"
-                  className="w-full sm:w-[50%] h-[200px] object-cover rounded-md"
-                />
-                <div className="mt-4 sm:mt-0 sm:ml-4">
-                  <h3 className="text-xl lg:text-2xl font-polysans font-medium mb-4">
-                    Honoring the Forgotten Spirits
-                  </h3>
-
-                  <p className="flex items-center text-xs text-gray-500 font-polysans mb-4">
-                    <span className="block pr-2">Rajesh Basnet</span>
-                    <span className="block pr-2">
-                      <FaCircle size={4} />
-                    </span>
-                    <span className="block">September 8th, Sunday</span>
-                  </p>
-                  <p className="text-sm lg:text-base font-inter text-gray-600">
-                    Navigating the flow of spiritual energies can be
-                    challenging. While seeking harmony, one may encounter
-                    moments of discomfort and contemplation. Yet, every journey
-                    holds the potential for growth and renewed clarity
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/** Right column */}
-          <div className="flex flex-col justify-start items-center">
-            {[1, 2, 3, 4].map((_, index) => (
-              <div key={index} className="w-full">
-                <div className="flex items-center">
-                  <Image
-                    width={400}
-                    height={400}
-                    src="/images/homepage/homepage_1.jpg"
-                    alt="Shamanic Wisdom"
-                    className="w-[40%] h-[100px] object-cover rounded-md"
-                  />
-                  <div className="ml-4">
-                    <p className="flex items-center text-xs text-gray-500 font-polysans">
-                      <span className="block pr-2">Rajesh Basnet</span>
-                      <span className="block pr-2">
-                        <FaCircle size={4} />
-                      </span>
-                      <span className="block">September 8th, Sunday</span>
-                    </p>
-                    <h3 className="text-base lg:text-lg font-polysans font-medium mt-2 text-gray-700 tracking-tight">
-                      Believing in Sacred Guidance and Support
-                    </h3>
-                  </div>
-                </div>
-                <hr className="h-[1px] bg-gray-200 w-full my-[1.5rem]" />
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/** Astrology Component */}
-        <ZodiacSign />
-      </div>
     </div>
+  );
+};
+
+const Page = () => {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <PageContent />
+    </Suspense>
   );
 };
 
