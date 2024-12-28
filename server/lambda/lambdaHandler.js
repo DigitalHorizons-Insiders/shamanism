@@ -29,7 +29,7 @@ const sendEmail = async (subscriber, emailContent) => {
 const handler = async (event) => {
   try {
     console.log(
-      `Received event: ${JSON.stringify(
+      `Received event from SQS: ${JSON.stringify(
         event,
         null,
         2

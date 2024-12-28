@@ -5,7 +5,7 @@ import { sqs } from "../config/awsConfig.js";
 import { v4 as uuidv4 } from "uuid";
 import { logger } from "../middleware/loggerMiddleware.js";
 
-const BATCH_SIZE = process.env.EMAIL_BATCH_SIZE || 10;
+const BATCH_SIZE = parseInt(process.env.EMAIL_BATCH_SIZE, 10) || 10;
 
 export const processEmailBatches = async (mode, testEmails, magazineId) => {
   const existingJob = await EmailJob.findOne({ isProcessing: true });
