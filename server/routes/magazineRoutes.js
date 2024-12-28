@@ -7,10 +7,11 @@ import {
   getAllMagazinesController,
 } from "../controllers/magazineController.js";
 import { getLatestMagazine } from "../services/magazineService.js";
+import { authenticateToken } from "../middleware/authMiddleware.js";
 
 const router = express.Router();
 
-router.post("/create", createMagazine);
+router.post("/create", authenticateToken, createMagazine);
 router.get("/all", getAllMagazinesController);
 router.get("/get_magazine/:filename", getMagazines);
 router.get("/get_magazine/:id", getMagazinesById);

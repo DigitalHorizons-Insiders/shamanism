@@ -1,3 +1,4 @@
+import { useSession } from "next-auth/react";
 import { useEffect, useState } from "react";
 
 interface Subscriber {
@@ -10,12 +11,19 @@ export const useSubscribers = () => {
   const [subscribers, setSubscribers] = useState<Subscriber[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
+  const {data: session} = useSession();
 
   useEffect(() => {
     const fetchSubscribers = async () => {
       try {
         const response = await fetch(
-          "http://localhost:8000/subscribers/get_subscribers"
+          `${process.env.BACKEND_BASE_URL}/subscribers/get_subscribers`,
+          {
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${session?.user?.token || ""}`,
+            },
+          }
         );
         if (!response.ok) {
           throw new Error("Failed to fetch subscribers");

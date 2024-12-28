@@ -17,6 +17,7 @@ import { RxCrossCircled } from "react-icons/rx";
 import axios from "axios";
 import { Progress } from "@/components/ui/progress";
 import { ClipLoader } from "react-spinners";
+import { useSession } from "next-auth/react";
 
 export interface ContentBlock {
   title?: string;
@@ -61,6 +62,7 @@ const ArticleForm: React.FC = () => {
   const [contentFiles, setContentFiles] = useState<(File | null)[]>([]);
   const [authorBookFile, setAuthorBookFile] = useState<File | null>(null);
   const [imageUrl, setImageUrl] = useState("");
+  const { data: session } = useSession();
 
   const uploadFile = async (file: File) => {
     setIsLoading(true);
@@ -78,6 +80,7 @@ const ArticleForm: React.FC = () => {
           body: formData,
           headers: {
             Accept: "text/event-stream",
+            Authorization: `Bearer ${session?.user?.token || ""}`,
           },
         }
       );
@@ -260,7 +263,12 @@ const ArticleForm: React.FC = () => {
     try {
       const response = await axios.post(
         `${process.env.BACKEND_BASE_URL}/api/articles/create`,
-        formData
+        formData,
+        {
+          headers: {
+            Authorization: `Bearer ${session?.user?.token || ""}`,
+          },
+        }
       );
       if (response.status === 200) {
         console.log("Article created successfully:", response.data);

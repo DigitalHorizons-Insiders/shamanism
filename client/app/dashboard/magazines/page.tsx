@@ -18,6 +18,7 @@ import { useState, useRef } from "react";
 import { Plus, Upload, FileImage, FileText } from "lucide-react";
 import axios from "axios";
 import { Progress } from "@/components/ui/progress";
+import { useSession } from "next-auth/react";
 
 const initialMagazineFileUploadStatus = {
   upload: false,
@@ -36,6 +37,7 @@ export default function MagazinesPage() {
   const [magazineFileUploadStatus, setMagazineFileUploadStatus] = useState(
     initialMagazineFileUploadStatus
   );
+  const {data:session} = useSession();
 
   const [coverImageFile, setCoverImageFile] = useState<File | null>(null);
   const [pdfFile, setPdfFile] = useState<File | null>(null);
@@ -61,7 +63,12 @@ export default function MagazinesPage() {
     try {
       const response = await axios.post(
         `${process.env.BACKEND_BASE_URL}/magazine/create`,
-        formData
+        formData,
+        {
+          headers: {
+            Authorization: `Bearer ${session?.user?.token || ""}`,
+          },
+        }
       );
 
       if (response.status === 200) {
@@ -143,6 +150,7 @@ export default function MagazinesPage() {
           body: formData,
           headers: {
             Accept: "text/event-stream",
+            Authorization: `Bearer ${session?.user?.token || ""}`,
           },
         }
       );

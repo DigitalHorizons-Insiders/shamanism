@@ -38,7 +38,7 @@ const NewsletterSubscriptionSticky: React.FC = () => {
 
     try {
       const response = await axios.post(
-        "http://localhost:8000/subscribers/add_subscriber",
+        `${process.env.BACKEND_BASE_URL}/subscribers/add_subscriber`,
         { email },
         {
           headers: {

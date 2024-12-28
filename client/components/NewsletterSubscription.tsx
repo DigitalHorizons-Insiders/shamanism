@@ -80,7 +80,7 @@ const NewsletterSubscription = () => {
       setIsButtonDisabled(true);
 
       const response = await axios.post<{ message: string }>(
-        "http://localhost:8000/subscribers/add_subscriber",
+        `${process.env.BACKEND_BASE_URL}/subscribers/add_subscriber`,
         { email },
         {
           headers: {
