@@ -103,6 +103,10 @@ const handler = NextAuth({
     },
   },
   secret: `${process.env.SESSION_SECRET}`,
+  session: {
+    maxAge: 30 * 24 * 60 * 60, // 30 days
+    updateAge: 24 * 60 * 60, // 24 hours
+  },
 });
 
 export { handler as GET, handler as POST };
