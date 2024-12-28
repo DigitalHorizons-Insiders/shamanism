@@ -45,7 +45,7 @@ const Articles = () => {
     const fetchArticles = async () => {
       try {
         const response = await axios.get(
-          `${process.env.BACKEND_BASE_URL}/api/articles`
+          `${process.env.BACKEND_BASE_URL}/articles`
         );
         setArticles(response.data.articles);
       } catch (error) {
@@ -57,10 +57,10 @@ const Articles = () => {
   }, []);
 
   return (
-    <div className="w-full h-full">
+    <div className="w-full min-h-screen">
       <section className="relative w-full h-full flex justify-center">
         <div
-          className="absolute inset-0 w-full h-full"
+          className="absolute inset-0 w-full min-h-screen"
           style={{
             backgroundImage: "url('/images/articles/article_bg.jpg')",
             backgroundSize: "cover",
@@ -158,7 +158,8 @@ const Articles = () => {
               })}
           </Masonry>
 
-          <div className="flex justify-center py-12">
+          {/** Use pagination to view articles todo */}
+          {/* <div className="flex justify-center py-12">
             <button
               onClick={toggleArticles}
               className="font-polysans-median text-gray-200 flex items-center gap-2 hover:text-[#F2842D] transition-colors"
@@ -174,7 +175,7 @@ const Articles = () => {
                 />
               </div>
             </button>
-          </div>
+          </div> */}
         </div>
       </section>
     </div>

@@ -20,7 +20,7 @@ export const addSubscriber = async (req, res) => {
   }
 };
 
-export const filterSubscribers = async (req, res) => {
+export const filterSubscriber = async (req, res) => {
   try {
     const {
       pageNumber = 1,

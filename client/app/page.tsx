@@ -9,6 +9,7 @@ import { GoBook } from "react-icons/go";
 import { CiBookmarkCheck } from "react-icons/ci";
 import { AiOutlineSound } from "react-icons/ai";
 import ZodiacSign from "@/components/astrology/zodiacSign";
+import { Button } from "@/components/ui/button";
 
 const PageContent = () => {
   const searchParams = useSearchParams();
@@ -37,6 +38,28 @@ const PageContent = () => {
   }, []);
 
   useEffect(() => {
+    const fetchLatestMagazine = async () => {
+      try {
+        const response = await fetch(
+          `${process.env.BACKEND_BASE_URL}/magazine/latest`
+        );
+        if (!response.ok) throw new Error("Failed to fetch magazine");
+        const data = await response.json();
+        setLatestMagazine(data);
+      } catch (error) {
+        if (error instanceof Error) {
+          setError(error.message);
+          console.error("Error fetching latest magazine:", error);
+        } else {
+          toast.error("An unknown error occurred.");
+        }
+      }
+    };
+
+    fetchLatestMagazine();
+  }, []);
+
+  useEffect(() => {
     const unsubscribeEmail = async (email: string) => {
       try {
         toast.loading("Unsubscribing...");
@@ -52,11 +75,15 @@ const PageContent = () => {
         );
         if (!response.ok) throw new Error("Failed to unsubscribe");
         toast.dismiss();
-        toast.success("Unsubscribed successfully!");
+        toast.success(
+          "You have successfully unsubscribed from our newsletter."
+        );
       } catch (error) {
         toast.dismiss();
         if (error instanceof Error) {
-          toast.error(`Error: ${error.message}`);
+          toast.error(
+            `An error occurred while unsubscribing: ${error.message}`
+          );
         } else {
           toast.error("An unknown error occurred.");
         }
@@ -89,25 +116,29 @@ const PageContent = () => {
           className="object-cover inset-0"
         />
         {/* Content */}
-        <div className="container z-10 flex flex-col lg:flex-row justify-between mx-auto px-4 sm:px-6 lg:px-8 max-w-[100rem] py-8 lg:py-0">
-          <div className="flex justify-between w-full lg:w-[50%] items-center lg:items-end mb-12 lg:mb-18">
+        <div className="container z-10 flex flex-col lg:flex-row justify-between mx-auto px-4 sm:px-6 lg:px-8 xl:max-w-[95%] py-8 lg:py-0">
+          <div className="flex justify-between w-full lg:w-[70%] items-center lg:items-end mb-12 lg:mb-18">
             <div className="mb-8 lg:mb-[2rem]">
-              <h2 className="text-white font-polysans text-4xl sm:text-6xl md:text-7xl lg:text-9xl font-extrabold">
-                Path to Shamanism
+              <h2 className="text-white font-polysans xl:text-[7rem] sm:text-6xl md:text-7xl lg:text-[7rem] font-extrabold">
+                <span className="block">The</span>
+                <span className="block">Shamanic Path</span>
               </h2>
-              <p className="font-polysans text-base sm:text-lg md:text-2xl lg:text-4xl text-gray-200 mt-4">
+              <p className="font-polysans text-base sm:text-lg md:text-2xl lg:text-[2.5rem] text-gray-200 mt-4 xl:text-justify leading-relaxed">
                 Exploring Ancient Wisdom for Modern Times
               </p>
             </div>
           </div>
-          <div className="flex flex-col justify-center items-center gap-6 lg:gap-10">
+          <div className="flex flex-col justify-center items-center gap-6 lg:gap-10 lg:mr-12">
             <Image
               alt="magazine-monthly"
               height={800}
               width={800}
-              src="/images/homepage/book_4.png"
-              className="w-[280px] h-[400px] lg:w-[384px] lg:h-[537px]"
+              src="/images/homepage/shamanic_magazine_cover.jpg"
+              className="w-[280px] h-[400px] lg:w-[384px] lg:h-[537px] rounded-sm overflow-hidden"
             />
+            <Button className="bg-[#F2842D] font-mono uppercase text-lg  py-6 px-6 rounded-xl hover:bg-[#F2842D]/80">
+              Read this month issue
+            </Button>
           </div>
         </div>
       </section>
@@ -116,37 +147,19 @@ const PageContent = () => {
         <section className="w-full flex items-center min-h-screen bg-gray-50 py-8 lg:py-[2rem]">
           <div className="flex flex-col lg:flex-row justify-between items-center h-auto  w-[90%] lg:w-[80%] mx-auto gap-8 lg:gap-0">
             <div className="flex flex-col items-start flex-1 lg:pr-[8rem]">
-              <h2 className="text-3xl lg:text-5xl font-polysans mb-4 text-gray-800 leading-tight lg:leading-[3.5rem]">
-                <span className="font-extrabold">
-                  Exploring Ancient Wisdom for{" "}
+              <h2 className="xl:text-4xl lg:text-3xl font-polysans mb-4 text-gray-800 leading-tight lg:leading-[3.5rem]">
+                <span className="font-light">
+                  We are proud to present{" "}
+                  <span className="font-medium">The Shamanic Path</span>
                 </span>
-                <span className="italic">Modern </span>
-                <span className="font-bold">Times</span>
               </h2>
-              <p className="text-base lg:text-lg my-[1rem] font-inter tracking-[-0.25px] text-gray-500">
-                At its heart, shamanism embraces the concept of healing and
-                harmony. Shamans, often referred to as "spiritual
-                intermediaries," . In shamanic belief, the soul is seen as the
-                vital essence of a person—their emotional, spiritual, and
-                psychological center. Soul retrieval is a healing practice aimed
-                at recovering parts of the soul that are believed to have been
-                lost due to traumatic experiences, emotional pain, or spiritual
-                disconnection.
-              </p>
-              <p className="text-base lg:text-lg my-[1rem] text-gray-500">
-                We are proud to present The Shamanic Path, a monthly magazine
-                founded by renowned yogi and spiritual teacher,{" "}
-                <span className="font-inter font-bold">Yogi Maharaj</span>, who
-                also serves as the Editor. Our publication is dedicated to
-                exploring the transformative and sacred practices of shamanism
-                from around the world. Each month, we offer a deep dive into the
-                mystical realms of healing, self-discovery, and spiritual
-                awakening.
-              </p>
-              <div className="flex flex-col sm:flex-row items-start my-[1rem] gap-4 sm:gap-8">
+
+              <div className="flex flex-col sm:flex-row items-start mb-[1rem] mt-[2rem] gap-4 sm:gap-8">
                 <span className="flex items-center font-medium text-base lg:text-lg tracking-[-0.25px]">
                   <GoBook size={18} />
-                  <span className="font-inter text-md pl-2">Monthly Issue</span>
+                  <span className="font-inter text-md pl-2">
+                    Monthly Magazine
+                  </span>
                 </span>
                 <span className="flex items-center font-medium text-base lg:text-lg tracking-[-0.25px]">
                   <CiBookmarkCheck size={18} />
@@ -157,12 +170,51 @@ const PageContent = () => {
                 <span className="flex items-center font-medium text-base lg:text-lg tracking-[-0.25px]">
                   <AiOutlineSound />
                   <span className="font-inter text-md pl-2">
-                    Completely Free
+                    Completely{" "}
+                    <span className="bg-gray-900 text-gray-200 font-mono px-2 py-1 rounded-xl">
+                      FREE!
+                    </span>
                   </span>
                 </span>
               </div>
+
+              <p className="text-base lg:text-lg my-[1rem] font-inter tracking-[-0.25px] text-gray-500">
+                This is founded by renowned yogi and spiritual teacher,{" "}
+                <span className="font-inter font-bold">Yogi Maharaj</span>, who
+                also serves as the Editor. Our publication is dedicated to
+                exploring the transformative and sacred practices of shamanism
+                from around the world. Each month, we offer a deep dive into the
+                mystical realms of healing, self-discovery, and spiritual
+                awakening.
+              </p>
+
+              <p className="text-base lg:text-lg my-[1rem] text-gray-500">
+                At The Shamanic Path, we aim to bridge the gap between ancient
+                traditions and modern seekers. Through insightful articles,
+                expert interviews, and inspiring personal stories, we bring you
+                knowledge and practices that reconnect us with nature, spirit,
+                and our own true selves. Whether you’re an experienced
+                practitioner or just beginning your journey into shamanism, our
+                content is designed to guide, inspire, and awaken.
+              </p>
+
+              <div className="mb-6">
+                <p className="text-base lg:text-lg my-[1rem] text-gray-500">
+                  <span className="font-extrabold">
+                    Don’t miss a single issue!
+                  </span>{" "}
+                  Subscribe now and be the first to receive The Shamanic Path in
+                  your inbox each month. Stay connected with a community that
+                  celebrates the spirit of the earth and the magic within.
+                </p>
+                <Button className="font-mono uppercase rounded-lg text-lg mt-2 bg-[#F2842D] hover:bg-[#F2842D]">
+                  {/** todo: open stickynewsletter */}
+                  Subscribe Today
+                </Button>
+              </div>
             </div>
-            <div className="flex justify-end w-full lg:w-[30vw] h-[70vh] relative bg-red-300 rounded-lg overflow-hidden">
+
+            <div className="flex justify-end w-full lg:w-[30vw] h-[65vh] relative bg-red-300 rounded-lg overflow-hidden">
               <Image
                 fill
                 src="/images/homepage/homepage_ancient_wisdom.jpg"

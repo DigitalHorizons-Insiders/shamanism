@@ -33,7 +33,7 @@ function page() {
 
         <div className="z-10 mx-auto px-4">
           <div className="absolute left-[50%] translate-x-[-50%] w-[80%] sm:w-[70%] bottom-[30%]">
-            <p className="md:text-xl text-gray-200 font-light font-mono uppercase tracking-tight text-center">
+            <p className="md:text-xl bg-white text-gray-800 font-light font-mono uppercase tracking-tight text-center w-fit mx-auto px-2 rounded-lg">
               {monthNames[new Date().getMonth()]}, Spirit Signs
             </p>
             <h2 className="text-white text-4xl sm:text-5xl lg:text-6xl mb-6 uppercase text-center">

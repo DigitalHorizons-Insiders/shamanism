@@ -13,17 +13,17 @@ import HoverEffect from "@/components/HoverEffect";
 import NewsletterSubscriptionSticky from "@/components/NewsletterSubscriptionSticky";
 import { usePathname } from "next/navigation";
 import axios from "axios";
-import { toast,Toaster } from "sonner";
+import { toast, Toaster } from "sonner";
 
-const navItems = [
-  { name: "Home", path: "/" },
-  { name: "Our Shamans", path: "/ourshamans" },
-  { name: "Wisdom & Articles", path: "/articles" },
-  { name: "Ask The Shaman", path: "/ask" },
-  { name: "Shamanic Retreats", path: "/retreats" },
-  { name: "What's Hot", path: "/hot" },
-  { name: "Shamanic Astrology", path: "/astrology" },
-];
+const footerLinks = {
+  Home: "/",
+  "Our Shamans": "/ourshamans",
+  "Shamanic Wisdom": "/articles",
+  "Ask The Shaman": "/ask",
+  "Shamanic Retreats": "/retreats",
+  "What's Hot": "/hot",
+  "Shamanic Astrology": "/astrology",
+};
 
 export default function RootLayout({
   children,
@@ -31,7 +31,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   const [email, setEmail] = React.useState<string>("");
-  const [isButtonDisabled, setIsButtonDisabled] = React.useState<boolean>(false);
+  const [isButtonDisabled, setIsButtonDisabled] =
+    React.useState<boolean>(false);
   const [status, setStatus] = React.useState<{
     message: string;
     type: "success" | "error" | "";
@@ -44,55 +45,62 @@ export default function RootLayout({
   const showNavAndFooter =
     !pathname?.includes("/dashboard") && !pathname?.includes("/signin");
 
-    const handleSubmit = async (): Promise<void> => {
-      console.log("Submitting email:", email);
-  
-      // Email validation
-      const emailRegex = /^[^\s@]+@gmail\.com$/;
-      if (!emailRegex.test(email)) {
-        toast.error("Please enter a valid gmail address");
-        return;
-      }
-  
-      setIsButtonDisabled(true);
-      toast.loading("Subscribing...");
-  
-      try {
-        const response = await axios.post<{ message: string }>(
-          `${process.env.BACKEND_BASE_URL}/subscribers/add_subscriber`,
-          { email },
-          {
-            headers: {
-              "Content-Type": "application/json",
-            },
-          }
-        );
-        setEmail("");
-  
-        if (response.status !== 200) {
-          toast.dismiss();
-          toast.error("Subscription failed. Error: " + response?.data?.message);
+  const handleSubmit = async (): Promise<void> => {
+    console.log("Submitting email:", email);
+
+    // Email validation
+    const emailRegex = /^[^\s@]+@gmail\.com$/;
+    if (!emailRegex.test(email)) {
+      toast.error("Please enter a valid gmail address");
+      return;
+    }
+
+    setIsButtonDisabled(true);
+    toast.loading("Subscribing...");
+
+    try {
+      const response = await axios.post<{ message: string }>(
+        `${process.env.BACKEND_BASE_URL}/subscribers/add_subscriber`,
+        { email },
+        {
+          headers: {
+            "Content-Type": "application/json",
+          },
         }
+      );
+      setEmail("");
+
+      if (response.status !== 200) {
         toast.dismiss();
-        toast.success("The spirits have acknowledged your presence. Thank you for subscribing!");
-        setStatus({
-          message: "The spirits have acknowledged your presence. Thank you for subscribing!",
-          type: "success",
-        });
-      } catch (error) {
-        toast.dismiss();
-        toast.error("Subscription failed. Please try again.");
-      } finally {
-        setIsButtonDisabled(false);
-        toast.dismiss();
+        toast.error("Subscription failed. Error: " + response?.data?.message);
       }
-    };
+      toast.dismiss();
+      toast.success(
+        "The spirits have acknowledged your presence. Thank you for subscribing!"
+      );
+      setStatus({
+        message:
+          "The spirits have acknowledged your presence. Thank you for subscribing!",
+        type: "success",
+      });
+    } catch (error) {
+      toast.dismiss();
+      toast.error("Subscription failed. Please try again.");
+    } finally {
+      setIsButtonDisabled(false);
+      toast.dismiss();
+    }
+  };
 
   return (
     <SessionProvider>
       <html lang="en" className="h-full overflow-x-hidden">
         <head>
-          <link rel="icon" href="/favicon.png" type="image/png" />
+          <link
+            rel="icon"
+            href="/images/shared/primary_logo.png"
+            type="image/png"
+          />
           <meta name="viewport" content="width=device-width, initial-scale=1" />
         </head>
         <body className="font-inter min-h-screen flex flex-col relative">
@@ -112,12 +120,12 @@ export default function RootLayout({
           {showNavAndFooter && (
             <ClientWrapper>
               <Toaster
-              expand={true}
-              richColors
-              position="top-center"
-              toastOptions={{
-              style: { height: "80px", width: "400px" },
-              }}
+                expand={true}
+                richColors
+                position="top-center"
+                toastOptions={{
+                  style: { height: "80px", width: "400px" },
+                }}
               />
               <footer className="relative font-polysans w-full flex flex-col justify-center bg-gray-100 min-h-[35rem] p-8 gap-20">
                 <div className="relative flex w-full items-center justify-center">
@@ -129,9 +137,11 @@ export default function RootLayout({
                       value={email}
                       className="font-polysans outline-none border-none rounded-full py-4 pr-20 text-lg pl-5 w-full bg-white"
                     />
-                    <button className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white rounded-full"
+                    <button
+                      className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white rounded-full"
                       disabled={isButtonDisabled}
-                      onClick={handleSubmit}>
+                      onClick={handleSubmit}
+                    >
                       <img
                         src={"/images/footer/sendIcon.png"}
                         alt="sendIcon"
@@ -144,15 +154,18 @@ export default function RootLayout({
                 <div>
                   <nav className="w-full mt-6 md:mt-12 mb-4 md:mb-9">
                     <ul className="flex justify-center gap-12 md:gap-8 text-xs md:text-sm text-[#0A142F] flex-wrap">
-                      {navItems.map((item) => (
-                        <li key={item.name} className="w-1/3 md:w-auto text-center">
-                          <Link href={item.path}>
-                            <a className="hover:text-orange-500 transition-colors">
-                              {item.name}
+                      {Object.entries(footerLinks).map(([key, value]) => {
+                        return (
+                          <li key={key} className="w-1/3 md:w-auto text-center">
+                            <a
+                              href={`${value}`}
+                              className="hover:text-orange-500 transition-colors"
+                            >
+                              {key}
                             </a>
-                          </Link>
-                        </li>
-                      ))}
+                          </li>
+                        );
+                      })}
                     </ul>
                   </nav>
                 </div>
