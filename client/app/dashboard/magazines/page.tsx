@@ -19,7 +19,7 @@ import { Plus, Upload, FileImage, FileText } from "lucide-react";
 import axios from "axios";
 import { Progress } from "@/components/ui/progress";
 import { useSession } from "next-auth/react";
-import { Toaster ,toast} from "sonner";
+import { Toaster, toast } from "sonner";
 
 const initialMagazineFileUploadStatus = {
   upload: false,
@@ -38,7 +38,7 @@ export default function MagazinesPage() {
   const [magazineFileUploadStatus, setMagazineFileUploadStatus] = useState(
     initialMagazineFileUploadStatus
   );
-  const {data:session} = useSession();
+  const { data: session } = useSession();
 
   const [coverImageFile, setCoverImageFile] = useState<File | null>(null);
   const [pdfFile, setPdfFile] = useState<File | null>(null);
@@ -73,7 +73,9 @@ export default function MagazinesPage() {
       );
 
       if (response.status === 200) {
-        toast.success(response.data.message || "Magazine uploaded successfully!");
+        toast.success(
+          response.data.message || "Magazine uploaded successfully!"
+        );
         resetForm();
       } else {
         toast.error(response.data.error || "Failed to upload magazine.");
@@ -214,7 +216,7 @@ export default function MagazinesPage() {
 
   return (
     <div className="container mx-auto px-4 space-y-8">
-       <Toaster
+      <Toaster
         expand={true}
         richColors
         position="top-center"

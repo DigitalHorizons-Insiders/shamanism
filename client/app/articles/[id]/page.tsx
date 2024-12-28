@@ -58,7 +58,6 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
       authorInfo,
       authorBookImgUrl,
       content,
-      quote,
     } = articleInfo;
 
     return (
@@ -66,7 +65,7 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
         <section
           style={{
             position: "relative",
-            background: `${backgroundImageUrl}`,
+            background: `url(${backgroundImageUrl})`,
             backgroundSize: "cover",
             backgroundPosition: "center",
             backgroundAttachment: "fixed",
@@ -77,11 +76,11 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
 
           {/* Content container */}
           <div className="container flex h-[40vh] px-4 sm:px-6 lg:px-8 max-w-[80%] relative z-10">
-            <div className="flex ml-40 flex-col gap-4 justify-end w-[100%] pb-12">
-              <h1 className="font-polysans text-[5rem] font-extrabold text-[#FFFFFF] leading-[7rem]">
+            <div className="flex ml-40 flex-col justify-end w-[100%] pb-12">
+              <h1 className="font-polysans text-[3.5rem] font-extrabold text-[#FFFFFF] leading-[7rem]">
                 {heading}
               </h1>
-              <h3 className="font-polysans font-medium text-[2.5rem] text-white leading-[29.26px]">
+              <h3 className="font-polysans font-medium text-[2rem] text-white leading-[29.26px]">
                 {subHeading}
               </h3>
               <div className="mt-8">
@@ -99,7 +98,7 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
             {content &&
               content.length > 0 &&
               content.map((item, index) => {
-                const { title, paragraph, imageUrl, visibleFields } = item;
+                const { title, paragraph, imageUrl, quote } = item;
 
                 return (
                   <React.Fragment key={index}>
@@ -111,23 +110,19 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
 
                     {!title && <p className="my-4"></p>}
 
-                    {quote && // change logic
-                      content.length > 2 &&
-                      index === 1 && ( //todo: need to change logic
-                        <div className="flex gap-2 text-gray-500 w-[80%] my-[3rem]">
-                          <FaQuoteLeft className="w-8 h-8" />
-                          <h1 className="font-cookie font-extralight text-[4rem] leading-[1]">
-                            Lorem ipsum dolor sit amet massa varius porta
-                            viverra lobortis justo magna donec gravida mattis
-                            dictum.
-                          </h1>
-                        </div>
-                      )}
-
                     {paragraph && (
                       <p className="font-inter text-lg tracking-tight mt-3 mr-[8rem]">
                         {paragraph}
                       </p>
+                    )}
+
+                    {quote && (
+                      <div className="flex gap-2 text-gray-500 w-[80%] my-[3rem]">
+                        <FaQuoteLeft className="w-8 h-8" />
+                        <h1 className="font-satisfy font-extralight text-[3rem] leading-[1]">
+                          {quote}
+                        </h1>
+                      </div>
                     )}
 
                     {imageUrl && (
@@ -152,7 +147,7 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
 
         {/** Author Information */}
         <section className="flex flex-col md:flex-row gap-10 ml-40 my-[4rem] w-[90%]">
-          <div className="shadow-xl rounded-sm overflow-hidden w-[200] h-[250] rotate-[-10deg] hover:scale-110 transition-transform duration-500 ease-in-out">
+          <div className="shadow-xl rounded-sm overflow-hidden w-[400] h-[250] rotate-[-10deg] hover:scale-110 transition-transform duration-500 ease-in-out">
             <Image src={`${authorBookImgUrl}`} alt="avatar" fill />
           </div>
           <div>

@@ -4,13 +4,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
-import {
-  BookOpen,
-  LayoutDashboard,
-  Users,
-  Settings,
-  LogOut,
-} from "lucide-react";
+import { BookOpen, LayoutDashboard, Users } from "lucide-react";
 import { signOut } from "next-auth/react";
 
 interface ToggleProps {
