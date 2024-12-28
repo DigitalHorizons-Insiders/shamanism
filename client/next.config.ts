@@ -14,7 +14,7 @@ const nextConfig: NextConfig = {
   env: {
     BACKEND_BASE_URL: "https://theshamanicpath.co.uk/server/api",
     NEXTAUTH_URL: "https://theshamanicpath.co.uk",
-
+    SESSION_SECRET:"xjsd9dsm2n428v2n23n239d7f8245bbsd"
   },
 };
 
