@@ -1,6 +1,6 @@
 import {
   addSubscribers,
-  getSubscribers,
+  filterSubscribers,
 } from "../services/subscriberService.js";
 
 export const add_Subscriber = async (req, res) => {
@@ -19,10 +19,25 @@ export const add_Subscriber = async (req, res) => {
   }
 };
 
-export const get_Subscribers = async (req, res) => {
+export const filter_Subscribers = async (req, res) => {
   try {
-    const subscribers = await getSubscribers();
-    return res.status(200).json(subscribers);
+    const {
+      pageNumber = 1,
+      pageSize = 10,
+      sort = "asc",
+      filter,
+      searchQuery,
+    } = req.body;
+
+    const result = await filterSubscribers(
+      parseInt(pageNumber),
+      parseInt(pageSize),
+      sort,
+      filter,
+      searchQuery
+    );
+
+    return res.status(200).json(result);
   } catch (error) {
     return res.status(500).json({ message: error.message });
   }

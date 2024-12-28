@@ -1,83 +1,52 @@
-import { FC } from "react";
-import { useSubscribers } from "@/app/hooks/useSubscribers";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
+import { SubscribersResponse } from "@/app/hooks/useSubscribers";
+import { sub } from "date-fns";
+import React from "react";
 
 interface UserTableProps {
-  search: string;
-  startDate: string;
-  endDate: string;
+  subscribers: SubscribersResponse;
+  pageNumber: number;
+  onPageChange: (page: number) => void;
 }
 
-export const UserTable: FC<UserTableProps> = ({
-  search,
-  startDate,
-  endDate,
-}) => {
-  const { subscribers, totalSubscribers, loading, error } = useSubscribers();
-
-  const filteredSubscribers = subscribers.filter((subscriber) => {
-    const matchesSearch = subscriber.email
-      .toLowerCase()
-      .includes(search.toLowerCase());
-
-    const isWithinDateRange =
-      (!startDate ||
-        new Date(subscriber.subscribedAt) >= new Date(startDate)) &&
-      (!endDate || new Date(subscriber.subscribedAt) <= new Date(endDate));
-
-    return matchesSearch && isWithinDateRange;
-  });
-
-  if (loading) {
-    return <p>Loading...</p>;
-  }
-
-  if (error) {
-    return <p className="text-red-500">Error: {error}</p>;
-  }
-
+export const UserTable: React.FC<UserTableProps> = ({ subscribers, pageNumber,onPageChange }) => {
+  const totalPages = subscribers.pages;
   return (
     <div>
-      <Table>
-        <TableHeader>
-          <TableRow>
-            <TableHead>Email</TableHead>
-            <TableHead>Subscribed At</TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {filteredSubscribers.length > 0 ? (
-            filteredSubscribers.map((subscriber) => (
-              <TableRow key={subscriber._id}>
-                <TableCell>{subscriber.email}</TableCell>
-                <TableCell>
-                  {new Date(subscriber.subscribedAt).toLocaleDateString(
-                    "en-US",
-                    {
-                      year: "numeric",
-                      month: "long",
-                      day: "numeric",
-                    }
-                  )}
-                </TableCell>
-              </TableRow>
-            ))
-          ) : (
-            <TableRow>
-              <TableCell colSpan={2} className="text-center">
-                No subscribers found
-              </TableCell>
-            </TableRow>
-          )}
-        </TableBody>
-      </Table>
+      <table className="min-w-full bg-white">
+        <thead>
+          <tr>
+            <th className="py-2 text-left">Email</th>
+            <th className="py-2 text-left">Subscribed At</th>
+          </tr>
+        </thead>
+        <tbody>
+          {subscribers.subscribers.map((subscriber) => (
+            <tr key={subscriber._id}>
+              <td className="py-2">{subscriber.email}</td>
+              <td className="py-2">{new Date(subscriber.subscribedAt).toLocaleDateString()}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <div className="flex justify-between items-center mt-4">
+        <button
+          onClick={() => onPageChange(pageNumber - 1)}
+          disabled={pageNumber === 1}
+          className="px-4 py-2 bg-gray-300 rounded"
+        >
+          Previous
+        </button>
+        <span>
+          Page {pageNumber} of {totalPages}
+        </span>
+        <button
+          onClick={() => onPageChange(pageNumber + 1)}
+          disabled={pageNumber === totalPages}
+          className="px-4 py-2 bg-gray-300 rounded"
+        >
+          Next
+        </button>
+      </div>
     </div>
   );
 };

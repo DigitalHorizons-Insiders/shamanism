@@ -3,6 +3,7 @@
 import { useState } from "react";
 import axios from "axios";
 import { LuSend } from "react-icons/lu";
+import {toast, Toaster} from "sonner";
 
 const Modal = ({
   message,
@@ -73,7 +74,7 @@ const NewsletterSubscription = () => {
     try {
       if (!email) {
         setMessage("Please enter an email address.");
-        alert("Please enter an email address.");
+        toast.error("Please enter an email address.");
         return;
       }
 
@@ -129,6 +130,14 @@ const NewsletterSubscription = () => {
 
   return (
     <div className="flex items-center relative">
+       <Toaster
+        expand={true}
+        richColors
+        position="top-center"
+        toastOptions={{
+          style: { height: "80px", width: "400px" },
+        }}
+      />
       <input
         type="email"
         className="bg-white w-96 border rounded-full px-6 py-4 focus:outline-none focus:ring-2 focus:ring-orange-500 placeholder:font-inter placeholder:font-normal"

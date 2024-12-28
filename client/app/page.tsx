@@ -1,15 +1,17 @@
 "use client";
 
-import Image from "next/image";
-
 import { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation"; // Use useSearchParams from next/navigation
+import { Toaster, toast } from "sonner";
+import Image from "next/image";
 import { FaCircle, FaLongArrowAltRight } from "react-icons/fa";
 import { GoBook } from "react-icons/go";
 import { CiBookmarkCheck } from "react-icons/ci";
 import { AiOutlineSound } from "react-icons/ai";
 import ZodiacSign from "@/components/astrology/zodiacSign";
 
-export default function Home() {
+const Page = () => {
+  const searchParams = useSearchParams();
   const [latestMagazine, setLatestMagazine] = useState(null);
   const [magazines, setMagazines] = useState([{ title: "Loading..." }]);
   const [error, setError] = useState<string | null>(null);
@@ -24,9 +26,9 @@ export default function Home() {
         setMagazines(data);
       } catch (error) {
         if (error instanceof Error) {
-          alert(error.message);
+          toast.error(error.message);
         } else {
-          alert("An unknown error occurred.");
+           toast.error("An unknown error occurred.");
         }
       }
     };
@@ -48,7 +50,7 @@ export default function Home() {
           setError(error.message);
           console.error("Error fetching latest magazine:", error);
         } else {
-          alert("An unknown error occurred.");
+           toast.error("An unknown error occurred.");
         }
       }
     };
@@ -56,8 +58,50 @@ export default function Home() {
     fetchLatestMagazine();
   }, []);
 
+  useEffect(() => {
+    const unsubscribeEmail = async (email: string) => {
+      try {
+        toast.loading("Unsubscribing...");
+        const response = await fetch(
+          `${process.env.BACKEND_BASE_URL}/unsubscribe`,
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ email }),
+          }
+        );
+        if (!response.ok) throw new Error("Failed to unsubscribe");
+        toast.dismiss();
+        toast.success("You have successfully unsubscribed from our newsletter.");
+      } catch (error) {
+        toast.dismiss();
+        if (error instanceof Error) {
+          toast.error(`An error occurred while unsubscribing: ${error.message}`);
+        } else {
+          toast.error("An unknown error occurred while unsubscribing.");
+        }
+      }
+    };
+
+
+    const unsubscribe = searchParams.get("unsubscribe");
+    if (unsubscribe && typeof unsubscribe === "string") {
+      unsubscribeEmail(unsubscribe);
+    }
+  }, [searchParams]);
+
   return (
     <div className="flex flex-col min-h-screen w-full overflow-x-hidden">
+      <Toaster
+        expand={true}
+        richColors
+        position="top-center"
+        toastOptions={{
+          style: { height: "80px", width: "400px" },
+        }}
+      />
       {/** Hero image */}
       <section className="relative w-full min-h-screen flex justify-center">
         <Image
@@ -248,4 +292,6 @@ export default function Home() {
       </div>
     </div>
   );
-}
+};
+
+export default Page;

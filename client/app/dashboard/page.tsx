@@ -2,10 +2,8 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { RecentActivity } from "@/components/dashboard/RecentActivity";
-import { useSubscribers } from "@/app/hooks/useSubscribers";
 
 export default function DashboardPage() {
-  const { totalSubscribers } = useSubscribers();
   return (
     <div className="flex flex-col  gap-10 2xl:gap-20">
       <h1 className="text-3xl font-bold">Dashboard</h1>
@@ -17,7 +15,6 @@ export default function DashboardPage() {
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{totalSubscribers()}</div>
           </CardContent>
         </Card>
         <Card>

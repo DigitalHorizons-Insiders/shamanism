@@ -1,23 +1,50 @@
+import { useState, useEffect } from "react";
 import { useSession } from "next-auth/react";
-import { useEffect, useState } from "react";
+import axios from "axios";
 
 interface Subscriber {
   _id: string;
   email: string;
   subscribedAt: string;
+  type: string;
 }
 
-export const useSubscribers = () => {
-  const [subscribers, setSubscribers] = useState<Subscriber[]>([]);
+export interface SubscribersResponse {
+  subscribers: Subscriber[];
+  count: number;
+  pages: number;
+  currentPage: number;
+}
+
+export const useSubscribers = (search: string, startDate: string, endDate: string, pageNumber: number, pageSize: number, sortOrder: string) => {
+  const { data: session } = useSession();
+  const [subscribers, setSubscribers] = useState<SubscribersResponse>({
+    subscribers: [],
+    count: 0,
+    pages: 0,
+    currentPage: 0,
+  });
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
-  const {data: session} = useSession();
 
   useEffect(() => {
     const fetchSubscribers = async () => {
+      setLoading(true);
       try {
-        const response = await fetch(
-          `${process.env.BACKEND_BASE_URL}/subscribers/get_subscribers`,
+        const response = await axios.post(
+          `${process.env.BACKEND_BASE_URL}/subscribers/filter_subscribers`,
+          {
+            searchQuery:search,
+            filter:{
+              startDate,
+              endDate,
+            },
+            pageNumber,
+            pageSize,
+            sort :{
+              subscribedAt: sortOrder,
+            },
+          },
           {
             headers: {
               "Content-Type": "application/json",
@@ -25,11 +52,7 @@ export const useSubscribers = () => {
             },
           }
         );
-        if (!response.ok) {
-          throw new Error("Failed to fetch subscribers");
-        }
-        const data = await response.json();
-        setSubscribers(data);
+        setSubscribers(response.data);
         setLoading(false);
       } catch (err) {
         setError((err as Error).message);
@@ -38,9 +61,7 @@ export const useSubscribers = () => {
     };
 
     fetchSubscribers();
-  }, []);
+  }, [search, startDate, endDate, pageNumber, pageSize, sortOrder, session]);
 
-  const totalSubscribers = () => subscribers.length;
-
-  return { subscribers, totalSubscribers, loading, error };
+  return { subscribers, loading, error };
 };

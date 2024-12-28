@@ -16,8 +16,48 @@ export const addSubscribers = async (email, type) => {
   }
 };
 
-export const getSubscribers = async () => {
-  return await getAllSubscribers();
+export const filterSubscribers = async (
+  pageNumber,
+  pageSize,
+  sort,
+  filter,
+  searchQuery
+) => {
+  try {
+    const query = {};
+
+    if (filter) {
+      if (filter.startDate) {
+        const endDate = filter.endDate ? new Date(filter.endDate) : new Date();
+        endDate.setDate(endDate.getDate() + 1);
+
+        query.subscribedAt = {
+          $gte: new Date(filter.startDate),
+          $lte: endDate,
+        };
+      }
+    }
+
+    if (searchQuery) {
+      query.email = { $regex: searchQuery, $options: "i" };
+    }
+
+    const subscribers = await Subscriber.find(query)
+      .sort({ subscribedAt: sort?.subscribedAt === "asc" ? 1 : -1 })
+      .skip((pageNumber - 1) * pageSize)
+      .limit(pageSize);
+
+    const totalSubscribers = await Subscriber.countDocuments(query);
+
+    return {
+      subscribers,
+      count: totalSubscribers,
+      pages: Math.ceil(totalSubscribers / pageSize),
+      currentPage: pageNumber,
+    };
+  } catch (error) {
+    throw new Error(error.message);
+  }
 };
 
-export default { addSubscribers, getSubscribers };
+export default { addSubscribers, filterSubscribers };

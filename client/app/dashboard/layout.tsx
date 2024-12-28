@@ -22,15 +22,17 @@ export default function DashboardLayout({
     setIsClient(true);
   }, []);
 
-  // If the user is already authenticated, redirect to the dashboard
+  // If the user is already authenticated, redirect to the requested path
   useEffect(() => {
-    console.log(status);
-    if (status === "authenticated") {
-      router.push("/dashboard");
-    } else {
-      router.push("/signin");
+    if (router.isReady) {
+      if (status === "authenticated") {
+        const requestedPath = router.asPath === "/signin" ? "/dashboard" : router.asPath;
+        router.push(requestedPath);
+      } else {
+        router.push("/signin");
+      }
     }
-  }, [status, router]);
+  }, [status, router.isReady, router.asPath, router]);
 
   // Prevent rendering until client-side hydration
   if (!isClient) {

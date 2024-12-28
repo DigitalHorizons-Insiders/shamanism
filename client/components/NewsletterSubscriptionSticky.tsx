@@ -1,7 +1,8 @@
 import React, { useState, ChangeEvent, FormEvent } from "react";
 import { X } from "lucide-react";
-import { Alert } from "@/components/ui/alert";
 import axios from "axios";
+import { usePathname } from "next/navigation";
+import { toast,Toaster } from "sonner";
 
 interface SubscriptionStatus {
   message: string;
@@ -9,6 +10,7 @@ interface SubscriptionStatus {
 }
 
 const NewsletterSubscriptionSticky: React.FC = () => {
+  const pathname = usePathname();
   const [isVisible, setIsVisible] = useState<boolean>(true);
   const [email, setEmail] = useState<string>("");
   const [status, setStatus] = useState<SubscriptionStatus>({
@@ -31,48 +33,50 @@ const NewsletterSubscriptionSticky: React.FC = () => {
         message: "Please enter a valid gmail address",
         type: "error",
       });
+      toast.error("Please enter a valid gmail address");
       return;
     }
 
     setIsSubmitting(true);
+    toast.loading("Subscribing...");
 
     try {
-      const response = await axios.post(
-        `${process.env.BACKEND_BASE_URL}/subscribers/add_subscriber`,
-        { email },
-        {
-          headers: {
-            "Content-Type": "application/json",
-          },
-        }
-      );
-
-      if (response.status === 200) {
-        setStatus({
-          message: "Successfully subscribed! Thank you",
-          type: "success",
-        });
-        setTimeout(() => {
-          setIsVisible(false);
-        }, 2000);
-      }
+      const response = await axios.post("/api/subscribe", { email });
+      setStatus({
+        message: "Subscribed successfully!",
+        type: "success",
+      });
+      setEmail("");
+      toast.success("Subscribed successfully!");
     } catch (error) {
       setStatus({
-        message:
-          error instanceof Error
-            ? error.message
-            : "Subscription failed. Please try again.",
+        message: "Subscription failed. Please try again.",
         type: "error",
       });
+      toast.error("Subscription failed. Please try again.");
     } finally {
       setIsSubmitting(false);
+      toast.dismiss();
     }
   };
+
+  // Don't render the component if the URL contains /dashboard
+  if (pathname.includes("/dashboard")) {
+    return null;
+  }
 
   if (!isVisible) return null;
 
   return (
     <div className="fixed z-10 hidden md:block font-polysans bottom-0 left-0 border-none right-0 p-4 bg-gray-600 shadow-lg">
+       <Toaster
+        expand={true}
+        richColors
+        position="top-center"
+        toastOptions={{
+          style: { height: "80px", width: "400px" },
+        }}
+      />
       <button
         onClick={() => setIsVisible(false)}
         className="absolute top-1/2 -translate-y-1/2 right-0 p-2 mr-2 rounded-full bg-gray-100 hover:bg-gray-200"
@@ -109,15 +113,6 @@ const NewsletterSubscriptionSticky: React.FC = () => {
           </button>
         </form>
       </div>
-      {status.message && (
-        <Alert
-          className={`mt-2 text-white ${
-            status.type === "error" ? "text-red-500" : "text-green-500"
-          } bg-transparent w-[50%] mx-auto text-center border-none font-normal`}
-        >
-          {status.message}
-        </Alert>
-      )}
     </div>
   );
 };

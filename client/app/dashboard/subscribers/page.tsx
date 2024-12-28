@@ -4,11 +4,31 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { UserTable } from "@/components/dashboard/SubscriberTable";
+import { useSubscribers } from "@/app/hooks/useSubscribers";
+import { useDebounce } from "@/app/hooks/useDebounce";
 
 export default function SubscribersPage() {
   const [search, setSearch] = useState("");
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
+  const [pageNumber, setPageNumber] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
+  const [sortOrder, setSortOrder] = useState("desc");
+
+  const debouncedSearch = useDebounce(search, 500);
+
+  const { subscribers, loading, error } = useSubscribers(
+    debouncedSearch,
+    startDate,
+    endDate,
+    pageNumber,
+    pageSize,
+    sortOrder
+  );
+
+  const handlePageChange = (newPageNumber:number) => {
+    setPageNumber(newPageNumber);
+  };
 
   return (
     <div className="space-y-6">
@@ -38,9 +58,27 @@ export default function SubscribersPage() {
           className="max-w-sm"
           onChange={(e) => setEndDate(e.target.value)}
         />
+        <select
+          value={sortOrder}
+          onChange={(e) => setSortOrder(e.target.value)}
+          className="max-w-sm"
+        >
+            <option value="desc">Latest Subscribers</option>
+            <option value="asc">Oldest Subscribers</option>
+        </select>
       </div>
 
-      <UserTable search={search} startDate={startDate} endDate={endDate} />
+      {loading ? (
+        <p>Loading...</p>
+      ) : error ? (
+        <p>Error: {error}</p>
+      ) : (
+        <UserTable
+          subscribers={subscribers}
+          pageNumber={pageNumber}
+          onPageChange={handlePageChange}
+        />
+      )}
     </div>
   );
 }

@@ -29,7 +29,7 @@ const handler = NextAuth({
       async authorize(credentials) {
         try {
           const response = await axios.post(
-            `${process.env.BACKEND_BASE_URL}/auth/admin`,
+            `http://app:8000/auth/admin`,
             {
               email: credentials?.email,
               password: credentials?.password,

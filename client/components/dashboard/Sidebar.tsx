@@ -56,7 +56,7 @@ export function Sidebar() {
               className="w-full hover:bg-white hover:bg-opacity-10 hover:text-white  justify-start"
               asChild
             >
-              <Link href="/dashboard/users">
+              <Link href="/dashboard/subscribers">
                 <Users className="mr-2 h-4 w-4" />
                 Subscribers
               </Link>

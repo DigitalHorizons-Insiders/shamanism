@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useEffect, useState } from "react";
-import { string } from "zod";
+import { Toaster,toast } from "sonner";
 
 interface Magazine {
   _id: string;
@@ -33,7 +33,7 @@ export function MagazineGrid() {
         setMagazines(data);
       } catch (error) {
         if (error instanceof Error) {
-          alert(error.message);
+          toast.error(error.message);
         }
       }
     };
@@ -43,6 +43,14 @@ export function MagazineGrid() {
 
   return (
     <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+       <Toaster
+        expand={true}
+        richColors
+        position="top-center"
+        toastOptions={{
+          style: { height: "80px", width: "400px" },
+        }}
+      />
       {magazines.length > 0 &&
         magazines.map((magazine, index) => {
           return (
