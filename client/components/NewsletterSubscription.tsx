@@ -18,7 +18,7 @@ const NewsletterSubscription = () => {
     console.log("Submitting email:", email);
 
     // Email validation
-    const emailRegex = /^[^\s@]+@gmail\.com$/;
+    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
     if (!emailRegex.test(email)) {
       toast.error("Please enter a valid gmail address");
       return;

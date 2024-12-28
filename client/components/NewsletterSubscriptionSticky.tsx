@@ -27,7 +27,7 @@ const NewsletterSubscriptionSticky: React.FC = () => {
     e.preventDefault();
 
     // Email validation
-    const emailRegex = /^[^\s@]+@gmail\.com$/;
+    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
     if (!emailRegex.test(email)) {
       setStatus({
         message: "Please enter a valid email address",
