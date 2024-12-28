@@ -195,14 +195,12 @@ const PageContent = () => {
                   <GoBook size={18} />
                   <span className="font-inter text-md pl-2">Monthly Issue</span>
                 </span>
-
                 <span className="flex items-center font-medium text-base lg:text-lg tracking-[-0.25px]">
                   <CiBookmarkCheck size={18} />
                   <span className="font-inter text-md pl-2">
                     Always Accessible
                   </span>
                 </span>
-
                 <span className="flex items-center font-medium text-base lg:text-lg tracking-[-0.25px]">
                   <AiOutlineSound />
                   <span className="font-inter text-md pl-2">
@@ -220,7 +218,6 @@ const PageContent = () => {
                 className="object-cover"
                 priority
               />
-
               <div className="absolute bg-gradient-to-b from-gray-100/0 to-gray-900/100 w-full h-full"></div>
               <div className="absolute bottom-5 left-5 text-gray-50">
                 <p className="font-inter text-xl lg:text-2xl font-bold text-gray-200">
@@ -234,7 +231,6 @@ const PageContent = () => {
             </div>
           </div>
         </section>
-
         {/** Articles Content */}
         <section className="grid grid-cols-1 lg:grid-cols-[70%_30%] w-[90%] lg:w-[80%] mx-auto my-[5rem] lg:my-[10rem] gap-8 lg:gap-0">
           {/** Left column */}
@@ -255,7 +251,6 @@ const PageContent = () => {
                   <h3 className="text-xl lg:text-2xl font-polysans font-medium mb-4">
                     Honoring the Forgotten Spirits
                   </h3>
-
                   <p className="flex items-center text-xs text-gray-500 font-polysans mb-4">
                     <span className="block pr-2">Rajesh Basnet</span>
                     <span className="block pr-2">
@@ -273,7 +268,6 @@ const PageContent = () => {
               </div>
             ))}
           </div>
-
           {/** Right column */}
           <div className="flex flex-col justify-start items-center">
             {[1, 2, 3, 4].map((_, index) => (
@@ -304,7 +298,6 @@ const PageContent = () => {
             ))}
           </div>
         </section>
-
         {/** Astrology Component */}
         <ZodiacSign />
       </div>

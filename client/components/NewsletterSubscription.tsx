@@ -4,6 +4,7 @@ import { useState } from "react";
 import axios from "axios";
 import { LuSend } from "react-icons/lu";
 import {toast, Toaster} from "sonner";
+import { SubscriptionStatus } from "./NewsletterSubscriptionSticky";
 
 const Modal = ({
   message,
@@ -63,23 +64,26 @@ const Modal = ({
 
 const NewsletterSubscription = () => {
   const [email, setEmail] = useState("");
-  const [message, setMessage] = useState("");
-  const [showModal, setShowModal] = useState(false);
-  const [modalMessage, setModalMessage] = useState("");
-  const [modalType, setModalType] = useState<"success" | "error">("success");
   const [isButtonDisabled, setIsButtonDisabled] = useState(false);
-  const [showThankYouMessage, setShowThankYouMessage] = useState(false);
+   const [status, setStatus] = useState<SubscriptionStatus>({
+      message: "",
+      type: "",
+    });
 
-  const handleSubscribe = async () => {
+  const handleSubmit = async (): Promise<void> => {
+    console.log("Submitting email:", email);
+
+    // Email validation
+    const emailRegex = /^[^\s@]+@gmail\.com$/;
+    if (!emailRegex.test(email)) {
+      toast.error("Please enter a valid gmail address");
+      return;
+    }
+
+    setIsButtonDisabled(true);
+    toast.loading("Subscribing...");
+
     try {
-      if (!email) {
-        setMessage("Please enter an email address.");
-        toast.error("Please enter an email address.");
-        return;
-      }
-
-      setIsButtonDisabled(true);
-
       const response = await axios.post<{ message: string }>(
         `${process.env.BACKEND_BASE_URL}/subscribers/add_subscriber`,
         { email },
@@ -89,43 +93,25 @@ const NewsletterSubscription = () => {
           },
         }
       );
-
-      if (response.status !== 200) {
-        throw new Error(
-          response.data.message || "Something went wrong. Please try again."
-        );
-      }
-
-      setModalMessage(
-        "The spirits have acknowledged your presence. Thank you for subscribing!"
-      );
-      setModalType("success");
-      setShowModal(true);
-
-      setShowThankYouMessage(true);
       setEmail("");
 
-      setTimeout(() => {
-        setShowThankYouMessage(false);
-        setIsButtonDisabled(false);
-      }, 3000);
-    } catch (error: unknown) {
-      if (error instanceof Error) {
-        setModalMessage(error.message || "Something went wrong.");
-        setModalType("error");
-        setShowModal(true);
-      } else {
-        setModalMessage("An unexpected error occurred.");
-        setModalType("error");
-        setShowModal(true);
+      if (response.status !== 200) {
+        toast.dismiss();
+        toast.error("Subscription failed. Error: " + response?.data?.message);
       }
-
+      toast.dismiss();
+      toast.success("The spirits have acknowledged your presence. Thank you for subscribing!");
+      setStatus({
+        message: "The spirits have acknowledged your presence. Thank you for subscribing!",
+        type: "success",
+      });
+    } catch (error) {
+      toast.dismiss();
+      toast.error("Subscription failed. Please try again.");
+    } finally {
       setIsButtonDisabled(false);
+      toast.dismiss();
     }
-  };
-
-  const closeModal = () => {
-    setShowModal(false);
   };
 
   return (
@@ -147,24 +133,13 @@ const NewsletterSubscription = () => {
       />
       <button
         className="absolute right-2 h-fit"
-        onClick={handleSubscribe}
+        onClick={handleSubmit}
         type="button"
         disabled={isButtonDisabled}
       >
         <LuSend />
       </button>
 
-      {showThankYouMessage && (
-        <p className="mt-2 text-sm text-green-600 font-medium">
-          Thank you for subscribing, {email}!
-        </p>
-      )}
-
-      {message && <p className="mt-2 text-sm text-gray-600">{message}</p>}
-
-      {showModal && (
-        <Modal message={modalMessage} onClose={closeModal} type={modalType} />
-      )}
     </div>
   );
 };
