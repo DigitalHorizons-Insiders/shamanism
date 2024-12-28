@@ -95,11 +95,7 @@ const createBatches = (subscribers) => {
 };
 
 export const resetBulkEmailStatus = async () => {
-  const status = await EmailJob.findOne();
-  if (status) {
-    status.isProcessing = false;
-    await status.save();
-  }
+  await EmailJob.updateMany({ isProcessing: true }, { isProcessing: false });
 };
 
 export const getBulkEmailStatus = async () => {
