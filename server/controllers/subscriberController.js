@@ -5,12 +5,12 @@ import {
 
 export const add_Subscriber = async (req, res) => {
   try {
-    const { email } = req.body;
+    const { email, type } = req.body;
     if (!email) {
       return res.status(400).json({ message: "Email is required" });
     }
 
-    const subscriber = await addSubscribers(email);
+    const subscriber = await addSubscribers(email, type);
     return res
       .status(200)
       .json({ message: "Subscribed successfully", subscriber });
