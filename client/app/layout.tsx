@@ -128,7 +128,7 @@ export default function RootLayout({
                 }}
               />
               <footer className="relative font-polysans w-full flex flex-col justify-center bg-gray-100 min-h-[35rem] p-8 gap-20">
-                <div className="relative flex w-full items-center justify-center">
+                <div id="newsletter-subscription"   className="relative flex w-full items-center justify-center">
                   <div className="relative flex items-center w-full max-w-[400px]">
                     <input
                       type="text"

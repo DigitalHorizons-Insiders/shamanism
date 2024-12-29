@@ -209,8 +209,26 @@ const PageContent = () => {
                   your inbox each month. Stay connected with a community that
                   celebrates the spirit of the earth and the magic within.
                 </p>
-                <Button className="font-mono uppercase rounded-lg text-lg mt-2 bg-[#F2842D] hover:bg-[#F2842D]">
-                  {/** todo: open stickynewsletter */}
+                <Button
+                  className="font-mono uppercase rounded-lg text-lg mt-2 bg-[#F2842D] hover:bg-[#F2842D]"
+                  onClick={() => {
+                    const newsletterSection = document.getElementById(
+                      "newsletter-subscription"
+                    );
+                    if (newsletterSection) {
+                      newsletterSection.scrollIntoView({
+                        behavior: "smooth",
+                        block: "center", // This will center the newsletter section in the viewport
+                      });
+                      // Optional: Focus on the input field
+                      const inputField =
+                        newsletterSection.querySelector("input");
+                      if (inputField) {
+                        inputField.focus();
+                      }
+                    }
+                  }}
+                >
                   Subscribe Today
                 </Button>
               </div>
