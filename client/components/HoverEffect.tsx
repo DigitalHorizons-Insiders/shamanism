@@ -28,8 +28,8 @@ const HoverEffect = () => {
       >
         <Image
           className="ml-[4.5rem] mt-1 lg:ml-[4.5rem] md:ml-[1rem]"
-          width={90}
-          height={90}
+          width={120}
+          height={120}
           src={"/images/shared/primary_logo.png"}
           alt="logo"
         />
