@@ -148,9 +148,7 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
         {/** Author Information */}
         <section className="flex flex-col md:flex-row gap-10 ml-40 my-[4rem] w-[90%]">
           <div className="shadow-xl rounded-sm overflow-hidden w-[400] h-[250] rotate-[-10deg] hover:scale-110 transition-transform duration-500 ease-in-out">
-            <Image
-              width={400}
-              height={800}
+            <img
               loading="lazy"
               src={`${authorBookImgUrl}`}
               alt="Author book"

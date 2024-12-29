@@ -128,7 +128,13 @@ const PageContent = () => {
               </p>
             </div>
           </div>
-          <div className="flex flex-col justify-center items-center gap-6 lg:gap-10 lg:mr-12">
+          <div className="flex flex-col justify-center items-center gap-3 lg:gap-8 lg:mr-12">
+            <p className="font-polysans font-medium text-[2.8rem] text-gray-200 text-left">
+              <span className="block uppercase mono bg-gray-950 w-fit px-2 rounded-lg">
+                Free!
+              </span>
+              <span className="block">monthly magazine</span>
+            </p>
             <Image
               alt="magazine-monthly"
               height={800}
@@ -180,27 +186,33 @@ const PageContent = () => {
 
               <p className="text-base lg:text-lg my-[1rem] font-inter tracking-[-0.25px] text-gray-500">
                 This is founded by renowned yogi and spiritual teacher,{" "}
-                <span className="font-inter font-bold">Yogi Maharaj</span>, who
-                also serves as the Editor. Our publication is dedicated to
+                <span className="font-satisfy text-2xl">
+                  Yogi Maharaj, The Shamanic Master{" "}
+                </span>
+                who also serves as the Editor. Our publication is dedicated to
                 exploring the transformative and sacred practices of shamanism
                 from around the world. Each month, we offer a deep dive into the
                 mystical realms of healing, self-discovery, and spiritual
                 awakening.
               </p>
 
-              <p className="text-base lg:text-lg my-[1rem] text-gray-500">
-                At The Shamanic Path, we aim to bridge the gap between ancient
-                traditions and modern seekers. Through insightful articles,
-                expert interviews, and inspiring personal stories, we bring you
-                knowledge and practices that reconnect us with nature, spirit,
-                and our own true selves. Whether you’re an experienced
-                practitioner or just beginning your journey into shamanism, our
-                content is designed to guide, inspire, and awaken.
+              <p className="text-base lg:text-lg my-[1rem] text-gray-500 tracking-[-0.25px]">
+                At{" "}
+                <span className="font-satisfy font-light text-2xl">
+                  The Shamanic Path
+                </span>
+                , we aim to bridge the gap between ancient traditions and modern
+                seekers. Through insightful articles, expert interviews, and
+                inspiring personal stories, we bring you knowledge and practices
+                that reconnect us with nature, spirit, and our own true selves.
+                Whether you’re an experienced practitioner or just beginning
+                your journey into shamanism, our content is designed to guide,
+                inspire, and awaken.
               </p>
 
               <div className="mb-6">
-                <p className="text-base lg:text-lg my-[1rem] text-gray-500">
-                  <span className="font-extrabold">
+                <p className="text-base lg:text-lg my-[1rem] text-gray-500 tracking-[-0.25px]">
+                  <span className="font-light font-satisfy text-2xl">
                     Don’t miss a single issue!
                   </span>{" "}
                   Subscribe now and be the first to receive The Shamanic Path in
@@ -209,7 +221,7 @@ const PageContent = () => {
                 </p>
                 <Button className="font-mono uppercase rounded-lg text-lg mt-2 bg-[#F2842D] hover:bg-[#F2842D]">
                   {/** todo: open stickynewsletter */}
-                  Subscribe Today
+                  Subscribe now for free
                 </Button>
               </div>
             </div>

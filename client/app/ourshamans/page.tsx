@@ -52,7 +52,7 @@ const OurShamans: React.FC = () => {
 
           {/* Content */}
           <div className="absolute left-[50%] translate-x-[-50%] bottom-[15%]">
-            <p className="text-gray-100 font-mono uppercase text-center">
+            <p className="text-gray-800 font-mono uppercase text-center bg-white w-fit mx-auto px-2 rounded-lg">
               Wisdom Keepers: Shamans of the Sacred Path
             </p>
             <h2 className="text-white md:text-5xl lg:text-6xl mb-[4rem] uppercase text-center">
@@ -116,7 +116,8 @@ const OurShamans: React.FC = () => {
                 height={400}
                 alt={profile.name}
                 src={`/images/ourshamans/profiles/${profile.profileImage}`}
-                className="object-cover rounded-t-lg object-center w-full h-[400px]"
+                className="object-cover rounded-t-lg object-top w-full h-[400px]"
+                priority
               />
               <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-transparent to-black/80"></div>
               <div className="text-white absolute bottom-5 left-5">
@@ -138,12 +139,10 @@ const OurShamans: React.FC = () => {
               <div className="flex flex-col lg:flex-row h-full">
                 {/* Image Section */}
                 <div className="lg:w-1/2 relative h-screen lg:h-full">
-                  <Image
+                  <img
                     src={`/images/ourshamans/profiles/${selectedShaman.profileImage}`}
                     alt={selectedShaman.name}
-                    fill
-                    className="object-cover"
-                    priority
+                    className="object-cover object-center w-full h-full"
                   />
                   <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/60 lg:bg-gradient-to-r"></div>
                 </div>

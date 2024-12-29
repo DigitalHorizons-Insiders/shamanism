@@ -47,8 +47,8 @@ const HamburgerMenu = () => {
         onClick={toggleMenu}
         className={`fixed z-50 duration-500 ${
           isMenuOpen
-            ? "top-8 right-8 md:top-7 md:right-16 scale-75"
-            : "top-4 right-4 md:top-[3rem] md:right-8"
+            ? "right-8 md:top-7 md:right-16 scale-75"
+            : "right-4 md:top-[5rem] md:right-8"
         }`}
         aria-label="Toggle menu"
       >
@@ -103,6 +103,14 @@ const HamburgerMenu = () => {
         }`}
       >
         <nav className="flex flex-col items-start justify-center h-full p-8 md:p-16 gap-8 md:gap-16">
+          <Link href="/">
+            <div
+              className="text-lg md:text-xl font-inter hover:text-orange-500 transition-colors"
+              onClick={toggleMenu}
+            >
+              Home
+            </div>
+          </Link>
           <Link href="/ourshamans">
             <div
               className="text-lg md:text-xl font-inter hover:text-orange-500 transition-colors"

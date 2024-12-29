@@ -16,7 +16,7 @@ const HoverEffect = () => {
 
   return (
     <div
-      className="absolute z-40 gap-4 cursor-pointer flex top-5"
+      className="absolute z-40 gap-4 cursor-pointer flex top-[4rem]"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       onClick={handleLogoClick}
