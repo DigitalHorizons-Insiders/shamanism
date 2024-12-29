@@ -1,17 +1,5 @@
 [
   {
-    "name": "Gabrielle Scharnitzky",
-    "tagline": "A Modern Shaman Bridging the Worlds",
-    "content": [
-      "Gabrielle Scharnitzky is a renowned actress, spiritual guide, and shamanic practitioner dedicated to empowering individuals on their journey of self-discovery and transformation. With a career that spans decades on international stages and screens, Gabrielle&#39;s profound connection to storytelling naturally evolved into a deeper exploration of the stories we carry within ourselves.",
-      "Trained extensively in shamanic traditions and healing arts, Gabrielle blends ancient wisdom with modern sensibilities, creating a unique approach that resonates across cultures and generations. Her work focuses on guiding individuals to reconnect with their inner truth, heal past wounds, and embrace their authentic selves.",
-      "Through one-on-one sessions, workshops, and retreats, Gabrielle offers a safe space for exploration, using tools like journeying, ritual, and energy work. Her compassionate presence and intuitive guidance have transformed the lives of countless people seeking clarity, purpose, and harmony.",
-      "Gabrielle is committed to making the ancient teachings of shamanism accessible to all, inviting you to embark on a path of self-discovery and soulful alignment."
-    ],
-    "profileImage": "gabrielle.png",
-    "quote": "The answers you seek lie within you; my role is to help you uncover them."
-  },
-  {
     "name": "Lena Franklin",
     "tagline": "A Mindful Healer Weaving East and West",
     "content": [
@@ -21,17 +9,6 @@
     ],
     "profileImage": "lena.png",
     "quote": "Healing is not a destination; it’s a journey of remembering your wholeness."
-  },
-  {
-    "name": "Jeff Schmitt",
-    "tagline": "A Visionary Shaman for Modern Times",
-    "content": [
-      "Jeff Schmitt is a shamanic healer, teacher, and spiritual mentor whose work bridges the mystical and practical realms. Known for his grounded yet expansive approach, Jeff combines ancient shamanic wisdom with contemporary insights to help individuals unlock their true potential and live authentically.",
-      "With years of immersion in indigenous traditions and shamanic studies, Jeff brings depth and clarity to his teachings. He specializes in guiding people through transformative processes, whether through soul retrieval, energy clearing, or rituals designed to reconnect with the Earth’s wisdom.",
-      "Jeff’s retreats, workshops, and individual sessions are deeply transformative, offering participants a chance to heal, awaken, and realign with their life’s purpose. His warm, approachable style creates a sacred space for profound inner work and spiritual exploration."
-    ],
-    "profileImage": "jeff.jpg",
-    "quote": "The Earth is our greatest teacher, and within its rhythms lie the keys to our healing and transformation."
   },
   {
     "name": "Don Agustín Quispe Quero",
@@ -101,7 +78,7 @@
       "As a doctor and yogi, Dr Malik has spent years researching and blending holistic wellness with scientific insights. His teachings are accessible to all, whether a beginner on the spiritual path or someone seeking advanced practices to deepen their journey. Through workshops, retreats, and one-on-one guidance, he shares practical tools for achieving optimal health and cultivating inner peace.",
       "Dr Malik’s compassionate presence and commitment to authenticity inspire thousands worldwide. His mission is to bring the timeless wisdom of yoga into modern living, helping people lead healthier, happier, and more harmonious lives."
     ],
-    "profileImage": "yogimaharaj.jpeg",
+    "profileImage": "yogimaharaj.png",
     "quote": "Yoga is not just a practice; it is a way of living that connects us to our highest potential."
   }
 ]
