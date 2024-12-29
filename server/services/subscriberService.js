@@ -21,7 +21,7 @@ export const unsubscribeService = async (email) => {
       },
       {
         $set: {
-          isDeleted: false,
+          isDeleted: true,
         },
       },
       { new: true }

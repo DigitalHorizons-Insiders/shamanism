@@ -41,7 +41,7 @@ export const emailApiKeyVerify = (req, res, next) => {
     "utf-8"
   );
 
-  if (decodedEmailApiKey !== process.env.EMAIL_KEY) {
+  if (decodedEmailApiKey !== process.env.EMAIL_API_KEY) {
     return res.status(401).json({ message: "Invalid email API key" });
   }
 

@@ -14,14 +14,14 @@ const sendEmail = async (subscriber, emailContent) => {
       Body: {
         Html: {
           Data: emailContent.htmlBody.replace(
-            "{{name}}",
-            subscriber.email.split("@")[0]
+            "{{user_email}}",
+            subscriber.email
           ),
         },
       },
       Subject: { Data: emailContent.subject },
     },
-    Source: "sironshakya10@gmail.com",
+    Source: "info@theshamanicpath.co.uk",
   };
   return ses.sendEmail(params).promise();
 };
@@ -75,7 +75,7 @@ const handler = async (event) => {
       );
 
       await axios.post(
-        "https://theshamanicpath.co.uk/api/email/update-batch-status",
+        "https://theshamanicpath.co.uk/server/api/email/update-batch-status",
         {
           jobId,
           batchId,
