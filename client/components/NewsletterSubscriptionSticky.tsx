@@ -111,7 +111,7 @@ const NewsletterSubscriptionSticky: React.FC = () => {
           className="flex flex-col items-center sm:flex-row gap-2"
         >
           <p className="text-base mr-2 text-white">
-            Subscribe to our newsletter for the latest updates
+            Subscribe free to our newsletter for the latest updates
           </p>
           <input
             type="email"
