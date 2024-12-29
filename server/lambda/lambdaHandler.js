@@ -15,7 +15,7 @@ const sendEmail = async (subscriber, emailContent) => {
         Html: {
           Data: emailContent.htmlBody.replace(
             "{{user_email}}",
-            subscriber.email.split("@")[0]
+            subscriber.email
           ),
         },
       },
