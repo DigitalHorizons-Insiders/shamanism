@@ -14,14 +14,14 @@ const sendEmail = async (subscriber, emailContent) => {
       Body: {
         Html: {
           Data: emailContent.htmlBody.replace(
-            "{{name}}",
+            "{{user_email}}",
             subscriber.email.split("@")[0]
           ),
         },
       },
       Subject: { Data: emailContent.subject },
     },
-    Source: "sironshakya10@gmail.com",
+    Source: "info@theshamanicpath.co.uk",
   };
   return ses.sendEmail(params).promise();
 };
