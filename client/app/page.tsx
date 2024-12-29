@@ -114,31 +114,35 @@ const PageContent = () => {
           toast.error("An unknown error occurred.");
         }
       }
-    }
+    };
 
     fetchArticles();
-  },[]);
-  
+  }, []);
+
   const formatDate = (date: Date): string => {
-    const options: Intl.DateTimeFormatOptions = { 
-      weekday: 'long',
-      month: 'long',
-      day: 'numeric'
+    const options: Intl.DateTimeFormatOptions = {
+      weekday: "long",
+      month: "long",
+      day: "numeric",
     };
-    
-    const formatted = new Date(date).toLocaleDateString('en-US', options);
-    const [month, day, weekday] = formatted.replace(',', '').split(' ');
-    
+
+    const formatted = new Date(date).toLocaleDateString("en-US", options);
+    const [month, day, weekday] = formatted.replace(",", "").split(" ");
+
     const nth = (d: number): string => {
-      if (d > 3 && d < 21) return 'th';
+      if (d > 3 && d < 21) return "th";
       switch (d % 10) {
-        case 1: return "st";
-        case 2: return "nd";
-        case 3: return "rd";
-        default: return "th";
+        case 1:
+          return "st";
+        case 2:
+          return "nd";
+        case 3:
+          return "rd";
+        default:
+          return "th";
       }
     };
-  
+
     const dayNum = parseInt(day);
     return `${month} ${dayNum}${nth(dayNum)}, ${weekday}`;
   };
@@ -159,7 +163,7 @@ const PageContent = () => {
           src="/images/homepage/shamanism.jpg"
           alt="hero"
           fill
-          className="object-cover inset-0"
+          className="object-fit inset-0"
         />
         {/* Content */}
         <div className="container z-10 flex flex-col lg:flex-row justify-between mx-auto px-4 sm:px-6 lg:px-8 xl:max-w-[95%] py-8 lg:py-0">
@@ -296,140 +300,145 @@ const PageContent = () => {
         {/** Articles Content */}
         <section className="grid grid-cols-1 lg:grid-cols-[70%_30%] w-[90%] lg:w-[80%] mx-auto my-[5rem] lg:my-[10rem] gap-8 lg:gap-0">
           {/** Left column */}
-          {articles && articles.length === 6 &&
-          <>
-          <div className="flex flex-col lg:pr-[8rem]">
-            {articles.slice(0,2).map((article, index) => (
-              <div
-                className="flex flex-col sm:flex-row items-start mb-8"
-                key={index}
-              >
-                <Image
-                  width={200}
-                  height={200}
-                  src="/images/homepage/homepage_1.jpg"
-                  alt="Shamanic Wisdom"
-                  className="w-full sm:w-[50%] h-[200px] object-cover rounded-md"
-                />
-                <div className="mt-4 sm:mt-0 sm:ml-4">
-                  <h3 className="text-xl lg:text-2xl font-polysans font-medium mb-4">
-                  {article?.heading}
-                  </h3>
-                  <p className="flex items-center text-xs text-gray-500 font-polysans mb-4">
-                    <span className="block pr-2">{article?.author}</span>
-                    <span className="block pr-2">
-                      <FaCircle size={4} />
-                    </span>
-                    <span className="block">{formatDate(new Date(article?.createdAt))}</span>
-                  </p>
-                  <p className="text-sm lg:text-base font-inter text-gray-600">
-                  {article?.content.length > 0 &&
-                              article?.content[0].visibleFields.paragraph &&
-                              article?.content[0].paragraph?.slice(0, 320)}
-                            ...more
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-          {/** Right column */}
-          <div className="flex flex-col justify-start items-center">
-            {articles.slice(2,6).map((article, index) => (
-              <div key={index} className="w-full">
-                <div className="flex items-center">
-                  <Image
-                    width={400}
-                    height={400}
-                    src="/images/homepage/homepage_1.jpg"
-                    alt="Shamanic Wisdom"
-                    className="w-[40%] h-[100px] object-cover rounded-md"
-                  />
-                  <div className="ml-4">
-                    <p className="flex items-center text-xs text-gray-500 font-polysans">
-                      <span className="block pr-2">{article?.author}</span>
-                      <span className="block pr-2">
-                        <FaCircle size={4} />
-                      </span>
-                      <span className="block">{formatDate(new Date(article.createdAt))}</span>
-                    </p>
-                    <h3 className="text-base lg:text-lg font-polysans font-medium mt-2 text-gray-700 tracking-tight">
-                    {article?.heading}
-                    </h3>
+          {articles && articles.length === 6 && (
+            <>
+              <div className="flex flex-col lg:pr-[8rem]">
+                {articles.slice(0, 2).map((article, index) => (
+                  <div
+                    className="flex flex-col sm:flex-row items-start mb-8"
+                    key={index}
+                  >
+                    <Image
+                      width={200}
+                      height={200}
+                      src="/images/homepage/homepage_1.jpg"
+                      alt="Shamanic Wisdom"
+                      className="w-full sm:w-[50%] h-[200px] object-cover rounded-md"
+                    />
+                    <div className="mt-4 sm:mt-0 sm:ml-4">
+                      <h3 className="text-xl lg:text-2xl font-polysans font-medium mb-4">
+                        {article?.heading}
+                      </h3>
+                      <p className="flex items-center text-xs text-gray-500 font-polysans mb-4">
+                        <span className="block pr-2">{article?.author}</span>
+                        <span className="block pr-2">
+                          <FaCircle size={4} />
+                        </span>
+                        <span className="block">
+                          {formatDate(new Date(article?.createdAt))}
+                        </span>
+                      </p>
+                      <p className="text-sm lg:text-base font-inter text-gray-600">
+                        {article?.content.length > 0 &&
+                          article?.content[0].visibleFields.paragraph &&
+                          article?.content[0].paragraph?.slice(0, 320)}
+                        ...more
+                      </p>
+                    </div>
                   </div>
-                </div>
-                <hr className="h-[1px] bg-gray-200 w-full my-[1.5rem]" />
+                ))}
               </div>
-            ))}
-          </div>
-          </>
-        }
-          {articles && articles.length !== 6 &&
-          <>
-          <div className="flex flex-col lg:pr-[8rem]">
-            {[1, 2].map((_, index) => (
-              <div
-                className="flex flex-col sm:flex-row items-start mb-8"
-                key={index}
-              >
-                <Image
-                  width={200}
-                  height={200}
-                  src="/images/homepage/homepage_1.jpg"
-                  alt="Shamanic Wisdom"
-                  className="w-full sm:w-[50%] h-[200px] object-cover rounded-md"
-                />
-                <div className="mt-4 sm:mt-0 sm:ml-4">
-                  <h3 className="text-xl lg:text-2xl font-polysans font-medium mb-4">
-                    Honoring the Forgotten Spirits
-                  </h3>
-                  <p className="flex items-center text-xs text-gray-500 font-polysans mb-4">
-                    <span className="block pr-2">Rajesh Basnet</span>
-                    <span className="block pr-2">
-                      <FaCircle size={4} />
-                    </span>
-                    <span className="block">September 8th, Sunday</span>
-                  </p>
-                  <p className="text-sm lg:text-base font-inter text-gray-600">
-                    Navigating the flow of spiritual energies can be
-                    challenging. While seeking harmony, one may encounter
-                    moments of discomfort and contemplation. Yet, every journey
-                    holds the potential for growth and renewed clarity
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-          {/** Right column */}
-          <div className="flex flex-col justify-start items-center">
-            {[1, 2, 3, 4].map((_, index) => (
-              <div key={index} className="w-full">
-                <div className="flex items-center">
-                  <Image
-                    width={400}
-                    height={400}
-                    src="/images/homepage/homepage_1.jpg"
-                    alt="Shamanic Wisdom"
-                    className="w-[40%] h-[100px] object-cover rounded-md"
-                  />
-                  <div className="ml-4">
-                    <p className="flex items-center text-xs text-gray-500 font-polysans">
-                      <span className="block pr-2">Rajesh Basnet</span>
-                      <span className="block pr-2">
-                        <FaCircle size={4} />
-                      </span>
-                      <span className="block">September 8th, Sunday</span>
-                    </p>
-                    <h3 className="text-base lg:text-lg font-polysans font-medium mt-2 text-gray-700 tracking-tight">
-                      Believing in Sacred Guidance and Support
-                    </h3>
+              {/** Right column */}
+              <div className="flex flex-col justify-start items-center">
+                {articles.slice(2, 6).map((article, index) => (
+                  <div key={index} className="w-full">
+                    <div className="flex items-center">
+                      <Image
+                        width={400}
+                        height={400}
+                        src="/images/homepage/homepage_1.jpg"
+                        alt="Shamanic Wisdom"
+                        className="w-[40%] h-[100px] object-cover rounded-md"
+                      />
+                      <div className="ml-4">
+                        <p className="flex items-center text-xs text-gray-500 font-polysans">
+                          <span className="block pr-2">{article?.author}</span>
+                          <span className="block pr-2">
+                            <FaCircle size={4} />
+                          </span>
+                          <span className="block">
+                            {formatDate(new Date(article.createdAt))}
+                          </span>
+                        </p>
+                        <h3 className="text-base lg:text-lg font-polysans font-medium mt-2 text-gray-700 tracking-tight">
+                          {article?.heading}
+                        </h3>
+                      </div>
+                    </div>
+                    <hr className="h-[1px] bg-gray-200 w-full my-[1.5rem]" />
                   </div>
-                </div>
-                <hr className="h-[1px] bg-gray-200 w-full my-[1.5rem]" />
+                ))}
               </div>
-            ))}
-          </div>
-          </>
-        }
+            </>
+          )}
+          {articles && articles.length !== 6 && (
+            <>
+              <div className="flex flex-col lg:pr-[8rem]">
+                {[1, 2].map((_, index) => (
+                  <div
+                    className="flex flex-col sm:flex-row items-start mb-8"
+                    key={index}
+                  >
+                    <Image
+                      width={200}
+                      height={200}
+                      src="/images/homepage/homepage_1.jpg"
+                      alt="Shamanic Wisdom"
+                      className="w-full sm:w-[50%] h-[200px] object-cover rounded-md"
+                    />
+                    <div className="mt-4 sm:mt-0 sm:ml-4">
+                      <h3 className="text-xl lg:text-2xl font-polysans font-medium mb-4">
+                        Honoring the Forgotten Spirits
+                      </h3>
+                      <p className="flex items-center text-xs text-gray-500 font-polysans mb-4">
+                        <span className="block pr-2">Rajesh Basnet</span>
+                        <span className="block pr-2">
+                          <FaCircle size={4} />
+                        </span>
+                        <span className="block">September 8th, Sunday</span>
+                      </p>
+                      <p className="text-sm lg:text-base font-inter text-gray-600">
+                        Navigating the flow of spiritual energies can be
+                        challenging. While seeking harmony, one may encounter
+                        moments of discomfort and contemplation. Yet, every
+                        journey holds the potential for growth and renewed
+                        clarity
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              {/** Right column */}
+              <div className="flex flex-col justify-start items-center">
+                {[1, 2, 3, 4].map((_, index) => (
+                  <div key={index} className="w-full">
+                    <div className="flex items-center">
+                      <Image
+                        width={400}
+                        height={400}
+                        src="/images/homepage/homepage_1.jpg"
+                        alt="Shamanic Wisdom"
+                        className="w-[40%] h-[100px] object-cover rounded-md"
+                      />
+                      <div className="ml-4">
+                        <p className="flex items-center text-xs text-gray-500 font-polysans">
+                          <span className="block pr-2">Rajesh Basnet</span>
+                          <span className="block pr-2">
+                            <FaCircle size={4} />
+                          </span>
+                          <span className="block">September 8th, Sunday</span>
+                        </p>
+                        <h3 className="text-base lg:text-lg font-polysans font-medium mt-2 text-gray-700 tracking-tight">
+                          Believing in Sacred Guidance and Support
+                        </h3>
+                      </div>
+                    </div>
+                    <hr className="h-[1px] bg-gray-200 w-full my-[1.5rem]" />
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
         </section>
         {/** Astrology Component */}
         <ZodiacSign />
