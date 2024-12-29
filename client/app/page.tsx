@@ -10,11 +10,13 @@ import { CiBookmarkCheck } from "react-icons/ci";
 import { AiOutlineSound } from "react-icons/ai";
 import ZodiacSign from "@/components/astrology/zodiacSign";
 import { Button } from "@/components/ui/button";
+import { Article } from "./articles/page";
 
 const PageContent = () => {
   const searchParams = useSearchParams();
   const [latestMagazine, setLatestMagazine] = useState(null);
   const [magazines, setMagazines] = useState([{ title: "Loading..." }]);
+  const [articles, setArticles] = useState<Article[]>([]);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -96,6 +98,50 @@ const PageContent = () => {
       unsubscribeEmail(unsubscribe);
     }
   }, [searchParams]);
+
+  useEffect(() => {
+    const fetchArticles = async () => {
+      try {
+        const response = await fetch(
+          `${process.env.BACKEND_BASE_URL}/articles?limit=6`
+        );
+        const data = await response.json();
+        setArticles(data?.articles);
+      } catch (error) {
+        if (error instanceof Error) {
+          toast.error(error.message);
+        } else {
+          toast.error("An unknown error occurred.");
+        }
+      }
+    }
+
+    fetchArticles();
+  },[]);
+  
+  const formatDate = (date: Date): string => {
+    const options: Intl.DateTimeFormatOptions = { 
+      weekday: 'long',
+      month: 'long',
+      day: 'numeric'
+    };
+    
+    const formatted = new Date(date).toLocaleDateString('en-US', options);
+    const [month, day, weekday] = formatted.replace(',', '').split(' ');
+    
+    const nth = (d: number): string => {
+      if (d > 3 && d < 21) return 'th';
+      switch (d % 10) {
+        case 1: return "st";
+        case 2: return "nd";
+        case 3: return "rd";
+        default: return "th";
+      }
+    };
+  
+    const dayNum = parseInt(day);
+    return `${month} ${dayNum}${nth(dayNum)}, ${weekday}`;
+  };
 
   return (
     <div className="flex flex-col min-h-screen w-full overflow-x-hidden">
@@ -250,6 +296,75 @@ const PageContent = () => {
         {/** Articles Content */}
         <section className="grid grid-cols-1 lg:grid-cols-[70%_30%] w-[90%] lg:w-[80%] mx-auto my-[5rem] lg:my-[10rem] gap-8 lg:gap-0">
           {/** Left column */}
+          {articles && articles.length === 6 &&
+          <>
+          <div className="flex flex-col lg:pr-[8rem]">
+            {articles.slice(0,2).map((article, index) => (
+              <div
+                className="flex flex-col sm:flex-row items-start mb-8"
+                key={index}
+              >
+                <Image
+                  width={200}
+                  height={200}
+                  src="/images/homepage/homepage_1.jpg"
+                  alt="Shamanic Wisdom"
+                  className="w-full sm:w-[50%] h-[200px] object-cover rounded-md"
+                />
+                <div className="mt-4 sm:mt-0 sm:ml-4">
+                  <h3 className="text-xl lg:text-2xl font-polysans font-medium mb-4">
+                  {article?.heading}
+                  </h3>
+                  <p className="flex items-center text-xs text-gray-500 font-polysans mb-4">
+                    <span className="block pr-2">{article?.author}</span>
+                    <span className="block pr-2">
+                      <FaCircle size={4} />
+                    </span>
+                    <span className="block">{formatDate(new Date(article?.createdAt))}</span>
+                  </p>
+                  <p className="text-sm lg:text-base font-inter text-gray-600">
+                  {article?.content.length > 0 &&
+                              article?.content[0].visibleFields.paragraph &&
+                              article?.content[0].paragraph?.slice(0, 320)}
+                            ...more
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+          {/** Right column */}
+          <div className="flex flex-col justify-start items-center">
+            {articles.slice(2,6).map((article, index) => (
+              <div key={index} className="w-full">
+                <div className="flex items-center">
+                  <Image
+                    width={400}
+                    height={400}
+                    src="/images/homepage/homepage_1.jpg"
+                    alt="Shamanic Wisdom"
+                    className="w-[40%] h-[100px] object-cover rounded-md"
+                  />
+                  <div className="ml-4">
+                    <p className="flex items-center text-xs text-gray-500 font-polysans">
+                      <span className="block pr-2">{article?.author}</span>
+                      <span className="block pr-2">
+                        <FaCircle size={4} />
+                      </span>
+                      <span className="block">{formatDate(new Date(article.createdAt))}</span>
+                    </p>
+                    <h3 className="text-base lg:text-lg font-polysans font-medium mt-2 text-gray-700 tracking-tight">
+                    {article?.heading}
+                    </h3>
+                  </div>
+                </div>
+                <hr className="h-[1px] bg-gray-200 w-full my-[1.5rem]" />
+              </div>
+            ))}
+          </div>
+          </>
+        }
+          {articles && articles.length !== 6 &&
+          <>
           <div className="flex flex-col lg:pr-[8rem]">
             {[1, 2].map((_, index) => (
               <div
@@ -313,6 +428,8 @@ const PageContent = () => {
               </div>
             ))}
           </div>
+          </>
+        }
         </section>
         {/** Astrology Component */}
         <ZodiacSign />
