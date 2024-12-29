@@ -11,6 +11,8 @@ import { AiOutlineSound } from "react-icons/ai";
 import ZodiacSign from "@/components/astrology/zodiacSign";
 import { Button } from "@/components/ui/button";
 
+// Init
+
 const PageContent = () => {
   const searchParams = useSearchParams();
   const [latestMagazine, setLatestMagazine] = useState(null);
