@@ -189,7 +189,7 @@ const PageContent = () => {
               className="w-[280px] h-[400px] lg:w-[384px] lg:h-[537px] rounded-sm overflow-hidden"
             />
             <Button className="bg-[#F2842D] font-mono uppercase text-lg  py-6 px-6 rounded-xl hover:bg-[#F2842D]/80">
-              Read this month issue
+              Read this month's issue
             </Button>
           </div>
         </div>
