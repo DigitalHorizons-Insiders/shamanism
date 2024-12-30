@@ -65,7 +65,7 @@ app.use("/server/api/email", magazineEmailRoutes);
 app.use("/server/api/file", fileRoutes);
 app.use("/server/api/qna", qnaRoutes);
 
-app.get("/server/api", async (req, res) => {
+app.get("/", async (req, res) => {
   res.json({ message: "Welcome to the Shamanism" });
 });
 
