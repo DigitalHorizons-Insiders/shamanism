@@ -9,6 +9,7 @@ import { format } from "date-fns";
 import { enUS } from "date-fns/locale";
 import Link from "next/link";
 import { ArticleFormData } from "../dashboard/editor/page";
+import { Book, FileText, Mic, Video } from "lucide-react";
 
 const oddBottomHeight = "311px";
 const evenBottomHeight = "289px";
@@ -69,17 +70,34 @@ const Articles = () => {
           <div className="absolute inset-0 bg-black opacity-80"></div>
         </div>
         {/* Content */}
-        <div className="z-10 w-[55%] mx-auto mt-[15rem]">
+        <div className="z-10 w-[90%] md:w-[55%] mx-auto mt-[10rem] md:mt-[15rem]">
           <h1
-            className="text-[60px] ml-2 leading-[1] font-polysans font-extrabold text-gray-300"
-            style={{ marginBottom: "4rem" }}
+            className="text-[40px] md:text-[60px] ml-2 leading-[1] font-polysans font-extrabold text-gray-300"
+            style={{ marginBottom: "2rem" }}
           >
             <span className="block">Discovering the Harmony</span>
             <span className="block">Between Spirit and Nature</span>
           </h1>
 
+          <div className="flex flex-wrap justify-start gap-2 md:gap-4 mb-8">
+            {[
+              { name: "Articles", icon: <FileText /> },
+              { name: "Books", icon: <Book /> },
+              { name: "Podcasts", icon: <Mic /> },
+              { name: "Videos", icon: <Video /> },
+            ].map((item) => (
+              <button
+                key={item.name}
+                className="px-3 py-1 md:px-4 md:py-2 border border-spacing-2 font-polysans border-gray-300 text-gray-300 font-bold rounded-full hover:bg-gray-300 hover:text-black transition-colors flex items-center gap-2 text-sm md:text-base"
+              >
+                {item.icon}
+                {item.name}
+              </button>
+            ))}
+          </div>
+
           {/* Card section */}
-          <Masonry columnsCount={2}>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-4">
             {articles.length > 0 &&
               articles.map((article, index) => {
                 const {
@@ -96,7 +114,7 @@ const Articles = () => {
                   <Link href={`/articles/${article._id}`} key={index}>
                     <div
                       key={index}
-                      className="hidden lg:block"
+                      className="block"
                       style={{ margin: "1rem" }}
                     >
                       <div className="w-full flex flex-col items-center rounded-md overflow-hidden">
@@ -107,7 +125,7 @@ const Articles = () => {
                           width={700}
                           src={backgroundImageUrl}
                           alt=""
-                          className="w-full object-center object-cover"
+                          className="w-full object-cover object-top"
                           style={{
                             height: `${
                               index % 2 === 0 ? evenHeight : oddHeight
@@ -138,10 +156,10 @@ const Articles = () => {
                               })}
                             </span>
                           </p>
-                          <h2 className="text-gray-100 mt-4 text-xl font-polysans font-semibold">
+                          <h2 className="text-gray-100 mt-4 text-lg md:text-xl font-polysans font-semibold">
                             {heading} - {subHeading}
                           </h2>
-                          <p className="mt-4 text-sm text-gray-200">
+                          <p className="mt-4 text-xs md:text-sm text-gray-200">
                             {content.length > 0 &&
                               content[0].visibleFields.paragraph &&
                               content[0].paragraph?.slice(0, 320)}
@@ -156,7 +174,7 @@ const Articles = () => {
                   </Link>
                 );
               })}
-          </Masonry>
+          </div>
 
           {/** Use pagination to view articles todo */}
           {/* <div className="flex justify-center py-12">

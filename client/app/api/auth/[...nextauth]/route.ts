@@ -1,7 +1,6 @@
 import axios from "axios";
 import NextAuth from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
-import GoogleProvider from "next-auth/providers/google";
 import { jwtDecode } from "jwt-decode";
 import { JwtPayload } from "jwt-decode";
 
@@ -57,32 +56,7 @@ const handler = NextAuth({
     error: "/signin",
   },
   callbacks: {
-    async signIn({ account, profile }) {
-      if (account?.provider === "google") {
-        try {
-          const response = await axios.post(
-            `${process.env.BACKEND_BASE_URL}/auth/user`,
-            {
-              email: profile?.email,
-              googleId: profile?.sub,
-              name: profile?.name,
-              provider: "google",
-            }
-          );
-          if (response.status === 200) {
-            const { token } = response.data;
-            account.access_token = token;
-            return true;
-          }
-          return false;
-        } catch (error) {
-          console.error("Error during Google authentication:", error);
-          return false;
-        }
-      }
-      return true;
-    },
-    async jwt({ token, user}) {
+    async jwt({ token, user }) {
       if (user) {
         token.accessToken = user.token;
         token.email = user.email;

@@ -1,6 +1,18 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import retreats from "./retreats.json";
+
+interface Retreat {
+  imgUrl: string;
+  topPara: string[];
+  website: string;
+  location: string;
+  info: string;
+  inn: string;
+  number: string;
+  bottomPara: string[];
+}
 
 const Retreats = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -112,87 +124,81 @@ const Retreats = () => {
               transform: `translateX(-${currentSlide * 100}%)`,
             }}
           >
-            {[1, 2, 3, 4].map((_, index) => (
-              <div key={index} className="relative w-full h-full flex-shrink-0">
-                {/* Background Image */}
-                <div
-                  className="absolute inset-0 w-full h-full bg-cover bg-center"
-                  style={{
-                    backgroundImage: `url('/images/retreats/retreats_1.jpg')`,
-                  }}
-                ></div>
-                <div
-                  className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent to-black/100"
-                ></div>
+            {retreats.map((retreat: Retreat, index) => {
+              const {
+                imgUrl,
+                topPara,
+                inn,
+                location,
+                website,
+                number,
+                bottomPara,
+              } = retreat;
 
-                {/* Slide Content */}}
-                <div className="relative z-10 h-full flex flex-col justify-evenly">
-                  {/* First Row - Right Aligned */}
-                  <div className="w-full">
-                    <p className="font-polysans-slim text-white text-base ml-auto w-[60%] text-left pr-[2rem]">
-                      <span className="block mb-4">
-                        Located in the heart of the Whistler Blackcomb resort
-                        area, this eco-friendly retreat is part of the Coast
-                        Salish and Nuu-chah-nulth peoples' ancestral lands.
-                      </span>
-                      <span className="block mb-4">
-                        Although this resort is not strictly based in the U.S.,
-                        it offers a unique gateway for visitors to explore the
-                        culture of Native Canadian tribes while surrounded by
-                        the natural beauty of the Pacific Northwest.
-                      </span>
-                    </p>
-                  </div>
+              return (
+                <div
+                  key={index}
+                  className="relative w-full h-full flex-shrink-0"
+                >
+                  {/* Background Image */}
+                  <div
+                    className="absolute inset-0 w-full h-full bg-cover bg-center"
+                    style={{
+                      backgroundImage: `url('${imgUrl}')`,
+                    }}
+                  ></div>
+                  <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent to-black/100"></div>
 
-                  {/* Second Row - Left Aligned */}
-                  <div className="w-full">
-                    <div className="flex items-center justify-between md:w-[40%] bg-[#F4B582] px-[2rem] py-[2rem]">
-                      <p className="font-polysans-median text-base text-gray-900">
-                        <span>The Inn at Whistler</span>
-                        <br />
-                        <span>(Whistler, British Columbia, Canada)</span>
+                  {/* Slide Content */}
+                  <div className="relative z-10 h-full flex flex-col justify-evenly">
+                    {/* First Row - Right Aligned */}
+                    <div className="w-full">
+                      <p className="font-polysans-slim text-white text-base ml-auto w-[60%] text-left pr-[2rem]">
+                        {topPara.map((para, index) => (
+                          <React.Fragment key={index}>
+                            <span className="block mb-4">{para}</span>
+                          </React.Fragment>
+                        ))}
                       </p>
-                      <p className="font-polysans-slim text-lg w-[60%] text-right">
-                        <a
-                          href="www.whislter.com"
-                          className="text-blue-900 underline"
-                        >
-                          www.whislter.com
-                        </a>
-                        <br />
-                        <span className="font-polysans-neutral">
-                          +1 800-944-7853
-                        </span>
+                    </div>
+
+                    {/* Second Row - Left Aligned */}
+                    <div className="w-full">
+                      <div className="flex items-center justify-between md:w-[40%] bg-[#F4B582] px-[2rem] py-[2rem]">
+                        <p className="font-polysans-median text-base text-gray-900">
+                          <span>{inn}</span>
+                          <br />
+                          <span>{location}</span>
+                        </p>
+                        <p className="font-polysans-slim text-lg w-[60%] text-right">
+                          <a
+                            href="www.whislter.com"
+                            className="text-blue-900 underline"
+                          >
+                            {website}
+                          </a>
+                          <br />
+                          <span className="font-polysans-neutral">
+                            {number}
+                          </span>
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Third Row - Right Aligned */}
+                    <div className="w-full">
+                      <p className="font-polysans-slim text-white text-base ml-auto w-[60%] text-left pr-[2rem]">
+                        {bottomPara.map((para, index) => (
+                          <React.Fragment key={index}>
+                            <span className="block mb-4">{para}</span>
+                          </React.Fragment>
+                        ))}
                       </p>
                     </div>
                   </div>
-
-                  {/* Third Row - Right Aligned */}
-                  <div className="w-full">
-                    <p className="font-polysans-slim text-white text-base ml-auto w-[60%] text-left pr-[2rem]">
-                      <span className="block mb-4">
-                        The region is known for its breathtaking mountains,
-                        alpine lakes, and diverse wildlife. There are several
-                        points of significance you might find enticing.
-                      </span>
-                      <span className="block mb-4">
-                        The resort sits on land historically shared by various
-                        tribes, including the Coast Salish and Nuu-chah-nulth,
-                        with rich traditions in fishing, hunting, and gathering.
-                        The area offers year-round activities like skiing,
-                        hiking, and cultural tours, where visitors can learn
-                        about the indigenous history of the region.
-                      </span>
-                      <span className="block mb-4">
-                        The Indigenous Peoples' Art and Culture program
-                        highlights traditional arts and crafts from native
-                        artists.
-                      </span>
-                    </p>
-                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
 
           {/* Slide Indicators */}
