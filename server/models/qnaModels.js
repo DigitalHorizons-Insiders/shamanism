@@ -8,6 +8,7 @@ const qnaSchema = new mongoose.Schema({
   city: { type: String, required: false },
   email: { type: String, required: false },
   createdAt: { type: Date, default: Date.now },
+  isAnswered: { type: Boolean, default: false },
 });
 const Qna = mongoose.model("Qna", qnaSchema);
 export default Qna;

@@ -33,7 +33,7 @@ const createQna = async (req) => {
 };
 
 const getAllQnas = async () => {
-  return await Qna.find().sort({ createdAt: -1 });
+  return await Qna.find({ isAnswered: true }).sort({ createdAt: -1 });
 };
 
 router.post("/", async (req, res) => {
