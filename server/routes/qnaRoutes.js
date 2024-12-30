@@ -8,8 +8,10 @@ import {
 const router = express.Router();
 
 const createQna = async (req) => {
-  if (!req.question || !req.firstname || !req.lastname) {
-    throw new Error("Invalid request format. Should contain all fields");
+  if (!req.question) {
+    throw new Error(
+      "Invalid request format. Should contain atleast question field"
+    );
   }
 
   const user = await findUserByEmail(req.email);
@@ -21,8 +23,8 @@ const createQna = async (req) => {
   }
 
   const qna = new Qna({
-    firstname: req.firstname,
-    lastname: req.lastname,
+    ...(req.firstname && { firstname: req.firstname }),
+    ...(req.lastname && { firstname: req.lastname }),
     question: req.question,
     ...(req.country && { country: req.country }),
     ...(req.city && { city: req.city }),

@@ -125,7 +125,7 @@ const Articles = () => {
                           width={700}
                           src={backgroundImageUrl}
                           alt=""
-                          className="w-full object-center object-cover"
+                          className="w-full object-cover object-top"
                           style={{
                             height: `${
                               index % 2 === 0 ? evenHeight : oddHeight

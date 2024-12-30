@@ -5,19 +5,18 @@ import React, { useEffect, useState } from "react";
 import { Card } from "@/components/ui/card";
 import axios from "axios";
 import { Toaster, toast } from "sonner";
+import exp from "constants";
 
 interface AskShaman {
-  firstname: string;
-  lastname: string;
+  _id?: string;
+  firstname?: string;
+  lastname?: string;
   country?: string;
   city?: string;
   email?: string;
   question: string;
-}
-
-interface Qna {
-  question: string;
-  answer: string;
+  answer?: string;
+  createdAt?: "";
 }
 
 const initalData: AskShaman = {
@@ -33,6 +32,10 @@ const AskShaman = () => {
   const [formData, setFormData] = useState<AskShaman>(initalData);
   const [isLoading, setIsLoading] = useState(false);
   const [qnas, setQnas] = useState([]);
+  const [isExpanded, setIsExpanded] = useState({
+    id: "",
+    expanded: false,
+  });
 
   const handleInputChange = (
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -211,7 +214,7 @@ const AskShaman = () => {
               {/* Question */}
               <div className="flex flex-col">
                 <label className="font-polysans font-normal mb-2 text-gray-700">
-                  Question
+                  Question <span className="text-red-500">*</span>
                 </label>
                 <textarea
                   name="question"
@@ -241,8 +244,13 @@ const AskShaman = () => {
         {/* QNA Section */}
         <section className="w-full">
           <div className="container mx-auto px-4 max-w-[80%]">
-            {qnas.map((qna, index) => {
-              const { firstname, lastname, question, answer, createdAt } = qna;
+            {qnas.map((qna: AskShaman, index) => {
+              console.log(qna);
+
+              const { _id, firstname, lastname, question, answer, createdAt } =
+                qna;
+
+              const { id, expanded } = isExpanded;
 
               return (
                 <Card
@@ -251,13 +259,14 @@ const AskShaman = () => {
                 >
                   <div className="flex flex-col lg:flex-row lg:items-start gap-4 lg:gap-8">
                     {/* Left side - Image */}
-                    <div className="w-full lg:w-auto lg:flex-shrink-0">
+                    <div className="relative w-full lg:w-auto lg:flex-shrink-0">
                       <img
                         loading="lazy"
-                        src="/images/ask/ask-shaman-bg.jpg"
+                        src="/images/ask/ask.jpg"
                         alt="Shaman Icon"
-                        className="w-full lg:w-[300px] h-[200px] object-cover rounded-[5px] overflow-hidden"
+                        className="w-full lg:w-[300px] h-[200px] object-cover rounded-[5px] overflow-hidden object-top"
                       />
+                      <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50 rounded-[5px]"></div>
                     </div>
                     {/* Right side - Content */}
                     <div className="flex-grow">
@@ -276,13 +285,48 @@ const AskShaman = () => {
                         </span>
                       </div>
 
-                      <p className="text-gray-800 text-base lg:text-lg font-medium">
+                      <p className="text-gray-800 text-base lg:text-lg font-medium tracking-tight mt-4">
                         <span>{question}</span>
                       </p>
 
                       <p className="text-lg mt-2">
-                        <span className="text-sm tracking-tight text-gray-500">
-                          {answer}
+                        <span className="text-sm tracking-tight text-gray-400">
+                          {_id === id && expanded && answer ? (
+                            <>
+                              <span className="block transition-opacity duration-500 ease-in-out opacity-100">
+                                {answer}
+                              </span>
+                              <button
+                                className="text-blue-900"
+                                onClick={() => {
+                                  setIsExpanded({
+                                    id: "",
+                                    expanded: false,
+                                  });
+                                }}
+                              >
+                                View less
+                              </button>
+                            </>
+                          ) : (
+                            <>
+                              <span className="relative block transition-opacity duration-500 ease-in-out opacity-100">
+                                {answer?.slice(0, 400)}...
+                                <span className="absolute bottom-0 left-0 right-0 h-[3rem] bg-gradient-to-t from-white to-transparent"></span>
+                              </span>
+                              <button
+                                className="text-blue-800 font-normal"
+                                onClick={() => {
+                                  setIsExpanded({
+                                    id: _id || "",
+                                    expanded: true,
+                                  });
+                                }}
+                              >
+                                View more
+                              </button>
+                            </>
+                          )}
                         </span>
                       </p>
                     </div>
