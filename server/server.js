@@ -66,7 +66,7 @@ app.use("/api/file", fileRoutes);
 app.use("/api/qna", qnaRoutes);
 
 app.get("/", async (req, res) => {
-  res.json({ message: "Welcome to the Shamanism" });
+  res.json({ message: "Welcome to the Shamanism." });
 });
 
 // Start server
