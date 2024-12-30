@@ -75,7 +75,7 @@ const handler = async (event) => {
       );
 
       await axios.post(
-        "https://theshamanicpath.co.uk/server/api/email/update-batch-status",
+        "https://theshamanicpath.co.uk/api/email/update-batch-status",
         {
           jobId,
           batchId,
