@@ -233,8 +233,11 @@ const AskShaman = () => {
                   type="submit"
                   className="bg-[#F2842D] hover:bg-[#F2842D]/90 text-white px-4 py-3 rounded-[5px] font-polysans font-medium text-lg transition-colors flex items-center gap-1"
                 >
-                  <span className="pb-[2px]">Share Your Query</span>
-                  {isLoading ? <FaSpinner /> : <></>}
+                  {isLoading ? (
+                    <span className="pb-[2px]">Sharing...</span>
+                  ) : (
+                    <span className="pb-[2px]">Share Your Query</span>
+                  )}
                 </button>
               </div>
             </form>
@@ -245,8 +248,6 @@ const AskShaman = () => {
         <section className="w-full">
           <div className="container mx-auto px-4 max-w-[80%]">
             {qnas.map((qna: AskShaman, index) => {
-              console.log(qna);
-
               const { _id, firstname, lastname, question, answer, createdAt } =
                 qna;
 
@@ -255,7 +256,7 @@ const AskShaman = () => {
               return (
                 <Card
                   key={index}
-                  className="container px-[2rem] py-[2rem] mb-[2rem] hover:scale-105 transition-transform duration-300 ease-in-out cursor-pointer"
+                  className="container px-[2rem] py-[2rem] mb-[2rem] shadow-sm hover:shadow-md transition-transform duration-300 ease-in-out cursor-pointer"
                 >
                   <div className="flex flex-col lg:flex-row lg:items-start gap-4 lg:gap-8">
                     {/* Left side - Image */}
@@ -271,17 +272,11 @@ const AskShaman = () => {
                     {/* Right side - Content */}
                     <div className="flex-grow">
                       {/* Header row */}
-                      <div className="font-mono uppercase text-gray-400 text-xs">
-                        <span>ASK SHAMAN, </span>
+                      <div className="font-mono uppercase text-gray-400 text-xs mt-1">
                         <span>
-                          {new Date(`${createdAt}`).toLocaleDateString(
-                            "en-US",
-                            {
-                              year: "numeric",
-                              month: "long",
-                              day: "numeric",
-                            }
-                          )}
+                          By {firstname ? firstname : ""}{" "}
+                          {lastname ? lastname : ""}
+                          {!firstname && !lastname ? "ANONYMOUS" : ""}
                         </span>
                       </div>
 
@@ -291,42 +286,44 @@ const AskShaman = () => {
 
                       <p className="text-lg mt-2">
                         <span className="text-sm tracking-tight text-gray-400">
-                          {_id === id && expanded && answer ? (
-                            <>
-                              <span className="block transition-opacity duration-500 ease-in-out opacity-100">
-                                {answer}
-                              </span>
-                              <button
-                                className="text-blue-900"
-                                onClick={() => {
-                                  setIsExpanded({
-                                    id: "",
-                                    expanded: false,
-                                  });
-                                }}
-                              >
-                                View less
-                              </button>
-                            </>
-                          ) : (
-                            <>
-                              <span className="relative block transition-opacity duration-500 ease-in-out opacity-100">
-                                {answer?.slice(0, 400)}...
-                                <span className="absolute bottom-0 left-0 right-0 h-[3rem] bg-gradient-to-t from-white to-transparent"></span>
-                              </span>
-                              <button
-                                className="text-blue-800 font-normal"
-                                onClick={() => {
-                                  setIsExpanded({
-                                    id: _id || "",
-                                    expanded: true,
-                                  });
-                                }}
-                              >
-                                View more
-                              </button>
-                            </>
-                          )}
+                          {answer &&
+                            answer.length > 0 &&
+                            (_id === id && expanded && answer ? (
+                              <>
+                                <span className="block transition-opacity duration-500 ease-in-out opacity-100">
+                                  {answer}
+                                </span>
+                                <button
+                                  className="text-blue-900"
+                                  onClick={() => {
+                                    setIsExpanded({
+                                      id: "",
+                                      expanded: false,
+                                    });
+                                  }}
+                                >
+                                  View less
+                                </button>
+                              </>
+                            ) : (
+                              <>
+                                <span className="relative block transition-opacity duration-500 ease-in-out opacity-100">
+                                  {answer?.slice(0, 400)}...
+                                  <span className="absolute bottom-0 left-0 right-0 h-[3rem] bg-gradient-to-t from-white to-transparent"></span>
+                                </span>
+                                <button
+                                  className="text-blue-800 font-normal"
+                                  onClick={() => {
+                                    setIsExpanded({
+                                      id: _id || "",
+                                      expanded: true,
+                                    });
+                                  }}
+                                >
+                                  View more
+                                </button>
+                              </>
+                            ))}
                         </span>
                       </p>
                     </div>

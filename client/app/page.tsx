@@ -193,7 +193,7 @@ const PageContent = () => {
               className="w-[280px] h-[400px] lg:w-[384px] lg:h-[537px] rounded-sm overflow-hidden"
             />
             <Button className="bg-[#F2842D] font-mono uppercase text-lg  py-6 px-6 rounded-xl hover:bg-[#F2842D]/80">
-              Read this month issue
+              Read this month's issue
             </Button>
           </div>
         </div>
@@ -237,7 +237,7 @@ const PageContent = () => {
               <p className="text-base lg:text-lg my-[1rem] font-inter tracking-[-0.25px] text-gray-500">
                 This is founded by renowned yogi and spiritual teacher,{" "}
                 <span className="font-satisfy text-2xl">
-                  Yogi Maharaj, The Shamanic Master{" "}
+                  Yogi Maharaj & Shaman{" "}
                 </span>
                 who also serves as the Editor. Our publication is dedicated to
                 exploring the transformative and sacred practices of shamanism

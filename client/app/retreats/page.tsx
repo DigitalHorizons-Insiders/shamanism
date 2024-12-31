@@ -8,7 +8,6 @@ interface Retreat {
   topPara: string[];
   website: string;
   location: string;
-  info: string;
   inn: string;
   number: string;
   bottomPara: string[];
@@ -17,7 +16,7 @@ interface Retreat {
 const Retreats = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
 
-  const slides = [1, 2, 3, 4];
+  const slides = [0, 1, 2];
 
   // Current slide index change
   useEffect(() => {
@@ -72,23 +71,7 @@ const Retreats = () => {
 
             <br />
 
-            <p className="font-polysans-slim text-gray-200 hidden md:block text-center leading-relaxed text-lg font-inter">
-              These American retreats are designed to offer a sanctuary where
-              you can escape the noise and chaos of daily life, and instead
-              immerse yourself in sacred rituals, ancient ceremonies, and
-              transformative spiritual journeys. Led by experienced shamans,
-              healers, and indigenous guides, you will experience deep rituals
-              that blend centuries-old traditions with modern therapeutic
-              practices. Whether you are seeking emotional healing, spiritual
-              growth, or simply the chance to renew your inner peace, these
-              retreats promise a truly life-changing experience. Step into a
-              world where the rhythms of nature guide your journey, and where
-              the powerful connection between mind, body, and spirit is
-              restored. Or maybe take a chance and go visit and stay in a
-              beautiful hotel surrounded with the power and spirit of native
-              American traditions. Ready to discover the transformative power of
-              shamanic healing? Your path to renewal begins here.
-            </p>
+            <p className="font-polysans-slim text-gray-200 hidden md:block text-center leading-relaxed text-lg font-inter"></p>
           </div>
         </div>
       </section>
@@ -147,7 +130,7 @@ const Retreats = () => {
                       backgroundImage: `url('${imgUrl}')`,
                     }}
                   ></div>
-                  <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent to-black/100"></div>
+                  <div className="absolute inset-0 w-full h-full bg-gray-900/60"></div>
 
                   {/* Slide Content */}
                   <div className="relative z-10 h-full flex flex-col justify-evenly">
@@ -164,7 +147,7 @@ const Retreats = () => {
 
                     {/* Second Row - Left Aligned */}
                     <div className="w-full">
-                      <div className="flex items-center justify-between md:w-[40%] bg-[#F4B582] px-[2rem] py-[2rem]">
+                      <div className="flex items-center justify-between md:w-[60%] bg-[#F4B582] px-[2rem] py-[2rem]">
                         <p className="font-polysans-median text-base text-gray-900">
                           <span>{inn}</span>
                           <br />
@@ -200,19 +183,19 @@ const Retreats = () => {
               );
             })}
           </div>
-
-          {/* Slide Indicators */}
-          <div className="absolute z-30 bottom-4 left-1/2 -translate-x-1/2 flex space-x-2">
-            {[1, 2, 3, 4].map((_, index) => (
-              <button
-                key={index}
-                className={`w-3 h-3 rounded-full ${
-                  currentSlide === index ? "bg-white" : "bg-white/50"
-                }`}
-              />
-            ))}
-          </div>
         </section>
+
+        {/* Slide Indicators */}
+        {/* <div className="bottom-4 left-1/2 -translate-x-1/2 flex space-x-2">
+          {[1, 2, 3, 4].map((_, index) => (
+            <button
+              key={index}
+              className={`w-3 h-3 rounded-full ${
+                currentSlide === index ? "bg-gray-900" : "bg-gray/50"
+              }`}
+            />
+          ))}
+        </div> */}
       </section>
     </div>
   );
