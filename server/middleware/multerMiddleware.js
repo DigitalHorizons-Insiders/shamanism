@@ -9,8 +9,12 @@ export const upload = multer({
     if (!file) {
       return cb(new Error("No file to upload!"), false);
     }
-    if (!file.originalname.match(/\.(jpg|jpeg|png|gif|zip|pdf)$/)) {
-      return cb(new Error("Only image files are allowed!"), false);
+    const allowedTypes = /\.(jpg|jpeg|png|gif|zip|pdf)$/i; // Added 'i' flag for case-insensitive
+    if (!file.originalname.toLowerCase().match(allowedTypes)) {
+      return cb(
+        new Error("Only JPG, JPEG, PNG, GIF, ZIP and PDF files are allowed!"),
+        false
+      );
     }
     cb(null, true);
   },
