@@ -34,7 +34,7 @@ export default function RootLayout({
           <meta name="viewport" content="width=device-width, initial-scale=1" />
         </head>
         <body className="font-inter min-h-screen flex flex-col relative">
-          <HeaderTextHorizontal />
+          {showNavAndFooter && <HeaderTextHorizontal />}
 
           {/** Removing headers in dashboard and signin page */}
           {showNavAndFooter && (
