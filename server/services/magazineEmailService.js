@@ -14,6 +14,7 @@ export const processEmailBatches = async (mode, testEmails, magazineId) => {
   }
 
   const subscribers = await getSubscribers(mode, testEmails);
+  logger.info(`Total subscribers: ${subscribers.length}`);
   const totalSubscribers = subscribers.length;
 
   if (totalSubscribers === 0) {
