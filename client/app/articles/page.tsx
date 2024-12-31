@@ -71,7 +71,7 @@ const Articles = () => {
         {/* Content */}
         <div className="z-10 w-[55%] mx-auto mt-[15rem]">
           <h1
-            className="text-[60px] ml-2 leading-[1] font-polysans font-extrabold text-gray-300"
+            className="text-[60px] xl:text-[40px] 2xl:text-[60px] ml-2 leading-[1] font-polysans font-extrabold text-gray-300"
             style={{ marginBottom: "4rem" }}
           >
             <span className="block">Discovering the Harmony</span>
