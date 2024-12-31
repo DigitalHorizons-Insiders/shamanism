@@ -72,23 +72,7 @@ const Retreats = () => {
 
             <br />
 
-            <p className="font-polysans-slim text-gray-200 hidden md:block text-center leading-relaxed text-lg font-inter">
-              These American retreats are designed to offer a sanctuary where
-              you can escape the noise and chaos of daily life, and instead
-              immerse yourself in sacred rituals, ancient ceremonies, and
-              transformative spiritual journeys. Led by experienced shamans,
-              healers, and indigenous guides, you will experience deep rituals
-              that blend centuries-old traditions with modern therapeutic
-              practices. Whether you are seeking emotional healing, spiritual
-              growth, or simply the chance to renew your inner peace, these
-              retreats promise a truly life-changing experience. Step into a
-              world where the rhythms of nature guide your journey, and where
-              the powerful connection between mind, body, and spirit is
-              restored. Or maybe take a chance and go visit and stay in a
-              beautiful hotel surrounded with the power and spirit of native
-              American traditions. Ready to discover the transformative power of
-              shamanic healing? Your path to renewal begins here.
-            </p>
+            <p className="font-polysans-slim text-gray-200 hidden md:block text-center leading-relaxed text-lg font-inter"></p>
           </div>
         </div>
       </section>
@@ -105,6 +89,24 @@ const Retreats = () => {
         <div className="w-[70%] mx-auto">
           <p className="font-satisfy font-light text-6xl text-center mt-[2rem] text-gray-700">
             Want to try <span className="text-red-800">something new?</span>
+          </p>
+
+          <p className="text-lg text-center mt-4">
+            These American retreats are designed to offer a sanctuary where you
+            can escape the noise and chaos of daily life, and instead immerse
+            yourself in sacred rituals, ancient ceremonies, and transformative
+            spiritual journeys. Led by experienced shamans, healers, and
+            indigenous guides, you will experience deep rituals that blend
+            centuries-old traditions with modern therapeutic practices. Whether
+            you are seeking emotional healing, spiritual growth, or simply the
+            chance to renew your inner peace, these retreats promise a truly
+            life-changing experience. Step into a world where the rhythms of
+            nature guide your journey, and where the powerful connection between
+            mind, body, and spirit is restored. Or maybe take a chance and go
+            visit and stay in a beautiful hotel surrounded with the power and
+            spirit of native American traditions. Ready to discover the
+            transformative power of shamanic healing? Your path to renewal
+            begins here.
           </p>
           <p className="mt-[1rem] text-center font-inter text-lg text-gray-700">
             Try a Shamanic Retreat, Resort or just a hideaway for peaceful
