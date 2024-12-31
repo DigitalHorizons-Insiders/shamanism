@@ -6,8 +6,8 @@ const HeaderTextHorizontal = () => {
       <p className="animate-marquee text-nowrap font-polysans font-normal text-white w-full text-lg">
         🌟 Explore Shamanic Articles, Books, Tools, Resources and Astrology –
         All for <span className="uppercase font-bold">free</span>. Subscribe Now
-        to Stay Connected! 🌟 Explore Articles, Books, Tools, Resources and
-        Shamanic Astrology – All for{" "}
+        to Stay Connected! 🌟 Explore Shamanic Articles, Books, Tools, Resources
+        and Astrology – All for{" "}
         <span className="uppercase font-bold">free</span>. Subscribe Now for
         free to Stay Connected!
       </p>

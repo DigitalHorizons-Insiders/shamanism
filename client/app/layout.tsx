@@ -10,7 +10,6 @@ import HamburgerMenu from "@/components/HamburgerMenu";
 import HoverEffect from "@/components/HoverEffect";
 import NewsletterSubscriptionSticky from "@/components/NewsletterSubscriptionSticky";
 import { usePathname } from "next/navigation";
-import { toast, Toaster } from "sonner";
 import HeaderTextHorizontal from "@/components/HeaderTextHorizontal";
 import Footer from "@/components/Footer";
 

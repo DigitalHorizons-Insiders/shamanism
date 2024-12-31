@@ -237,7 +237,7 @@ const PageContent = () => {
               <p className="text-base lg:text-lg my-[1rem] font-inter tracking-[-0.25px] text-gray-500">
                 This is founded by renowned yogi and spiritual teacher,{" "}
                 <span className="font-satisfy text-2xl">
-                  Yogi Maharaj, The Shamanic Master{" "}
+                  Yogi Maharaj & Shaman{" "}
                 </span>
                 who also serves as the Editor. Our publication is dedicated to
                 exploring the transformative and sacred practices of shamanism

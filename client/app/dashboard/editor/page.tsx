@@ -178,7 +178,7 @@ const ArticleForm: React.FC = () => {
 
       try {
         const url = await uploadFile(file);
-        handleContentChange(index, "imageUrl", url);
+        handleContentChange(index, "imageUrl", url!);
       } catch (error) {
         console.error("Error uploading file:", error);
       }
@@ -293,30 +293,18 @@ const ArticleForm: React.FC = () => {
             <Card className="p-4 space-y-4">
               <div className="grid w-full max-w-full items-center gap-1.5">
                 <Label>Background Image</Label>
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-4">
-                    <Input
-                      type="file"
-                      accept="image/*"
-                      onChange={handleBackgroundFileChange}
-                      className="cursor-pointer"
-                    />
-                  </div>
-                  <div className="flex-1 ml-2">
-                    <Input
-                      disabled
-                      value={
-                        isLoading ? "Loading..." : formData.backgroundImageUrl
-                      }
-                      onChange={(e) =>
-                        setFormData((prev) => ({
-                          ...prev,
-                          backgroundImageUrl: e.target.value,
-                        }))
-                      }
-                      placeholder="Background image URL"
-                    />
-                  </div>
+                <div className="flex items-center">
+                  <Input
+                    type="file"
+                    accept="image/*"
+                    onChange={handleBackgroundFileChange}
+                    className="cursor-pointer"
+                  />
+                </div>
+                <div className="flex-1 mt-0">
+                  <span className="text-xs text-blue-600">
+                    {isLoading ? "Loading..." : formData.backgroundImageUrl}
+                  </span>
                 </div>
               </div>
 
@@ -405,20 +393,10 @@ const ArticleForm: React.FC = () => {
                       className="cursor-pointer"
                     />
                   </div>
-                  <div className="flex-1 ml-2">
-                    <Input
-                      disabled
-                      value={
-                        isLoading ? "Loading..." : formData.authorBookImgUrl
-                      }
-                      onChange={(e) =>
-                        setFormData((prev) => ({
-                          ...prev,
-                          authorBookImgUrl: e.target.value,
-                        }))
-                      }
-                      placeholder="Author book image URL"
-                    />
+                  <div className="flex-1 mt-0">
+                    <span className="text-xs text-blue-600">
+                      {isLoading ? "Loading..." : formData.authorBookImgUrl}
+                    </span>
                   </div>
                 </div>
               </div>
@@ -531,35 +509,26 @@ const ArticleForm: React.FC = () => {
                       <div className="relative">
                         <Label>Image</Label>
                         <div className="flex justify-between">
-                          <div className="flex items-center gap-4">
-                            <Input
-                              type="file"
-                              accept="image/*"
-                              onChange={(e) =>
-                                handleContentFileChange(index, e)
-                              }
-                              className="cursor-pointer"
-                            />
-                            {contentFiles[index] && (
-                              <p className="text-sm text-gray-500">
-                                {contentFiles[index]?.name}
-                              </p>
-                            )}
+                          <div className="flex-col">
+                            <div className="flex w-full">
+                              <Input
+                                type="file"
+                                accept="image/*"
+                                onChange={(e) =>
+                                  handleContentFileChange(index, e)
+                                }
+                                className="cursor-pointer"
+                              />
+                            </div>
+                            <div className="w-full">
+                              <span className="text-xs text-blue-600">
+                                {isLoading
+                                  ? "Loading..."
+                                  : content.imageUrl && content.imageUrl}
+                              </span>
+                            </div>
                           </div>
-                          <div className="flex-1 ml-2">
-                            <Input
-                              disabled
-                              value={content.imageUrl || ""}
-                              onChange={(e) =>
-                                handleContentChange(
-                                  index,
-                                  "imageUrl",
-                                  e.target.value
-                                )
-                              }
-                              placeholder="Image URL"
-                            />
-                          </div>
+
                           <div>
                             <Button
                               type="button"

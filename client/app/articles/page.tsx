@@ -70,10 +70,10 @@ const Articles = () => {
           <div className="absolute inset-0 bg-black opacity-80"></div>
         </div>
         {/* Content */}
-        <div className="z-10 w-[90%] md:w-[55%] mx-auto mt-[10rem] md:mt-[15rem]">
+        <div className="z-10 w-[55%] mx-auto mt-[15rem]">
           <h1
-            className="text-[40px] md:text-[60px] ml-2 leading-[1] font-polysans font-extrabold text-gray-300"
-            style={{ marginBottom: "2rem" }}
+            className="text-[60px] ml-2 leading-[1] font-polysans font-extrabold text-gray-300"
+            style={{ marginBottom: "4rem" }}
           >
             <span className="block">Discovering the Harmony</span>
             <span className="block">Between Spirit and Nature</span>
@@ -97,7 +97,7 @@ const Articles = () => {
           </div>
 
           {/* Card section */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-4">
+          <Masonry columnsCount={2}>
             {articles.length > 0 &&
               articles.map((article, index) => {
                 const {
@@ -114,7 +114,7 @@ const Articles = () => {
                   <Link href={`/articles/${article._id}`} key={index}>
                     <div
                       key={index}
-                      className="block"
+                      className="hidden lg:block"
                       style={{ margin: "1rem" }}
                     >
                       <div className="w-full flex flex-col items-center rounded-md overflow-hidden">
@@ -125,7 +125,7 @@ const Articles = () => {
                           width={700}
                           src={backgroundImageUrl}
                           alt=""
-                          className="w-full object-cover object-top"
+                          className="w-full object-center object-cover"
                           style={{
                             height: `${
                               index % 2 === 0 ? evenHeight : oddHeight
@@ -145,36 +145,41 @@ const Articles = () => {
                             }`,
                           }}
                         >
-                          <p className="flex items-center text-xs text-gray-300 font-polysans">
-                            <span className="block pr-2">{author}</span>
-                            <span className="block pr-2">
-                              <FaCircle size={4} />
-                            </span>
-                            <span className="block">
-                              {format(new Date(createdAt), "MMMM do, EEEE", {
-                                locale: enUS,
-                              })}
-                            </span>
-                          </p>
-                          <h2 className="text-gray-100 mt-4 text-lg md:text-xl font-polysans font-semibold">
-                            {heading} - {subHeading}
+                          {author && (
+                            <p className="flex items-center text-xs text-gray-300 font-polysans">
+                              <span className="block pr-2">{author}</span>
+                              <span className="block pr-2">
+                                <FaCircle size={4} />
+                              </span>
+                              <span className="block">
+                                {format(new Date(createdAt), "MMMM do, EEEE", {
+                                  locale: enUS,
+                                })}
+                              </span>
+                            </p>
+                          )}
+                          <h2 className="text-gray-100 mt-4 text-xl font-polysans font-semibold">
+                            {heading} {subHeading && ` - ${subHeading}`}
                           </h2>
-                          <p className="mt-4 text-xs md:text-sm text-gray-200">
+                          <p className="mt-4 text-sm text-gray-200">
                             {content.length > 0 &&
                               content[0].visibleFields.paragraph &&
-                              content[0].paragraph?.slice(0, 320)}
-                            ...more
+                              content[0].paragraph?.slice(0, 300)}
+                            ...
+                            <span className="text-blue-400"> more</span>
                           </p>
-                          <p className="font-mono uppercase text-xs text-gray-800 py-1 px-2 rounded-lg mt-4 bg-gray-100 w-fit">
-                            {category}
-                          </p>
+                          {category && (
+                            <p className="font-mono uppercase text-[0.6rem] text-gray-800 py-1 px-2 rounded-lg mt-4 bg-gray-100 w-fit">
+                              {category}
+                            </p>
+                          )}
                         </div>
                       </div>
                     </div>
                   </Link>
                 );
               })}
-          </div>
+          </Masonry>
 
           {/** Use pagination to view articles todo */}
           {/* <div className="flex justify-center py-12">

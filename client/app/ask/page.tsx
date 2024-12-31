@@ -248,8 +248,6 @@ const AskShaman = () => {
         <section className="w-full">
           <div className="container mx-auto px-4 max-w-[80%]">
             {qnas.map((qna: AskShaman, index) => {
-              console.log(qna);
-
               const { _id, firstname, lastname, question, answer, createdAt } =
                 qna;
 
@@ -274,17 +272,11 @@ const AskShaman = () => {
                     {/* Right side - Content */}
                     <div className="flex-grow">
                       {/* Header row */}
-                      <div className="font-mono uppercase text-gray-400 text-xs">
-                        <span>ASK SHAMAN, </span>
+                      <div className="font-mono uppercase text-gray-400 text-xs mt-1">
                         <span>
-                          {new Date(`${createdAt}`).toLocaleDateString(
-                            "en-US",
-                            {
-                              year: "numeric",
-                              month: "long",
-                              day: "numeric",
-                            }
-                          )}
+                          By {firstname ? firstname : ""}{" "}
+                          {lastname ? lastname : ""}
+                          {!firstname && !lastname ? "ANONYMOUS" : ""}
                         </span>
                       </div>
 
