@@ -155,7 +155,10 @@ const PageContent = () => {
               </p>
             </div>
           </div>
-          <div className="flex flex-col justify-center items-center gap-3 lg:gap-8 lg:mr-12">
+          <div
+            className="flex flex-col justify-center items-center gap-3 lg:gap-8 lg:mr-12 cursor-pointer"
+            onClick={handleClick}
+          >
             <p className="font-polysans font-medium xl:text-[2.8rem] lg:text-[2rem] text-gray-200 text-left">
               <span className="block uppercase mono bg-gray-950 w-fit px-2 rounded-lg">
                 Free!
