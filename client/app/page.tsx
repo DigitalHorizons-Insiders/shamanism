@@ -311,7 +311,7 @@ const PageContent = () => {
                     <Image
                       width={200}
                       height={200}
-                      src="/images/homepage/homepage_1.jpg"
+                      src={article?.backgroundImageUrl}
                       alt="Shamanic Wisdom"
                       className="w-full sm:w-[50%] h-[200px] object-cover rounded-md"
                     />
@@ -346,7 +346,7 @@ const PageContent = () => {
                       <Image
                         width={400}
                         height={400}
-                        src="/images/homepage/homepage_1.jpg"
+                        src={article?.backgroundImageUrl}
                         alt="Shamanic Wisdom"
                         className="w-[40%] h-[100px] object-cover rounded-md"
                       />
