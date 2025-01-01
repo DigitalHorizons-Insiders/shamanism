@@ -142,10 +142,13 @@ const PageContent = () => {
           fill
           className="object-cover inset-0"
         />
-        {/* Content */}
-        <div className="container z-10 flex flex-col lg:flex-row justify-between mx-auto px-4 sm:px-6 lg:px-8 xl:max-w-[95%] py-8 lg:py-0">
-          <div className="flex justify-between w-full lg:w-[70%] items-center lg:items-end mb-12 lg:mb-18">
-            <div className="mb-8  lg:mb-[1rem] xl:mb-[1rem] 2xl:mb-[2rem]">
+        <div className="absolute inset-0 3xl:bg-black/30 max-lg:bg-black/50" />
+        {/* Dark overlay */}
+        {/** Content */}
+        <div className="container z-10 flex 2xl:flex-row max-xl:flex-col justify-between max-xl:justify-center mx-auto px-4 sm:px-6 lg:px-8 2xl:max-w-[95%] xl:max-w-[100%] py-8 lg:py-0">
+          {/* Left title */}
+          <div className="flex justify-between max-xl:hidden w-full items-center lg:items-end mb-12 lg:mb-4 lg:mt-12">
+            <div className="mb-8 lg:mb-[1rem] xl:mb-[1rem] 2xl:mb-[2rem]">
               <h2 className="text-white font-polysans 2xl:text-[7rem] sm:text-6xl md:text-7xl lg:text-[4.48rem] xl:text-[5.3rem] font-extrabold">
                 <span className="block">The</span>
                 <span className="block">Shamanic Path</span>
@@ -155,32 +158,33 @@ const PageContent = () => {
               </p>
             </div>
           </div>
-          <div
-            className="flex flex-col justify-center items-center gap-3 lg:gap-8 lg:mr-12 cursor-pointer"
-            onClick={handleClick}
-          >
-            <p className="font-polysans font-medium xl:text-[2.8rem] lg:text-[2rem] text-gray-200 text-left">
-              <span className="block uppercase mono bg-gray-950 w-fit px-2 rounded-lg">
-                Free!
-              </span>
-              <span className="block">monthly magazine</span>
-            </p>
-            <Image
-              alt="Latest Shamanic Magazine"
-              height={400}
-              width={400}
-              src={
-                (latestMagazine && latestMagazine.coverImage) ||
-                "/images/homepage/magazine.jpg"
-              }
-              className="w-[full] h-[full] rounded-lg overflow-hidden shadow-xl object-contain"
-            />
-            <Button
-              className="bg-[#F2842D] font-mono uppercase 2xl:text-lg  2xl:py-6 2xl:px-6 2xl:rounded-xl hover:bg-[#F2842D]/80 xl:text-xs xl:py-4 xl:px-4 xl:rounded-lg"
-              onClick={handleClick}
-            >
-              Read this month's issue
-            </Button>
+
+          {/* Right content */}
+          <div className="flex flex-col max-lg:justify-start lg:justify-center 2xl:items-end max-xl:items-center items-end gap-3 lg:gap-8 lg:mr-12 cursor-pointer w-full">
+            <div onClick={handleClick}>
+              <p className="font-polysans font-medium 2xl:text-[2.8rem] xl:text-[2.5rem] max-xl:text-[2.5rem] text-gray-200 text-left mb-4">
+                <span className="block uppercase mono bg-gray-950 w-fit px-2 rounded-lg">
+                  Free!
+                </span>
+                <span className="block">monthly magazine</span>
+              </p>
+              <Image
+                alt="Latest Shamanic Magazine"
+                height={400}
+                width={400}
+                src={
+                  (latestMagazine && latestMagazine.coverImage) ||
+                  "/images/homepage/magazine.jpg"
+                }
+                className="w-[full] h-[full] rounded-lg overflow-hidden shadow-xl object-contain"
+              />
+              <Button
+                className="bg-[#F2842D] font-mono uppercase 2xl:text-lg 2xl:py-6 2xl:px-6 2xl:rounded-xl hover:bg-[#F2842D]/80 xl:text-md xl:py-4 xl:px-4 xl:rounded-lg mt-4 w-full flex items-center"
+                onClick={handleClick}
+              >
+                Click to read this month's issue
+              </Button>
+            </div>
           </div>
         </div>
       </section>
