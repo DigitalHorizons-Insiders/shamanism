@@ -27,9 +27,9 @@ const HoverEffect = () => {
         transition={{ type: "spring", stiffness: 300 }}
       >
         <Image
-          className="ml-[4.5rem] mt-1 lg:ml-[4.5rem] md:ml-[1rem]"
-          width={120}
-          height={120}
+          className="ml-[1rem] mt-1 sm:ml-[1.25rem] md:ml-[2rem] lg:ml-[2.5rem] xl:ml-[3.75rem] 2xl:ml-[4rem] lg:w-[70px] lg:h-[70px] xl:w-[65px] xl:h-[65px] 2xl:w-[86px] 2xl:h-[86px]"
+          width={90}
+          height={90}
           src={"/images/shared/primary_logo.png"}
           alt="logo"
         />

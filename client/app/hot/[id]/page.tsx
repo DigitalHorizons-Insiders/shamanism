@@ -44,8 +44,8 @@ const Header: React.FC<{
 );
 
 const SectionWithImage: React.FC<{ section: Section }> = ({ section }) => (
-  <div className="grid grid-cols-1 md:grid-cols-12 gap-12 mb-24">
-    <div className="md:col-span-6 h-[400px] relative lg:mb-0 mb-12">
+  <div className="grid grid-cols-1 md:grid-cols-12 gap-0 mb-24 md:w-2/3 xl:w-3/4 lg:w-3/4 justify-center mx-auto ">
+    <div className="md:col-span-6 h-[400px] relative lg:mb-0 mb-12 flex-col items-end">
       <h2 className="text-2xl sm:text-3xl font-polysans uppercase font-bold mb-2 text-gray-800">
         {section.title}
       </h2>

@@ -57,8 +57,8 @@ export default function MagazinesPage() {
       category,
       description,
       price: 123,
-      magazineS3Url: coverImageUrl,
-      coverImageS3Url: magazinePdfFileUrl,
+      magazineS3Url: magazinePdfFileUrl,
+      coverImageS3Url: coverImageUrl,
     };
 
     try {
