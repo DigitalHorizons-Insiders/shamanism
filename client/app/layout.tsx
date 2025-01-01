@@ -22,6 +22,8 @@ export default function RootLayout({
   const showNavAndFooter =
     !pathname?.includes("/dashboard") && !pathname?.includes("/signin");
 
+  const showHorizontalTextScroll = !pathname?.includes("/magazine");
+
   return (
     <SessionProvider>
       <html lang="en" className="h-full overflow-x-hidden">
@@ -35,7 +37,7 @@ export default function RootLayout({
           <meta name="viewport" content="width=device-width, initial-scale=1" />
         </head>
         <body className="font-inter min-h-screen flex flex-col relative">
-          {showNavAndFooter && <HeaderTextHorizontal />}
+          {showHorizontalTextScroll && <HeaderTextHorizontal />}
 
           {/** Removing headers in dashboard and signin page */}
           {showNavAndFooter && (
