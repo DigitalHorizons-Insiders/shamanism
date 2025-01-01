@@ -84,7 +84,10 @@ const Footer = () => {
           style: { height: "80px", width: "400px" },
         }}
       />
-      <footer className="relative font-polysans w-full flex flex-col justify-center bg-gray-100 min-h-[35rem] p-8 gap-[2rem]">
+      <footer
+        className="relative font-polysans w-full flex flex-col justify-center bg-gray-100 min-h-[35rem] p-8 gap-[2rem]"
+        id="newsletter-subscription"
+      >
         <div className="relative flex w-full items-center justify-center">
           <div className="relative flex items-center w-full max-w-[420px]">
             <input

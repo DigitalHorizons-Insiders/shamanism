@@ -69,7 +69,7 @@ const HamburgerMenu = () => {
       <motion.button
         ref={buttonRef}
         onClick={toggleMenu}
-        className="fixed z-[100] rounded-full bg-orange-500/80 p-3 backdrop-blur-sm hover:bg-orange-400 right-4 top-16 md:right-8 md:top-16"
+        className="fixed z-[100] rounded-full bg-orange-500/80 p-3 backdrop-blur-sm hover:bg-orange-400 right-4 top-16 md:right-8 xl:top-4 2xl:top-8 2xl:right-16 md:top-16"
         whileTap={{ scale: 0.9 }}
         transition={{ duration: 0.2 }}
         aria-label="Toggle menu"
