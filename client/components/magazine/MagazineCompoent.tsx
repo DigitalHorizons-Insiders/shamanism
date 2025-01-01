@@ -5,6 +5,7 @@ import HTMLFlipBook from "react-pageflip";
 import { Document, Page, pdfjs } from "react-pdf";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { clsx } from "clsx";
+import { useSearchParams } from "next/navigation";
 
 interface PageCounterProps {
   current: number;
@@ -12,6 +13,9 @@ interface PageCounterProps {
 }
 
 const Magazine: React.FC = () => {
+  const searchParams = useSearchParams();
+  const path = searchParams?.get("path");
+
   const [numPages, setNumPages] = useState<number>(0);
   const [pageNumber, setPageNumber] = useState<number>(1);
   const [loading, setLoading] = useState(false);
@@ -19,8 +23,7 @@ const Magazine: React.FC = () => {
   const bookRef = useRef<any>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  const PDF_URL =
-    "https://shamanism-bucket.s3.us-east-1.amazonaws.com/magazines/1735381274174-Softwarica+Brochure.pdf ";
+  const PDF_URL = path;
 
   useEffect(() => {
     if (typeof window !== "undefined") {

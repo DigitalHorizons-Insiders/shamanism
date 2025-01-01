@@ -13,35 +13,29 @@ import { Button } from "@/components/ui/button";
 import { Article } from "./articles/page";
 import { format } from "date-fns";
 import { enUS } from "date-fns/locale";
+import { useRouter } from "next/navigation";
 
-// Init
+interface Magazine {
+  _id: string;
+  category: string; // Category of the magazine
+  coverImage: string; // URL of the cover image
+  createdAt: string; // ISO string of when the magazine was created
+  description: string; // Description of the magazine
+  filePath: string; // URL of the magazine PDF file
+  isActive: boolean; // Indicates if the magazine is currently active
+  price: number; // Price of the magazine
+  publishDate: string; // ISO string of when the magazine was published
+  title: string; // Title of the magazine issue
+  updatedAt: string; // ISO string of when the magazine was last updated
+}
 
 const PageContent = () => {
+  const router = useRouter();
+
   const searchParams = useSearchParams();
-  const [latestMagazine, setLatestMagazine] = useState(null);
-  const [magazines, setMagazines] = useState([{ title: "Loading..." }]);
+  const [latestMagazine, setLatestMagazine] = useState<Magazine | null>(null);
   const [articles, setArticles] = useState<Article[]>([]);
   const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    const fetchMagazines = async () => {
-      try {
-        const response = await fetch(
-          `${process.env.BACKEND_BASE_URL}/magazine/all`
-        );
-        const data = await response.json();
-        setMagazines(data);
-      } catch (error) {
-        if (error instanceof Error) {
-          toast.error(error.message);
-        } else {
-          toast.error("An unknown error occurred.");
-        }
-      }
-    };
-
-    fetchMagazines();
-  }, []);
 
   useEffect(() => {
     const fetchLatestMagazine = async () => {
@@ -49,8 +43,9 @@ const PageContent = () => {
         const response = await fetch(
           `${process.env.BACKEND_BASE_URL}/magazine/latest`
         );
-        if (!response.ok) throw new Error("Failed to fetch magazine");
+        if (!response.ok) throw new Error("Failed to fetch latest magazine");
         const data = await response.json();
+        console.log(data);
         setLatestMagazine(data);
       } catch (error) {
         if (error instanceof Error) {
@@ -123,32 +118,10 @@ const PageContent = () => {
     fetchArticles();
   }, []);
 
-  const formatDate = (date: Date): string => {
-    const options: Intl.DateTimeFormatOptions = {
-      weekday: "long",
-      month: "long",
-      day: "numeric",
-    };
-
-    const formatted = new Date(date).toLocaleDateString("en-US", options);
-    const [month, day, weekday] = formatted.replace(",", "").split(" ");
-
-    const nth = (d: number): string => {
-      if (d > 3 && d < 21) return "th";
-      switch (d % 10) {
-        case 1:
-          return "st";
-        case 2:
-          return "nd";
-        case 3:
-          return "rd";
-        default:
-          return "th";
-      }
-    };
-
-    const dayNum = parseInt(day);
-    return `${month} ${dayNum}${nth(dayNum)}, ${weekday}`;
+  const handleClick = () => {
+    if (latestMagazine) {
+      router.push(`/magazine?path=${latestMagazine.filePath}`);
+    }
   };
 
   return (
@@ -167,7 +140,7 @@ const PageContent = () => {
           src="/images/homepage/shamanism.jpg"
           alt="hero"
           fill
-          className="object-fit inset-0"
+          className="object-cover inset-0"
         />
         {/* Content */}
         <div className="container z-10 flex flex-col lg:flex-row justify-between mx-auto px-4 sm:px-6 lg:px-8 xl:max-w-[95%] py-8 lg:py-0">
@@ -190,13 +163,19 @@ const PageContent = () => {
               <span className="block">monthly magazine</span>
             </p>
             <Image
-              alt="magazine-monthly"
+              alt="Latest Shamanic Magazine"
               height={800}
               width={800}
-              src="/images/homepage/shamanic_magazine_cover.jpg"
-              className="w-[280px] h-[400px] xl:w-[240px] xl:h-[360px] 2xl:w-[384px] 2xl:h-[537px] rounded-sm overflow-hidden"
+              src={
+                (latestMagazine && latestMagazine.coverImage) ||
+                "/images/homepage/magazine.jpg"
+              }
+              className="w-[280px] h-[400px] xl:w-[240px] xl:h-[360px] 2xl:w-[384px] 2xl:h-[537px] rounded-lg overflow-hidden shadow-xl"
             />
-            <Button className="bg-[#F2842D] font-mono uppercase 2xl:text-lg  2xl:py-6 2xl:px-6 2xl:rounded-xl hover:bg-[#F2842D]/80 xl:text-xs xl:py-4 xl:px-4 xl:rounded-lg">
+            <Button
+              className="bg-[#F2842D] font-mono uppercase 2xl:text-lg  2xl:py-6 2xl:px-6 2xl:rounded-xl hover:bg-[#F2842D]/80 xl:text-xs xl:py-4 xl:px-4 xl:rounded-lg"
+              onClick={handleClick}
+            >
               Read this month's issue
             </Button>
           </div>
