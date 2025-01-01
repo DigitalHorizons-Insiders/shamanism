@@ -6,7 +6,7 @@ function page() {
       <div
         style={{
           position: "relative",
-          paddingTop: "max(60%, 1200px)",
+          paddingTop: "max(60%, 300px)",
           width: "100%",
           height: "800px",
         }}
