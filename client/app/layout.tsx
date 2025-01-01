@@ -26,6 +26,7 @@ export default function RootLayout({
     <SessionProvider>
       <html lang="en" className="h-full overflow-x-hidden">
         <head>
+          <title>The Shamanic Path</title>
           <link
             rel="icon"
             href="/images/shared/primary_logo.png"
