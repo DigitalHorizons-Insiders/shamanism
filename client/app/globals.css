@@ -33,6 +33,7 @@
     @apply border-border;
   }
   body {
+    overflow: hidden;
     @apply bg-background text-foreground;
   }
   :root {
