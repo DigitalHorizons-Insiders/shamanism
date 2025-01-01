@@ -60,28 +60,30 @@ export const ZodiacWheel: React.FC<ZodiacWheelProps> = ({
   const [wheelSize, setWheelSize] = useState({ width: 800, height: 800 });
   const [radius, setRadius] = useState(300);
   const [isMobile, setIsMobile] = useState(false);
-
   useEffect(() => {
     const updateSize = () => {
       const width = window.innerWidth;
       setIsMobile(width < 768);
-
+  
       let size, wheelRadius;
-      if (width < 768) {
+      if (width < 768) {  // Mobile
         size = Math.min(width - 32, 400);
         wheelRadius = Math.floor(size * 0.35);
-      } else if (width < 1024) {
+      } else if (width < 1024) {  // Tablet
         size = Math.min(width - 64, 600);
         wheelRadius = size * 0.4;
-      } else {
+      } else if (width < 1536) {  // xl devices
+        size = 600;  // Reduced size for xl
+        wheelRadius = 220;  // Adjusted radius for xl
+      } else {  // 2xl devices
         size = 800;
         wheelRadius = 300;
       }
-
+  
       setWheelSize({ width: size, height: size });
       setRadius(wheelRadius);
     };
-
+  
     updateSize();
     window.addEventListener("resize", updateSize);
     return () => window.removeEventListener("resize", updateSize);
@@ -241,13 +243,13 @@ export const ZodiacWheel: React.FC<ZodiacWheelProps> = ({
         })}
       </svg>
 
-      <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full px-4 sm:px-0 sm:w-[60%] text-center">
-        {sign && renderSignDetails(sign)}
-      </div>
+      <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full px-4 sm:px-0 sm:w-[60%] xl:w-[70%] 2xl:w-[60%] text-center">
+  {sign && renderSignDetails(sign)}
+</div>
 
       {zodiacSigns.map((sign, index) => {
         const pos = getSignPosition(index);
-        const buttonSize = "w-16 h-16";
+        const buttonSize = `w-12 h-12 xl:w-14 xl:h-14 2xl:w-16 2xl:h-16`;
         const iconSize = "text-2xl";
 
         return (
