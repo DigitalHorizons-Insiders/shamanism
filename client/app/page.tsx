@@ -120,7 +120,7 @@ const PageContent = () => {
 
   const handleClick = () => {
     if (latestMagazine) {
-      router.push(`/magazine?path=${latestMagazine.filePath}`);
+      router.push(`https://online.fliphtml5.com/rajeshbasnet/dxqw/`);
     }
   };
 
@@ -164,13 +164,13 @@ const PageContent = () => {
             </p>
             <Image
               alt="Latest Shamanic Magazine"
-              height={800}
-              width={800}
+              height={400}
+              width={400}
               src={
                 (latestMagazine && latestMagazine.coverImage) ||
                 "/images/homepage/magazine.jpg"
               }
-              className="w-[280px] h-[400px] xl:w-[240px] xl:h-[360px] 2xl:w-[384px] 2xl:h-[537px] rounded-lg overflow-hidden shadow-xl"
+              className="w-[full] h-[full] rounded-lg overflow-hidden shadow-xl object-contain"
             />
             <Button
               className="bg-[#F2842D] font-mono uppercase 2xl:text-lg  2xl:py-6 2xl:px-6 2xl:rounded-xl hover:bg-[#F2842D]/80 xl:text-xs xl:py-4 xl:px-4 xl:rounded-lg"
@@ -272,7 +272,7 @@ const PageContent = () => {
                     }
                   }}
                 >
-                  Subscribe now for free
+                  Free Subscription
                 </Button>
               </div>
             </div>
