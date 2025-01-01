@@ -322,7 +322,7 @@ const PageContent = () => {
         {/** Articles Content */}
         <section className="grid grid-cols-1 lg:grid-cols-[70%_30%] w-[90%] 2xl:w-[80%] xl:w-[88%] mx-auto   2xl:mx-auto my-[5rem] xl:my-[5rem] 2xl:my-[10rem] gap-8 lg:gap-0">
           {/** Left column */}
-          {articles && articles.length === 6 && (
+          {articles && articles.length >= 6 && (
             <>
               {/* Left Column */}
               <div className="flex flex-col lg:pr-[8rem]">
