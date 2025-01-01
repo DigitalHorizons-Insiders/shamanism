@@ -302,20 +302,23 @@ const PageContent = () => {
           {/** Left column */}
           {articles && articles.length === 6 && (
             <>
+              {/* Left Column */}
               <div className="flex flex-col lg:pr-[8rem]">
                 {articles.slice(0, 2).map((article, index) => (
                   <div
                     className="flex flex-col sm:flex-row items-start mb-8"
                     key={index}
                   >
-                    <Image
-                      width={200}
-                      height={200}
-                      src={article?.backgroundImageUrl}
-                      alt="Shamanic Wisdom"
-                      className="w-full sm:w-[50%] h-[200px] object-cover rounded-md"
-                    />
-                    <div className="mt-4 sm:mt-0 sm:ml-4">
+                    <div className="flex-shrink-0 w-[200px] h-[200px] overflow-hidden rounded-md">
+                      <Image
+                        width={200}
+                        height={200}
+                        src={article?.backgroundImageUrl}
+                        alt={article?.heading}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                    <div className="mt-4 sm:mt-0 sm:ml-4 flex-1">
                       <h3 className="text-xl lg:text-2xl font-polysans font-medium mb-4">
                         {article?.heading}
                       </h3>
@@ -338,26 +341,28 @@ const PageContent = () => {
                   </div>
                 ))}
               </div>
-              {/** Right column */}
+              {/* Right Column */}
               <div className="flex flex-col justify-start items-center">
                 {articles.slice(2, 6).map((article, index) => (
                   <div key={index} className="w-full">
                     <div className="flex items-center">
-                      <Image
-                        width={400}
-                        height={400}
-                        src={article?.backgroundImageUrl}
-                        alt="Shamanic Wisdom"
-                        className="w-[40%] h-[100px] object-cover rounded-md"
-                      />
-                      <div className="ml-4">
+                      <div className="flex-shrink-0 w-[100px] h-[80px] overflow-hidden rounded-md">
+                        <Image
+                          width={100}
+                          height={80}
+                          src={article?.backgroundImageUrl}
+                          alt={article?.heading}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                      <div className="ml-4 flex-1">
                         <p className="flex items-center text-xs text-gray-500 font-polysans">
                           <span className="block pr-2">{article?.author}</span>
                           <span className="block pr-2">
                             <FaCircle size={4} />
                           </span>
                           <span className="block">
-                            {formatDate(new Date(article.createdAt))}
+                            {formatDate(new Date(article?.createdAt))}
                           </span>
                         </p>
                         <h3 className="text-base lg:text-lg font-polysans font-medium mt-2 text-gray-700 tracking-tight">
@@ -371,6 +376,7 @@ const PageContent = () => {
               </div>
             </>
           )}
+
           {articles && articles.length !== 6 && (
             <>
               <div className="flex flex-col lg:pr-[8rem]">
