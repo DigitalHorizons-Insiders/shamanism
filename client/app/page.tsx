@@ -110,66 +110,85 @@ const PageContent = () => {
         }}
       />
       {/** Hero image */}
-      <section className="relative w-full min-h-screen flex justify-center">
-        <Image
-          src="/images/homepage/shamanism.jpg"
-          alt="hero"
-          fill
-          className="object-cover inset-0"
-        />
-        {/* Content */}
-        <div className="container z-10 flex flex-col lg:flex-row justify-between mx-auto px-4 sm:px-6 lg:px-8 xl:max-w-[95%] py-8 lg:py-0">
-          <div className="flex justify-between w-full lg:w-[70%] items-center lg:items-end mb-12 lg:mb-18">
-            <div className="mb-8  lg:mb-[1rem] xl:mb-[1rem] 2xl:mb-[2rem]">
-              <h2 className="text-white font-polysans 2xl:text-[7rem] sm:text-6xl md:text-7xl lg:text-[4.48rem] xl:text-[5.3rem] font-extrabold">
-                <span className="block">The</span>
-                <span className="block">Shamanic Path</span>
-              </h2>
-              <p className="font-polysans text-base sm:text-lg md:text-2xl lg:text-[1.6rem] xl:text-[1.9rem] 2xl:text-[2.5rem] text-gray-200 2xl:mt-4 xl:text-justify leading-relaxed">
-                Exploring Ancient Wisdom for Modern Times
-              </p>
-            </div>
-          </div>
-          <div className="flex flex-col justify-center items-center gap-6 xl:gap-5  2xl:gap-10 lg:mr-12">
-            <Image
-              alt="magazine-monthly"
-              height={800}
-              width={800}
-              src="/images/homepage/shamanic_magazine_cover.jpg"
-              className="w-[280px] h-[400px] xl:w-[240px] xl:h-[360px] 2xl:w-[384px] 2xl:h-[537px] rounded-sm overflow-hidden"
-            />
-            <Button className="bg-[#F2842D] font-mono uppercase 2xl:text-lg  2xl:py-6 2xl:px-6 2xl:rounded-xl hover:bg-[#F2842D]/80 xl:text-xs xl:py-4 xl:px-4 xl:rounded-lg">
-              Read this month's issue
-            </Button>
-          </div>
-        </div>
-      </section>
-      <div>
-        {/** Shamanism */}
-        <section className="w-full flex items-center min-h-screen bg-gray-50 py-8 lg:py-[2rem]">
-          <div className="flex flex-col lg:flex-row justify-between items-center h-auto  w-[90%] xl:w-[88%] 2xl:w-[80%] mx-auto gap-8  lg:gap-0">
-            <div className="flex flex-col items-start flex-1 xl:pr-[5.5rem] 2xl:pr-[8rem]">
-              <h2 className="  lg:text-2xl xl:text-[1.7rem] 2xl:text-4xl  font-polysans xl:mb-3 2xl:mb-4 text-gray-800 leading-tight xl:leading-[4rem] 2xl:leading-[3.5rem]">
-                <span className="font-light">
-                  We are proud to present{" "}
-                  <span className="font-medium">The Shamanic Path</span>
-                </span>
-              </h2>
+      
+<section className="relative w-full min-h-screen flex justify-center">
+  <Image
+    src="/images/homepage/shamanism.jpg"
+    alt="hero"
+    fill
+    className="object-cover inset-0"
+  />
+  {/* Content */}
+  <div className="container z-10 flex flex-col lg:flex-row justify-between mx-auto px-4 sm:px-6 lg:px-8 xl:max-w-[95%] pt-20 pb-8 py-8 sm:py-16 md:py-20 xl:pt-0 2xl:pt-0 xl:pb-0 2xl:pb-0 lg:py-0">
+    {/* Left side - Title area */}
+    <div className="flex justify-between w-full lg:w-[70%] items-center lg:items-end mb-6 sm:mb-8 xl:mb-12 lg:mb-18 xl:ml-[-1.5rem]">
+      <div className="mb-4 sm:mb-6 lg:mb-[1rem] xl:mb-[1rem] 2xl:mb-[2rem] ">
+        <h2 className="text-white font-polysans text-5xl text-center sm:text-left sm:text-6xl md:text-7xl lg:text-[4.48rem] xl:text-[5.3rem] 2xl:text-[7rem] font-extrabold">
+          <span className="block">The</span>
+          <span className="block mt-2 sm:mt-0">Shamanic Path</span>
+        </h2>
+        <p className="hidden sm:block font-polysans text-base sm:text-lg md:text-2xl lg:text-[1.6rem] xl:text-[1.9rem] 2xl:text-[2.5rem] text-gray-200 2xl:mt-4 xl:text-justify leading-relaxed">
+          Exploring Ancient Wisdom for Modern Times
+        </p>
+      </div>
+    </div>
 
-              <div className="flex flex-col sm:flex-row items-start xl:mb-[0.5rem]  2xl:mb-[1rem] xl:mt-[0.5rem]  2xl:mt-[2rem] xl:gap-3 2xl:gap-4 sm:gap-8">
-                <span className="flex items-center font-medium text-base lg:text-base xl:text-sm 2xl:text-lg lg:tracking-[-0.15px] xl:tracking-[-0.2px]  2xl:tracking-[-0.25px]">
+    {/* Right side - Magazine cover and button */}
+    <div className="flex flex-col justify-center items-center gap-4 sm:gap-5 xl:gap-5 2xl:gap-10 lg:mr-12">
+      <Image
+        alt="magazine-monthly"
+        height={800}
+        width={800}
+        src="/images/homepage/shamanic_magazine_cover.jpg"
+        className="w-[240px] h-[342px] sm:w-[260px] sm:h-[371px] md:w-[280px] md:h-[400px] lg:w-[280px] lg:h-[400px] xl:w-[240px] xl:h-[360px] 2xl:w-[384px] 2xl:h-[537px] rounded-sm overflow-hidden"
+      />
+      <Button className="bg-[#F2842D] font-mono uppercase text-sm py-3 px-4 rounded-md sm:text-base sm:py-4 sm:px-5 xl:text-xs xl:py-4 xl:px-4 xl:rounded-lg 2xl:text-lg 2xl:py-6 2xl:px-6 2xl:rounded-xl hover:bg-[#F2842D]/80">
+        Read this month's issue
+      </Button>
+    </div>
+  </div>
+</section>
+      <div>
+
+
+
+
+        {/** Shamanism */}
+        <section className="w-full flex items-center  min-h-[85vh] sm:min-h-screen bg-gray-50 py-8 lg:py-[2rem]">
+          <div className="flex flex-col lg:flex-row justify-between items-center h-auto  w-[95%]  sm:w-[90%] xl:w-[88%] 2xl:w-[80%] mx-auto gap-4 sm:gap-8  lg:gap-0">
+            <div className="flex flex-col items-start flex-1 xl:pr-[5.5rem] 2xl:pr-[8rem]">
+              
+            <h2 className="font-polysans w-full">
+  {/* Mobile Title */}
+  <div className="block sm:hidden">
+    <span className="text-[38px] font-light block leading-tight">We are proud to</span>
+    <span className="text-[38px] font-light block leading-tight">present</span>
+    <span className="text-[44px] font-medium block leading-tight">The</span>
+    <span className="text-[44px] font-medium block leading-tight">Shamanic Path</span>
+  </div>
+  
+  {/* Desktop Title */}
+  <span className="hidden sm:block text-[36px] leading-[1.2] lg:text-2xl xl:text-[1.7rem] 2xl:text-4xl xl:leading-[4rem] 2xl:leading-[3.5rem]">
+    <span className="font-light">
+      We are proud to present{" "}
+      <span className="font-medium">The Shamanic Path</span>
+    </span>
+  </span>
+</h2>
+              <div className="flex flex-col gap-3 sm:flex-row items-start mb-6 sm:mb-8 xl:mb-[0.5rem]  2xl:mb-[1rem]  mt-4 sm:mt-6 xl:mt-[0.5rem]  2xl:mt-[2rem] xl:gap-3 2xl:gap-4 sm:gap-8">
+                <span className=" hidden sm:flex items-center font-medium text-sm sm:text-base lg:text-base xl:text-sm 2xl:text-lg lg:tracking-[-0.15px] xl:tracking-[-0.2px]  2xl:tracking-[-0.25px]">
                   <GoBook size={18} />
                   <span className="font-inter text-md pl-2">
                     Monthly Magazine
                   </span>
                 </span>
-                <span className="flex items-center font-medium text-base lg:text-base xl:text-sm 2xl:text-lg lg:tracking-[-0.15px] xl:tracking-[-0.2px] 2xl:tracking-[-0.25px]">
+                <span className=" hidden sm:flex items-center font-medium text-sm sm:text-base lg:text-base xl:text-sm 2xl:text-lg lg:tracking-[-0.15px] xl:tracking-[-0.2px] 2xl:tracking-[-0.25px]">
                   <CiBookmarkCheck size={18} />
                   <span className="font-inter text-md pl-2">
                     Always Accessible
                   </span>
                 </span>
-                <span className="flex items-center font-medium text-base lg:text-base xl:text-sm  lg:tracking-[-0.15px] xl:tracking-[-0.2px] 2xl:text-lg 2xl:tracking-[-0.25px]">
+                <span className="flex items-center font-medium text-sm sm:text-base lg:text-base xl:text-sm  lg:tracking-[-0.15px] xl:tracking-[-0.2px] 2xl:text-lg 2xl:tracking-[-0.25px]">
                   <AiOutlineSound />
                   <span className="font-inter text-md pl-2">
                     Completely{" "}
@@ -180,7 +199,13 @@ const PageContent = () => {
                 </span>
               </div>
 
-              <p className="text-sm lg:text-base xl:text-sm 2xl:text-lg xl:my-[0.5rem] 2xl:my-[1rem] font-inter lg:tracking-[-0.15px] xl:tracking-[-0.2px] 2xl:tracking-[-0.25px] text-gray-500">
+
+              {/* 4 paragraphsection hidden for mobile */}
+
+              <div className=" hidden sm:flex flex-col justify-start items-start">
+
+
+              <p className=" text-sm lg:text-base xl:text-sm 2xl:text-lg xl:my-[0.5rem] 2xl:my-[1rem] font-inter lg:tracking-[-0.15px] xl:tracking-[-0.2px] 2xl:tracking-[-0.25px] text-gray-500">
   This is founded by renowned yogi and spiritual teacher,{" "}
   <span className="font-inter font-bold">Yogi Maharaj</span>, who also serves as the Editor. Our publication is dedicated to exploring the transformative and sacred practices of shamanism from around the world. Each month, we offer a deep dive into the mystical realms of healing, self-discovery, and spiritual awakening.
 </p>
@@ -196,8 +221,8 @@ const PageContent = () => {
                 content is designed to guide, inspire, and awaken.
               </p>
 
-              <div className="mb-6">
-                <p className="text-sm lg:text-base xl:text-sm  2xl:text-lg xl:my-[0.5rem]  2xl:my-[1rem] text-gray-500">
+              <div className="w-full sm:w-auto mt-8 sm:mt-0 flex flex-col items-center sm:items-start">
+              <p className="text-sm leading-relaxed sm:leading-normal lg:text-base xl:text-sm 2xl:text-lg mb-4 text-center sm:text-left font-inter lg:tracking-[-0.15px] xl:tracking-[-0.2px] 2xl:tracking-[-0.25px] text-gray-500">
                   <span className="font-extrabold">
                     Don’t miss a single issue!
                   </span>{" "}
@@ -205,6 +230,8 @@ const PageContent = () => {
                   your inbox each month. Stay connected with a community that
                   celebrates the spirit of the earth and the magic within.
                 </p>
+
+                </div>
                 <Button
                   className="font-mono uppercase lg:rounded-md xl:rounded-md xl:py-[0.15rem] xl:px-3 2xl:rounded-lg lg:text-base xl:text-sm 2xl:text-lg  xl-mt-1 2xl:mt-2 bg-[#F2842D] hover:bg-[#F2842D]"
                   onClick={() => {
@@ -229,8 +256,9 @@ const PageContent = () => {
                 </Button>
               </div>
             </div>
+            
 
-            <div className="flex justify-end w-full xl:w-[30vw] 2xl:w-[30vw] h-[65vh] xl:h-[72vh]  relative bg-red-300 rounded-lg overflow-hidden">
+            <div className=" w-full sm:w-auto sm:flex justify-end  xl:w-[30vw] 2xl:w-[30vw] h-[300px]  sm:h-[65vh] xl:h-[72vh]  relative bg-red-300 rounded-lg overflow-hidden  mt-6 sm:mt-0">
               <Image
                 fill
                 src="/images/homepage/homepage_ancient_wisdom.jpg"
@@ -248,7 +276,38 @@ const PageContent = () => {
                   awakening
                 </p>
               </div>
+
+
+             
             </div>
+
+            {/* Mobile subscription section */}
+<div className="block sm:hidden w-full mt-8">
+  <p className="text-sm leading-relaxed text-center px-4 text-gray-500 mb-4">
+    <span className="font-extrabold">Don't miss a single issue!</span>{" "}
+    Subscribe now and be the first to receive The Shamanic Path in your inbox each month.
+  </p>
+  <div className="flex justify-center">
+    <Button 
+      className="font-mono uppercase bg-[#F2842D] hover:bg-[#F2842D]/80 text-sm py-3 px-6 rounded-md"
+      onClick={() => {
+        const newsletterSection = document.getElementById("newsletter-subscription");
+        if (newsletterSection) {
+          newsletterSection.scrollIntoView({
+            behavior: "smooth",
+            block: "center",
+          });
+          const inputField = newsletterSection.querySelector("input");
+          if (inputField) {
+            inputField.focus();
+          }
+        }
+      }}
+    >
+      Subscribe Today
+    </Button>
+  </div>
+</div>
           </div>
         </section>
         {/** Articles Content */}
