@@ -85,7 +85,7 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
               </h3>
               <div className="mt-8">
                 <p className="font-mono uppercase text-white font-normal text-sm">
-                  by {author}
+                  {author ? `By ${author}` : ""}
                 </p>
               </div>
             </div>
@@ -93,7 +93,7 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
         </section>
 
         {/* Article Section */}
-        <section className="flex ml-40 mt-[3rem] mb-[5rem]">
+        <section className="flex ml-40 mt-[2rem] mb-[5rem]">
           <div className="flex flex-col px-4 sm:px-6 lg:px-8 max-w-[70%] relative z-10">
             {content &&
               content.length > 0 &&
@@ -103,7 +103,7 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
                 return (
                   <React.Fragment key={index}>
                     {title && (
-                      <h2 className="font-inter text-xl text-orange-600 font-bold">
+                      <h2 className="font-inter text-xl text-orange-600 font-bold mt-12">
                         {title}
                       </h2>
                     )}
@@ -133,7 +133,7 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
                           alt="avatar"
                           width={800}
                           height={800}
-                          className=""
+                          className="w-full h-full object-cover"
                         />
                       </div>
                     )}
@@ -143,27 +143,32 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
           </div>
         </section>
 
-        <hr className="mt-8" />
-
         {/** Author Information */}
-        <section className="flex flex-col md:flex-row gap-10 ml-40 my-[4rem] w-[90%]">
-          <div className="shadow-xl rounded-sm overflow-hidden w-[400] h-[250] rotate-[-10deg] hover:scale-110 transition-transform duration-500 ease-in-out">
-             <img
-              loading="lazy"
-              src={`${authorBookImgUrl}`}
-              alt="Author book"
-              className="w-full h-full"
-            />
-          </div>
-          <div>
-            <h1 className="font-polysans font-medium text-gray-700 mb-5 text-[24px] leading-[26.5px]">
-              {author}
-            </h1>
-            <p className="font-inter mb-5 max-w-[90%] text-base text-gray-500 tracking-tight">
-              {authorInfo}
-            </p>
-          </div>
-        </section>
+        {author && authorInfo && (
+          <>
+            <hr className="mt-8" />
+            <section className="flex flex-col md:flex-row gap-10 my-[4rem] xl:w-[85%] mx-auto">
+              {authorBookImgUrl && (
+                <div className="shadow-xl rounded-sm overflow-hidden w-[400] h-[250] rotate-[-10deg] hover:scale-110 transition-transform duration-500 ease-in-out">
+                  <img
+                    loading="lazy"
+                    src={`${authorBookImgUrl}`}
+                    alt="Author book"
+                    className="w-full h-full"
+                  />
+                </div>
+              )}
+              <div className="w-full">
+                <h1 className="font-polysans font-medium text-gray-700 mb-5 text-[24px] leading-[26.5px]">
+                  Author: {author}
+                </h1>
+                <p className="font-inter mb-5 max-w-[90%] text-base text-gray-500 tracking-tight">
+                  {authorInfo}
+                </p>
+              </div>
+            </section>
+          </>
+        )}
       </React.Fragment>
     );
   }

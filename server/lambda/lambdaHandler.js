@@ -6,6 +6,7 @@ AWS.config.update({ region: "us-east-1" });
 const ses = new AWS.SES();
 
 const sendEmail = async (subscriber, emailContent) => {
+  const encodedEmail = encodeURIComponent(subscriber.email);
   const params = {
     Destination: {
       ToAddresses: [subscriber.email],
@@ -13,15 +14,12 @@ const sendEmail = async (subscriber, emailContent) => {
     Message: {
       Body: {
         Html: {
-          Data: emailContent.htmlBody.replace(
-            "{{name}}",
-            subscriber.email.split("@")[0]
-          ),
+          Data: emailContent.htmlBody.replace("{{user_email}}", encodedEmail),
         },
       },
       Subject: { Data: emailContent.subject },
     },
-    Source: "sironshakya10@gmail.com",
+    Source: "info@theshamanicpath.co.uk",
   };
   return ses.sendEmail(params).promise();
 };
@@ -50,7 +48,12 @@ const handler = async (event) => {
       for (const subscriber of batch) {
         try {
           const response = await sendEmail(subscriber, emailContent);
-          console.log(`[${new Date().toISOString()}] SES response:`, response);
+          console.log(
+            `[${new Date().toISOString()}] Email sent to :`,
+            subscriber?.email,
+            response
+          );
+          console.log(`[${new Date().toISOString()}] SES Response :`, response);
         } catch (error) {
           errorEmails.push({
             email: subscriber.email,
@@ -75,7 +78,7 @@ const handler = async (event) => {
       );
 
       await axios.post(
-        "https://theshamanicpath.co.uk/api/email/update-batch-status",
+        "https://api.theshamanicpath.co.uk/api/email/update-batch-status",
         {
           jobId,
           batchId,

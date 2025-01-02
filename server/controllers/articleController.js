@@ -49,13 +49,11 @@ export const getArticleByIdController = async (req, res) => {
 
 export const createArticleController = async (req, res) => {
   try {
-    const { heading, subHeading } = req.body;
+    const { heading } = req.body;
 
     // Validate required fields at controller level
-    if (!heading || !subHeading) {
-      return res
-        .status(400)
-        .json({ message: "Heading and Subtitle are required" });
+    if (!heading) {
+      return res.status(400).json({ message: "Heading is required" });
     }
 
     await createArticle(req.body);

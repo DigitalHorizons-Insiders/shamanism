@@ -26,15 +26,6 @@ services:
       - "${PORT}:${PORT}"
     depends_on:
       - db
-  frontend:
-    build:
-      context: ./client
-      dockerfile: Dockerfile
-    container_name: shamanism_frontend
-    ports:
-      - "${FRONTEND_PORT}:${FRONTEND_PORT}"
-    depends_on:
-      - app
 
 volumes:
   shamanismMongodata:

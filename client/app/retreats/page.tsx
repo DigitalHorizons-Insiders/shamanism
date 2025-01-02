@@ -1,11 +1,22 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import retreats from "./retreats.json";
+
+interface Retreat {
+  imgUrl: string;
+  topPara: string[];
+  website: string;
+  location: string;
+  inn: string;
+  number: string;
+  bottomPara: string[];
+}
 
 const Retreats = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
 
-  const slides = [1, 2, 3, 4];
+  const slides = [0, 1, 2];
 
   // Current slide index change
   useEffect(() => {
@@ -60,23 +71,7 @@ const Retreats = () => {
 
             <br />
 
-            <p className="font-polysans-slim text-gray-200 hidden md:block text-center leading-relaxed text-lg font-inter">
-              These American retreats are designed to offer a sanctuary where
-              you can escape the noise and chaos of daily life, and instead
-              immerse yourself in sacred rituals, ancient ceremonies, and
-              transformative spiritual journeys. Led by experienced shamans,
-              healers, and indigenous guides, you will experience deep rituals
-              that blend centuries-old traditions with modern therapeutic
-              practices. Whether you are seeking emotional healing, spiritual
-              growth, or simply the chance to renew your inner peace, these
-              retreats promise a truly life-changing experience. Step into a
-              world where the rhythms of nature guide your journey, and where
-              the powerful connection between mind, body, and spirit is
-              restored. Or maybe take a chance and go visit and stay in a
-              beautiful hotel surrounded with the power and spirit of native
-              American traditions. Ready to discover the transformative power of
-              shamanic healing? Your path to renewal begins here.
-            </p>
+            <p className="font-polysans-slim text-gray-200 hidden md:block text-center leading-relaxed text-lg font-inter"></p>
           </div>
         </div>
       </section>
@@ -112,101 +107,95 @@ const Retreats = () => {
               transform: `translateX(-${currentSlide * 100}%)`,
             }}
           >
-            {[1, 2, 3, 4].map((_, index) => (
-              <div key={index} className="relative w-full h-full flex-shrink-0">
-                {/* Background Image */}
-                <div
-                  className="absolute inset-0 w-full h-full bg-cover bg-center"
-                  style={{
-                    backgroundImage: `url('/images/retreats/retreats_1.jpg')`,
-                  }}
-                ></div>
-                <div
-                  className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent to-black/100"
-                ></div>
+            {retreats.map((retreat: Retreat, index) => {
+              const {
+                imgUrl,
+                topPara,
+                inn,
+                location,
+                website,
+                number,
+                bottomPara,
+              } = retreat;
 
-                {/* Slide Content */}}
-                <div className="relative z-10 h-full flex flex-col justify-evenly">
-                  {/* First Row - Right Aligned */}
-                  <div className="w-full">
-                    <p className="font-polysans-slim text-white text-base ml-auto w-[60%] text-left pr-[2rem]">
-                      <span className="block mb-4">
-                        Located in the heart of the Whistler Blackcomb resort
-                        area, this eco-friendly retreat is part of the Coast
-                        Salish and Nuu-chah-nulth peoples' ancestral lands.
-                      </span>
-                      <span className="block mb-4">
-                        Although this resort is not strictly based in the U.S.,
-                        it offers a unique gateway for visitors to explore the
-                        culture of Native Canadian tribes while surrounded by
-                        the natural beauty of the Pacific Northwest.
-                      </span>
-                    </p>
-                  </div>
+              return (
+                <div
+                  key={index}
+                  className="relative w-full h-full flex-shrink-0"
+                >
+                  {/* Background Image */}
+                  <div
+                    className="absolute inset-0 w-full h-full bg-cover bg-center"
+                    style={{
+                      backgroundImage: `url('${imgUrl}')`,
+                    }}
+                  ></div>
+                  <div className="absolute inset-0 w-full h-full bg-gray-900/60"></div>
 
-                  {/* Second Row - Left Aligned */}
-                  <div className="w-full">
-                    <div className="flex items-center justify-between md:w-[40%] bg-[#F4B582] px-[2rem] py-[2rem]">
-                      <p className="font-polysans-median text-base text-gray-900">
-                        <span>The Inn at Whistler</span>
-                        <br />
-                        <span>(Whistler, British Columbia, Canada)</span>
+                  {/* Slide Content */}
+                  <div className="relative z-10 h-full flex flex-col justify-evenly">
+                    {/* First Row - Right Aligned */}
+                    <div className="w-full">
+                      <p className="font-polysans-slim text-white text-base ml-auto w-[60%] text-left pr-[2rem]">
+                        {topPara.map((para, index) => (
+                          <React.Fragment key={index}>
+                            <span className="block mb-4">{para}</span>
+                          </React.Fragment>
+                        ))}
                       </p>
-                      <p className="font-polysans-slim text-lg w-[60%] text-right">
-                        <a
-                          href="www.whislter.com"
-                          className="text-blue-900 underline"
-                        >
-                          www.whislter.com
-                        </a>
-                        <br />
-                        <span className="font-polysans-neutral">
-                          +1 800-944-7853
-                        </span>
+                    </div>
+
+                    {/* Second Row - Left Aligned */}
+                    <div className="w-full">
+                      <div className="flex items-center justify-between md:w-[60%] bg-[#F4B582] px-[2rem] py-[2rem]">
+                        <p className="font-polysans-median text-base text-gray-900">
+                          <span>{inn}</span>
+                          <br />
+                          <span>{location}</span>
+                        </p>
+                        <p className="font-polysans-slim text-lg w-[60%] text-right">
+                          <a
+                            href="www.whislter.com"
+                            className="text-blue-900 underline"
+                          >
+                            {website}
+                          </a>
+                          <br />
+                          <span className="font-polysans-neutral">
+                            {number}
+                          </span>
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Third Row - Right Aligned */}
+                    <div className="w-full">
+                      <p className="font-polysans-slim text-white text-base ml-auto w-[60%] text-left pr-[2rem]">
+                        {bottomPara.map((para, index) => (
+                          <React.Fragment key={index}>
+                            <span className="block mb-4">{para}</span>
+                          </React.Fragment>
+                        ))}
                       </p>
                     </div>
                   </div>
-
-                  {/* Third Row - Right Aligned */}
-                  <div className="w-full">
-                    <p className="font-polysans-slim text-white text-base ml-auto w-[60%] text-left pr-[2rem]">
-                      <span className="block mb-4">
-                        The region is known for its breathtaking mountains,
-                        alpine lakes, and diverse wildlife. There are several
-                        points of significance you might find enticing.
-                      </span>
-                      <span className="block mb-4">
-                        The resort sits on land historically shared by various
-                        tribes, including the Coast Salish and Nuu-chah-nulth,
-                        with rich traditions in fishing, hunting, and gathering.
-                        The area offers year-round activities like skiing,
-                        hiking, and cultural tours, where visitors can learn
-                        about the indigenous history of the region.
-                      </span>
-                      <span className="block mb-4">
-                        The Indigenous Peoples' Art and Culture program
-                        highlights traditional arts and crafts from native
-                        artists.
-                      </span>
-                    </p>
-                  </div>
                 </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Slide Indicators */}
-          <div className="absolute z-30 bottom-4 left-1/2 -translate-x-1/2 flex space-x-2">
-            {[1, 2, 3, 4].map((_, index) => (
-              <button
-                key={index}
-                className={`w-3 h-3 rounded-full ${
-                  currentSlide === index ? "bg-white" : "bg-white/50"
-                }`}
-              />
-            ))}
+              );
+            })}
           </div>
         </section>
+
+        {/* Slide Indicators */}
+        {/* <div className="bottom-4 left-1/2 -translate-x-1/2 flex space-x-2">
+          {[1, 2, 3, 4].map((_, index) => (
+            <button
+              key={index}
+              className={`w-3 h-3 rounded-full ${
+                currentSlide === index ? "bg-gray-900" : "bg-gray/50"
+              }`}
+            />
+          ))}
+        </div> */}
       </section>
     </div>
   );

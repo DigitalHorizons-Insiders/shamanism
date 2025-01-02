@@ -56,17 +56,17 @@ connectDB().then(async () => {
 });
 
 // Add other routes
-app.use("/server/api/magazine", magazineRoutes);
-app.use("/server/api/user", userRoutes);
-app.use("/server/api/subscribers", subscriberRoutes);
-app.use("/server/api/auth", authRoutes);
-app.use("/server/api/articles", articleRoutes);
-app.use("/server/api/email", magazineEmailRoutes);
-app.use("/server/api/file", fileRoutes);
-app.use("/server/api/qna", qnaRoutes);
+app.use("/api/magazine", magazineRoutes);
+app.use("/api/user", userRoutes);
+app.use("/api/subscribers", subscriberRoutes);
+app.use("/api/auth", authRoutes);
+app.use("/api/articles", articleRoutes);
+app.use("/api/email", magazineEmailRoutes);
+app.use("/api/file", fileRoutes);
+app.use("/api/qna", qnaRoutes);
 
-app.get("/server/api", async (req, res) => {
-  res.json({ message: "Welcome to the Shamanism" });
+app.get("/", async (req, res) => {
+  res.json({ message: "Welcome to the Shamanism." });
 });
 
 // Start server

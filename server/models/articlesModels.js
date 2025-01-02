@@ -11,15 +11,15 @@ const articleSchema = new mongoose.Schema({
   },
   subHeading: {
     type: String,
-    required: true,
+    required: false,
   },
   author: {
     type: String,
-    required: true,
+    required: false,
   },
   authorInfo: {
     type: String,
-    required: true,
+    required: false,
   },
   authorBookImgUrl: {
     type: String,

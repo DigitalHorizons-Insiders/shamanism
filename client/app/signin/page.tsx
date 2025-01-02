@@ -33,6 +33,7 @@ export default function SignIn() {
         email,
         password,
       });
+
       if (result?.error) {
         setError(result.error);
       } else {

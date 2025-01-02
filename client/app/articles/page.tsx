@@ -9,6 +9,7 @@ import { format } from "date-fns";
 import { enUS } from "date-fns/locale";
 import Link from "next/link";
 import { ArticleFormData } from "../dashboard/editor/page";
+import { Book, FileText, Mic, Video } from "lucide-react";
 
 const oddBottomHeight = "311px";
 const evenBottomHeight = "289px";
@@ -78,6 +79,23 @@ const Articles = () => {
             <span className="block">Between Spirit and Nature</span>
           </h1>
 
+          <div className="flex flex-wrap justify-start gap-2 md:gap-4 mb-8">
+            {[
+              { name: "Articles", icon: <FileText /> },
+              { name: "Books", icon: <Book /> },
+              { name: "Podcasts", icon: <Mic /> },
+              { name: "Videos", icon: <Video /> },
+            ].map((item) => (
+              <button
+                key={item.name}
+                className="px-3 py-1 md:px-4 md:py-2 border border-spacing-2 font-polysans border-gray-300 text-gray-300 font-bold rounded-full hover:bg-gray-300 hover:text-black transition-colors flex items-center gap-2 text-sm md:text-base"
+              >
+                {item.icon}
+                {item.name}
+              </button>
+            ))}
+          </div>
+
           {/* Card section */}
           <Masonry columnsCount={2}>
             {articles.length > 0 &&
@@ -127,29 +145,34 @@ const Articles = () => {
                             }`,
                           }}
                         >
-                          <p className="flex items-center text-xs text-gray-300 font-polysans">
-                            <span className="block pr-2">{author}</span>
-                            <span className="block pr-2">
-                              <FaCircle size={4} />
-                            </span>
-                            <span className="block">
-                              {format(new Date(createdAt), "MMMM do, EEEE", {
-                                locale: enUS,
-                              })}
-                            </span>
-                          </p>
+                          {author && (
+                            <p className="flex items-center text-xs text-gray-300 font-polysans">
+                              <span className="block pr-2">{author}</span>
+                              <span className="block pr-2">
+                                <FaCircle size={4} />
+                              </span>
+                              <span className="block">
+                                {format(new Date(createdAt), "MMMM do, EEEE", {
+                                  locale: enUS,
+                                })}
+                              </span>
+                            </p>
+                          )}
                           <h2 className="text-gray-100 mt-4 text-xl font-polysans font-semibold">
-                            {heading} - {subHeading}
+                            {heading} {subHeading && ` - ${subHeading}`}
                           </h2>
                           <p className="mt-4 text-sm text-gray-200">
                             {content.length > 0 &&
                               content[0].visibleFields.paragraph &&
-                              content[0].paragraph?.slice(0, 320)}
-                            ...more
+                              content[0].paragraph?.slice(0, 300)}
+                            ...
+                            <span className="text-blue-400"> more</span>
                           </p>
-                          <p className="font-mono uppercase text-xs text-gray-800 py-1 px-2 rounded-lg mt-4 bg-gray-100 w-fit">
-                            {category}
-                          </p>
+                          {category && (
+                            <p className="font-mono uppercase text-[0.6rem] text-gray-800 py-1 px-2 rounded-lg mt-4 bg-gray-100 w-fit">
+                              {category}
+                            </p>
+                          )}
                         </div>
                       </div>
                     </div>
