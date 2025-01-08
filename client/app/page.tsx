@@ -180,7 +180,7 @@ const PageContent = () => {
                 className="bg-[#F2842D] font-mono  uppercase 2xl:text-lg 2xl:py-6 2xl:px-6 2xl:rounded-xl hover:bg-[#F2842D]/80 xl:text-xs   xl:py-4 xl:w-[250px] 2xl:w-[full]  xl:px-6 xl:rounded-lg mt-4 w-full flex items-center"
                 onClick={handleClick}
               >
-                Click to read this month's issue
+                Click to read this month&apos;s issue
               </Button>
             </div>
           </div>
