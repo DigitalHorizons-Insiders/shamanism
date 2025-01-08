@@ -51,4 +51,15 @@ export class QnaService {
 
         return updatedQna;
     }
+
+    async deleteQna(id) {
+
+        const deletedQna = await this.qnaRepository.delete(id);
+
+        if (!deletedQna) {
+            throw new NotFoundError('QnA not found');
+        }
+
+        return deletedQna;
+    }
 }

@@ -25,5 +25,10 @@ export class QnaRepository {
             { $set: updateFields },
             { new: true }
         );
+    } 
+
+    async delete(id) {
+        return await this.model.deleteOne({ _id: id });
     }
+    
 }
