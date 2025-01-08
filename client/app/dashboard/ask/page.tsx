@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "sonner";
 
 interface AskShaman {
@@ -18,6 +20,14 @@ interface AskShaman {
   createdAt?: string;
 }
 
+interface Filters {
+  status: string;
+  sortOrder: string;
+  startDate: string;
+  endDate: string;
+}
+
+// Separate InlineEditableAnswer into its own component
 const InlineEditableAnswer = ({ 
   initialValue, 
   onSave,
@@ -27,7 +37,6 @@ const InlineEditableAnswer = ({
   onSave: (value: string) => void;
   isSubmitting: boolean;
 }) => {
-  const [isEditing, setIsEditing] = useState(false);
   const [value, setValue] = useState(initialValue);
   const [hasChanged, setHasChanged] = useState(false);
 
@@ -45,38 +54,28 @@ const InlineEditableAnswer = ({
   };
 
   return (
-    <>
-      <style jsx>{`
-        .editable-content:empty:before {
-          content: attr(data-placeholder);
-          color: #94a3b8;
-          font-style: italic;
-        }
-      `}</style>
-
-      <div className="space-y-2">
-        <div
-          contentEditable
-          onInput={handleChange}
-          className="editable-content outline-none rounded p-2 "
-          suppressContentEditableWarning
-          data-placeholder="Click to add an answer..."
-        >
-          {initialValue}
-        </div>
-        {hasChanged && (
-          <Button
-            onClick={handleSave}
-            disabled={isSubmitting}
-            size="sm"
-            variant="outline"
-            className="mt-2"
-          >
-            {isSubmitting ? "Applying changes..." : "Apply changes"}
-          </Button>
-        )}
+    <div className="space-y-2">
+      <div
+        contentEditable
+        onInput={handleChange}
+        className="outline-none rounded p-2 empty:before:content-[attr(data-placeholder)] empty:before:text-slate-400 empty:before:italic"
+        suppressContentEditableWarning
+        data-placeholder="Click to add an answer..."
+      >
+        {initialValue}
       </div>
-    </>
+      {hasChanged && (
+        <Button
+          onClick={handleSave}
+          disabled={isSubmitting}
+          size="sm"
+          variant="outline"
+          className="mt-2"
+        >
+          {isSubmitting ? "Applying changes..." : "Apply changes"}
+        </Button>
+      )}
+    </div>
   );
 };
 
@@ -84,13 +83,47 @@ export default function AskDashboard() {
   const [questions, setQuestions] = useState<AskShaman[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [submittingId, setSubmittingId] = useState<string | null>(null);
+  const [filters, setFilters] = useState<Filters>({
+    status: "all",
+    sortOrder: "newest",
+    startDate: "",
+    endDate: ""
+  });
 
   const fetchQuestions = async () => {
     try {
       setIsLoading(true);
       const response = await axios.get(`${process.env.BACKEND_BASE_URL}/qna`);
       if (response.status === 200) {
-        setQuestions(response.data);
+        let filteredQuestions = [...response.data];
+
+        // Apply status filter
+        if (filters.status === "answered") {
+          filteredQuestions = filteredQuestions.filter(q => q.answer && q.answer.trim() !== "");
+        } else if (filters.status === "unanswered") {
+          filteredQuestions = filteredQuestions.filter(q => !q.answer || q.answer.trim() === "");
+        }
+
+        // Apply date filters
+        if (filters.startDate) {
+          filteredQuestions = filteredQuestions.filter(q => 
+            new Date(q.createdAt || "") >= new Date(filters.startDate)
+          );
+        }
+        if (filters.endDate) {
+          filteredQuestions = filteredQuestions.filter(q => 
+            new Date(q.createdAt || "") <= new Date(filters.endDate)
+          );
+        }
+
+        // Apply sorting
+        filteredQuestions.sort((a, b) => {
+          const dateA = new Date(a.createdAt || "").getTime();
+          const dateB = new Date(b.createdAt || "").getTime();
+          return filters.sortOrder === "newest" ? dateB - dateA : dateA - dateB;
+        });
+
+        setQuestions(filteredQuestions);
       }
     } catch (error) {
       toast.error("Failed to fetch questions");
@@ -139,13 +172,60 @@ export default function AskDashboard() {
 
   useEffect(() => {
     fetchQuestions();
-  }, []);
+  }, [filters]); // Re-fetch when filters change
+
+  const handleFilterReset = () => {
+    setFilters({
+      status: "all",
+      sortOrder: "newest",
+      startDate: "",
+      endDate: ""
+    });
+  };
 
   return (
     <div className="p-6 max-w-7xl mx-auto">
       <div className="mb-6">
         <h1 className="text-3xl font-bold mb-2">Questions Dashboard</h1>
         <p className="text-gray-600">Manage and respond to user questions</p>
+      </div>
+
+      <div className="mb-6 flex flex-wrap gap-4">
+        <div className="w-48">
+          <Select
+            value={filters.status}
+            onValueChange={(value) => setFilters(prev => ({ ...prev, status: value }))}
+          >
+            <SelectTrigger>
+              <SelectValue placeholder="Filter by status" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All Questions</SelectItem>
+              <SelectItem value="answered">Answered</SelectItem>
+              <SelectItem value="unanswered">Unanswered</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+
+        
+
+        <Input
+          type="date"
+          value={filters.startDate}
+          onChange={(e) => setFilters(prev => ({ ...prev, startDate: e.target.value }))}
+          className="w-48"
+          placeholder="Start Date"
+        />
+
+      
+
+        <Button 
+          variant="outline"
+          onClick={handleFilterReset}
+          className="w-24"
+        >
+          Reset
+        </Button>
       </div>
 
       {isLoading ? (
@@ -166,6 +246,9 @@ export default function AskDashboard() {
                       {question.city}, {question.country}
                     </p>
                     <p className="text-sm italic text-gray-600">{question.email}</p>
+                    <p className="text-xs text-gray-500 mt-1">
+                      {new Date(question.createdAt || "").toLocaleDateString()}
+                    </p>
                   </div>
                   <Button
                     variant="destructive"
@@ -197,6 +280,3 @@ export default function AskDashboard() {
     </div>
   );
 }
- /// Fetch qnas using api, axios
-  /// process.env.BACKEND_BASE_URL/qna
-  // response.status, statusCode, data
