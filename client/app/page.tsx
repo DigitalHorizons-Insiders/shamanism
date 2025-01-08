@@ -160,9 +160,9 @@ const PageContent = () => {
           </div>
 
           {/* Right content */}
-          <div className="flex flex-col max-lg:justify-start lg:justify-center 2xl:items-end max-xl:items-center items-end gap-3 lg:gap-8 lg:mr-12 cursor-pointer w-full">
+          <div className="flex flex-col max-lg:justify-start lg:justify-center 2xl:items-end max-xl:items-center items-end gap-3 lg:gap-8 lg:mr-12 xl:mr-6 2xl:mr-12 cursor-pointer w-full">
             <div onClick={handleClick}>
-              <p className="font-polysans font-medium 2xl:text-[2.8rem] xl:text-[2.5rem] max-xl:text-[2.5rem] text-gray-200 text-left mb-4">
+              <p className="font-polysans font-medium 2xl:text-[2.8rem] xl:text-[1.5rem] max-xl:text-[2.5rem] text-gray-200 text-left mb-4">
                 <span className="block uppercase mono bg-gray-950 w-fit px-2 rounded-lg">
                   Free!
                 </span>
@@ -176,10 +176,10 @@ const PageContent = () => {
                   (latestMagazine && latestMagazine.coverImage) ||
                   "/images/homepage/magazine.jpg"
                 }
-                className="w-[full] h-[full] rounded-lg overflow-hidden shadow-xl object-contain"
+                className="w-[full] h-[full] xl:w-[250px]  rounded-lg overflow-hidden shadow-xl object-contain"
               />
               <Button
-                className="bg-[#F2842D] font-mono uppercase 2xl:text-lg 2xl:py-6 2xl:px-6 2xl:rounded-xl hover:bg-[#F2842D]/80 xl:text-md xl:py-4 xl:px-4 xl:rounded-lg mt-4 w-full flex items-center"
+                className="bg-[#F2842D] font-mono  uppercase 2xl:text-lg 2xl:py-6 2xl:px-6 2xl:rounded-xl hover:bg-[#F2842D]/80 xl:text-xs   xl:py-4 xl:w-[250px] 2xl:w-[full]  xl:px-6 xl:rounded-lg mt-4 w-full flex items-center"
                 onClick={handleClick}
               >
                 Click to read this month's issue
