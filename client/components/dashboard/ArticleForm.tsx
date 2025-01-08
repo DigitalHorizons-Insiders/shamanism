@@ -43,7 +43,6 @@ export function ArticleForm({ onSubmit }: { onSubmit: () => void }) {
   });
 
   function onSubmitForm(values: z.infer<typeof formSchema>) {
-    console.log(values);
     onSubmit();
   }
 

@@ -29,8 +29,6 @@ const Footer = () => {
   const [email, setEmail] = React.useState<string>("");
 
   const handleSubmit = async (): Promise<void> => {
-    console.log("Submitting email:", email);
-
     // Email validation
     const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
     if (!emailRegex.test(email)) {
@@ -68,6 +66,14 @@ const Footer = () => {
       });
     } catch (error) {
       toast.dismiss();
+
+      if (
+        error?.response?.data?.message &&
+        error?.response?.data?.message === "Subscriber already exists"
+      ) {
+        toast.error("You are already subscribed to our newsletter.");
+        return;
+      }
       toast.error("Subscription failed. Please try again.");
     } finally {
       setIsButtonDisabled(false);

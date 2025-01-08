@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { BookOpen, LayoutDashboard, Users, Settings } from "lucide-react";
+import { BookOpen, LayoutDashboard, Users, Settings, Star } from "lucide-react";
 import { signOut } from "next-auth/react";
 
 export function Sidebar() {
@@ -55,6 +55,16 @@ export function Sidebar() {
               <Link href="/dashboard/editor">
                 <BookOpen className="mr-2 h-4 w-4" />
                 Editor
+              </Link>
+            </Button>
+            <Button
+              variant="ghost"
+              className="w-full hover:bg-white hover:bg-opacity-10 hover:text-white  justify-start"
+              asChild
+            >
+              <Link href="/dashboard/astrology">
+                < Star className="mr-2 h-4 w-4" />
+                Astrology
               </Link>
             </Button>
             {/* <Button variant="ghost" className="w-full hover:bg-white hover:bg-opacity-10 hover:text-white  justify-start" asChild>

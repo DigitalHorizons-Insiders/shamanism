@@ -66,10 +66,19 @@ const NewsletterSubscriptionSticky: React.FC = () => {
       );
     } catch (error) {
       setStatus({
-        message: "Subscription failed. Please try again.",
+        message:
+          error?.response?.data?.message ||
+          "Subscription failed. Please try again.",
         type: "error",
       });
       toast.dismiss();
+      if (
+        error?.response?.data?.message &&
+        error?.response?.data?.message === "Subscriber already exists"
+      ) {
+        toast.error("You are already subscribed to our newsletter.");
+        return;
+      }
       toast.error("Subscription failed. Please try again.");
     } finally {
       setIsSubmitting(false);

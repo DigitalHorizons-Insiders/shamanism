@@ -131,8 +131,6 @@ const ArticleForm: React.FC = () => {
         const url = await uploadFile(file);
 
         if (url) {
-          console.log(url);
-          console.log(formData);
           setFormData((prev) => ({
             ...prev,
             backgroundImageUrl: url,
@@ -255,7 +253,6 @@ const ArticleForm: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    console.log(formData);
     setIsLoading(true);
 
     try {
@@ -269,7 +266,6 @@ const ArticleForm: React.FC = () => {
         }
       );
       if (response.status === 200) {
-        console.log("Article created successfully:", response.data);
         setFormData(initialData); // Reset formData to initial state
       } else {
         console.error("Failed to create article:", response.statusText);
