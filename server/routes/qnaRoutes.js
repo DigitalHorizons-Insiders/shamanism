@@ -12,5 +12,6 @@ const qnaController = new QnaController(qnaService);
 router.post("/", (req, res) => qnaController.createQna(req, res));
 router.get("/qna", (req, res) => qnaController.getQna(req, res));
 router.put("/updateqna/:id", (req, res) => qnaController.updateQna(req, res));
+router.delete("/deleteqna/:id", (req, res) => qnaController.deleteQna(req, res));
 
 export default router;

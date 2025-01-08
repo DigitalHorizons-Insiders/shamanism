@@ -54,5 +54,26 @@ export class QnaController {
                 message: error.message
             });
         }
-    }
+    } 
+
+    async deleteQna(req, res) {
+        try {
+            const { id } = req.params;
+            const deletedQna = await this.qnaService.deleteQna(id);
+            
+            res.status(200).json({
+                success: true,
+                data: deletedQna,
+                message: "Sucessfully deleted"
+            });
+        } catch (error) {
+            const status = error.name === 'ValidationError' ? 400 : 
+                          error.name === 'NotFoundError' ? 404 : 500;
+            
+            res.status(status).json({
+                success: false,
+                message: error.message
+            });
+        }
+    } 
 }
