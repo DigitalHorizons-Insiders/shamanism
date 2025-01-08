@@ -69,17 +69,17 @@ const OurShamans: React.FC = () => {
 
       <section className="my-36 mb-28 max-w-7xl mx-auto">
         <div className="flex items-start">
-          <div className="w-[50%] rounded-lg lg:mr-12 xl:mr-32 2xl:mr-12">
+          <div className="w-[50%] rounded-lg lg:mr-12 xl:mr-3 2xl:mr-12">
             <Image
               width={400}
               height={400}
               alt="first-image"
               src={"/images/ourshamans/first.jpg"}
-              className="object-cover hidden lg:block rounded-lg object-center w-full h-full xl:w-[65%]  2xl:w-full 2xl:h-full"
+              className="object-cover hidden lg:block mr-0 xl:ml-[10rem] 2xl:ml-0 rounded-lg object-center w-full h-full xl:w-[65%]   2xl:w-full 2xl:h-full"
             />
           </div>
 
-          <section className="flex h-fit justify-center flex-col lg:w-1/2">
+          <section className="flex h-fit justify-center flex-col lg:w-1/2 xl:w-[35%] 2xl:w-1/2  ">
             <p className="text-xs xl:text-[9px] 2xl:text-xs font-inter text-[#F2842D] uppercase">
               Wisdom Keepers
             </p>
