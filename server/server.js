@@ -13,6 +13,7 @@ import magazineEmailRoutes from "./routes/magazineEmailRoutes.js";
 import qnaRoutes from "./routes/qnaRoutes.js";
 import fileRoutes from "./routes/fileRoutes.js";
 import userRoutes from "./routes/userRoutes.js";
+import zodiacRoutes from "./routes/astologyRoutes.js"
 import connectDB from "./config/database.js";
 import loggerMiddleware, {
   errorLoggerMiddleware,
@@ -64,6 +65,7 @@ app.use("/api/articles", articleRoutes);
 app.use("/api/email", magazineEmailRoutes);
 app.use("/api/file", fileRoutes);
 app.use("/api/qna", qnaRoutes);
+app.use("/api/astrology", zodiacRoutes);
 
 app.get("/", async (req, res) => {
   res.json({ message: "Welcome to the Shamanism." });

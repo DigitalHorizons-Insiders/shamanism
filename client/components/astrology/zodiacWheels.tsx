@@ -1,8 +1,7 @@
 "use client";
 import React, { useEffect, useState, useCallback } from "react";
 import Image from "next/image";
-
-import { zodiacSigns } from "./data";
+import {fetchZodiacSigns} from "./data";
 
 interface ZodiacWheelProps {
   selectedSign: string;
@@ -11,6 +10,7 @@ interface ZodiacWheelProps {
   rotationInterval?: number;
 }
 interface ZodiacSign {
+  ringColor: any;
   name: string;
   date: string;
   element: string;
@@ -60,10 +60,19 @@ export const ZodiacWheel: React.FC<ZodiacWheelProps> = ({
   const [wheelSize, setWheelSize] = useState({ width: 800, height: 800 });
   const [radius, setRadius] = useState(300);
   const [isMobile, setIsMobile] = useState(false);
+  const [zodiacSigns, setZodiacSigns] = useState<ZodiacSign[]>([])
   useEffect(() => {
     const updateSize = () => {
       const width = window.innerWidth;
       setIsMobile(width < 768);
+
+      const fetchZodiacSign = async() => {
+        const response = await fetchZodiacSigns();
+        setZodiacSigns(response);
+      }
+
+      fetchZodiacSign()
+      
   
       let size, wheelRadius;
       if (width < 768) {  // Mobile
@@ -92,7 +101,7 @@ export const ZodiacWheel: React.FC<ZodiacWheelProps> = ({
   const getNextSign = useCallback(() => {
     const currentIndex = zodiacSigns.findIndex((s) => s.name === selectedSign);
     const nextIndex = (currentIndex + 1) % zodiacSigns.length;
-    return zodiacSigns[nextIndex].name;
+    return zodiacSigns[nextIndex]?.name;
   }, [selectedSign]);
 
   useEffect(() => {
