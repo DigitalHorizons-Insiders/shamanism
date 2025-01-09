@@ -45,7 +45,6 @@ const PageContent = () => {
         );
         if (!response.ok) throw new Error("Failed to fetch latest magazine");
         const data = await response.json();
-        console.log(data);
         setLatestMagazine(data);
       } catch (error) {
         if (error instanceof Error) {
@@ -92,7 +91,6 @@ const PageContent = () => {
     };
 
     const unsubscribe = searchParams.get("unsubscribe");
-    console.log("Unsubscribe query:", unsubscribe);
     if (unsubscribe && typeof unsubscribe === "string") {
       unsubscribeEmail(unsubscribe);
     }

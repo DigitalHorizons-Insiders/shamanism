@@ -57,7 +57,6 @@ const AskShaman = () => {
         await fetchQnas();
         toast.dismiss();
         toast.success("Question submitted. You will be answered.");
-        console.log("Question submitted. You will be answered");
       } else {
         toast.dismiss();
         toast.error("Failed to submit your question. Please try again.");

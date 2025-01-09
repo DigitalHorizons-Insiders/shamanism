@@ -6,6 +6,7 @@ AWS.config.update({ region: "us-east-1" });
 const ses = new AWS.SES();
 
 const sendEmail = async (subscriber, emailContent) => {
+  const encodedEmail = encodeURIComponent(subscriber.email);
   const params = {
     Destination: {
       ToAddresses: [subscriber.email],
@@ -13,10 +14,7 @@ const sendEmail = async (subscriber, emailContent) => {
     Message: {
       Body: {
         Html: {
-          Data: emailContent.htmlBody.replace(
-            "{{user_email}}",
-            subscriber.email
-          ),
+          Data: emailContent.htmlBody.replace("{{user_email}}", encodedEmail),
         },
       },
       Subject: { Data: emailContent.subject },

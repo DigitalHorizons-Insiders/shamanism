@@ -180,8 +180,6 @@ export default function MagazinesPage() {
               if (isPdf) {
                 setMagazineFileUploadStatus(initialMagazineFileUploadStatus);
               }
-
-              console.log(uploadedUrl);
             } else if (data.status === "error") {
               if (isPdf) {
                 setMagazineFileUploadStatus(initialMagazineFileUploadStatus);
@@ -194,7 +192,6 @@ export default function MagazinesPage() {
                   progress: Number(data.progress),
                 });
               }
-              console.log(data.progress);
             }
           }
         });
