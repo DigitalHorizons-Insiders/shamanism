@@ -1,4 +1,4 @@
-import React, { useState, ChangeEvent, FormEvent } from "react";
+import React, { useState, ChangeEvent, FormEvent, useEffect } from "react";
 import axios from "axios";
 import { usePathname } from "next/navigation";
 import { toast, Toaster } from "sonner";
@@ -9,14 +9,16 @@ export interface SubscriptionStatus {
   type: "success" | "error" | "";
 }
 
+const initialStatus: SubscriptionStatus = {
+  message: "",
+  type: "",
+};
+
 const NewsletterSubscriptionSticky: React.FC = () => {
   const pathname = usePathname();
   const [isVisible, setIsVisible] = useState<boolean>(true);
   const [email, setEmail] = useState<string>("");
-  const [status, setStatus] = useState<SubscriptionStatus>({
-    message: "",
-    type: "",
-  });
+  const [status, setStatus] = useState<SubscriptionStatus>(initialStatus);
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
 
   const handleEmailChange = (e: ChangeEvent<HTMLInputElement>): void => {
@@ -25,6 +27,7 @@ const NewsletterSubscriptionSticky: React.FC = () => {
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>): Promise<void> => {
     e.preventDefault();
+    setEmail("");
 
     // Email validation
     const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
@@ -50,7 +53,6 @@ const NewsletterSubscriptionSticky: React.FC = () => {
           },
         }
       );
-      setEmail("");
 
       if (response.status !== 200) {
         toast.error("Subscription failed. Error: " + response?.data?.message);
@@ -86,10 +88,13 @@ const NewsletterSubscriptionSticky: React.FC = () => {
     }
   };
 
-  // Don't render the component if the URL contains /dashboard
-  if (pathname.includes("/dashboard") || status.type === "success") {
-    return null;
-  }
+  useEffect(() => {
+    if (status) {
+      setTimeout(() => {
+        setStatus(initialStatus);
+      }, 2000);
+    }
+  }, [status]);
 
   if (!isVisible) return null;
 

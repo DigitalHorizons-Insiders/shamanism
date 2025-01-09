@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, Suspense } from "react";
-import { useSearchParams } from "next/navigation"; // Use useSearchParams from next/navigation
+import { useSearchParams } from "next/navigation";
 import { Toaster, toast } from "sonner";
 import Image from "next/image";
 import { FaCircle, FaLongArrowAltRight } from "react-icons/fa";
