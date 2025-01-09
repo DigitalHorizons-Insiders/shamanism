@@ -1,6 +1,7 @@
+// /dashboard/ask/page.tsx
 "use client";
 
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -8,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "sonner";
 
+// Types
 interface AskShaman {
   _id?: string;
   firstname?: string;
@@ -18,17 +20,16 @@ interface AskShaman {
   question: string;
   answer?: string;
   createdAt?: string;
+  isAnswered: boolean;
 }
 
 interface Filters {
-  status: string;
-  sortOrder: string;
-  startDate: string;
-  endDate: string;
+  isAnswered: string | null;
+  date: string;
 }
 
-// Separate InlineEditableAnswer into its own component
-const InlineEditableAnswer = ({ 
+// InlineEditableAnswer Component
+function InlineEditableAnswer({ 
   initialValue, 
   onSave,
   isSubmitting 
@@ -36,7 +37,7 @@ const InlineEditableAnswer = ({
   initialValue: string; 
   onSave: (value: string) => void;
   isSubmitting: boolean;
-}) => {
+}) {
   const [value, setValue] = useState(initialValue);
   const [hasChanged, setHasChanged] = useState(false);
 
@@ -77,53 +78,36 @@ const InlineEditableAnswer = ({
       )}
     </div>
   );
-};
+}
 
-export default function AskDashboard() {
+// Main Page Component
+export default function Page() {
   const [questions, setQuestions] = useState<AskShaman[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [submittingId, setSubmittingId] = useState<string | null>(null);
   const [filters, setFilters] = useState<Filters>({
-    status: "all",
-    sortOrder: "newest",
-    startDate: "",
-    endDate: ""
+    isAnswered: null,
+    date: new Date().toISOString().split('T')[0]
   });
 
   const fetchQuestions = async () => {
     try {
       setIsLoading(true);
-      const response = await axios.get(`${process.env.BACKEND_BASE_URL}/qna`);
-      if (response.status === 200) {
-        let filteredQuestions = [...response.data];
+      let queryParams = new URLSearchParams();
 
-        // Apply status filter
-        if (filters.status === "answered") {
-          filteredQuestions = filteredQuestions.filter(q => q.answer && q.answer.trim() !== "");
-        } else if (filters.status === "unanswered") {
-          filteredQuestions = filteredQuestions.filter(q => !q.answer || q.answer.trim() === "");
-        }
+      if (filters.isAnswered !== null) {
+        queryParams.append("isAnswered", filters.isAnswered);
+      }
+      if (filters.date) {
+        queryParams.append("date", filters.date);
+      }
 
-        // Apply date filters
-        if (filters.startDate) {
-          filteredQuestions = filteredQuestions.filter(q => 
-            new Date(q.createdAt || "") >= new Date(filters.startDate)
-          );
-        }
-        if (filters.endDate) {
-          filteredQuestions = filteredQuestions.filter(q => 
-            new Date(q.createdAt || "") <= new Date(filters.endDate)
-          );
-        }
+      const response = await axios.get(
+        `${process.env.BACKEND_BASE_URL}/qna/qna?${queryParams.toString()}`
+      );
 
-        // Apply sorting
-        filteredQuestions.sort((a, b) => {
-          const dateA = new Date(a.createdAt || "").getTime();
-          const dateB = new Date(b.createdAt || "").getTime();
-          return filters.sortOrder === "newest" ? dateB - dateA : dateA - dateB;
-        });
-
-        setQuestions(filteredQuestions);
+      if (response.status === 200 && response.data.success) {
+        setQuestions(response.data.data);
       }
     } catch (error) {
       toast.error("Failed to fetch questions");
@@ -137,19 +121,19 @@ export default function AskDashboard() {
     try {
       setSubmittingId(questionId);
       const response = await axios.put(
-        `${process.env.BACKEND_BASE_URL}/qna/${questionId}`,
-        { answer: newAnswer }
+        `${process.env.BACKEND_BASE_URL}/qna/updateqna/${questionId}`,
+        { 
+          answer: newAnswer,
+          isAnswered: true 
+        }
       );
-      if (response.status === 200) {
-        setQuestions(questions.map(question => 
-          question._id === questionId 
-            ? { ...question, answer: newAnswer }
-            : question
-        ));
-        toast.success("Changes applied successfully");
+      
+      if (response.status === 200 && response.data.success) {
+        await fetchQuestions();
+        toast.success("Answer updated successfully");
       }
     } catch (error) {
-      toast.error("Failed to apply changes");
+      toast.error("Failed to update answer");
       console.error("Submit error:", error);
     } finally {
       setSubmittingId(null);
@@ -159,9 +143,14 @@ export default function AskDashboard() {
   const deleteQuestion = async (questionId: string) => {
     try {
       setIsLoading(true);
-      await axios.delete(`${process.env.BACKEND_BASE_URL}/qna/${questionId}`);
-      setQuestions(prev => prev.filter(q => q._id !== questionId));
-      toast.success("Question deleted successfully");
+      const response = await axios.delete(
+        `${process.env.BACKEND_BASE_URL}/qna/deleteqna/${questionId}`
+      );
+      
+      if (response.status === 200 && response.data.success) {
+        await fetchQuestions();
+        toast.success("Question deleted successfully");
+      }
     } catch (error) {
       toast.error("Failed to delete question");
       console.error("Delete error:", error);
@@ -172,14 +161,12 @@ export default function AskDashboard() {
 
   useEffect(() => {
     fetchQuestions();
-  }, [filters]); // Re-fetch when filters change
+  }, [filters]);
 
   const handleFilterReset = () => {
     setFilters({
-      status: "all",
-      sortOrder: "newest",
-      startDate: "",
-      endDate: ""
+      isAnswered: null,
+      date: new Date().toISOString().split('T')[0]
     });
   };
 
@@ -193,31 +180,29 @@ export default function AskDashboard() {
       <div className="mb-6 flex flex-wrap gap-4">
         <div className="w-48">
           <Select
-            value={filters.status}
-            onValueChange={(value) => setFilters(prev => ({ ...prev, status: value }))}
+            value={filters.isAnswered === null ? "all" : filters.isAnswered}
+            onValueChange={(value) => setFilters(prev => ({
+              ...prev,
+              isAnswered: value === "all" ? null : value
+            }))}
           >
             <SelectTrigger>
               <SelectValue placeholder="Filter by status" />
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="all">All Questions</SelectItem>
-              <SelectItem value="answered">Answered</SelectItem>
-              <SelectItem value="unanswered">Unanswered</SelectItem>
+              <SelectItem value="true">Answered</SelectItem>
+              <SelectItem value="false">Unanswered</SelectItem>
             </SelectContent>
           </Select>
         </div>
 
-        
-
         <Input
           type="date"
-          value={filters.startDate}
-          onChange={(e) => setFilters(prev => ({ ...prev, startDate: e.target.value }))}
+          value={filters.date}
+          onChange={(e) => setFilters(prev => ({ ...prev, date: e.target.value }))}
           className="w-48"
-          placeholder="Start Date"
         />
-
-      
 
         <Button 
           variant="outline"
