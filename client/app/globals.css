@@ -223,3 +223,27 @@
   font-weight: 400;
   font-style: normal;
 }
+
+.slick-prev,
+.slick-next {
+  width: 40px !important;
+  height: 40px !important;
+  z-index: 10;
+  padding: 12px !important;
+}
+
+.slick-prev {
+  left: -90px !important;
+}
+
+.slick-next {
+  right: -50px !important;
+}
+
+.slick-prev:before,
+.slick-next:before {
+  font-size: 50px !important;
+  opacity: 0.8;
+  color: #ff6a00 !important;
+  padding: 10px !important;
+}
