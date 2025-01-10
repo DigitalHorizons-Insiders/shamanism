@@ -37,24 +37,10 @@ const ZodiacManager: React.FC = () => {
   const [error, setError] = useState<string>("");
   const [currentDate, setCurrentDate] = useState<string>("");
   const [currentMonth, setCurrentMonth] = useState<string>(""); // New state for current month
-  const [showMonthSelect, setShowMonthSelect] = useState(false);
+  
   const [selectedMonth, setSelectedMonth] = useState<string>("");
 
-  const months = [
-    "January",
-    "February",
-    "March",
-    "April",
-    "May",
-    "June",
-    "July",
-    "August",
-    "September",
-    "October",
-    "November",
-    "December",
-  ];
-
+  
   const fetchSigns = async (): Promise<void> => {
     try {
       setError("");
@@ -119,13 +105,7 @@ const ZodiacManager: React.FC = () => {
     }));
   };
 
-  const handleMonthChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    setSelectedMonth(e.target.value);
-  };
-
-  const handleEditClick = () => {
-    setShowMonthSelect(true);
-  };
+  
 
   const handleSubmit = async (
     e: React.FormEvent<HTMLFormElement>
