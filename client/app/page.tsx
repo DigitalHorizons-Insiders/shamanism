@@ -175,10 +175,10 @@ const PageContent = () => {
                   (latestMagazine && latestMagazine.coverImage) ||
                   "/images/homepage/magazine.jpg"
                 }
-                className="w-[full] h-[full] xl:w-[250px]  rounded-lg overflow-hidden shadow-xl object-contain"
+                className="w-[full] h-[full] xl:w-[250px]  2xl:w-[350px] rounded-lg overflow-hidden shadow-xl object-contain"
               />
               <Button
-                className="bg-[#F2842D] font-mono  uppercase 2xl:text-md 2xl:rounded-xl hover:bg-[#F2842D]/80 xl:text-xs   xl:py-4 xl:w-[250px] 2xl:w-[full]  xl:px-6 xl:rounded-lg mt-4 w-full flex  2xl:py-6 2xl:px-6 items-center"
+                className="bg-[#F2842D] font-mono  uppercase 2xl:text-md 2xl:rounded-xl hover:bg-[#F2842D]/80 xl:text-xs  2xl:text-lg xl:py-4 xl:w-[250px] 2xl:w-[360px]  xl:px-6 xl:rounded-lg mt-4 w-full flex  2xl:py-6 2xl:px-6 items-center"
                 onClick={handleClick}
               >
                 Click to read this month&apos;s issue
@@ -355,11 +355,8 @@ const PageContent = () => {
                           {article?.content[0]?.visibleFields?.paragraph && (
                             <>
                               {article?.content[0].paragraph?.slice(0, 200)}
-                              <span
-                                className="text-[#F2842D] hover:text-[#F2842D]/80 cursor-pointer font-medium ml-1"
-                               
-                              >
-                                  <Link href={`/articles/${article._id}`}>
+                              <span className="text-[#F2842D] hover:text-[#F2842D]/80 cursor-pointer font-medium ml-1">
+                                <Link href={`/articles/${article._id}`}>
                                   ...more
                                 </Link>
                               </span>
@@ -387,31 +384,31 @@ const PageContent = () => {
                             />
                           </div>
                           <div>
-  <div className="flex md:flex-row flex-col md:items-center text-xs text-gray-500 font-polysans">
-    {article.author && (
-      <div className="md:flex items-center">
-        <span className="block md:pr-2 mb-1 md:mb-0">
-          {article?.author}
-        </span>
-        <span className="hidden md:block md:pr-2">
-          <FaCircle size={4} />
-        </span>
-      </div>
-    )}
-    <span className="block">
-      {format(
-        new Date(article?.createdAt),
-        "MMMM do, EEEE",
-        {
-          locale: enUS,
-        }
-      )}
-    </span>
-  </div>
-  <h3 className="text-base font-polysans font-medium mb-1">
-    {article?.heading}
-  </h3>
-</div>
+                            <div className="flex md:flex-row flex-col md:items-center text-xs text-gray-500 font-polysans">
+                              {article.author && (
+                                <div className="md:flex items-center">
+                                  <span className="block md:pr-2 mb-1 md:mb-0">
+                                    {article?.author}
+                                  </span>
+                                  <span className="hidden md:block md:pr-2">
+                                    <FaCircle size={4} />
+                                  </span>
+                                </div>
+                              )}
+                              <span className="block">
+                                {format(
+                                  new Date(article?.createdAt),
+                                  "MMMM do, EEEE",
+                                  {
+                                    locale: enUS,
+                                  }
+                                )}
+                              </span>
+                            </div>
+                            <h3 className="text-base font-polysans font-medium mb-1">
+                              {article?.heading}
+                            </h3>
+                          </div>
                         </div>
                       </div>
                     ))}
@@ -466,11 +463,10 @@ const PageContent = () => {
                               <>
                                 {article?.content[0].paragraph?.slice(0, 320)}
                                 <span className="text-[#F2842D] hover:text-[#F2842D]/80 cursor-pointer font-medium ml-1">
-                                <Link href={`/articles/${article._id}`}>
-                                  ...more
-                                </Link>
+                                  <Link href={`/articles/${article._id}`}>
+                                    ...more
+                                  </Link>
                                 </span>
-                              
                               </>
                             )}
                           </p>
