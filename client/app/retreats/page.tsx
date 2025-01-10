@@ -1,8 +1,10 @@
 "use client";
 
+import { ChevronDown } from "lucide-react";
 import React, { useState, useEffect } from "react";
-import retreats from "./retreats.json";
-
+import Slider from "react-slick";
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
 interface Retreat {
   imgUrl: string;
   topPara: string[];
@@ -15,21 +17,106 @@ interface Retreat {
 
 const Retreats = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [retreats, setRetreats] = useState<Retreat[]>([]);
+  const [error, setError] = useState<string | null>(null);
+  const [previousRetreats, setPreviousRetreats] = useState<Retreat[]>([]);
+  const months = [
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December"
+  ];
 
-  const slides = [0, 1, 2];
+  const currentDate = new Date();
+  const filterYear = currentDate.getFullYear();
+  const filterMonth = currentDate.toLocaleString("default", { month: "long" });
+  const years = Array.from(
+    { length: 5 },
+    (_, i) => (currentDate.getFullYear() - i).toString()
+  );
+  useEffect(() => {
+    const fetchRetreats = async () => {
+      try {
+        const response = await fetch(
+          `http://localhost:8000/api/retreats/byMonthandYear?year=${filterYear}&month=${filterMonth}`
+        );
 
-  // Current slide index change
+        if (!response.ok) {
+          throw new Error(`Error: ${response.status}`);
+        }
+
+        const { success, data } = await response.json();
+
+        if (success) {
+          setRetreats(data);
+        } else {
+          setError("Failed to fetch retreats data.");
+        }
+      } catch (err: any) {
+        setError(err.message || "Failed to fetch retreats.");
+      }
+    };
+
+    fetchRetreats();
+  }, [filterYear, filterMonth]);
+
+  const slickSettings = {
+    dots: true,
+    infinite: true,
+    speed: 500,
+    slidesToShow: 3,
+    slidesToScroll: 1,
+    autoplay: false,
+    responsive: [
+      {
+        breakpoint: 1024,
+        settings: {
+          slidesToShow: 2,
+        }
+      },
+      {
+        breakpoint: 640,
+        settings: {
+          slidesToShow: 1,
+        }
+      }
+    ]
+  };
+
   useEffect(() => {
     const slideInterval = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % slides.length);
+      setCurrentSlide((prev) => (prev + 1) % retreats.length);
     }, 5000);
 
     return () => clearInterval(slideInterval);
-  }, [slides.length]);
+  }, [retreats.length]);
+
+  useEffect(() => {
+    const fetchPreviousRetreats = async () => {
+
+      try {
+        const response = await fetch(
+          `http://localhost:8000/api/retreats/previousRetreats`
+        );
+
+        if (!response.ok) {
+          throw new Error(`Error: ${response.status}`);
+        }
+
+        const { success, data } = await response.json();
+
+        if (success) {
+          setPreviousRetreats(data);
+        }
+      } catch (err: any) {
+        console.error("Failed to fetch previous retreats:", err);
+      }
+    };
+
+    fetchPreviousRetreats();
+  }, []);
 
   return (
     <div className="shamanic-retreats-container w-full">
-      {/** Hero section */}
+      {/* Hero Section */}
       <section className="relative h-screen w-full flex justify-center snap-start">
         <div
           className="absolute inset-0 w-full h-full"
@@ -40,10 +127,8 @@ const Retreats = () => {
             backgroundAttachment: "fixed",
           }}
         >
-          {/* Overlay */}
           <div className="absolute inset-0 bg-gradient-to-b from-gray-950/40 to-black"></div>
         </div>
-        {/* Content */}
         <div className="z-10 mx-auto px-4">
           <div className="mt-[12rem]"></div>
 
@@ -68,15 +153,11 @@ const Retreats = () => {
               your spirit, nature, and a timeless wisdom passed down through
               generations.
             </p>
-
-            <br />
-
-            <p className="font-polysans-slim text-gray-200 hidden md:block text-center leading-relaxed text-lg font-inter"></p>
           </div>
         </div>
       </section>
 
-      {/** Retreats section */}
+      {/* Retreats Section */}
       <section className="pt-[3rem] pb-[6rem]">
         <div className="pt-[2rem] flex justify-center">
           <img
@@ -99,103 +180,164 @@ const Retreats = () => {
             experiences while also offering modern amenities
           </p>
         </div>
+
         <section className="relative w-[80%] mx-auto h-[60vh] mt-[4rem] overflow-hidden">
-          {/* Background Image with Overlay */}
-          <div
-            className="absolute flex h-full w-full transition-transform duration-700 ease-in-out"
-            style={{
-              transform: `translateX(-${currentSlide * 100}%)`,
-            }}
-          >
-            {retreats.map((retreat: Retreat, index) => {
-              const {
-                imgUrl,
-                topPara,
-                inn,
-                location,
-                website,
-                number,
-                bottomPara,
-              } = retreat;
+          {/* Handle Loading and Error States */}
+          {error ? (
+            <p className="text-center text-red-500">{error}</p>
+          ) : retreats.length === 0 ? (
+            <p className="text-center text-gray-700">Loading retreats...</p>
+          ) : (
+            <div
+              className="absolute flex h-full w-full transition-transform duration-700 ease-in-out"
+              style={{
+                transform: `translateX(-${currentSlide * 100}%)`,
+              }}
+            >
+              {retreats && retreats.length > 0 && retreats.map((retreat, index) => {
+                const {
+                  imgUrl,
+                  topPara,
+                  inn,
+                  location,
+                  website,
+                  number,
+                  bottomPara,
+                } = retreat;
 
-              return (
-                <div
-                  key={index}
-                  className="relative w-full h-full flex-shrink-0"
-                >
-                  {/* Background Image */}
+                return (
                   <div
-                    className="absolute inset-0 w-full h-full bg-cover bg-center"
-                    style={{
-                      backgroundImage: `url('${imgUrl}')`,
-                    }}
-                  ></div>
-                  <div className="absolute inset-0 w-full h-full bg-gray-900/60"></div>
-
-                  {/* Slide Content */}
-                  <div className="relative z-10 h-full flex flex-col justify-evenly">
-                    {/* First Row - Right Aligned */}
-                    <div className="w-full">
-                      <p className="font-polysans-slim text-white text-base ml-auto w-[60%] text-left pr-[2rem]">
-                        {topPara.map((para, index) => (
-                          <React.Fragment key={index}>
-                            <span className="block mb-4">{para}</span>
-                          </React.Fragment>
-                        ))}
-                      </p>
-                    </div>
-
-                    {/* Second Row - Left Aligned */}
-                    <div className="w-full">
-                      <div className="flex items-center justify-between md:w-[60%] bg-[#F4B582] px-[2rem] py-[2rem]">
-                        <p className="font-polysans-median text-base text-gray-900">
-                          <span>{inn}</span>
-                          <br />
-                          <span>{location}</span>
+                    key={index}
+                    className="relative w-full h-full flex-shrink-0"
+                  >
+                    <div
+                      className="absolute inset-0 w-full h-full bg-cover bg-center"
+                      style={{
+                        backgroundImage: `url('${imgUrl}')`,
+                      }}
+                    ></div>
+                    <div className="absolute inset-0 w-full h-full bg-gray-900/60"></div>
+                    <div className="relative z-10 h-full flex flex-col justify-evenly">
+                      <div className="w-full">
+                        <p className="font-polysans-slim text-white text-base ml-auto w-[60%] text-left pr-[2rem]">
+                          {topPara.map((para, index) => (
+                            <React.Fragment key={index}>
+                              <span className="block mb-4">{para}</span>
+                            </React.Fragment>
+                          ))}
                         </p>
-                        <p className="font-polysans-slim text-lg w-[60%] text-right">
-                          <a
-                            href="www.whislter.com"
-                            className="text-blue-900 underline"
-                          >
-                            {website}
-                          </a>
-                          <br />
-                          <span className="font-polysans-neutral">
-                            {number}
-                          </span>
+                      </div>
+
+                      <div className="w-full">
+                        <div className="flex items-center justify-between md:w-[60%] bg-[#F4B582] px-[2rem] py-[2rem]">
+                          <p className="font-polysans-median text-base text-gray-900">
+                            <span>{inn}</span>
+                            <br />
+                            <span>{location}</span>
+                          </p>
+                          <p className="font-polysans-slim text-lg w-[60%] text-right">
+                            <a
+                              href={website}
+                              className="text-blue-900 underline"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              {website}
+                            </a>
+                            <br />
+                            <span className="font-polysans-neutral">
+                              {number}
+                            </span>
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="w-full">
+                        <p className="font-polysans-slim text-white text-base ml-auto w-[60%] text-left pr-[2rem]">
+                          {bottomPara.map((para, index) => (
+                            <React.Fragment key={index}>
+                              <span className="block mb-4">{para}</span>
+                            </React.Fragment>
+                          ))}
                         </p>
                       </div>
                     </div>
-
-                    {/* Third Row - Right Aligned */}
-                    <div className="w-full">
-                      <p className="font-polysans-slim text-white text-base ml-auto w-[60%] text-left pr-[2rem]">
-                        {bottomPara.map((para, index) => (
-                          <React.Fragment key={index}>
-                            <span className="block mb-4">{para}</span>
-                          </React.Fragment>
-                        ))}
-                      </p>
-                    </div>
                   </div>
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
+          )}
+        </section>
+        <section className=" py-24 bg-gray-100 -mb-[6rem] mt-4">
+          <div className="container mx-auto px-4">
+            <h2 className="text-4xl font-polysans mb-12 text-center uppercase tracking-wider">
+              Previous Retreats
+            </h2>
+
+            {previousRetreats.length > 0 ? (
+              <div className="max-w-7xl mx-auto">
+                <Slider {...slickSettings}>
+                  {previousRetreats.map((retreat, index) => (
+                    <div key={index} className="px-4 group">
+                      <div className="relative h-[450px] overflow-hidden">
+                        <div
+                          className="absolute inset-0 w-full h-full bg-cover bg-center transform transition-transform duration-700 group-hover:scale-110"
+                          style={{
+                            backgroundImage: `url('${retreat.imgUrl}')`,
+                          }}
+                        >
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
+                        </div>
+
+                        <div className="relative h-full flex flex-col justify-between p-8 text-white">
+                          <div className="space-y-4">
+                            <div className="">
+                              <h3 className="font-polysans-median h-[30px] overflow-hidden text-3xl transform translate-y-[18rem] group-hover:h-full group-hover:translate-y-0 transition-transform duration-500">
+                                {retreat.inn}
+                              </h3>
+                            </div>
+                            <div className="overflow-hidden">
+                              <p className="font-polysans-slim text-xl text-gray-200 transform translate-y-full group-hover:translate-y-0 transition-transform duration-500">
+                                {retreat.location}
+                              </p>
+                            </div>
+                          </div>
+
+                          <div className="max-w-md">
+                            <p className="font-polysans-slim text-sm leading-relaxed opacity-0 transform translate-y-8 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500">
+                              {retreat.topPara[0]}
+                            </p>
+                          </div>
+
+                          <div className="space-y-4">
+                            <div className="h-[1px] w-0 bg-white group-hover:w-full transition-all duration-700"></div>
+                            <div className="flex items-center justify-between">
+                              <a
+                                href={retreat.website}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-sm uppercase tracking-wider hover:text-gray-300 transition-colors duration-300"
+                              >
+                                Visit Website
+                              </a>
+                              <span className="text-sm font-polysans-slim opacity-75">
+                                {retreat.number}
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </Slider>
+              </div>
+            ) : (
+              <p className="text-center text-gray-500 font-polysans-slim">
+                There is no previous retreat.
+              </p>
+            )}
           </div>
         </section>
-
-        {/* Slide Indicators */}
-        {/* <div className="bottom-4 left-1/2 -translate-x-1/2 flex space-x-2">
-          {[1, 2, 3, 4].map((_, index) => (
-            <button
-              key={index}
-              className={`w-3 h-3 rounded-full ${
-                currentSlide === index ? "bg-gray-900" : "bg-gray/50"
-              }`}
-            />
-          ))}
-        </div> */}
       </section>
     </div>
   );

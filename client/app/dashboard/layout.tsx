@@ -51,7 +51,7 @@ export default function DashboardLayout({
             </div>
             <Sidebar />
             {toggle && <MobileSidebar toggle={toggle} setToggle={setToggle} />}
-            <main className="flex-1 p-8">{children}</main>
+            <main className="flex-1 ">{children}</main>
           </div>
         </>
       )}
