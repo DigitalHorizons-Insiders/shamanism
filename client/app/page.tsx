@@ -14,7 +14,8 @@ import { Article } from "./articles/page";
 import { format } from "date-fns";
 import { enUS } from "date-fns/locale";
 import { useRouter } from "next/navigation";
-
+// import { Link } from "lucide-react";
+import Link from "next/link";
 interface Magazine {
   _id: string;
   category: string; // Category of the magazine
@@ -158,9 +159,9 @@ const PageContent = () => {
           </div>
 
           {/* Right content */}
-          <div className="flex flex-col max-lg:justify-start lg:justify-center 2xl:items-end max-xl:items-center items-end gap-3 lg:gap-8 lg:mr-12 cursor-pointer w-full">
+          <div className="flex flex-col max-lg:justify-start lg:justify-center 2xl:items-end max-xl:items-center items-end gap-3 lg:gap-8 lg:mr-12 xl:mr-6 2xl:mr-12 cursor-pointer w-full">
             <div onClick={handleClick}>
-              <p className="font-polysans font-medium 2xl:text-[2.8rem] xl:text-[2.5rem] max-xl:text-[2.5rem] text-gray-200 text-left mb-4">
+              <p className="font-polysans font-medium 2xl:text-[2.8rem] xl:text-[1.5rem] max-xl:text-[2.5rem] text-gray-200 text-left mb-4">
                 <span className="block uppercase mono bg-gray-950 w-fit px-2 rounded-lg">
                   Free!
                 </span>
@@ -174,13 +175,13 @@ const PageContent = () => {
                   (latestMagazine && latestMagazine.coverImage) ||
                   "/images/homepage/magazine.jpg"
                 }
-                className="w-[full] h-[full] rounded-lg overflow-hidden shadow-xl object-contain"
+                className="w-[full] h-[full] xl:w-[250px]  2xl:w-[350px] rounded-lg overflow-hidden shadow-xl object-contain"
               />
               <Button
-                className="bg-[#F2842D] font-mono uppercase 2xl:text-lg 2xl:py-6 2xl:px-6 2xl:rounded-xl hover:bg-[#F2842D]/80 xl:text-md xl:py-4 xl:px-4 xl:rounded-lg mt-4 w-full flex items-center"
+                className="bg-[#F2842D] font-mono  uppercase 2xl:text-md 2xl:rounded-xl hover:bg-[#F2842D]/80 xl:text-xs  2xl:text-lg xl:py-4 xl:w-[250px] 2xl:w-[360px]  xl:px-6 xl:rounded-lg mt-4 w-full flex  2xl:py-6 2xl:px-6 items-center"
                 onClick={handleClick}
               >
-                Click to read this month's issue
+                Click to read this month&apos;s issue
               </Button>
             </div>
           </div>
@@ -304,77 +305,32 @@ const PageContent = () => {
           </div>
         </section>
         {/** Articles Content */}
-        <section className="grid grid-cols-1 lg:grid-cols-[70%_30%] w-[90%] 2xl:w-[80%] xl:w-[88%] mx-auto   2xl:mx-auto my-[5rem] xl:my-[5rem] 2xl:my-[10rem] gap-8 lg:gap-0">
-          {/** Left column */}
-          {articles && articles.length >= 6 && (
-            <>
-              {/* Left Column */}
-              <div className="flex flex-col lg:pr-[8rem]">
-                {articles.slice(0, 2).map((article, index) => (
-                  <div
-                    className="flex flex-col sm:flex-row items-start mb-8"
-                    key={index}
-                  >
-                    <div className="flex-shrink-0 w-[200px] h-[200px] overflow-hidden rounded-md">
-                      <Image
-                        width={200}
-                        height={200}
-                        src={article?.backgroundImageUrl}
-                        alt={article?.heading}
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                    <div className="mt-4 sm:mt-0 sm:ml-4 flex-1">
-                      <h3 className="text-xl lg:text-2xl font-polysans font-medium mb-4">
-                        {article?.heading}
-                      </h3>
-                      <p className="flex items-center text-xs text-gray-500 font-polysans mb-4">
-                        {article.author && (
-                          <>
-                            <span className="block pr-2">
-                              {article?.author}
-                            </span>
-                            <span className="block pr-2">
-                              <FaCircle size={4} />
-                            </span>
-                          </>
-                        )}
-                        <span className="block">
-                          {format(
-                            new Date(article?.createdAt),
-                            "MMMM do, EEEE",
-                            {
-                              locale: enUS,
-                            }
-                          )}
-                        </span>
-                      </p>
-                      <p className="text-sm lg:text-base font-inter text-gray-600">
-                        {article?.content.length > 0 &&
-                          article?.content[0].visibleFields.paragraph &&
-                          article?.content[0].paragraph?.slice(0, 320)}
-                        ...more
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-              {/* Right Column */}
-              <div className="flex flex-col justify-start items-center">
-                {articles.slice(2, 6).map((article, index) => (
-                  <div key={index} className="w-full">
-                    <div className="flex items-start">
-                      <div className="flex-shrink-0 w-[100px] h-[80px] overflow-hidden rounded-md">
+        {/** Articles Content */}
+        <section className="w-full px-4 lg:px-0">
+          <div className="w-[90%] 2xl:w-[80%] xl:w-[88%] mx-auto my-8 lg:my-[5rem] xl:my-[5rem] 2xl:my-[10rem]">
+            {articles && articles.length >= 6 && (
+              <>
+                {/* Mobile View (Less than lg breakpoint) */}
+                <div className="lg:hidden space-y-8">
+                  {/* Featured Articles */}
+                  {articles.slice(0, 2).map((article, index) => (
+                    <div
+                      key={index}
+                      className="flex flex-col bg-white rounded-lg overflow-hidden"
+                    >
+                      <div className="relative w-full h-48">
                         <Image
-                          width={100}
-                          height={80}
                           src={article?.backgroundImageUrl}
                           alt={article?.heading}
-                          className="w-full h-full object-cover"
+                          fill
+                          className="object-cover"
                         />
                       </div>
-                      <div className="ml-4 flex-1">
-                        <p className="flex items-center text-xs text-gray-500 font-polysans mb-1">
+                      <div className="p-4">
+                        <h3 className="text-xl font-polysans font-medium mb-2">
+                          {article?.heading}
+                        </h3>
+                        <p className="flex items-center text-xs text-gray-500 font-polysans mb-3">
                           {article.author && (
                             <>
                               <span className="block pr-2">
@@ -395,17 +351,179 @@ const PageContent = () => {
                             )}
                           </span>
                         </p>
-                        <h3 className="text-base lg:text-lg font-polysans font-medium mt-1 text-gray-700 tracking-tight">
-                          {article?.heading}
-                        </h3>
+                        <p className="text-sm font-inter text-gray-600">
+                          {article?.content[0]?.visibleFields?.paragraph && (
+                            <>
+                              {article?.content[0].paragraph?.slice(0, 200)}
+                              <span className="text-[#F2842D] hover:text-[#F2842D]/80 cursor-pointer font-medium ml-1">
+                                <Link href={`/articles/${article._id}`}>
+                                  ...more
+                                </Link>
+                              </span>
+                            </>
+                          )}
+                        </p>
                       </div>
                     </div>
-                    <hr className="h-[1px] bg-gray-200 w-full my-[1.5rem]" />
+                  ))}
+
+                  {/* Secondary Articles */}
+                  <div className="space-y-4">
+                    {articles.slice(2, 6).map((article, index) => (
+                      <div
+                        key={index}
+                        className="border-b border-gray-200 pb-4 last:border-none"
+                      >
+                        <div className="flex gap-3">
+                          <div className="w-24 h-24 relative flex-shrink-0">
+                            <Image
+                              src={article?.backgroundImageUrl}
+                              alt={article?.heading}
+                              fill
+                              className="object-cover rounded-md"
+                            />
+                          </div>
+                          <div>
+                            <div className="flex md:flex-row flex-col md:items-center text-xs text-gray-500 font-polysans">
+                              {article.author && (
+                                <div className="md:flex items-center">
+                                  <span className="block md:pr-2 mb-1 md:mb-0">
+                                    {article?.author}
+                                  </span>
+                                  <span className="hidden md:block md:pr-2">
+                                    <FaCircle size={4} />
+                                  </span>
+                                </div>
+                              )}
+                              <span className="block">
+                                {format(
+                                  new Date(article?.createdAt),
+                                  "MMMM do, EEEE",
+                                  {
+                                    locale: enUS,
+                                  }
+                                )}
+                              </span>
+                            </div>
+                            <h3 className="text-base font-polysans font-medium mb-1">
+                              {article?.heading}
+                            </h3>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
                   </div>
-                ))}
-              </div>
-            </>
-          )}
+                </div>
+
+                {/* Desktop View (lg and above breakpoint) */}
+                <div className="hidden lg:grid lg:grid-cols-[70%_30%] gap-8">
+                  {/* Left Column */}
+                  <div className="flex flex-col lg:pr-[8rem]">
+                    {articles.slice(0, 2).map((article, index) => (
+                      <div
+                        className="flex flex-col sm:flex-row items-start mb-8"
+                        key={index}
+                      >
+                        <div className="flex-shrink-0 w-[200px] h-[200px] overflow-hidden rounded-md">
+                          <Image
+                            width={200}
+                            height={200}
+                            src={article?.backgroundImageUrl}
+                            alt={article?.heading}
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+                        <div className="mt-4 sm:mt-0 sm:ml-4 flex-1">
+                          <h3 className="text-xl lg:text-2xl font-polysans font-medium mb-4">
+                            {article?.heading}
+                          </h3>
+                          <p className="flex items-center text-xs text-gray-500 font-polysans mb-4">
+                            {article.author && (
+                              <>
+                                <span className="block pr-2">
+                                  {article?.author}
+                                </span>
+                                <span className="block pr-2">
+                                  <FaCircle size={4} />
+                                </span>
+                              </>
+                            )}
+                            <span className="block">
+                              {format(
+                                new Date(article?.createdAt),
+                                "MMMM do, EEEE",
+                                {
+                                  locale: enUS,
+                                }
+                              )}
+                            </span>
+                          </p>
+                          <p className="text-sm lg:text-base font-inter text-gray-600">
+                            {article?.content[0]?.visibleFields?.paragraph && (
+                              <>
+                                {article?.content[0].paragraph?.slice(0, 320)}
+                                <span className="text-[#F2842D] hover:text-[#F2842D]/80 cursor-pointer font-medium ml-1">
+                                  <Link href={`/articles/${article._id}`}>
+                                    ...more
+                                  </Link>
+                                </span>
+                              </>
+                            )}
+                          </p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Right Column */}
+                  <div className="flex flex-col justify-start items-center">
+                    {articles.slice(2, 6).map((article, index) => (
+                      <div key={index} className="w-full">
+                        <div className="flex items-start">
+                          <div className="flex-shrink-0 w-[100px] h-[80px] overflow-hidden rounded-md">
+                            <Image
+                              width={100}
+                              height={80}
+                              src={article?.backgroundImageUrl}
+                              alt={article?.heading}
+                              className="w-full h-full object-cover"
+                            />
+                          </div>
+                          <div className="ml-10 flex-1">
+                            <p className="flex items-center text-xs text-gray-500 font-polysans mb-1">
+                              {article.author && (
+                                <>
+                                  <span className="block pr-2">
+                                    {article?.author}
+                                  </span>
+                                  <span className="block pr-2">
+                                    <FaCircle size={4} />
+                                  </span>
+                                </>
+                              )}
+                              <span className="block">
+                                {format(
+                                  new Date(article?.createdAt),
+                                  "MMMM do, EEEE",
+                                  {
+                                    locale: enUS,
+                                  }
+                                )}
+                              </span>
+                            </p>
+                            <h3 className="text-base lg:text-lg font-polysans font-medium mt-1 text-gray-700 tracking-tight">
+                              {article?.heading}
+                            </h3>
+                          </div>
+                        </div>
+                        <hr className="h-[1px] bg-gray-200 w-full my-[1.5rem]" />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </>
+            )}
+          </div>
         </section>
         {/** Astrology Component */}
         <ZodiacSign />

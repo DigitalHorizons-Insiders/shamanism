@@ -49,7 +49,7 @@ const AskShaman = () => {
 
     try {
       const response = await axios.post<AskShaman>(
-        `${process.env.BACKEND_BASE_URL}/qna`,
+        `${process.env.BACKEND_BASE_URL}/qna/`,
         formData
       );
 
@@ -72,9 +72,9 @@ const AskShaman = () => {
   };
 
   const fetchQnas = async () => {
-    const response = await axios.get(`${process.env.BACKEND_BASE_URL}/qna/`);
+    const response = await axios.get(`${process.env.BACKEND_BASE_URL}/qna/qna?isAnswered=true&date=2022-01-01`);
     if (response.status === 200) {
-      setQnas(response.data);
+      setQnas(response.data.data);
     }
   };
 

@@ -29,6 +29,6 @@
     ".next/types/**/*.ts",
     "components/HamburgerMenu.tsx",
     "components/HoverEffect.tsx"
-  ],
+, "app/qnau"  ],
   "exclude": ["node_modules"]
 }
