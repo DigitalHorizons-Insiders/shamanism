@@ -1,4 +1,5 @@
 "use client";
+
 import React, { useState, useEffect } from "react";
 import axios, { AxiosError } from "axios";
 
@@ -34,7 +35,25 @@ const ZodiacManager: React.FC = () => {
   });
   const [isEditing, setIsEditing] = useState(false);
   const [error, setError] = useState<string>("");
-  const [expandedSignId, setExpandedSignId] = useState<string | null>(null);
+  const [currentDate, setCurrentDate] = useState<string>("");
+  const [currentMonth, setCurrentMonth] = useState<string>(""); // New state for current month
+  const [showMonthSelect, setShowMonthSelect] = useState(false);
+  const [selectedMonth, setSelectedMonth] = useState<string>("");
+
+  const months = [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
+  ];
 
   const fetchSigns = async (): Promise<void> => {
     try {
@@ -46,10 +65,16 @@ const ZodiacManager: React.FC = () => {
       setSigns(signsData || []);
     } catch (err) {
       const error = err as AxiosError;
-      const errorMessage =
-        error.response?.data?.message ||
-        error.message ||
-        "Failed to fetch zodiac signs";
+      let errorMessage = "Failed to fetch zodiac signs";
+      if (
+        error.response?.data &&
+        typeof error.response.data === "object" &&
+        "message" in error.response.data
+      ) {
+        errorMessage = (error.response.data as { message: string }).message;
+      } else {
+        errorMessage = error.message || errorMessage;
+      }
       setError(errorMessage);
       console.error("Error fetching signs:", error);
     }
@@ -57,6 +82,22 @@ const ZodiacManager: React.FC = () => {
 
   useEffect(() => {
     fetchSigns();
+  }, []);
+
+  useEffect(() => {
+    const updateDate = () => {
+      const now = new Date();
+      const formattedDate = now.toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+      });
+      const month = now.toLocaleDateString("en-US", { month: "long" });
+      setCurrentDate(formattedDate);
+      setCurrentMonth(month); // Set the current month
+      setSelectedMonth(month); // Set the selected month to the current month
+    };
+    updateDate();
   }, []);
 
   const handleEdit = (sign: ZodiacSign): void => {
@@ -72,7 +113,18 @@ const ZodiacManager: React.FC = () => {
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ): void => {
     const { name, value } = e.target;
-    setEditForm((prev) => ({ ...prev, [name]: value }));
+    setEditForm((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
+  const handleMonthChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    setSelectedMonth(e.target.value);
+  };
+
+  const handleEditClick = () => {
+    setShowMonthSelect(true);
   };
 
   const handleSubmit = async (
@@ -85,7 +137,6 @@ const ZodiacManager: React.FC = () => {
         setError("Please fill in all required fields");
         return;
       }
-
       const updatedSign = {
         ...editForm,
         traits: editForm.traits
@@ -93,12 +144,10 @@ const ZodiacManager: React.FC = () => {
           .map((trait) => trait.trim())
           .filter(Boolean),
       };
-
       const response = await axios.put<ApiResponse>(
-        "http://localhost:8000/api/astrology/zodiac-signs",
+        `http://localhost:8000/api/astrology/zodiac-signs`,
         updatedSign
       );
-
       if (response.status === 200) {
         setIsEditing(false);
         setEditForm({
@@ -137,164 +186,159 @@ const ZodiacManager: React.FC = () => {
     });
   };
 
-  const toggleExpand = (id: string) => {
-    setExpandedSignId((prev) => (prev === id ? null : id));
-  };
-
   return (
     <div className="relative">
-      {isEditing && (
-        <div
-          className="fixed inset-0 bg-black bg-opacity-50 z-40 flex items-center justify-center p-4"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) handleCancel();
-          }}
-        >
-          <div className="bg-white rounded-lg shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
-            {error && (
-              <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-t-lg">
-                {error}
-              </div>
-            )}
-            <form onSubmit={handleSubmit} className="p-6">
-              <div className="flex justify-between items-center mb-4">
-                <h2 className="text-xl font-bold">Edit Zodiac Sign</h2>
-                <button
-                  type="button"
-                  onClick={handleCancel}
-                  className="text-black hover:text-gray-700"
-                >
-                  ✕
-                </button>
-              </div>
-              <div className="space-y-4">
-                <div>
-                  <label className="block mb-1">Name *</label>
-                  <input
-                    type="text"
-                    name="name"
-                    value={editForm.name}
-                    onChange={handleChange}
-                    className="border p-2 rounded w-full focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    required
-                  />
-                </div>
-                <div>
-                  <label className="block mb-1">Date Range *</label>
-                  <input
-                    type="text"
-                    name="date"
-                    value={editForm.date}
-                    onChange={handleChange}
-                    className="border p-2 rounded w-full focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    required
-                  />
-                </div>
-                <div>
-                  <label className="block mb-1">Symbol</label>
-                  <input
-                    type="text"
-                    name="symbol"
-                    value={editForm.symbol}
-                    onChange={handleChange}
-                    className="border p-2 rounded w-full focus:outline-none focus:ring-2 focus:ring-blue-500"
-                  />
-                </div>
-                <div>
-                  <label className="block mb-1">Element *</label>
-                  <input
-                    type="text"
-                    name="element"
-                    value={editForm.element}
-                    onChange={handleChange}
-                    className="border p-2 rounded w-full focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    required
-                  />
-                </div>
-                <div>
-                  <label className="block mb-1">Traits (comma-separated)</label>
-                  <input
-                    type="text"
-                    name="traits"
-                    value={editForm.traits}
-                    onChange={handleChange}
-                    className="border p-2 rounded w-full focus:outline-none focus:ring-2 focus:ring-blue-500"
-                  />
-                </div>
-                <div>
-                  <label className="block mb-1">Description</label>
-                  <textarea
-                    name="description"
-                    value={editForm.description}
-                    onChange={handleChange}
-                    className="border p-2 rounded w-full h-32 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                  />
-                </div>
-                <div className="flex gap-2 pt-4">
-                  <button
-                    type="submit"
-                    className="bg-blue-500 text-black px-4 py-2 rounded hover:bg-blue-600 flex-1 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
-                  >
-                    Update Sign
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleCancel}
-                    className="bg-gray-500 text-black px-4 py-2 rounded hover:bg-gray-600 flex-1 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2"
-                  >
-                    Cancel
-                  </button>
-                </div>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
+      {/* Current Date Display */}
+      <div className="fixed top-8 right-4 bg-white p-2 rounded-lg shadow-md text-sm text-gray-600">
+        {currentDate}
+      </div>
 
+      {/* Main Content Container */}
       <div className="max-w-6xl mx-auto p-4">
         {error && !isEditing && (
           <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
             {error}
           </div>
         )}
-        <h1 className="text-2xl font-bold mb-4">Zodiac Signs</h1>
+        <div className=" text-3xl py-4 ">Current Month :{currentMonth} </div>
         <ul className="space-y-4">
           {signs.map((sign) => (
             <li key={sign._id} className="bg-white p-4 rounded shadow">
-              <h2
-                className="text-xl font-semibold cursor-pointer"
-                onClick={() => toggleExpand(sign._id)}
+              <h2 className="text-xl font-semibold">{sign.name}</h2>
+              <p>
+                <strong>Date Range:</strong> {sign.date}
+              </p>
+              <p>
+                <strong>Symbol:</strong> {sign.symbol}
+              </p>
+              <p>
+                <strong>Element:</strong> {sign.element}
+              </p>
+              <p>
+                <strong>Traits:</strong> {sign.traits.join(", ")}
+              </p>
+              <p>
+                <strong>Description:</strong> {sign.description}
+              </p>
+              <button
+                onClick={() => handleEdit(sign)}
+                className="bg-yellow-500 text-white px-4 py-2 rounded mt-2 hover:bg-yellow-600 focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:ring-offset-2"
               >
-                {sign.name}
-              </h2>
-              {expandedSignId === sign._id && (
-                <div className="mt-2">
-                  <p>
-                    <strong>Date Range:</strong> {sign.date}
-                  </p>
-                  <p>
-                    <strong>Symbol:</strong> {sign.symbol}
-                  </p>
-                  <p>
-                    <strong>Element:</strong> {sign.element}
-                  </p>
-                  <p>
-                    <strong>Traits:</strong> {sign.traits.join(", ")}
-                  </p>
-                  <p>
-                    <strong>Description:</strong> {sign.description}
-                  </p>
-                  <button
-                    onClick={() => handleEdit(sign)}
-                    className="bg-yellow-500 text-black  px-4 py-2 rounded mt-2 hover:bg-yellow-600 focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:ring-offset-2"
-                  >
-                    Edit
-                  </button>
-                </div>
-              )}
+                Edit
+              </button>
             </li>
           ))}
         </ul>
+
+        {isEditing && (
+          <div
+            className="fixed inset-0 bg-black bg-opacity-50 z-40 flex items-center justify-center p-4"
+            onClick={(e) => {
+              if (e.target === e.currentTarget) handleCancel();
+            }}
+          >
+            <div className="bg-white rounded-lg shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+              {error && (
+                <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-t-lg">
+                  {error}
+                </div>
+              )}
+              <form onSubmit={handleSubmit} className="p-6">
+                <div className="flex justify-between items-center mb-4">
+                  <h2 className="text-xl font-bold">{selectedMonth}</h2>
+                  <button
+                    type="button"
+                    onClick={handleCancel}
+                    className="text-gray-500 hover:text-gray-700"
+                  >
+                    ✕
+                  </button>
+                </div>
+                <div className="space-y-4">
+                  <div>
+                    <label className="block mb-1">Name *</label>
+                    <input
+                      type="text"
+                      name="name"
+                      value={editForm.name}
+                      onChange={handleChange}
+                      className="border p-2 rounded w-full focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label className="block mb-1">Date Range *</label>
+                    <input
+                      type="text"
+                      name="date"
+                      value={editForm.date}
+                      onChange={handleChange}
+                      className="border p-2 rounded w-full focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label className="block mb-1">Symbol</label>
+                    <input
+                      type="text"
+                      name="symbol"
+                      value={editForm.symbol}
+                      onChange={handleChange}
+                      className="border p-2 rounded w-full focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    />
+                  </div>
+                  <div>
+                    <label className="block mb-1">Element *</label>
+                    <input
+                      type="text"
+                      name="element"
+                      value={editForm.element}
+                      onChange={handleChange}
+                      className="border p-2 rounded w-full focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label className="block mb-1">
+                      Traits (comma-separated)
+                    </label>
+                    <input
+                      type="text"
+                      name="traits"
+                      value={editForm.traits}
+                      onChange={handleChange}
+                      className="border p-2 rounded w-full focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    />
+                  </div>
+                  <div>
+                    <label className="block mb-1">Description</label>
+                    <textarea
+                      name="description"
+                      value={editForm.description}
+                      onChange={handleChange}
+                      className="border p-2 rounded w-full h-32 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    />
+                  </div>
+                  <div className="flex gap-2 pt-4">
+                    <button
+                      type="submit"
+                      className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 flex-1 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+                    >
+                      Update Sign
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleCancel}
+                      className="bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600 flex-1 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2"
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );
