@@ -24,7 +24,7 @@ interface AskShaman {
 }
 
 interface Filters {
-  isAnswered: string | null;
+  isAnswered: string;
   date: string;
 }
 
@@ -86,7 +86,7 @@ export default function Page() {
   const [isLoading, setIsLoading] = useState(false);
   const [submittingId, setSubmittingId] = useState<string | null>(null);
   const [filters, setFilters] = useState<Filters>({
-    isAnswered: null,
+    isAnswered: "false",
     date: new Date().toISOString().split('T')[0]
   });
 
@@ -94,10 +94,7 @@ export default function Page() {
     try {
       setIsLoading(true);
       let queryParams = new URLSearchParams();
-
-      if (filters.isAnswered !== null) {
-        queryParams.append("isAnswered", filters.isAnswered);
-      }
+      queryParams.append("isAnswered", filters.isAnswered);
       if (filters.date) {
         queryParams.append("date", filters.date);
       }
@@ -165,32 +162,28 @@ export default function Page() {
 
   const handleFilterReset = () => {
     setFilters({
-      isAnswered: null,
+      isAnswered: "false",
       date: new Date().toISOString().split('T')[0]
     });
   };
 
   return (
-    <div className="p-6 max-w-7xl mx-auto">
-      <div className="mb-6">
-        <h1 className="text-3xl font-bold mb-2">Questions Dashboard</h1>
-        <p className="text-gray-600">Manage and respond to user questions</p>
-      </div>
+    <div className="px-6 pb-6  max-w-7xl mx-auto">
+     
 
       <div className="mb-6 flex flex-wrap gap-4">
         <div className="w-48">
           <Select
-            value={filters.isAnswered === null ? "all" : filters.isAnswered}
+            value={filters.isAnswered}
             onValueChange={(value) => setFilters(prev => ({
               ...prev,
-              isAnswered: value === "all" ? null : value
+              isAnswered: value
             }))}
           >
             <SelectTrigger>
               <SelectValue placeholder="Filter by status" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">All Questions</SelectItem>
               <SelectItem value="true">Answered</SelectItem>
               <SelectItem value="false">Unanswered</SelectItem>
             </SelectContent>
