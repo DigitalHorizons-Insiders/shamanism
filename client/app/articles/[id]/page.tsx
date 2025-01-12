@@ -77,7 +77,7 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
 
           {/* Content container */}
           <div className="container flex h-full px-4  sm:px-6 lg:px-8 max-w-[80%] relative z-10">
-            <div className="flex ml-0  mt-36 md:mt-0 sm:ml-40 flex-col justify-end w-[100%] pb-8 sm:pb-12 xl:pb-1 2xl:pb-12 ">
+            <div className="flex ml-0  mt-48 md:mt-0 sm:ml-40 flex-col justify-end w-[100%] pb-8 sm:pb-12 xl:pb-1 2xl:pb-12 ">
               <h1 className="font-polysans text-2xl  sm:text-[3.5rem] xl:text-[1.9rem] 2xl:text-[3.5rem] font-extrabold text-[#FFFFFF] leading-tight sm:leading-[7rem]">
                 {heading}
               </h1>
