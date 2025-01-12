@@ -77,7 +77,7 @@ const Retreats = () => {
       </section>
 
       {/** Retreats section */}
-      <section className="pt-[2rem] md:pt-[3rem]  pb-[6rem]">
+      <section className="pt-[1rem] md:pt-[3rem]  pb-[6rem]">
         <div className="pt-[2rem] flex justify-center">
           <img
             src="/images/retreats/retreats_dancing_icon.png"
@@ -86,7 +86,7 @@ const Retreats = () => {
           />
         </div>
         <div className=" w-[95%] md:w-[70%] mx-auto">
-          <p className="font-satisfy font-light text-6xl text-center mt-[2rem] text-gray-700">
+          <p className="font-satisfy font-light text-5xl md:text-6xl text-center mt-[2rem] text-gray-700">
             Want to try <span className="text-red-800">something new?</span>
           </p>
           <p className="mt-[1rem] text-center font-inter text-lg text-gray-700">
@@ -147,8 +147,8 @@ const Retreats = () => {
 
                     {/* Second Row - Left Aligned */}
                     <div className="w-full">
-                      <div className="flex items-center justify-between  md:w-[60%] bg-[#F4B582] px-[2rem] py-[2rem]">
-                        <p className="font-polysans-median text-base text-gray-900">
+                      <div className="flex items-center justify-between  md:w-[60%] bg-[#F4B582] px-[2rem] md:py-[2rem]">
+                        <p className="font-polysans-median text-sm md:text-base text-gray-900">
                           <span>{inn}</span>
                           <br />
                           <span>{location}</span>
