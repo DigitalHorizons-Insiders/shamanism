@@ -13,7 +13,7 @@ export class QnaService {
         if (qnaData.email) {
             const user = await findUserByEmail(qnaData.email);
             if (!user) {
-                await this.userRepository.create({ email: qnaData.email });
+                await createUserInDB({ email: qnaData.email });
             }
         }
 
@@ -26,7 +26,7 @@ export class QnaService {
             ...(qnaData.email && { email: qnaData.email }),
         };
 
-        const qna = await createUserInDB(qnaFields);
+        const qna = await this.userRepository.create(qnaFields);
         return qna._id;
     }
 
