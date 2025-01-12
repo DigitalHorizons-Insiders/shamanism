@@ -1,19 +1,10 @@
 "use client";
 
-import { ChevronDown } from "lucide-react";
 import React, { useState, useEffect } from "react";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
-interface Retreat {
-  imgUrl: string;
-  topPara: string[];
-  website: string;
-  location: string;
-  inn: string;
-  number: string;
-  bottomPara: string[];
-}
+import { Retreat } from "./types/Retreat";
 
 const Retreats = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -189,7 +180,7 @@ const Retreats = () => {
           </p>
         </div>
 
-        <section className="relative w-[80%] mx-auto h-[60vh] mt-[4rem] overflow-hidden">
+        <section className="relative w-[80%] mx-auto h-[60vh] mt-[4rem] overflow-hidden xl:mb-[8rem]">
           {/* Handle Loading and Error States */}
           {error ? (
             <p className="text-center text-red-500">{error}</p>
@@ -278,14 +269,14 @@ const Retreats = () => {
             </div>
           )}
         </section>
-        <section className=" py-24 bg-gray-100 -mb-[6rem] mt-4">
+        <section className="py-24 -mb-[6rem] mt-4 bg-gray-50">
           <div className="container mx-auto px-4">
-            <h2 className="text-4xl font-polysans mb-12 text-center uppercase tracking-wider">
+            <h2 className="xl:text-5xl font-polysans mb-8 text-left tracking-tight max-lg:text-4xl ml-4">
               Previous Retreats
             </h2>
 
             {previousRetreats.length > 0 ? (
-              <div className="max-w-7xl mx-auto">
+              <div className=" mx-auto">
                 <Slider {...slickSettings}>
                   {previousRetreats.map((retreat, index) => (
                     <div key={index} className="px-4 group">
