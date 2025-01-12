@@ -21,22 +21,31 @@ const Retreats = () => {
   const [error, setError] = useState<string | null>(null);
   const [previousRetreats, setPreviousRetreats] = useState<Retreat[]>([]);
   const months = [
-    "January", "February", "March", "April", "May", "June",
-    "July", "August", "September", "October", "November", "December"
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
   ];
 
   const currentDate = new Date();
   const filterYear = currentDate.getFullYear();
   const filterMonth = currentDate.toLocaleString("default", { month: "long" });
-  const years = Array.from(
-    { length: 5 },
-    (_, i) => (currentDate.getFullYear() - i).toString()
+  const years = Array.from({ length: 5 }, (_, i) =>
+    (currentDate.getFullYear() - i).toString()
   );
   useEffect(() => {
     const fetchRetreats = async () => {
       try {
         const response = await fetch(
-          `http://localhost:8000/api/retreats/byMonthandYear?year=${filterYear}&month=${filterMonth}`
+          `${process.env.BACKEND_BASE_URL}/retreats/byMonthandYear?year=${filterYear}&month=${filterMonth}`
         );
 
         if (!response.ok) {
@@ -70,15 +79,15 @@ const Retreats = () => {
         breakpoint: 1024,
         settings: {
           slidesToShow: 2,
-        }
+        },
       },
       {
         breakpoint: 640,
         settings: {
           slidesToShow: 1,
-        }
-      }
-    ]
+        },
+      },
+    ],
   };
 
   useEffect(() => {
@@ -91,10 +100,9 @@ const Retreats = () => {
 
   useEffect(() => {
     const fetchPreviousRetreats = async () => {
-
       try {
         const response = await fetch(
-          `http://localhost:8000/api/retreats/previousRetreats`
+          `${process.env.BACKEND_BASE_URL}/retreats/previousRetreats`
         );
 
         if (!response.ok) {
@@ -194,77 +202,79 @@ const Retreats = () => {
                 transform: `translateX(-${currentSlide * 100}%)`,
               }}
             >
-              {retreats && retreats.length > 0 && retreats.map((retreat, index) => {
-                const {
-                  imgUrl,
-                  topPara,
-                  inn,
-                  location,
-                  website,
-                  number,
-                  bottomPara,
-                } = retreat;
+              {retreats &&
+                retreats.length > 0 &&
+                retreats.map((retreat, index) => {
+                  const {
+                    imgUrl,
+                    topPara,
+                    inn,
+                    location,
+                    website,
+                    number,
+                    bottomPara,
+                  } = retreat;
 
-                return (
-                  <div
-                    key={index}
-                    className="relative w-full h-full flex-shrink-0"
-                  >
+                  return (
                     <div
-                      className="absolute inset-0 w-full h-full bg-cover bg-center"
-                      style={{
-                        backgroundImage: `url('${imgUrl}')`,
-                      }}
-                    ></div>
-                    <div className="absolute inset-0 w-full h-full bg-gray-900/60"></div>
-                    <div className="relative z-10 h-full flex flex-col justify-evenly">
-                      <div className="w-full">
-                        <p className="font-polysans-slim text-white text-base ml-auto w-[60%] text-left pr-[2rem]">
-                          {topPara.map((para, index) => (
-                            <React.Fragment key={index}>
-                              <span className="block mb-4">{para}</span>
-                            </React.Fragment>
-                          ))}
-                        </p>
-                      </div>
-
-                      <div className="w-full">
-                        <div className="flex items-center justify-between md:w-[60%] bg-[#F4B582] px-[2rem] py-[2rem]">
-                          <p className="font-polysans-median text-base text-gray-900">
-                            <span>{inn}</span>
-                            <br />
-                            <span>{location}</span>
+                      key={index}
+                      className="relative w-full h-full flex-shrink-0"
+                    >
+                      <div
+                        className="absolute inset-0 w-full h-full bg-cover bg-center"
+                        style={{
+                          backgroundImage: `url('${imgUrl}')`,
+                        }}
+                      ></div>
+                      <div className="absolute inset-0 w-full h-full bg-gray-900/60"></div>
+                      <div className="relative z-10 h-full flex flex-col justify-evenly">
+                        <div className="w-full">
+                          <p className="font-polysans-slim text-white text-base ml-auto w-[60%] text-left pr-[2rem]">
+                            {topPara.map((para, index) => (
+                              <React.Fragment key={index}>
+                                <span className="block mb-4">{para}</span>
+                              </React.Fragment>
+                            ))}
                           </p>
-                          <p className="font-polysans-slim text-lg w-[60%] text-right">
-                            <a
-                              href={website}
-                              className="text-blue-900 underline"
-                              target="_blank"
-                              rel="noopener noreferrer"
-                            >
-                              {website}
-                            </a>
-                            <br />
-                            <span className="font-polysans-neutral">
-                              {number}
-                            </span>
+                        </div>
+
+                        <div className="w-full">
+                          <div className="flex items-center justify-between md:w-[60%] bg-[#F4B582] px-[2rem] py-[2rem]">
+                            <p className="font-polysans-median text-base text-gray-900">
+                              <span>{inn}</span>
+                              <br />
+                              <span>{location}</span>
+                            </p>
+                            <p className="font-polysans-slim text-lg w-[60%] text-right">
+                              <a
+                                href={website}
+                                className="text-blue-900 underline"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                              >
+                                {website}
+                              </a>
+                              <br />
+                              <span className="font-polysans-neutral">
+                                {number}
+                              </span>
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="w-full">
+                          <p className="font-polysans-slim text-white text-base ml-auto w-[60%] text-left pr-[2rem]">
+                            {bottomPara.map((para, index) => (
+                              <React.Fragment key={index}>
+                                <span className="block mb-4">{para}</span>
+                              </React.Fragment>
+                            ))}
                           </p>
                         </div>
                       </div>
-
-                      <div className="w-full">
-                        <p className="font-polysans-slim text-white text-base ml-auto w-[60%] text-left pr-[2rem]">
-                          {bottomPara.map((para, index) => (
-                            <React.Fragment key={index}>
-                              <span className="block mb-4">{para}</span>
-                            </React.Fragment>
-                          ))}
-                        </p>
-                      </div>
                     </div>
-                  </div>
-                );
-              })}
+                  );
+                })}
             </div>
           )}
         </section>
