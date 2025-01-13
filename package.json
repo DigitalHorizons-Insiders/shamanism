@@ -1,5 +1,27 @@
 {
+<<<<<<< HEAD
+  "name": "shamanism",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DigitalHorizons-Insiders/shamanism.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/DigitalHorizons-Insiders/shamanism/issues"
+  },
+  "homepage": "https://github.com/DigitalHorizons-Insiders/shamanism#readme",
+  "description": ""
+=======
   "dependencies": {
     "date-fns": "^4.1.0"
   }
+>>>>>>> 7df0e62097abe5b59fa53c99cb2501adf08167cb
 }

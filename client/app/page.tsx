@@ -283,7 +283,7 @@ const PageContent = () => {
               </div>
             </div>
 
-            <div className="flex justify-end w-full xl:w-[30vw] 2xl:w-[30vw] h-[65vh] xl:h-[72vh]  relative bg-red-300 rounded-lg overflow-hidden">
+            <div className="flex justify-end w-full  xl:w-[30vw] 2xl:w-[30vw] h-[4s5vh] xl:h-[72vh]  relative bg-red-300 rounded-lg overflow-hidden">
               <Image
                 fill
                 src="/images/homepage/homepage_ancient_wisdom.jpg"

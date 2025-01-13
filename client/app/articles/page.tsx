@@ -70,9 +70,9 @@ const Articles = () => {
           <div className="absolute inset-0 bg-black opacity-80"></div>
         </div>
         {/* Content */}
-        <div className="z-10 w-[55%] mx-auto xl:mt-[10e] 2xl:mt-[15rem]">
+        <div className="z-10 w-[75%] md:w-[55%] mt-[10rem] mx-auto xl:mt-[10e] 2xl:mt-[15rem]">
           <h1
-            className="text-[60px] xl:text-[40px] 2xl:text-[60px] ml-2 leading-[1] font-polysans font-extrabold text-gray-300"
+            className=" text-[35px] md:text-[60px] xl:text-[40px] 2xl:text-[60px] ml-2 leading-[1] font-polysans font-extrabold text-gray-300"
             style={{ marginBottom: "4rem" }}
           >
             <span className="block">Discovering the Harmony</span>
