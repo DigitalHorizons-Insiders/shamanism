@@ -1,34 +1,25 @@
+import { logger } from "../middleware/loggerMiddleware.js";
 import Qna from "../models/qnaModels.js";
-export class QnaRepository {
-    constructor() {
-        this.model = Qna;
-    }
 
-    async create(qnaData) {
-        const qna = new this.model(qnaData);
-        return await qna.save();
-    }
+export async function createQna_Repo(qnaData) {
+  const qna = new Qna(qnaData);
+  const newQna = await qna.save();
+  logger.info("Created qna with: ", qnaData);
+  return newQna;
+}
 
-    async findQna(isAnswered, date) {
-        const parsedDate = new Date(date);
-    
-        return await this.model.find({
-            isAnswered: isAnswered,
-            createdAt: { $gt: parsedDate } 
-        }).sort({ createdAt: -1 }); 
-    }
-    
+export async function findQna_Repo(isAnswered, month, year) {
+  return await Qna.find({
+    isAnswered: isAnswered,
+    month,
+    year,
+  }).sort({ createdAt: -1 });
+}
 
-    async update(id, updateFields) {
-        return await this.model.findByIdAndUpdate(
-            id,
-            { $set: updateFields },
-            { new: true }
-        );
-    } 
+export async function updateQna_Repo(id, updateFields) {
+  return await Qna.findByIdAndUpdate(id, { $set: updateFields }, { new: true });
+}
 
-    async delete(id) {
-        return await this.model.deleteOne({ _id: id });
-    }
-    
+export async function deleteQna_Repo(id) {
+  return await Qna.deleteOne({ _id: id });
 }

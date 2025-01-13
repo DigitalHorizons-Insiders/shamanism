@@ -1,40 +1,33 @@
-import { Retreat } from '../models/retreats.js';
+import { Retreat } from "../models/retreats.js";
 
-class RetreatRepository {
-  async findAll() {
-    return await Retreat.find();
-  }
-
-  async findById(id) {
-    return await Retreat.findById(id);
-  }
-
-  async create(retreatData) {
-    const retreat = new Retreat(retreatData);
-    return await retreat.save();
-  }
-
-  async findByMonthAndYear(month, year) {
-    return await Retreat.find({
-      createdForMonth: month,
-      createdForYear: year
-    });
-  }
-
-  async findPreviousRetreats() {
-    return await Retreat.find()
-      .sort({ createdAt: -1 }) 
-      .limit(10); 
-  }
-  
-
-  async update(id, retreatData) {
-    return await Retreat.findByIdAndUpdate(id, retreatData, { new: true });
-  }
-
-  async delete(id) {
-    return await Retreat.findByIdAndDelete(id);
-  }
+export async function findAllRetreat_Repo() {
+  return await Retreat.find();
 }
 
-export const retreatRepository = new RetreatRepository();
+export async function findByIdRetreat_Repo(id) {
+  return await Retreat.findById(id);
+}
+
+export async function createRetreat_Repo(retreatData) {
+  const retreat = new Retreat(retreatData);
+  return await retreat.save();
+}
+
+export async function findByMonthAndYear_Repo(month, year) {
+  return await Retreat.find({
+    createdForMonth: month,
+    createdForYear: year,
+  });
+}
+
+export async function findPreviousRetreats_Repo() {
+  return await Retreat.find().sort({ createdAt: -1 }).limit(10);
+}
+
+export async function updateRetreat_Repo(id, retreatData) {
+  return await Retreat.findByIdAndUpdate(id, retreatData, { new: true });
+}
+
+export async function deleteRetreat_Repo(id) {
+  return await Retreat.findByIdAndDelete(id);
+}

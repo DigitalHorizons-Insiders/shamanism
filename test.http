@@ -1,0 +1,21 @@
+POST http://localhost:8000/api/qna
+Content-Type: application/json
+
+{
+  "question": "What is the capital of testing?"
+}
+
+
+####
+POST http://localhost:8000/api/qna/search
+Content-Type: application/json
+
+{
+  "month": "January",
+  "year": "2021",
+  "isAnswered": false
+}
+
+####
+GET http://localhost:8000/api/astrology/zodiac-signs
+Content-Type: application/json

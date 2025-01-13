@@ -1,15 +1,21 @@
-import express from 'express';
-import { retreatController } from '../controllers/retreatsController.js';
+import express from "express";
 import { authenticateToken } from "../middleware/authMiddleware.js";
+
+import {
+  getRetreatsByMonthAndYear,
+  getPreviousRetreats,
+  createRetreat,
+  updateRetreat,
+  deleteRetreat,
+} from "../controllers/retreatsController.js";
 
 const router = express.Router();
 
-router.get('/', retreatController.getAllRetreats);
-router.get('/byMonthandYear', retreatController.getRetreatsByMonthAndYear);
-router.get('/previousRetreats', retreatController.getPreviousRetreats)
-router.post('/', authenticateToken, retreatController.createRetreat);
-router.put('/:id', authenticateToken, retreatController.updateRetreat);
-router.delete('/:id', authenticateToken, retreatController.deleteRetreat);
-
+// router.get('/', getAllRetreats);
+router.get("/byMonthandYear", getRetreatsByMonthAndYear);
+router.get("/previousRetreats", getPreviousRetreats);
+router.post("/", authenticateToken, createRetreat);
+router.put("/:id", authenticateToken, updateRetreat);
+router.delete("/:id", authenticateToken, deleteRetreat);
 
 export const retreatRoutes = router;

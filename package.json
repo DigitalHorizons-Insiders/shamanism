@@ -1,5 +1,4 @@
 {
-<<<<<<< HEAD
   "name": "shamanism",
   "version": "1.0.0",
   "main": "index.js",
@@ -18,10 +17,8 @@
     "url": "https://github.com/DigitalHorizons-Insiders/shamanism/issues"
   },
   "homepage": "https://github.com/DigitalHorizons-Insiders/shamanism#readme",
-  "description": ""
-=======
+  "description": "",
   "dependencies": {
     "date-fns": "^4.1.0"
   }
->>>>>>> 7df0e62097abe5b59fa53c99cb2501adf08167cb
 }
