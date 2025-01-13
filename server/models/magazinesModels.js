@@ -22,4 +22,5 @@ const magazineSchema = new mongoose.Schema(
 );
 
 const Magazine = mongoose.model("Magazine", magazineSchema);
+
 export default Magazine;

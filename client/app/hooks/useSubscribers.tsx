@@ -16,7 +16,15 @@ export interface SubscribersResponse {
   currentPage: number;
 }
 
-export const useSubscribers = (search: string, startDate: string, endDate: string, pageNumber: number, pageSize: number, sortOrder: string) => {
+export const useSubscribers = (
+  search: string,
+  startDate: string,
+  endDate: string,
+  pageNumber: number,
+  pageSize: number,
+  sortOrder: string,
+  type: string
+) => {
   const { data: session } = useSession();
   const [subscribers, setSubscribers] = useState<SubscribersResponse>({
     subscribers: [],
@@ -34,14 +42,15 @@ export const useSubscribers = (search: string, startDate: string, endDate: strin
         const response = await axios.post(
           `${process.env.BACKEND_BASE_URL}/subscribers/filter_subscribers`,
           {
-            searchQuery:search,
-            filter:{
+            searchQuery: search,
+            type,
+            filter: {
               startDate,
               endDate,
             },
             pageNumber,
             pageSize,
-            sort :{
+            sort: {
               subscribedAt: sortOrder,
             },
           },
@@ -61,7 +70,16 @@ export const useSubscribers = (search: string, startDate: string, endDate: strin
     };
 
     fetchSubscribers();
-  }, [search, startDate, endDate, pageNumber, pageSize, sortOrder, session]);
+  }, [
+    search,
+    startDate,
+    endDate,
+    pageNumber,
+    pageSize,
+    sortOrder,
+    session,
+    type,
+  ]);
 
   return { subscribers, loading, error };
 };

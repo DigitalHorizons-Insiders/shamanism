@@ -83,7 +83,10 @@ const HamburgerMenu = () => {
             transition={{ duration: 0.2 }}
           >
             {isMenuOpen ? (
-              <X className="h-6 w-6 md:h-7 md:w-7 2xl:w-12 2xl:h-12 text-white" strokeWidth={2} />
+              <X
+                className="h-6 w-6 md:h-7 md:w-7 2xl:w-12 2xl:h-12 text-white"
+                strokeWidth={2}
+              />
             ) : (
               <Menu
                 className="h-6 w-6 md:h-7 md:w-7 2xl:w-12 2xl:h-12 text-white"

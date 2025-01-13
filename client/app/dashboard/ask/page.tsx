@@ -1,13 +1,18 @@
-// /dashboard/ask/page.tsx
 "use client";
 
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { toast } from "sonner";
+import YearMonthSelector from "@/components/ui/YearMonthSelector";
 
 // Types
 interface AskShaman {
@@ -23,18 +28,19 @@ interface AskShaman {
   isAnswered: boolean;
 }
 
-interface Filters {
+interface QnaSearchFilter {
   isAnswered: string;
-  date: string;
+  month: string;
+  year: string;
 }
 
 // InlineEditableAnswer Component
-function InlineEditableAnswer({ 
-  initialValue, 
+function InlineEditableAnswer({
+  initialValue,
   onSave,
-  isSubmitting 
-}: { 
-  initialValue: string; 
+  isSubmitting,
+}: {
+  initialValue: string;
   onSave: (value: string) => void;
   isSubmitting: boolean;
 }) {
@@ -79,28 +85,46 @@ function InlineEditableAnswer({
     </div>
   );
 }
+const months = [
+  { value: "1", label: "January" },
+  { value: "2", label: "February" },
+  { value: "3", label: "March" },
+  { value: "4", label: "April" },
+  { value: "5", label: "May" },
+  { value: "6", label: "June" },
+  { value: "7", label: "July" },
+  { value: "8", label: "August" },
+  { value: "9", label: "September" },
+  { value: "10", label: "October" },
+  { value: "11", label: "November" },
+  { value: "12", label: "December" },
+];
+
+const initialFilters = {
+  isAnswered: "false",
+  month: String(new Date().getMonth() + 1), // Returns "1" - "12"
+  year: String(new Date().getFullYear()),
+};
+
+
+// console.log(initialFilters)?
 
 // Main Page Component
 export default function Page() {
   const [questions, setQuestions] = useState<AskShaman[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [submittingId, setSubmittingId] = useState<string | null>(null);
-  const [filters, setFilters] = useState<Filters>({
-    isAnswered: "false",
-    date: new Date().toISOString().split('T')[0]
-  });
+
+  // Initialize filters with current year and month
+  const [filters, setFilters] = useState<QnaSearchFilter>(initialFilters);
 
   const fetchQuestions = async () => {
     try {
       setIsLoading(true);
-      let queryParams = new URLSearchParams();
-      queryParams.append("isAnswered", filters.isAnswered);
-      if (filters.date) {
-        queryParams.append("date", filters.date);
-      }
 
-      const response = await axios.get(
-        `${process.env.BACKEND_BASE_URL}/qna/qna?${queryParams.toString()}`
+      const response = await axios.post(
+        `${process.env.BACKEND_BASE_URL}/qna/search`,
+        filters
       );
 
       if (response.status === 200 && response.data.success) {
@@ -119,12 +143,12 @@ export default function Page() {
       setSubmittingId(questionId);
       const response = await axios.put(
         `${process.env.BACKEND_BASE_URL}/qna/updateqna/${questionId}`,
-        { 
+        {
           answer: newAnswer,
-          isAnswered: true 
+          isAnswered: true,
         }
       );
-      
+
       if (response.status === 200 && response.data.success) {
         await fetchQuestions();
         toast.success("Answer updated successfully");
@@ -143,7 +167,7 @@ export default function Page() {
       const response = await axios.delete(
         `${process.env.BACKEND_BASE_URL}/qna/deleteqna/${questionId}`
       );
-      
+
       if (response.status === 200 && response.data.success) {
         await fetchQuestions();
         toast.success("Question deleted successfully");
@@ -161,24 +185,21 @@ export default function Page() {
   }, [filters]);
 
   const handleFilterReset = () => {
-    setFilters({
-      isAnswered: "false",
-      date: new Date().toISOString().split('T')[0]
-    });
+    setFilters(initialFilters);
   };
 
   return (
-    <div className="px-6 pb-6  max-w-7xl mx-auto">
-     
-
-      <div className="mb-6 flex flex-wrap gap-4">
+    <div className="px-6 pb-6 max-w-7xl mx-auto">
+      <div className="mb-6 flex flex-wrap gap-4 items-center">
         <div className="w-48">
           <Select
             value={filters.isAnswered}
-            onValueChange={(value) => setFilters(prev => ({
-              ...prev,
-              isAnswered: value
-            }))}
+            onValueChange={(value) =>
+              setFilters((prev) => ({
+                ...prev,
+                isAnswered: value,
+              }))
+            }
           >
             <SelectTrigger>
               <SelectValue placeholder="Filter by status" />
@@ -190,26 +211,25 @@ export default function Page() {
           </Select>
         </div>
 
-        <Input
-          type="date"
-          value={filters.date}
-          onChange={(e) => setFilters(prev => ({ ...prev, date: e.target.value }))}
-          className="w-48"
-        />
-
-        <Button 
-          variant="outline"
-          onClick={handleFilterReset}
-          className="w-24"
-        >
-          Reset
-        </Button>
+        <YearMonthSelector
+  onSelection={({ year, month }) => {
+    setFilters((prev) => ({
+      ...prev,
+      year,
+      month,
+    }));
+  }}
+  currentYear={filters.year}
+  currentMonth={filters.month}
+/>
       </div>
 
       {isLoading ? (
         <div className="text-center py-4">Loading...</div>
       ) : questions.length === 0 ? (
-        <div className="text-center py-4 text-gray-500">No questions available</div>
+        <div className="text-center py-4 text-gray-500">
+          No questions available
+        </div>
       ) : (
         <div className="space-y-4">
           {questions.map((question) => (
@@ -223,7 +243,9 @@ export default function Page() {
                     <p className="text-sm text-gray-600">
                       {question.city}, {question.country}
                     </p>
-                    <p className="text-sm italic text-gray-600">{question.email}</p>
+                    <p className="text-sm italic text-gray-600">
+                      {question.email}
+                    </p>
                     <p className="text-xs text-gray-500 mt-1">
                       {new Date(question.createdAt || "").toLocaleDateString()}
                     </p>
@@ -246,7 +268,9 @@ export default function Page() {
                   <p className="font-bold mb-2">Answer:</p>
                   <InlineEditableAnswer
                     initialValue={question.answer || ""}
-                    onSave={(newAnswer) => question._id && submitAnswer(question._id, newAnswer)}
+                    onSave={(newAnswer) =>
+                      question._id && submitAnswer(question._id, newAnswer)
+                    }
                     isSubmitting={submittingId === question._id}
                   />
                 </div>

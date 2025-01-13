@@ -16,25 +16,26 @@ const heights = {
   odd: {
     mobile: "300px",
     default: "450px",
-    xl: "400px",    // Added xl specific height
-    "2xl": "450px"
+    xl: "400px", // Added xl specific height
+    "2xl": "450px",
   },
   even: {
     mobile: "250px",
     default: "350px",
-    xl: "300px",    // Added xl specific height
-    "2xl": "350px"
+    xl: "300px", // Added xl specific height
+    "2xl": "350px",
   },
   bottom: {
     oddMobile: "250px",
     evenMobile: "250px",
     odd: "311px",
     even: "289px",
-    xl: {           // Added xl specific bottom heights
+    xl: {
+      // Added xl specific bottom heights
       odd: "290px",
-      even: "270px"
-    }
-  }
+      even: "270px",
+    },
+  },
 };
 
 const bgColors = [
@@ -134,20 +135,45 @@ const Articles = () => {
                             className="w-full object-center object-cover transition-all duration-300"
                             style={{
                               height: `clamp(
-                                ${index % 2 === 0 ? heights.even.default : heights.odd.default},
-                                ${index % 2 === 0 ? heights.even.xl : heights.odd.xl},
-                                ${index % 2 === 0 ? heights.even["2xl"] : heights.odd["2xl"]}
+                                ${
+                                  index % 2 === 0
+                                    ? heights.even.default
+                                    : heights.odd.default
+                                },
+                                ${
+                                  index % 2 === 0
+                                    ? heights.even.xl
+                                    : heights.odd.xl
+                                },
+                                ${
+                                  index % 2 === 0
+                                    ? heights.even["2xl"]
+                                    : heights.odd["2xl"]
+                                }
                               )`,
                             }}
                           />
                           <div
                             className="button-content px-4 pt-8 pb-10 w-full transition-all duration-300"
                             style={{
-                              backgroundColor: bgColors[index % bgColors.length],
+                              backgroundColor:
+                                bgColors[index % bgColors.length],
                               height: `clamp(
-                                ${index % 2 === 0 ? heights.bottom.even : heights.bottom.odd},
-                                ${index % 2 === 0 ? heights.bottom.xl.even : heights.bottom.xl.odd},
-                                ${index % 2 === 0 ? heights.bottom.even : heights.bottom.odd}
+                                ${
+                                  index % 2 === 0
+                                    ? heights.bottom.even
+                                    : heights.bottom.odd
+                                },
+                                ${
+                                  index % 2 === 0
+                                    ? heights.bottom.xl.even
+                                    : heights.bottom.xl.odd
+                                },
+                                ${
+                                  index % 2 === 0
+                                    ? heights.bottom.even
+                                    : heights.bottom.odd
+                                }
                               )`,
                             }}
                           >
@@ -158,9 +184,13 @@ const Articles = () => {
                                   <FaCircle size={4} />
                                 </span>
                                 <span className="block">
-                                  {format(new Date(createdAt), "MMMM do, EEEE", {
-                                    locale: enUS,
-                                  })}
+                                  {format(
+                                    new Date(createdAt),
+                                    "MMMM do, EEEE",
+                                    {
+                                      locale: enUS,
+                                    }
+                                  )}
                                 </span>
                               </p>
                             )}
@@ -214,14 +244,20 @@ const Articles = () => {
                           alt=""
                           className="w-full object-center object-cover"
                           style={{
-                            height: index % 2 === 0 ? heights.even.mobile : heights.odd.mobile,
+                            height:
+                              index % 2 === 0
+                                ? heights.even.mobile
+                                : heights.odd.mobile,
                           }}
                         />
                         <div
                           className="button-content w-full px-4 pt-6 pb-8"
                           style={{
                             backgroundColor: bgColors[index % bgColors.length],
-                            minHeight: index % 2 === 0 ? heights.bottom.evenMobile : heights.bottom.oddMobile,
+                            minHeight:
+                              index % 2 === 0
+                                ? heights.bottom.evenMobile
+                                : heights.bottom.oddMobile,
                           }}
                         >
                           {author && (

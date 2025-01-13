@@ -36,6 +36,7 @@ const Footer = () => {
       return;
     }
 
+    setEmail("");
     setIsButtonDisabled(true);
     toast.loading("Subscribing...");
 

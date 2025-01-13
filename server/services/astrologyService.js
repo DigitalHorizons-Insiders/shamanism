@@ -1,16 +1,16 @@
-import { ZodiacSignRepository } from "../repositories/astrologyRepository.js";
-import model  from '../models/astrologyModels.js';
-export class ZodiacSignService {
-    constructor() {
-        this.repository = new ZodiacSignRepository(model);
-    }
+import { logger } from "../middleware/loggerMiddleware.js";
+import {
+  deleteAll_Repo,
+  createMany_Repo,
+  findAll_Repo,
+} from "../repositories/astrologyRepository.js";
 
-    async updateAllSigns(zodiacData) {
-        await this.repository.deleteAll();
-        return await this.repository.createMany(zodiacData);
-    }
+export async function updateAllSigns_S(zodiacData) {
+  await this.repository.deleteAll();
+  return await createMany_Repo(zodiacData);
+}
 
-    async getAllSigns() {
-        return await this.repository.findAll();
-    }
+export async function getAllSigns_S() {
+  logger.info("Request for get all signs");
+  return await findAll_Repo();
 }

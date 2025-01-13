@@ -1,17 +1,18 @@
-export class ZodiacSignRepository {
-    constructor(model) {
-        this.model = model;
-    }
+import { logger } from "../middleware/loggerMiddleware.js";
+import Astrology from "../models/astrologyModels.js";
 
-    async deleteAll() {
-        return await this.model.deleteMany({});
-    }
+export async function deleteAll_Repo() {
+  return await Astrology.deleteMany({});
+}
 
-    async createMany(zodiacData) {
-        return await this.model.insertMany(zodiacData);
-    }
+export async function createMany_Repo(zodiacData) {
+  return await Astrology.insertMany(zodiacData);
+}
 
-    async findAll() {
-        return await this.model.find();
-    }
+export async function findAll_Repo() {
+  const astrologyData = await Astrology.find({});
+  if (astrologyData) {
+    logger.info("Fetched astrology data with success");
+    return astrologyData;
+  }
 }

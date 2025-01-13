@@ -3,8 +3,7 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
-
-import { BookOpen, LayoutDashboard, Users } from "lucide-react";
+import { BookOpen, LayoutDashboard, Users, Star } from "lucide-react";
 import { signOut } from "next-auth/react";
 
 interface ToggleProps {
@@ -52,6 +51,16 @@ export function MobileSidebar({ toggle, setToggle }: ToggleProps) {
                   Magazines
                 </Link>
               </Button>
+              <Button
+              variant="ghost"
+              className="w-full hover:bg-white hover:bg-opacity-10 hover:text-white  justify-start"
+              asChild
+            >
+              <Link href="/dashboard/astrology">
+                <Star className="mr-2 h-4 w-4" />
+                Astrology
+              </Link>
+            </Button>
               <Button
                 variant="ghost"
                 className="w-full justify-start hover:bg-[#1A1A1D] hover:text-white"
