@@ -28,10 +28,10 @@ const Header: React.FC<{
           {month} {year}
         </p>
         <h2 className="text-gray-200 text-3xl sm:text-4xl md:text-5xl lg:text-6xl mb-4 md:mb-6 uppercase text-center">
-          <span className="font-polysans text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl">
+          <span className="font-polysans text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-6xl 2xl:text-8xl">
             What&apos;s{" "}
           </span>
-          <span className="font-polysans font-extrabold text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl">
+          <span className="font-polysans font-extrabold text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-6xl 2xl:text-8xl">
             Hot
           </span>
         </h2>

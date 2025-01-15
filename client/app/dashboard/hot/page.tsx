@@ -262,7 +262,7 @@ const AdminDashboard = () => {
               />
             </div>
 
-            <div>
+            {/* <div>
               <label className="block text-sm font-medium text-gray-700">Body</label>
               <textarea
                 name="body"
@@ -272,7 +272,7 @@ const AdminDashboard = () => {
                 className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
                 disabled={isLoading}
               />
-            </div>
+            </div> */}
 
             <div>
               <label className="block text-sm font-medium text-gray-700">Cover Image URL</label>
@@ -289,21 +289,21 @@ const AdminDashboard = () => {
             {/* Sections */}
             <div className="space-y-4">
               <div className="flex justify-between items-center">
-                <h3 className="text-lg font-medium">Sections</h3>
+                <h3 className="text-lg font-medium">Items</h3>
                 <button
                   type="button"
                   onClick={addSection}
                   className="bg-blue-600 text-white py-1 px-3 rounded-md hover:bg-blue-700"
                   disabled={isLoading}
                 >
-                  Add Section
+                  Add Items
                 </button>
               </div>
 
               {formData.sections.map((section, index) => (
                 <div key={index} className="border p-4 rounded-md space-y-3">
                   <div className="flex justify-between">
-                    <h4 className="font-medium">Section {index + 1}</h4>
+                    <h4 className="font-medium">Item {index + 1}</h4>
                     <button
                       type="button"
                       onClick={() => removeSection(index)}

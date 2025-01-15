@@ -4,7 +4,6 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import {
   Select,
   SelectContent,
@@ -113,10 +112,7 @@ export default function Page() {
   const [questions, setQuestions] = useState<AskShaman[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [submittingId, setSubmittingId] = useState<string | null>(null);
-  const [filters, setFilters] = useState<Filters>({
-    isAnswered: "false",
-    date: new Date().toISOString().split("T")[0],
-  });
+  const [filters, setFilters] = useState<QnaSearchFilter>(initialFilters);
 
   const fetchQuestions = async () => {
     try {
@@ -187,16 +183,9 @@ export default function Page() {
     fetchQuestions();
   }, [filters]);
 
-  const handleFilterReset = () => {
-    setFilters({
-      isAnswered: "false",
-      date: new Date().toISOString().split("T")[0],
-    });
-  };
-
   return (
-    <div className="px-6 pb-6  max-w-7xl mx-auto">
-      <div className="mb-6 flex flex-wrap gap-4">
+    <div className="px-6 pb-6 max-w-7xl mx-auto mt-14">
+      <div className="mb-6 flex flex-wrap gap-4 items-center">
         <div className="w-48">
           <Select
             value={filters.isAnswered}
@@ -216,19 +205,19 @@ export default function Page() {
             </SelectContent>
           </Select>
         </div>
-
-        <Input
-          type="date"
-          value={filters.date}
-          onChange={(e) =>
-            setFilters((prev) => ({ ...prev, date: e.target.value }))
-          }
-          className="w-48"
+        <YearMonthSelector
+          onSelection={({ year, month }) => {
+            setFilters((prev) => ({
+              ...prev,
+              year,
+              month,
+            }));
+          }}
+          currentYear={filters.year}
+          currentMonth={filters.month}
+          disabled={false}
+          showReset={true}
         />
-
-        <Button variant="outline" onClick={handleFilterReset} className="w-24">
-          Reset
-        </Button>
       </div>
 
       {isLoading ? (
