@@ -65,7 +65,7 @@ function InlineEditableAnswer({
       <div
         contentEditable
         onInput={handleChange}
-        className="outline-none rounded p-2 empty:before:content-[attr(data-placeholder)] empty:before:text-slate-400 empty:before:italic"
+        className="outline-none rounded p-2 min-h-[100px] bg-white empty:before:content-[attr(data-placeholder)] empty:before:text-slate-400 empty:before:italic"
         suppressContentEditableWarning
         data-placeholder="Click to add an answer..."
       >
@@ -85,43 +85,38 @@ function InlineEditableAnswer({
     </div>
   );
 }
-const months = [
-  { value: "1", label: "January" },
-  { value: "2", label: "February" },
-  { value: "3", label: "March" },
-  { value: "4", label: "April" },
-  { value: "5", label: "May" },
-  { value: "6", label: "June" },
-  { value: "7", label: "July" },
-  { value: "8", label: "August" },
-  { value: "9", label: "September" },
-  { value: "10", label: "October" },
-  { value: "11", label: "November" },
-  { value: "12", label: "December" },
+
+export const validMonths = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
 ];
 
 const initialFilters = {
   isAnswered: "false",
-  month: String(new Date().getMonth() + 1), // Returns "1" - "12"
+  month: validMonths[new Date().getMonth()],
   year: String(new Date().getFullYear()),
 };
-
-
-// console.log(initialFilters)?
 
 // Main Page Component
 export default function Page() {
   const [questions, setQuestions] = useState<AskShaman[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [submittingId, setSubmittingId] = useState<string | null>(null);
-
-  // Initialize filters with current year and month
   const [filters, setFilters] = useState<QnaSearchFilter>(initialFilters);
 
   const fetchQuestions = async () => {
     try {
       setIsLoading(true);
-
       const response = await axios.post(
         `${process.env.BACKEND_BASE_URL}/qna/search`,
         filters
@@ -162,6 +157,10 @@ export default function Page() {
   };
 
   const deleteQuestion = async (questionId: string) => {
+    if (!window.confirm("Are you sure you want to delete this question?")) {
+      return;
+    }
+
     try {
       setIsLoading(true);
       const response = await axios.delete(
@@ -184,12 +183,8 @@ export default function Page() {
     fetchQuestions();
   }, [filters]);
 
-  const handleFilterReset = () => {
-    setFilters(initialFilters);
-  };
-
   return (
-    <div className="px-6 pb-6 max-w-7xl mx-auto">
+    <div className="px-6 pb-6 max-w-7xl mx-auto mt-14">
       <div className="mb-6 flex flex-wrap gap-4 items-center">
         <div className="w-48">
           <Select
@@ -210,18 +205,19 @@ export default function Page() {
             </SelectContent>
           </Select>
         </div>
-
         <YearMonthSelector
-  onSelection={({ year, month }) => {
-    setFilters((prev) => ({
-      ...prev,
-      year,
-      month,
-    }));
-  }}
-  currentYear={filters.year}
-  currentMonth={filters.month}
-/>
+          onSelection={({ year, month }) => {
+            setFilters((prev) => ({
+              ...prev,
+              year,
+              month,
+            }));
+          }}
+          currentYear={filters.year}
+          currentMonth={filters.month}
+          disabled={false}
+          showReset={true}
+        />
       </div>
 
       {isLoading ? (
