@@ -20,5 +20,8 @@
   "description": "",
   "dependencies": {
     "date-fns": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/react-responsive-masonry": "^2.6.0"
   }
 }

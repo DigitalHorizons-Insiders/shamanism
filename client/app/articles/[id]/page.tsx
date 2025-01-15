@@ -76,9 +76,9 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
           <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black pointer-events-none z-0" />
 
           {/* Content container */}
-          <div className="container flex h-full px-4 sm:px-6 lg:px-8 max-w-[80%] relative z-10">
-            <div className="flex ml-0 sm:ml-40 flex-col justify-end w-[100%] pb-8 sm:pb-12">
-              <h1 className="font-polysans text-2xl sm:text-[3.5rem] font-extrabold text-[#FFFFFF] leading-tight sm:leading-[7rem]">
+          <div className="container flex h-full px-4  sm:px-6 lg:px-8 max-w-[80%] relative z-10">
+            <div className="flex ml-0  mt-48 md:mt-0 sm:ml-40 flex-col justify-end w-[100%] pb-8 sm:pb-12 xl:pb-1 2xl:pb-12 ">
+              <h1 className="font-polysans text-2xl  sm:text-[3.5rem] xl:text-[1.9rem] 2xl:text-[3.5rem] font-extrabold text-[#FFFFFF] leading-tight sm:leading-[7rem]">
                 {heading}
               </h1>
               <h3 className="font-polysans font-medium text-xl sm:text-[2rem] text-white leading-snug sm:leading-[29.26px]">

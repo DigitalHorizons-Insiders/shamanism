@@ -66,6 +66,16 @@ export function MobileSidebar({ toggle, setToggle }: ToggleProps) {
                 className="w-full justify-start hover:bg-[#1A1A1D] hover:text-white"
                 asChild
               >
+                <Link href="/dashboard/ask">
+                  <BookOpen className="mr-2 h-4 w-4" />
+                  Qna
+                </Link>
+              </Button>
+              <Button
+                variant="ghost"
+                className="w-full justify-start hover:bg-[#1A1A1D] hover:text-white"
+                asChild
+              >
                 <Link href="/dashboard/editor">
                   <BookOpen className="mr-2 h-4 w-4" />
                   Editor

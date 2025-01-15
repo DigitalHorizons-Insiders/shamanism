@@ -104,9 +104,9 @@ const AskShaman = () => {
           <div className="z-10 mx-auto px-4">
             <div className="absolute left-[50%] translate-x-[-50%] w-[70%] bottom-[15%]">
               <h2 className=" text-white md:text-5xl lg:text-6xl mb-6 uppercase"></h2>
-              <h2 className=" text-white md:text-5xl lg:text-6xl mb-[4rem] uppercase text-center">
-                <span className="font-polysans text-4xl md:text-8xl">Ask </span>
-                <span className="font-polysans text-4xl font-extrabold md:text-8xl">
+              <h2 className=" text-white md:text-5xl lg:text-6xl mb-[4rem] xl:mb-[2rem] 2xl:mb-[4rem] uppercase text-center">
+                <span className="font-polysans text-4xl md:text-8xl xl:text-6xl 2xl:text-8xl">Ask </span>
+                <span className="font-polysans text-4xl font-extrabold md:text-8xl xl:text-6xl 2xl:text-8xl">
                   The Shaman
                 </span>
               </h2>
