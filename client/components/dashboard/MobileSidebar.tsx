@@ -71,6 +71,20 @@ export function MobileSidebar({ toggle, setToggle }: ToggleProps) {
                   Qna
                 </Link>
               </Button>
+
+
+              <Button
+                variant="ghost"
+                className="w-full justify-start hover:bg-[#1A1A1D] hover:text-white"
+                asChild
+              >
+                <Link href="/dashboard/hot">
+                  <BookOpen className="mr-2 h-4 w-4" />
+                  Hot
+                </Link>
+              </Button>
+
+
               <Button
                 variant="ghost"
                 className="w-full justify-start hover:bg-[#1A1A1D] hover:text-white"

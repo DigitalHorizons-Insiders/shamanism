@@ -52,6 +52,18 @@ export function Sidebar() {
               </Link>
             </Button>
 
+
+            <Button
+              variant="ghost"
+              className="w-full hover:bg-white hover:bg-opacity-10 hover:text-white  justify-start"
+              asChild
+            >
+              <Link href="/dashboard/hot">
+                <BookOpen className="mr-2 h-4 w-4" />
+                Hot
+              </Link>
+            </Button>
+
             <Button
               variant="ghost"
               className="w-full hover:bg-white hover:bg-opacity-10 hover:text-white  justify-start"

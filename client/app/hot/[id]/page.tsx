@@ -9,7 +9,7 @@ const Header: React.FC<{
   year: string;
   body: string;
 }> = ({ month, year, body }) => (
-  <div className="relative h-[40vh] mb-24 flex justify-center snap-start">
+  <div className="relative min-h-[40vh] md:h-[40vh] mb-12 md:mb-24 flex justify-center snap-start">
     <div
       className="absolute inset-0 w-full"
       style={{
@@ -22,20 +22,20 @@ const Header: React.FC<{
       <div className="absolute inset-0 bg-gradient-to-b from-gray-900/50 to-black"></div>
     </div>
 
-    <div className="z-10 mx-auto px-4">
-      <div className="absolute left-[50%] translate-x-[-50%] w-[80%] sm:w-[70%] bottom-[30%]">
-        <p className="text-gray-800 bg-white w-fit mx-auto px-2 rounded-lg font-mono text-lg tracking-wider text-center mt-4 uppercase">
+    <div className="z-10 mx-auto px-4 w-full">
+      <div className="absolute left-[50%] translate-x-[-50%] w-[95%] sm:w-[80%] md:w-[70%] bottom-[20%] md:bottom-[30%]">
+        <p className="text-gray-800 bg-white w-fit mx-auto px-2 py-1 rounded-lg font-mono text-base md:text-lg tracking-wider text-center mt-4 uppercase">
           {month} {year}
         </p>
-        <h2 className="text-gray-200 text-4xl sm:text-5xl lg:text-6xl mb-6 uppercase text-center">
-          <span className="font-polysans text-6xl sm:text-7xl lg:text-8xl">
+        <h2 className="text-gray-200 text-3xl sm:text-4xl md:text-5xl lg:text-6xl mb-4 md:mb-6 uppercase text-center">
+          <span className="font-polysans text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl">
             What&apos;s{" "}
           </span>
-          <span className="font-polysans font-extrabold text-6xl sm:text-7xl lg:text-8xl">
+          <span className="font-polysans font-extrabold text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl">
             Hot
           </span>
         </h2>
-        <p className="text-center font-inter text-lg text-gray-200 w-[60%] mx-auto mt-[1rem]">
+        <p className="text-center font-inter text-base md:text-lg text-gray-200 w-[90%] sm:w-[80%] md:w-[60%] mx-auto mt-2 md:mt-4">
           {body}
         </p>
       </div>
@@ -44,33 +44,37 @@ const Header: React.FC<{
 );
 
 const SectionWithImage: React.FC<{ section: Section }> = ({ section }) => (
-  <div className="grid grid-cols-1 md:grid-cols-12 gap-0 mb-24 md:w-2/3 xl:w-3/4 lg:w-3/4 justify-center mx-auto ">
-    <div className="md:col-span-6 h-[400px] relative lg:mb-0 mb-12 flex-col items-end">
-      <h2 className="text-2xl sm:text-3xl font-polysans uppercase font-bold mb-2 text-gray-800">
+  <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-0 mb-12 md:mb-24 w-[90%] md:w-2/3 xl:w-3/4 justify-center mx-auto">
+    <div className="md:col-span-6 min-h-[300px] md:h-[400px] relative flex flex-col items-start px-4 md:px-0">
+      <h2 className="text-xl sm:text-2xl md:text-3xl font-polysans uppercase font-bold mb-2 text-gray-800">
         {section.title}
       </h2>
-      <p className="font-mono uppercase text-gray-700 text-sm mb-6">
+      <p className="font-mono uppercase text-gray-700 text-xs md:text-sm mb-4 md:mb-6">
         {section.author ? section.author : ""}
       </p>
-      <p className="text-lg text-gray-800 leading-relaxed">{section.content}</p>
-      <p className="mt-8 text-lg font-inter font-medium">{section.price}</p>
+      <p className="text-base md:text-lg text-gray-800 leading-relaxed">
+        {section.content}
+      </p>
+      <p className="mt-6 md:mt-8 text-base md:text-lg font-inter font-medium">
+        {section.price}
+      </p>
       <p
-        className="text-lg text-gray-800 leading-relaxed mt-1"
+        className="text-base md:text-lg text-gray-800 leading-relaxed mt-1"
         dangerouslySetInnerHTML={{ __html: section.available }}
       />
     </div>
-    <div className="md:col-span-6 ">
+    <div className="md:col-span-6 flex items-center justify-center mt-6 md:mt-0">
       <img
         src={section.image}
         alt={section.title}
-        className="w-[300px] object-contain opacity-90 my-auto justify-center transition-opacity duration-300 mx-auto items-center"
+        className="w-[200px] sm:w-[250px] md:w-[300px] object-contain opacity-90 transition-opacity duration-300"
       />
     </div>
   </div>
 );
 
 const Divider = () => (
-  <hr className="w-full mx-auto border-t border-gray-200 my-24" />
+  <hr className="w-[90%] md:w-full mx-auto border-t border-gray-200 my-12 md:my-24" />
 );
 
 const ItemDetail: React.FC = () => {
@@ -86,7 +90,11 @@ const ItemDetail: React.FC = () => {
   }, [id]);
 
   if (!item) {
-    return <div>Item not found</div>;
+    return (
+      <div className="flex justify-center items-center min-h-screen">
+        <p className="text-gray-800 text-lg">Item not found</p>
+      </div>
+    );
   }
 
   return (
