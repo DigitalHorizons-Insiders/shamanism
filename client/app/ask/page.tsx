@@ -72,12 +72,26 @@ const AskShaman = () => {
   };
 
   const fetchQnas = async () => {
+<<<<<<< Updated upstream
     const response = await axios.post(
       `${process.env.BACKEND_BASE_URL}/qna/search`,
       {
         isAnswered: true,
         month: "February",
         year: "2024",
+=======
+    const currentMonth = new Date().toLocaleString("default", {
+      month: "long",
+    });
+    const currentYear = new Date().getFullYear();
+
+    const response = await axios.post(
+      `${process.env.BACKEND_BASE_URL}/qna/search`,
+      {
+        month: currentMonth.toString(),
+        year: currentYear.toString(),
+        isAnswered: true,
+>>>>>>> Stashed changes
       }
     );
     if (response.status === 200) {
