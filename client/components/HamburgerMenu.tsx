@@ -84,12 +84,12 @@ const HamburgerMenu = () => {
           >
             {isMenuOpen ? (
               <X
-                className="h-6 w-6 md:h-7 md:w-7 2xl:w-12 2xl:h-12 text-white"
+                className="h-6 w-6 md:h-7 md:w-7 2xl:w-8 2xl:h-8 text-white"
                 strokeWidth={2}
               />
             ) : (
               <Menu
-                className="h-6 w-6 md:h-7 md:w-7 2xl:w-12 2xl:h-12 text-white"
+                className="h-6 w-6 md:h-7 md:w-7 2xl:w-8 2xl:h-8 text-white"
                 strokeWidth={2}
               />
             )}

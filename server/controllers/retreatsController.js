@@ -10,7 +10,7 @@ import { findAllRetreat_Repo } from "../repositories/retreatsRepository.js";
 
 export async function getAllRetreats(req, res) {
   try {
-    const retreats = await getAllRetreats_S();
+    const retreats = await findAllRetreat_Repo();
     res.status(200).json({
       success: true,
       data: retreats,

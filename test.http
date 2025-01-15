@@ -19,3 +19,8 @@ Content-Type: application/json
 ####
 GET http://localhost:8000/api/astrology/zodiac-signs
 Content-Type: application/json
+
+
+###
+GET http://localhost:8000/api/retreats/byMonthandYear?year=2025&month=January
+Content-Type: application/json

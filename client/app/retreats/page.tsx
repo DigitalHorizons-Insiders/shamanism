@@ -6,11 +6,33 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import { Retreat } from "./types/Retreat";
 
+const slickSettings = {
+  dots: false,
+  infinite: true,
+  speed: 500,
+  slidesToShow: 3,
+  slidesToScroll: 1,
+  autoplay: false,
+  responsive: [
+    {
+      breakpoint: 1024,
+      settings: {
+        slidesToShow: 2,
+      },
+    },
+    {
+      breakpoint: 640,
+      settings: {
+        slidesToShow: 1,
+      },
+    },
+  ],
+};
+
 const Retreats = () => {
-  const [currentSlide, setCurrentSlide] = useState(0);
   const [retreats, setRetreats] = useState<Retreat[]>([]);
   const [error, setError] = useState<string | null>(null);
-  const [previousRetreats, setPreviousRetreats] = useState<Retreat[]>([]);
+
   const months = [
     "January",
     "February",
@@ -32,6 +54,7 @@ const Retreats = () => {
   const years = Array.from({ length: 5 }, (_, i) =>
     (currentDate.getFullYear() - i).toString()
   );
+
   useEffect(() => {
     const fetchRetreats = async () => {
       try {
@@ -58,61 +81,6 @@ const Retreats = () => {
     fetchRetreats();
   }, [filterYear, filterMonth]);
 
-  const slickSettings = {
-    dots: true,
-    infinite: true,
-    speed: 500,
-    slidesToShow: 3,
-    slidesToScroll: 1,
-    autoplay: false,
-    responsive: [
-      {
-        breakpoint: 1024,
-        settings: {
-          slidesToShow: 2,
-        },
-      },
-      {
-        breakpoint: 640,
-        settings: {
-          slidesToShow: 1,
-        },
-      },
-    ],
-  };
-
-  useEffect(() => {
-    const slideInterval = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % retreats.length);
-    }, 5000);
-
-    return () => clearInterval(slideInterval);
-  }, [retreats.length]);
-
-  useEffect(() => {
-    const fetchPreviousRetreats = async () => {
-      try {
-        const response = await fetch(
-          `${process.env.BACKEND_BASE_URL}/retreats/previousRetreats`
-        );
-
-        if (!response.ok) {
-          throw new Error(`Error: ${response.status}`);
-        }
-
-        const { success, data } = await response.json();
-
-        if (success) {
-          setPreviousRetreats(data);
-        }
-      } catch (err: any) {
-        console.error("Failed to fetch previous retreats:", err);
-      }
-    };
-
-    fetchPreviousRetreats();
-  }, []);
-
   return (
     <div className="shamanic-retreats-container w-full">
       {/* Hero Section */}
@@ -131,10 +99,8 @@ const Retreats = () => {
 
         {/* Content */}
         <div className="z-10 md:mx-auto px-4">
-          <div className="mt-[12rem]"></div>
-
-          <div className="absolute left-[50%] translate-x-[-50%] w-[95%] bottom-[7%] sm:w-[90%] lg:w-[70%] sm:bottom-[5%] ">
-            <h2 className=" text-white md:text-5xl lg:text-6xl mb-[4rem] uppercase text-center">
+          <div className="absolute left-[50%] translate-x-[-50%] w-[95%] 2xl:bottom-[15%] max-2xl:bottom-[15%] sm:w-[90%] lg:w-[70%]">
+            <h2 className="text-white text-center uppercase mx-8 md:text-5xl lg:text-6xl mb-8">
               <span className="font-polysans text-4xl md:text-7xl">
                 Shamanic
               </span>
@@ -143,7 +109,7 @@ const Retreats = () => {
                 Retreats
               </span>
             </h2>
-            <p className="font-polysans-slim text-gray-200 text-lg  md:mx-auto lg:leading-relaxed   text-center w-full font-inter">
+            <p className="font-polysans-slim text-gray-200 text-lg  md:mx-auto lg:leading-relaxed text-center w-full font-inter">
               In the heart of the modern Americas lies a world of unspoilt
               ancient wisdom, waiting to be rediscovered. While the bustling
               cities and fast-paced lifestyle often steal the spotlight, there
@@ -167,7 +133,7 @@ const Retreats = () => {
             className="w-[200px] md:w-[200px]"
           />
         </div>
-        <div className=" w-[95%] md:w-[70%] mx-auto">
+        <div className="w-[95%] md:w-[70%] mx-auto">
           <p className="font-satisfy font-light text-5xl md:text-6xl text-center mt-[2rem] text-gray-700">
             Want to try <span className="text-red-800">something new?</span>
           </p>
@@ -182,105 +148,13 @@ const Retreats = () => {
           </p>
         </div>
 
-        <section className="relative w-[80%] mx-auto h-[60vh] mt-[4rem] overflow-hidden xl:mb-[8rem]">
-          {/* Handle Loading and Error States */}
-          {error ? (
-            <p className="text-center text-red-500">{error}</p>
-          ) : retreats.length === 0 ? (
-            <p className="text-center text-gray-700">Loading retreats...</p>
-          ) : (
-            <div
-              className="absolute flex h-full w-full transition-transform duration-700 ease-in-out"
-              style={{
-                transform: `translateX(-${currentSlide * 100}%)`,
-              }}
-            >
-              {retreats &&
-                retreats.length > 0 &&
-                retreats.map((retreat, index) => {
-                  const {
-                    imgUrl,
-                    topPara,
-                    inn,
-                    location,
-                    website,
-                    number,
-                    bottomPara,
-                  } = retreat;
-
-                  return (
-                    <div
-                      key={index}
-                      className="relative w-full h-full flex-shrink-0"
-                    >
-                      <div
-                        className="absolute inset-0 w-full h-full bg-cover bg-center"
-                        style={{
-                          backgroundImage: `url('${imgUrl}')`,
-                        }}
-                      ></div>
-                      <div className="absolute inset-0 w-full h-full bg-gray-900/60"></div>
-                      <div className="relative z-10 h-full flex flex-col justify-evenly">
-                        <div className="w-full">
-                          <p className="font-polysans-slim text-white text-base ml-auto w-[60%] text-left pr-[2rem]">
-                            {topPara.map((para, index) => (
-                              <React.Fragment key={index}>
-                                <span className="block mb-4">{para}</span>
-                              </React.Fragment>
-                            ))}
-                          </p>
-                        </div>
-
-                        <div className="w-full">
-                          <div className="flex items-center justify-between md:w-[60%] bg-[#F4B582] px-[2rem] py-[2rem]">
-                            <p className="font-polysans-median text-base text-gray-900">
-                              <span>{inn}</span>
-                              <br />
-                              <span>{location}</span>
-                            </p>
-                            <p className="font-polysans-slim text-lg w-[60%] text-right">
-                              <a
-                                href={website}
-                                className="text-blue-900 underline"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                              >
-                                {website}
-                              </a>
-                              <br />
-                              <span className="font-polysans-neutral">
-                                {number}
-                              </span>
-                            </p>
-                          </div>
-                        </div>
-
-                        <div className="w-full">
-                          <p className="font-polysans-slim text-white text-base ml-auto w-[60%] text-left pr-[2rem]">
-                            {bottomPara.map((para, index) => (
-                              <React.Fragment key={index}>
-                                <span className="block mb-4">{para}</span>
-                              </React.Fragment>
-                            ))}
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-                  );
-                })}
-            </div>
-          )}
-        </section>
-        <section className="py-24 -mb-[6rem] mt-4 bg-gray-50">
+        {/** Retreats section */}
+        <section className="py-24 -mb-[6rem] mt-4">
           <div className="container mx-auto px-4">
-            <h2 className="xl:text-5xl font-polysans mb-8 text-left tracking-tight max-lg:text-4xl ml-4">
-              Previous Retreats
-            </h2>
-
-            {previousRetreats.length > 0 ? (
+            {retreats.length > 0 ? (
               <div className=" mx-auto">
                 <Slider {...slickSettings}>
-                  {previousRetreats.map((retreat, index) => (
+                  {retreats.map((retreat, index) => (
                     <div key={index} className="px-4 group">
                       <div className="relative h-[450px] overflow-hidden">
                         <div
@@ -295,7 +169,7 @@ const Retreats = () => {
                         <div className="relative h-full flex flex-col justify-between p-8 text-white">
                           <div className="space-y-4">
                             <div className="">
-                              <h3 className="font-polysans-median h-[30px] overflow-hidden text-3xl transform translate-y-[18rem] group-hover:h-full group-hover:translate-y-0 transition-transform duration-500">
+                              <h3 className="font-polysans h-[30px] overflow-hidden text-3xl transform translate-y-[18rem] group-hover:h-full group-hover:translate-y-0 transition-transform duration-500">
                                 {retreat.inn}
                               </h3>
                             </div>
@@ -335,9 +209,15 @@ const Retreats = () => {
                 </Slider>
               </div>
             ) : (
-              <p className="text-center text-gray-500 font-polysans-slim">
-                There is no previous retreat.
-              </p>
+              <div className="h-[450px] w-full flex items-center justify-center">
+                {/* Centered text container */}
+                <div className="relative h-full w-full flex items-center justify-center">
+                  <p className="text-center text-gray-600 font-polysans text-xl md:text-2xl lg:text-3xl px-4">
+                    Our next series of transformative shamanic retreats is
+                    currently being planned.
+                  </p>
+                </div>
+              </div>
             )}
           </div>
         </section>

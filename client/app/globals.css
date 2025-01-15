@@ -226,24 +226,24 @@
 
 .slick-prev,
 .slick-next {
-  width: 40px !important;
-  height: 40px !important;
+  width: 30px !important;
+  height: 30px !important;
   z-index: 10;
-  padding: 12px !important;
+  padding: 10px !important;
 }
 
 .slick-prev {
-  left: -90px !important;
+  left: -70px !important;
 }
 
 .slick-next {
-  right: -50px !important;
+  right: -30px !important;
 }
 
 .slick-prev:before,
 .slick-next:before {
-  font-size: 50px !important;
+  font-size: 30px !important;
   opacity: 0.8;
-  color: #ff6a00 !important;
+  color: #b0510c !important;
   padding: 10px !important;
 }
