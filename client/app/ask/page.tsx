@@ -72,26 +72,12 @@ const AskShaman = () => {
   };
 
   const fetchQnas = async () => {
-<<<<<<< Updated upstream
     const response = await axios.post(
       `${process.env.BACKEND_BASE_URL}/qna/search`,
       {
         isAnswered: true,
         month: "February",
         year: "2024",
-=======
-    const currentMonth = new Date().toLocaleString("default", {
-      month: "long",
-    });
-    const currentYear = new Date().getFullYear();
-
-    const response = await axios.post(
-      `${process.env.BACKEND_BASE_URL}/qna/search`,
-      {
-        month: currentMonth.toString(),
-        year: currentYear.toString(),
-        isAnswered: true,
->>>>>>> Stashed changes
       }
     );
     if (response.status === 200) {
@@ -123,20 +109,19 @@ const AskShaman = () => {
 
           {/* Content */}
           <div className="z-10 mx-auto px-4">
-            <div className="absolute left-[50%] translate-x-[-50%] w-[70%] bottom-[15%]">
-              <h2 className=" text-white md:text-5xl lg:text-6xl mb-6 uppercase"></h2>
-              <h2 className=" text-white md:text-5xl lg:text-6xl mb-[4rem] xl:mb-[2rem] 2xl:mb-[4rem] uppercase text-center">
-                <span className="font-polysans text-4xl md:text-8xl xl:text-6xl 2xl:text-8xl">
+            <div className="absolute left-[50%] translate-x-[-50%] w-[90%] sm:w-[70%] bottom-[15%]">
+              <h2 className="text-white mb-6 uppercase text-center">
+                <span className="font-polysans text-4xl sm:text-4xl md:text-8xl xl:text-6xl 2xl:text-8xl block sm:inline">
                   Ask{" "}
                 </span>
-                <span className="font-polysans text-4xl font-extrabold md:text-8xl xl:text-6xl 2xl:text-8xl">
+                <span className="font-polysans text-4xl sm:text-4xl md:text-8xl xl:text-6xl 2xl:text-8xl font-extrabold">
                   The Shaman
                 </span>
               </h2>
-              <p className="font-inter text-white text-lg mx-auto leading-relaxed text-center w-full">
+              <p className="font-inter text-white text-base sm:text-lg mx-auto leading-relaxed text-center w-full">
                 Welcome to the New Year with Clarity, Healing, and Positive
                 Change. As the New Year rolls in, many of us find ourselves
-                filled with intentions for a fresh start whether it’s to get
+                filled with intentions for a fresh start whether it's to get
                 healthier, let go of emotional clutter, or simply approach life
                 with a renewed sense of positivity. But how can we truly make
                 meaningful changes that last? In this special Q&A, we explore
@@ -351,16 +336,6 @@ const AskShaman = () => {
                 </Card>
               );
             })}
-
-            {/* todo: use lazy loading for loading more forms
-            <div className="flex justify-center py-8">
-              <button className="font-polysans-median text-gray-700 flex items-center gap-2 hover:text-[#F2842D] transition-colors">
-                <span className="text-lg">View More</span>
-                <div className="w-6 h-6 rounded-full border border-current flex items-center justify-center">
-                  <FaLongArrowAltRight />
-                </div>
-              </button>
-            </div> */}
           </div>
         </section>
       </div>

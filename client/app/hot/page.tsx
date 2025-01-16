@@ -5,7 +5,7 @@ import { HotItem, hotItems } from "@/components/hot/WhatsHot";
 
 const WhatsHot: React.FC = () => {
   return (
-    <div className="mx-auto w-full">
+    <div className="mx-auto w-full ">
       {/* Hero Section - Made more responsive */}
       <div className="relative h-[50vh] sm:h-[40vh] mb-8 sm:mb-12 flex justify-center snap-start">
         <div
@@ -20,16 +20,16 @@ const WhatsHot: React.FC = () => {
           <div className="absolute inset-0 bg-gradient-to-b from-gray-900/50 to-black"></div>
         </div>
 
-        <div className="z-10 mx-auto px-4 w-full">
-          <div className="absolute left-[50%] translate-x-[-50%] w-[90%] sm:w-[80%] md:w-[70%] bottom-[20%] sm:bottom-[30%]">
+        <div className="z-10 mx-auto px-4 w-full ">
+          <div className="absolute left-[50%] translate-x-[-50%] w-[90%] sm:w-[80%] md:w-[70%] bottom-[20%] sm:bottom-[30%] ">
             <p className="text-gray-800 bg-white w-fit mx-auto px-2 py-1 rounded-lg font-mono text-sm sm:text-lg tracking-wider text-center mt-4 uppercase">
               Explore what's hot right now
             </p>
-            <h2 className="text-gray-200 text-3xl sm:text-4xl lg:text-6xl mb-4 sm:mb-6 uppercase text-center">
-              <span className="font-polysans text-4xl sm:text-6xl lg:text-8xl">
+            <h2 className="text-gray-200 text-4xl sm:text-4xl lg:text-6xl mb-4 sm:mb-6 uppercase text-center mt-3 md:mt-0">
+              <span className="font-polysans text-5xl sm:text-6xl lg:text-8xl">
                 What&apos;s{" "}
               </span>
-              <span className="font-polysans font-extrabold text-4xl sm:text-6xl lg:text-8xl">
+              <span className="font-polysans font-extrabold text-5xl sm:text-6xl lg:text-8xl">
                 Hot
               </span>
             </h2>
@@ -63,12 +63,12 @@ const WhatsHot: React.FC = () => {
 };
 
 const ItemContent: React.FC<{ item: HotItem }> = ({ item }) => (
-  <div className="flex-1 space-y-2 sm:space-y-3 order-2 lg:order-1 px-2 sm:px-0">
+  <div className="flex-1 space-y-2 sm:space-y-3 order-2 lg:order-1 px-2 sm:px-0 ">
     <div className="font-mono text-xs tracking-wider text-gray-600">
       WHAT&apos;S HOT {item.month} {item.year}
     </div>
 
-    <h2 className="text-lg sm:text-xl lg:text-2xl font-medium tracking-tight text-gray-900 font-polysans">
+    <h2 className="text-lg sm:text-xl lg:text-2xl font-medium tracking-tight text-gray-900 font-polysans ">
       {item.title}
     </h2>
 

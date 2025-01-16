@@ -180,7 +180,7 @@ const ZodiacManager: React.FC = () => {
             {error}
           </div>
         )}
-        <div className=" text-3xl py-4 ">{currentMonth} </div>
+        <div className=" text-3xl py-4  ">{currentMonth} </div>
         <ul className="space-y-12">
           {signs.map((sign) => (
             <li key={sign._id} className="bg-white p-4 rounded shadow space-y-2 font-inter font-medium">

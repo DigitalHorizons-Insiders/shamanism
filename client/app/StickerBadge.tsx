@@ -1,5 +1,4 @@
 "use client";
-
 import React from "react";
 
 const StickerBadge = () => {
@@ -7,16 +6,16 @@ const StickerBadge = () => {
     <div className={`relative inline-block`}>
       <svg
         viewBox="0 0 200 200"
-        className="w-36 h-36" // Adjust size as needed
+        className="w-36 h-36"
         aria-hidden="true"
       >
         {/* Gradients */}
         <defs>
-          <linearGradient id="blueGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#1a237e" />
-            <stop offset="100%" stopColor="#0d47a1" />
+          <linearGradient id="orangeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#D94E1F" />
+            <stop offset="100%" stopColor="#AB3428" />
           </linearGradient>
-
+          
           <linearGradient id="shine" x1="0%" y1="0%" x2="0%" y2="100%">
             <stop offset="0%" stopColor="white" stopOpacity="0.2" />
             <stop offset="100%" stopColor="white" stopOpacity="0" />
@@ -24,7 +23,7 @@ const StickerBadge = () => {
         </defs>
 
         {/* Background circle */}
-        <circle cx="100" cy="100" r="90" fill="url(#blueGradient)" />
+        <circle cx="100" cy="100" r="90" fill="url(#orangeGradient)" />
 
         {/* Decorative rings */}
         <circle

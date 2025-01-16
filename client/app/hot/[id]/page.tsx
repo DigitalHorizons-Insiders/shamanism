@@ -22,20 +22,20 @@ const Header: React.FC<{
       <div className="absolute inset-0 bg-gradient-to-b from-gray-900/50 to-black"></div>
     </div>
 
-    <div className="z-10 mx-auto px-4 w-full">
-      <div className="absolute left-[50%] translate-x-[-50%] w-[95%] sm:w-[80%] md:w-[70%] bottom-[20%] md:bottom-[30%]">
-        <p className="text-gray-800 bg-white w-fit mx-auto px-2 py-1 rounded-lg font-mono text-base md:text-lg tracking-wider text-center mt-4 uppercase">
+    <div className="z-10 mx-auto px-4 w-full ">
+      <div className="absolute left-[50%] translate-x-[-50%] w-[95%] sm:w-[80%] md:w-[70%] bottom-[20%] md:bottom-[30%]  xl:bottom-[10%] 2xl:bottom-[30%] ">
+        <p className="text-gray-800 bg-white w-fit mx-auto px-2 py-1 rounded-lg font-mono text-base md:text-lg xl:text-base 2xl:text-lg tracking-wider text-center mt-4 uppercase">
           {month} {year}
         </p>
-        <h2 className="text-gray-200 text-3xl sm:text-4xl md:text-5xl lg:text-6xl mb-4 md:mb-6 uppercase text-center">
-          <span className="font-polysans text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-6xl 2xl:text-8xl">
+        <h2 className="text-gray-200 text-3xl sm:text-4xl md:text-5xl lg:text-6xl mb-4 md:mb-6 xl:mb-1 2xl:mb-6 uppercase text-center mt-2 md:mt-0 ">
+          <span className="font-polysans text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-5xl 2xl:text-8xl">
             What&apos;s{" "}
           </span>
           <span className="font-polysans font-extrabold text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-6xl 2xl:text-8xl">
             Hot
           </span>
         </h2>
-        <p className="text-center font-inter text-base md:text-lg text-gray-200 w-[90%] sm:w-[80%] md:w-[60%] mx-auto mt-2 md:mt-4">
+        <p className="text-center font-inter text-base md:text-lg xl:text-lg 2xl:text-lg text-gray-200 w-[90%] sm:w-[80%] md:w-[60%] mx-auto mt-2 md:mt-4  xl:mt-4 2xl:mt-4 ">
           {body}
         </p>
       </div>
