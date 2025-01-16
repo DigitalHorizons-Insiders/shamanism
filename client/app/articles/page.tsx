@@ -57,6 +57,8 @@ const Articles = () => {
     fetchArticles();
   }, []);
 
+  console.log(articles)
+
   return (
     <div className="w-full min-h-screen">
       <section className="relative w-full h-full flex justify-center">
