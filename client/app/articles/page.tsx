@@ -8,7 +8,6 @@ import axios from "axios";
 import { format } from "date-fns";
 import { enUS } from "date-fns/locale";
 import Link from "next/link";
-import { ArticleFormData } from "../dashboard/editor/page";
 import { Book, FileText, Mic, Video } from "lucide-react";
 
 const oddBottomHeight = "311px";
@@ -26,9 +25,20 @@ const bgColors = [
   "#118592",
 ];
 
-export interface Article extends ArticleFormData {
+
+export interface Article  {
   _id: string;
   createdAt: string;
+  heading: string;
+  subHeading: string;
+  content : string,
+  backgroundImageUrl: string,
+  category: string,
+  author: string,
+  authorInfo: string,
+  authorBookImgUrl: string,
+  htmlContent: string,
+
 }
 
 const Articles = () => {
@@ -127,9 +137,8 @@ const Articles = () => {
                           alt=""
                           className="w-full object-center object-cover"
                           style={{
-                            height: `${
-                              index % 2 === 0 ? evenHeight : oddHeight
-                            }`,
+                            height: `${index % 2 === 0 ? evenHeight : oddHeight
+                              }`,
                           }}
                         />
 
@@ -138,11 +147,10 @@ const Articles = () => {
                           className="button-content px-4 pt-8 pb-10"
                           style={{
                             backgroundColor: bgColors[index % bgColors.length],
-                            height: `${
-                              index % 2 === 0
-                                ? evenBottomHeight
-                                : oddBottomHeight
-                            }`,
+                            height: `${index % 2 === 0
+                              ? evenBottomHeight
+                              : oddBottomHeight
+                              }`,
                           }}
                         >
                           {author && (
@@ -162,9 +170,9 @@ const Articles = () => {
                             {heading} {subHeading && ` - ${subHeading}`}
                           </h2>
                           <p className="mt-4 text-sm text-gray-200">
-                            {content.length > 0 &&
-                              content[0].visibleFields.paragraph &&
-                              content[0].paragraph?.slice(0, 300)}
+                            {content && content.length > 0 &&
+                              content &&
+                              content.slice(0, 300)}
                             ...
                             <span className="text-blue-400"> more</span>
                           </p>
