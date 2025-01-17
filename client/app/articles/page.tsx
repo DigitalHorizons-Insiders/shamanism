@@ -8,7 +8,6 @@ import axios from "axios";
 import { format } from "date-fns";
 import { enUS } from "date-fns/locale";
 import Link from "next/link";
-import { ArticleFormData } from "../dashboard/editor/page";
 import { Book, FileText, Mic, Video } from "lucide-react";
 
 // Heights for different screen sizes
@@ -47,9 +46,18 @@ const bgColors = [
   "#118592",
 ];
 
-export interface Article extends ArticleFormData {
+export interface Article {
   _id: string;
   createdAt: string;
+  heading: string;
+  subHeading: string;
+  content: string;
+  backgroundImageUrl: string;
+  category: string;
+  author: string;
+  authorInfo: string;
+  authorBookImgUrl: string;
+  htmlContent: string;
 }
 
 const Articles = () => {
@@ -198,9 +206,10 @@ const Articles = () => {
                               {heading} {subHeading && ` - ${subHeading}`}
                             </h2>
                             <p className="mt-4 text-sm xl:text-base text-gray-200">
-                              {content.length > 0 &&
-                                content[0].visibleFields.paragraph &&
-                                content[0].paragraph?.slice(0, 250)}
+                              {content &&
+                                content.length > 0 &&
+                                content &&
+                                content.slice(0, 300)}
                               ...
                               <span className="text-blue-400"> more</span>
                             </p>
@@ -276,10 +285,11 @@ const Articles = () => {
                           <h2 className="text-gray-100 mt-3 text-lg font-polysans font-semibold">
                             {heading} {subHeading && ` - ${subHeading}`}
                           </h2>
-                          <p className="mt-3 text-sm text-gray-200">
-                            {content.length > 0 &&
-                              content[0].visibleFields.paragraph &&
-                              content[0].paragraph?.slice(0, 200)}
+                          <p className="mt-4 text-sm text-gray-200">
+                            {content &&
+                              content.length > 0 &&
+                              content &&
+                              content.slice(0, 300)}
                             ...
                             <span className="text-blue-400"> more</span>
                           </p>

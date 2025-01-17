@@ -1,6 +1,5 @@
-"use client";
-
-import React, { useState } from "react";
+"use client"
+import React, { useState, useEffect } from "react";
 import {
   Card,
   CardContent,
@@ -12,26 +11,13 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { FaTrashAlt } from "react-icons/fa";
-import { RxCrossCircled } from "react-icons/rx";
+import { X, AlertCircle, ExternalLink } from "lucide-react";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 import axios from "axios";
 import { ClipLoader } from "react-spinners";
 import { useSession } from "next-auth/react";
 
-export interface ContentBlock {
-  title?: string;
-  paragraph?: string;
-  imageUrl?: string;
-  quote?: string;
-  visibleFields: {
-    title: boolean;
-    paragraph: boolean;
-    image: boolean;
-    quote: boolean;
-  };
-}
-
-export interface ArticleFormData {
+interface ArticleFormData {
   backgroundImageUrl: string;
   heading: string;
   subHeading: string;
@@ -39,10 +25,11 @@ export interface ArticleFormData {
   author: string;
   authorInfo: string;
   authorBookImgUrl?: string;
-  content: ContentBlock[];
+  htmlContent?: string;
+  content: string;
 }
 
-const initialData = {
+const initialData: ArticleFormData = {
   backgroundImageUrl: "",
   heading: "",
   subHeading: "",
@@ -50,17 +37,52 @@ const initialData = {
   author: "",
   authorInfo: "",
   authorBookImgUrl: "",
-  content: [],
+  htmlContent: "",
+  content: "",
 };
 
 const ArticleForm: React.FC = () => {
   const [formData, setFormData] = useState<ArticleFormData>(initialData);
   const [isLoading, setIsLoading] = useState(false);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [editorContent, setEditorContent] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const { data: session } = useSession();
 
   const [backgroundFile, setBackgroundFile] = useState<File | null>(null);
-  const [contentFiles, setContentFiles] = useState<(File | null)[]>([]);
   const [authorBookFile, setAuthorBookFile] = useState<File | null>(null);
-  const { data: session } = useSession();
+
+  const formatHTML = (html: string): string => {
+    let formatted = html;
+    let indent = 0;
+    const tab = '  ';
+
+    formatted = formatted.replace(/<\/?[^>]+>/g, (tag) => {
+      let newline = '\n';
+      const isClosingTag = tag.startsWith('</');
+      const isSelfClosingTag = tag.endsWith('/>');
+
+      if (isClosingTag) indent--;
+      const indentation = tab.repeat(indent);
+      if (!isClosingTag && !isSelfClosingTag) indent++;
+
+      return newline + indentation + tag;
+    });
+
+    return formatted.trim();
+  };
+
+  useEffect(() => {
+    if (editorContent) {
+      try {
+        const formatted = formatHTML(editorContent);
+        setFormData(prev => ({ ...prev, htmlContent: formatted }));
+        setError(null);
+      } catch (err) {
+        setError("Invalid HTML format");
+      }
+    }
+  }, [editorContent]);
 
   const uploadFile = async (file: File) => {
     setIsLoading(true);
@@ -84,7 +106,7 @@ const ArticleForm: React.FC = () => {
       );
 
       if (!response.ok) {
-        throw new Error("Network response was not ok");
+        throw new Error("Upload failed");
       }
 
       const reader = response.body?.getReader();
@@ -104,42 +126,17 @@ const ArticleForm: React.FC = () => {
               setIsLoading(false);
             } else if (data.status === "error") {
               setIsLoading(false);
-              console.error(data.message);
+              setError(data.message);
             }
           }
         });
       }
     } catch (error) {
       setIsLoading(false);
-      if (error instanceof Error) {
-        console.error(`Upload failed: ${error.message}`);
-      } else {
-        console.error(`Upload failed: ${error}`);
-      }
+      setError(error instanceof Error ? error.message : "Upload failed");
     }
 
     return uploadedUrl;
-  };
-
-  const handleBackgroundFileChange = async (
-    e: React.ChangeEvent<HTMLInputElement>
-  ) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      setBackgroundFile(file);
-      try {
-        const url = await uploadFile(file);
-
-        if (url) {
-          setFormData((prev) => ({
-            ...prev,
-            backgroundImageUrl: url,
-          }));
-        }
-      } catch (error) {
-        console.error("Error uploading file:", error);
-      }
-    }
   };
 
   const handleAuthorBookFileChange = async (
@@ -157,103 +154,15 @@ const ArticleForm: React.FC = () => {
           }));
         }
       } catch (error) {
-        console.error("Error uploading file:", error);
+        setError("Error uploading author book image");
       }
     }
-  };
-
-  const handleContentFileChange = async (
-    index: number,
-    e: React.ChangeEvent<HTMLInputElement>
-  ) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      setContentFiles((prev) => {
-        const newFiles = [...prev];
-        newFiles[index] = file;
-        return newFiles;
-      });
-
-      try {
-        const url = await uploadFile(file);
-        handleContentChange(index, "imageUrl", url!);
-      } catch (error) {
-        console.error("Error uploading file:", error);
-      }
-    }
-  };
-
-  const addContentBlock = () => {
-    setFormData((prev) => ({
-      ...prev,
-      content: [
-        ...prev.content,
-        {
-          visibleFields: {
-            title: true,
-            paragraph: true,
-            image: true,
-            quote: true,
-          },
-        },
-      ],
-    }));
-    setContentFiles((prev) => [...prev, null]);
-  };
-
-  const removeContentBlock = (index: number) => {
-    setFormData((prev) => ({
-      ...prev,
-      content: prev.content.filter((_, i) => i !== index),
-    }));
-    setContentFiles((prev) => prev.filter((_, i) => i !== index));
-  };
-
-  const toggleField = (
-    index: number,
-    field: keyof ContentBlock["visibleFields"]
-  ) => {
-    setFormData((prev) => ({
-      ...prev,
-      content: prev.content.map((item, i) => {
-        if (i === index) {
-          const newItem = { ...item };
-          newItem.visibleFields[field] = false;
-          // Clear the field value when hiding it
-          if (field === "image") {
-            delete newItem.imageUrl;
-            // Also clear the file
-            setContentFiles((prev) => {
-              const newFiles = [...prev];
-              newFiles[index] = null;
-              return newFiles;
-            });
-          } else {
-            delete newItem[field.toLowerCase() as keyof ContentBlock];
-          }
-          return newItem;
-        }
-        return item;
-      }),
-    }));
-  };
-
-  const handleContentChange = (
-    index: number,
-    field: keyof Omit<ContentBlock, "visibleFields">,
-    value: string
-  ) => {
-    setFormData((prev) => ({
-      ...prev,
-      content: prev.content.map((item, i) =>
-        i === index ? { ...item, [field]: value } : item
-      ),
-    }));
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsLoading(true);
+    setError(null);
 
     try {
       const response = await axios.post(
@@ -265,123 +174,211 @@ const ArticleForm: React.FC = () => {
           },
         }
       );
+
       if (response.status === 200) {
-        setFormData(initialData); // Reset formData to initial state
+        setFormData(initialData);
+        setEditorContent("");
+        setIsSidebarOpen(false);
       } else {
-        console.error("Failed to create article:", response.statusText);
+        setError("Failed to create article");
       }
     } catch (error) {
-      console.error("Error creating article:", error);
+      setError(error instanceof Error ? error.message : "Error creating article");
     } finally {
       setIsLoading(false);
     }
   };
 
+  const handleBackgroundFileChange = async (
+    e: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      setBackgroundFile(file);
+      try {
+        const url = await uploadFile(file);
+        if (url) {
+          setFormData((prev) => ({
+            ...prev,
+            backgroundImageUrl: url,
+          }));
+        }
+      } catch (error) {
+        setError("Error uploading background image");
+      }
+    }
+  };
+
+  const openPreviewInNewTab = () => {
+    const previewWindow = window.open('', '_blank');
+    if (previewWindow) {
+      const previewContent = `
+        <!DOCTYPE html>
+        <html>
+          <head>
+            <title>Article Preview</title>
+            <script src="https://cdn.tailwindcss.com"></script>
+            <style>
+              body {
+                margin: 0;
+                padding: 20px;
+                min-height: 100vh;
+                font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+              }
+            </style>
+            <script>
+              tailwind.config = {
+                theme: {
+                  extend: {
+                    colors: {
+                    },
+                  },
+                },
+              }
+            </script>
+          </head>
+          <body>
+            <div class="preview-content">
+              ${editorContent}
+            </div>
+          </body>
+        </html>
+      `;
+      previewWindow.document.open();
+      previewWindow.document.write(previewContent);
+      previewWindow.document.close();
+    }
+  };
+
   return (
-    <Card className="w-full max-w-3xl mx-auto">
-      <CardHeader>
-        <CardTitle>Create Article</CardTitle>
-        <CardDescription>Fill in the details for your article</CardDescription>
-      </CardHeader>
-      <CardContent>
-        <form onSubmit={handleSubmit} className="space-y-6">
-          <div className="space-y-6">
-            <Card className="p-4 space-y-4">
-              <div className="grid w-full max-w-full items-center gap-1.5">
-                <Label>Background Image</Label>
-                <div className="flex items-center">
+    <>
+      <Card className="w-full max-w-3xl mx-auto">
+        <CardHeader>
+          <CardTitle>Create Article</CardTitle>
+          <CardDescription>Fill in the details for your article</CardDescription>
+        </CardHeader>
+        <CardContent>
+          {error && (
+            <Alert variant="destructive" className="mb-6">
+              <AlertCircle className="h-4 w-4" />
+              <AlertDescription>{error}</AlertDescription>
+            </Alert>
+          )}
+
+          <form onSubmit={handleSubmit} className="space-y-6">
+            <div className="space-y-6">
+              <Card className="p-4 space-y-4">
+                <div className="grid w-full max-w-full items-center gap-1.5">
+                  <Label>Background Image</Label>
+                  <div className="flex items-center">
+                    <Input
+                      type="file"
+                      accept="image/*"
+                      onChange={handleBackgroundFileChange}
+                      className="cursor-pointer"
+                    />
+                  </div>
+                  <div className="flex-1 mt-0">
+                    <span className="text-xs text-blue-600">
+                      {isLoading ? "Loading..." : formData.backgroundImageUrl}
+                    </span>
+                  </div>
+                </div>
+
+                <div>
+                  <Label>Heading</Label>
                   <Input
-                    type="file"
-                    accept="image/*"
-                    onChange={handleBackgroundFileChange}
-                    className="cursor-pointer"
+                    value={formData.heading}
+                    onChange={(e) =>
+                      setFormData((prev) => ({
+                        ...prev,
+                        heading: e.target.value,
+                      }))
+                    }
+                    placeholder="Enter heading"
+                    className="mt-1"
                   />
                 </div>
-                <div className="flex-1 mt-0">
-                  <span className="text-xs text-blue-600">
-                    {isLoading ? "Loading..." : formData.backgroundImageUrl}
-                  </span>
+
+                <div>
+                  <Label>Sub-heading</Label>
+                  <Input
+                    value={formData.subHeading}
+                    onChange={(e) =>
+                      setFormData((prev) => ({
+                        ...prev,
+                        subHeading: e.target.value,
+                      }))
+                    }
+                    placeholder="Enter sub-heading"
+                    className="mt-1"
+                  />
                 </div>
-              </div>
 
-              <div>
-                <Label>Heading</Label>
-                <Input
-                  value={formData.heading}
-                  onChange={(e) =>
-                    setFormData((prev) => ({
-                      ...prev,
-                      heading: e.target.value,
-                    }))
-                  }
-                  placeholder="Enter heading"
-                  className="mt-1"
-                />
-              </div>
+                <div>
+                  <Label>Category</Label>
+                  <Input
+                    value={formData.category}
+                    onChange={(e) =>
+                      setFormData((prev) => ({
+                        ...prev,
+                        category: e.target.value,
+                      }))
+                    }
+                    placeholder="Enter article category"
+                    className="mt-1"
+                  />
+                </div>
+                <div>
+                  <Label>Content</Label>
+                  <Textarea
+                    value={formData.content}
+                    onChange={(e) =>
+                      setFormData((prev) => ({
+                        ...prev,
+                        content: e.target.value,
+                      }))
+                    }
+                    placeholder="Enter article content"
+                    className="mt-1"
+                  />
+                </div>
+              </Card>
 
-              <div>
-                <Label>Sub-heading</Label>
-                <Input
-                  value={formData.subHeading}
-                  onChange={(e) =>
-                    setFormData((prev) => ({
-                      ...prev,
-                      subHeading: e.target.value,
-                    }))
-                  }
-                  placeholder="Enter sub-heading"
-                  className="mt-1"
-                />
-              </div>
+              <Card className="p-4 space-y-4">
+                <div>
+                  <Label>Author</Label>
+                  <Input
+                    value={formData.author}
+                    onChange={(e) =>
+                      setFormData((prev) => ({
+                        ...prev,
+                        author: e.target.value,
+                      }))
+                    }
+                    placeholder="Enter author name"
+                    className="mt-1"
+                  />
+                </div>
 
-              <div>
-                <Label>Category</Label>
-                <Input
-                  value={formData.category}
-                  onChange={(e) =>
-                    setFormData((prev) => ({
-                      ...prev,
-                      category: e.target.value,
-                    }))
-                  }
-                  placeholder="Enter article category"
-                  className="mt-1"
-                />
-              </div>
-            </Card>
+                <div>
+                  <Label>Author Information</Label>
+                  <Textarea
+                    value={formData.authorInfo}
+                    onChange={(e) =>
+                      setFormData((prev) => ({
+                        ...prev,
+                        authorInfo: e.target.value,
+                      }))
+                    }
+                    placeholder="Enter author information"
+                    className="mt-1"
+                  />
+                </div>
 
-            <Card className="p-4 mt-12 space-y-4">
-              <div>
-                <Label>Author</Label>
-                <Input
-                  value={formData.author}
-                  onChange={(e) =>
-                    setFormData((prev) => ({ ...prev, author: e.target.value }))
-                  }
-                  placeholder="Enter author name"
-                  className="mt-1"
-                />
-              </div>
-
-              <div className="relative">
-                <Label>Author Information</Label>
-                <Textarea
-                  value={formData.authorInfo}
-                  onChange={(e) =>
-                    setFormData((prev) => ({
-                      ...prev,
-                      authorInfo: e.target.value,
-                    }))
-                  }
-                  placeholder="Enter author information"
-                  className="mt-1"
-                />
-              </div>
-
-              <div className="grid w-full max-w-full items-center gap-1.5">
-                <Label>Author Book Image</Label>
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-4">
+                <div className="grid w-full max-w-full items-center gap-1.5">
+                  <Label>Author Book Image</Label>
+                  <div className="flex items-center">
                     <Input
                       type="file"
                       accept="image/*"
@@ -395,177 +392,65 @@ const ArticleForm: React.FC = () => {
                     </span>
                   </div>
                 </div>
+              </Card>
+
+              <div className="space-y-4">
+                <div className="flex justify-end">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => setIsSidebarOpen(true)}
+                  >
+                    View HTML Template
+                  </Button>
+                </div>
               </div>
-            </Card>
 
-            {formData.content.map((content, index) => (
-              <React.Fragment key={index}>
-                <p className="font-polysans font-medium text-xl text-right">
-                  Article Content - {index + 1}
-                </p>
-                <Card key={index} className="p-4 relative shadow-lg">
-                  <div className="space-y-4">
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="icon"
-                      className="absolute right-2 top-2"
-                      onClick={() => removeContentBlock(index)}
-                    >
-                      <RxCrossCircled className="w-8 h-12 text-red-700" />
-                    </Button>
-                    {content.visibleFields.title && (
-                      <div className="relative">
-                        <Label>Title</Label>
-                        <div className="flex gap-2">
-                          <Input
-                            value={content.title || ""}
-                            onChange={(e) =>
-                              handleContentChange(
-                                index,
-                                "title",
-                                e.target.value
-                              )
-                            }
-                            placeholder="Enter content title"
-                            className="mt-1"
-                          />
-                          <Button
-                            type="button"
-                            variant="ghost"
-                            size="icon"
-                            className="mt-1"
-                            onClick={() => toggleField(index, "title")}
-                          >
-                            <FaTrashAlt className="h-4 w-4 text-red-600" />
-                          </Button>
-                        </div>
-                      </div>
-                    )}
+              <Button type="submit" className="w-full" disabled={isLoading}>
+                {isLoading ? <ClipLoader color="white" size={16} /> : "Submit Article"}
+              </Button>
+            </div>
+          </form>
+        </CardContent>
+      </Card>
 
-                    {content.visibleFields.paragraph && (
-                      <div className="relative">
-                        <Label>Paragraph</Label>
-                        <div className="flex gap-2">
-                          <Textarea
-                            value={content.paragraph || ""}
-                            onChange={(e) =>
-                              handleContentChange(
-                                index,
-                                "paragraph",
-                                e.target.value
-                              )
-                            }
-                            placeholder="Enter paragraph"
-                            className="mt-1"
-                          />
-                          <Button
-                            type="button"
-                            variant="ghost"
-                            size="icon"
-                            className="mt-1"
-                            onClick={() => toggleField(index, "paragraph")}
-                          >
-                            <FaTrashAlt className="h-4 w-4 text-red-600" />
-                          </Button>
-                        </div>
-                      </div>
-                    )}
+      {isSidebarOpen && (
+        <div className={`fixed top-0 right-0 h-full w-[50%] bg-gray-100 shadow-lg z-50 transform transition-transform duration-300 translate-x-0`}>
+          <div className="flex h-screen flex-col">
+            <div className="flex justify-between items-center p-4 border-b bg-gray-100">
+              <h3 className="text-lg font-semibold">HTML Editor</h3>
+              <div className="flex items-center gap-2">
+                <Button
+                  variant="outline"
+                  onClick={openPreviewInNewTab}
+                  className="flex items-center gap-2 bg-gray-50"
+                >
+                  <ExternalLink className="h-4 w-4" />
+                  Open Preview
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={() => setIsSidebarOpen(false)}
+                >
+                  <X className="h-4 w-4" />
+                </Button>
+              </div>
+            </div>
 
-                    {content.visibleFields.quote && (
-                      <div className="relative">
-                        <Label>Quote</Label>
-                        <div className="flex gap-2">
-                          <Textarea
-                            value={content.quote || ""}
-                            onChange={(e) =>
-                              handleContentChange(
-                                index,
-                                "quote",
-                                e.target.value
-                              )
-                            }
-                            placeholder="Enter paragraph"
-                            className="mt-1"
-                          />
-                          <Button
-                            type="button"
-                            variant="ghost"
-                            size="icon"
-                            className="mt-1"
-                            onClick={() => toggleField(index, "quote")}
-                          >
-                            <FaTrashAlt className="h-4 w-4 text-red-600" />
-                          </Button>
-                        </div>
-                      </div>
-                    )}
-
-                    {content.visibleFields.image && (
-                      <div className="relative">
-                        <Label>Image</Label>
-                        <div className="flex justify-between">
-                          <div className="flex-col">
-                            <div className="flex w-full">
-                              <Input
-                                type="file"
-                                accept="image/*"
-                                onChange={(e) =>
-                                  handleContentFileChange(index, e)
-                                }
-                                className="cursor-pointer"
-                              />
-                            </div>
-                            <div className="w-full">
-                              <span className="text-xs text-blue-600">
-                                {isLoading
-                                  ? "Loading..."
-                                  : content.imageUrl && content.imageUrl}
-                              </span>
-                            </div>
-                          </div>
-
-                          <div>
-                            <Button
-                              type="button"
-                              variant="ghost"
-                              size="icon"
-                              onClick={() => toggleField(index, "image")}
-                            >
-                              <FaTrashAlt className="h-4 w-4 text-red-600" />
-                            </Button>
-                          </div>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                </Card>
-              </React.Fragment>
-            ))}
-
-            <Button
-              type="button"
-              variant="outline"
-              onClick={addContentBlock}
-              className="w-full"
-            >
-              Add Content Block
-            </Button>
-
-            <Button type="submit" className="w-full" disabled={isLoading}>
-              {isLoading ? (
-                <ClipLoader color="white" size={16} />
-              ) : (
-                "Submit Article"
-              )}
-            </Button>
+            <div className="flex-1 h-[calc(100vh-4rem)] overflow-hidden">
+              <Textarea
+                value={editorContent}
+                onChange={(e) => setEditorContent(e.target.value)}
+                placeholder="Enter your HTML here..."
+                className="h-full w-full resize-none font-mono p-4 border-0 focus-visible:ring-0"
+              />
+            </div>
           </div>
-        </form>
-      </CardContent>
-    </Card>
+        </div>
+      )}
+    </>
   );
 };
 
 export default ArticleForm;
-
-
