@@ -5,7 +5,7 @@ export const getArticleByIdRepository = async (articleId) => {
     const article = await Article.findByIdAndUpdate(
       articleId,
       { $inc: { views: 1 } },
-      { new: true } //return the updated document
+      { new: true } 
     );
     return article;
   } catch (error) {
@@ -16,6 +16,11 @@ export const getArticleByIdRepository = async (articleId) => {
 export const createArticle = async (articleData) => {
   const article = new Article(articleData);
   return await article.save();
+};
+
+
+export const deleteArticleRepo = async (articleId) => {
+    return await Article.deleteOne({ _id: articleId })
 };
 
 export const findAllArticles = async ({ skip, limit, filters }) => {
@@ -42,4 +47,5 @@ export default {
   getArticlesCount,
   createArticle,
   updateArticle,
+  deleteArticleRepo
 };
