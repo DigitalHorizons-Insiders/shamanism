@@ -4,6 +4,7 @@ import { LayoutGrid, List, ShoppingCart, BookOpen } from "lucide-react";
 import Image from "next/image";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
+import { PuffLoader } from "react-spinners";
 
 interface Magazine {
   _id: string;
@@ -51,7 +52,6 @@ const MagazineView = () => {
     router.push("/magazine");
   };
 
-  console.log(magazines)
 
  
 
@@ -83,7 +83,7 @@ const MagazineView = () => {
       {/* Magazine display area */}
       {loading ? (
         <div className="flex justify-center items-center mt-10">
-          <div className="w-16 h-16 border-4 border-t-4 border-orange-500 rounded-full animate-spin"></div>
+          <PuffLoader />
         </div>
       ) : (
         <div

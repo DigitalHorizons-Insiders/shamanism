@@ -350,9 +350,9 @@ const PageContent = () => {
                         </span>
                       </p>
                       <p className="text-sm lg:text-base font-inter text-gray-600">
-                        {article?.content.length > 0 &&
-                          article?.content[0].visibleFields.paragraph &&
-                          article?.content[0].paragraph?.slice(0, 320)}
+                        {article?.content?.length > 0 &&
+                          article?.content[0]?.visibleFields?.paragraph &&
+                          article?.content[0]?.paragraph?.slice(0, 320)}
                         ...more
                       </p>
                     </div>

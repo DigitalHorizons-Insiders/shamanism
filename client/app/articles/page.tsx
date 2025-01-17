@@ -10,6 +10,7 @@ import { enUS } from "date-fns/locale";
 import Link from "next/link";
 import { ArticleFormData } from "../dashboard/editor/page";
 import { Book, FileText, Mic, Video } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 const oddBottomHeight = "311px";
 const evenBottomHeight = "289px";
@@ -32,6 +33,7 @@ export interface Article extends ArticleFormData {
 }
 
 const Articles = () => {
+  const router = useRouter();
   const [showMore, setShowMore] = useState(false);
 
   const toggleArticles = () => {
@@ -57,7 +59,11 @@ const Articles = () => {
     fetchArticles();
   }, []);
 
-  console.log(articles)
+  const handleViewAll = () => {
+    router.push("/articles/allarticles");
+  }
+
+  
 
   return (
     <div className="w-full min-h-screen">
@@ -165,6 +171,7 @@ const Articles = () => {
                           </h2>
                           <p className="mt-4 text-sm text-gray-200">
                             {content.length > 0 &&
+                              content[0].visibleFields &&
                               content[0].visibleFields.paragraph &&
                               content[0].paragraph?.slice(0, 300)}
                             ...
@@ -201,6 +208,11 @@ const Articles = () => {
               </div>
             </button>
           </div> */}
+          <div className="flex bottom-1 justify-center py-12">
+            <button onClick={handleViewAll} className="font-polysans-median  text-gray-200 flex items-center gap-2 hover:text-[#F2842D] transition-colors">
+              View All Articles
+            </button>
+          </div>
         </div>
       </section>
     </div>
