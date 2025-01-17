@@ -130,6 +130,8 @@ const Articles = () => {
                     backgroundImageUrl,
                   } = article;
 
+                  console.log(article.backgroundImageUrl)
+
                   return (
                     <Link href={`/articles/${article._id}`} key={index}>
                       <div className="mb-4">
