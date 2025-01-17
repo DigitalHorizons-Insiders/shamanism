@@ -19,6 +19,8 @@ interface AskShaman {
   createdAt?: "";
 }
 
+
+
 const initalData: AskShaman = {
   firstname: "",
   lastname: "",
