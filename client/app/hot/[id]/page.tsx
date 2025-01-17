@@ -35,7 +35,7 @@ const Header: React.FC<{
             Hot
           </span>
         </h2>
-        <p className="text-center font-inter text-base md:text-lg xl:text-lg 2xl:text-lg text-gray-200 w-[90%] sm:w-[80%] md:w-[60%] mx-auto mt-2 md:mt-4  xl:mt-4 2xl:mt-4 ">
+        <p className="text-center font-inter text-base md:text-lg xl:text-lg 2xl:text-lg text-gray-200 w-[90%] sm:w-[80%] md:w-[60%] xl:w-[85%] 2xl:w-[60%] mx-auto mt-2 md:mt-4  xl:mt-4 2xl:mt-4 ">
           {body}
         </p>
       </div>
