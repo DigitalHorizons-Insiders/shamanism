@@ -22,14 +22,14 @@ const WhatsHot: React.FC = () => {
 
         <div className="z-10 mx-auto px-4 w-full ">
           <div className="absolute left-[50%] translate-x-[-50%] w-[90%] sm:w-[80%] md:w-[70%] bottom-[20%] sm:bottom-[30%] ">
-            <p className="text-gray-800 bg-white w-fit mx-auto px-2 py-1 rounded-lg font-mono text-sm sm:text-lg tracking-wider text-center mt-4 uppercase">
+            <p className="text-gray-800 bg-white w-fit mx-auto px-2 py-1 rounded-lg font-mono text-sm sm:text-lg xl:text-xs 2xl:text-lg tracking-wider text-center mt-4 uppercase">
               Explore what's hot right now
             </p>
-            <h2 className="text-gray-200 text-4xl sm:text-4xl lg:text-6xl mb-4 sm:mb-6 uppercase text-center mt-3 md:mt-0">
-              <span className="font-polysans text-5xl sm:text-6xl lg:text-8xl">
+            <h2 className="text-gray-200 text-4xl sm:text-4xl lg:text-6xl mb-4 sm:mb-6 uppercase text-center mt-3 md:mt-0 xl:mt-1 2xl:mt-0">
+              <span className="font-polysans text-5xl sm:text-6xl lg:text-8xl xl:text-6xl 2xl:text-8xl">
                 What&apos;s{" "}
               </span>
-              <span className="font-polysans font-extrabold text-5xl sm:text-6xl lg:text-8xl">
+              <span className="font-polysans font-extrabold text-5xl sm:text-6xl lg:text-8xl xl:text-6xl 2xl:text-8xl">
                 Hot
               </span>
             </h2>

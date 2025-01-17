@@ -191,29 +191,29 @@ const PageContent = () => {
         <section className="w-full flex items-center min-h-screen bg-gray-50 py-8 lg:py-[2rem]">
           <div className="flex flex-col lg:flex-row justify-between items-center h-auto  w-[90%] xl:w-[88%] 2xl:w-[80%] mx-auto gap-8  lg:gap-0">
             <div className="flex flex-col items-start flex-1 xl:pr-[5.5rem] 2xl:pr-[8rem]">
-              <h2 className="  lg:text-2xl xl:text-[1.7rem] 2xl:text-4xl  font-polysans xl:mb-3 2xl:mb-4 text-gray-800 leading-tight xl:leading-[4rem] 2xl:leading-[3.5rem]">
+              <h2 className="  lg:text-2xl xl:text-[1.95rem] 2xl:text-4xl  font-polysans xl:mb-1 2xl:mb-4 text-gray-800 leading-tight xl:leading-[4rem] 2xl:leading-[3.5rem]">
                 <span className="font-light">
                   We are proud to present{" "}
                   <span className="font-medium">The Shamanic Path</span>
                 </span>
               </h2>
 
-              <div className="flex flex-col sm:flex-row items-start xl:mb-[0.5rem]  2xl:mb-[1rem] xl:mt-[0.5rem]  2xl:mt-[2rem] xl:gap-3 2xl:gap-4 sm:gap-8">
+              <div className="flex flex-col sm:flex-row items-start xl:mb-[0.3rem]  2xl:mb-[1rem] xl:mt-[0.5rem]  2xl:mt-[2rem] xl:gap-3 2xl:gap-4 sm:gap-8">
                 <span className="flex items-center font-medium text-base lg:text-base xl:text-sm 2xl:text-lg lg:tracking-[-0.15px] xl:tracking-[-0.2px]  2xl:tracking-[-0.25px]">
                   <GoBook size={18} />
-                  <span className="font-inter text-md pl-2">
+                  <span className="font-inter text-md  xl:text-base 2xl:text-lg pl-2">
                     Monthly Magazine
                   </span>
                 </span>
                 <span className="flex items-center font-medium text-base lg:text-base xl:text-sm 2xl:text-lg lg:tracking-[-0.15px] xl:tracking-[-0.2px] 2xl:tracking-[-0.25px]">
                   <CiBookmarkCheck size={18} />
-                  <span className="font-inter text-md pl-2">
+                  <span className="font-inter text-md xl:text-base  2xl:text-lg pl-2">
                     Always Accessible
                   </span>
                 </span>
                 <span className="flex items-center font-medium text-base lg:text-base xl:text-sm  lg:tracking-[-0.15px] xl:tracking-[-0.2px] 2xl:text-lg 2xl:tracking-[-0.25px]">
                   <AiOutlineSound />
-                  <span className="font-inter text-md pl-2">
+                  <span className="font-inter text-md xl:text-base 2xl:text-lg pl-2">
                     Completely{" "}
                     <span className="bg-gray-900 text-gray-200 font-mono px-2 py-1 rounded-xl">
                       FREE!
@@ -222,7 +222,7 @@ const PageContent = () => {
                 </span>
               </div>
 
-              <p className="text-base lg:text-lg my-[1rem] font-inter tracking-[-0.25px] text-gray-500">
+              <p className="text-base lg:text-lg xl:text-base 2xl:text-lg my-[1rem] xl:my-[0.5rem] 2xl:my-[1rem] font-inter tracking-[-0.25px] text-gray-500">
                 This is founded by renowned yogi and spiritual teacher,{" "}
                 <span className="font-satisfy text-2xl">
                   Yogi Maharaj & Shaman{" "}
@@ -234,7 +234,7 @@ const PageContent = () => {
                 awakening.
               </p>
 
-              <p className="text-base lg:text-lg my-[1rem] text-gray-500 tracking-[-0.25px]">
+              <p className="text-base lg:text-lg xl:text-base 2xl:text-lg my-[1rem]  xl:my-[0.5rem] 2xl:my-[1rem] text-gray-500 tracking-[-0.25px]">
                 At{" "}
                 <span className="font-satisfy font-light text-2xl">
                   The Shamanic Path
@@ -249,7 +249,7 @@ const PageContent = () => {
               </p>
 
               <div className="mb-6">
-                <p className="text-base lg:text-lg my-[1rem] text-gray-500 tracking-[-0.25px]">
+                <p className="text-base lg:text-lg xl:text-base 2xl:text-lg my-[1rem]  xl:my-[0.5rem] 2xl:my-[1rem] text-gray-500 tracking-[-0.25px]">
                   <span className="font-light font-satisfy text-2xl">
                     Don’t miss a single issue!
                   </span>{" "}
@@ -282,7 +282,7 @@ const PageContent = () => {
               </div>
             </div>
 
-            <div className="flex justify-end w-full xl:w-[30vw] 2xl:w-[30vw] h-[50vh] sm:h-[55vh] md:h-[60vh] lg:h-[65vh] xl:h-[72vh] relative bg-red-300 rounded-lg overflow-hidden">
+            <div className="flex justify-end w-full xl:w-[30vw] 2xl:w-[30vw] h-[50vh] sm:h-[55vh] md:h-[60vh] lg:h-[65vh] xl:h-[80vh] relative bg-red-300 rounded-lg overflow-hidden">
               <Image
                 fill
                 src="/images/homepage/homepage_ancient_wisdom.jpg"
