@@ -35,7 +35,7 @@ const AllQnA = () => {
         );
         setQnas(response.data);
       } catch (error) {
-        console.error("Error fetching qnas:", error);
+        console.error("Error fetching QnA data:", error);
       } finally {
         setLoading(false);
       }
@@ -53,6 +53,7 @@ const AllQnA = () => {
 
   return (
     <div className="container mt-24 mx-auto p-4 md:p-10">
+      {/* View toggle and header */}
       <div className="flex flex-col md:flex-row justify-between items-center mb-6 gap-4">
         <h1 className="text-2xl font-bold">Community Q&A</h1>
         <div className="flex items-center gap-4">
@@ -84,6 +85,7 @@ const AllQnA = () => {
         </div>
       </div>
 
+      {/* Loading Spinner */}
       {loading ? (
         <div className="flex h-96 justify-center items-center">
           <PuffLoader color="rgb(249 115 22)" />
@@ -96,12 +98,14 @@ const AllQnA = () => {
               : "flex flex-col gap-4"
           }
         >
+          {/* Rendering Q&A */}
           {qnas.map((qna) => (
             <Card
               key={qna._id}
               className={`overflow-hidden transition-all hover:shadow-lg
                 ${isGridView ? "" : "flex flex-col md:flex-row"}`}
             >
+              {/* Image */}
               <div
                 className={`relative ${
                   !isGridView ? "md:w-72 flex-shrink-0" : ""
@@ -117,11 +121,13 @@ const AllQnA = () => {
                   }`}
                 />
               </div>
+              {/* Card Content */}
               <CardContent
                 className={`p-6 flex flex-col gap-4 ${
                   !isGridView ? "flex-1" : ""
                 }`}
               >
+                {/* QnA Header Information */}
                 <div className="flex flex-wrap gap-2 text-sm text-gray-600">
                   <div className="flex items-center gap-1">
                     <User className="w-4 h-4" />
@@ -141,11 +147,13 @@ const AllQnA = () => {
                   </div>
                 </div>
 
+                {/* Question */}
                 <div>
                   <h3 className="font-semibold text-lg mb-2">Question:</h3>
                   <p className="text-gray-700">{qna.question}</p>
                 </div>
 
+                {/* Answer (if available) */}
                 {qna.isAnswered && qna.answer && (
                   <div>
                     <h3 className="font-semibold text-lg mb-2">Answer:</h3>
@@ -153,6 +161,7 @@ const AllQnA = () => {
                   </div>
                 )}
 
+                {/* Status */}
                 <div className="mt-auto pt-4">
                   <span
                     className={`px-3 py-1 rounded-full text-sm ${

@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { PuffLoader } from "react-spinners";
 import { Card } from "@/components/ui/card";
+import axios from "axios";
 
 interface Magazine {
   _id: string;
@@ -28,13 +29,12 @@ const MagazineView = () => {
     const fetchMagazines = async () => {
       try {
         setLoading(true);
-        const response = await fetch(
-          `${process.env.BACKEND_BASE_URL}/magazine/all`
-        );
-        const data = await response.json();
-        setMagazines(data);
+        const response = await axios.get(`${process.env.BACKEND_BASE_URL}/magazine/all`);
+        setMagazines(response.data);
       } catch (error) {
-        if (error instanceof Error) {
+        if (axios.isAxiosError(error) && error.response) {
+          toast.error(error.response.data.message || 'An error occurred while fetching magazines');
+        } else if (error instanceof Error) {
           toast.error(error.message);
         }
       } finally {
@@ -55,7 +55,6 @@ const MagazineView = () => {
   return (
     <div className="container mt-[10rem] mx-auto p-10">
       {/* View toggle buttons Grid/List */}
-
       <div className="flex flex-col md:flex-row justify-between items-center mb-6 gap-4">
         <h1 className="text-2xl font-bold">Magazine</h1>
         <div className="flex items-center gap-4">
