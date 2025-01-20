@@ -25,8 +25,12 @@ const articleSchema = new mongoose.Schema({
     type: String,
     required: false,
   },
-  content: {
-    type: [],
+  htmlContent:{
+    type: String,
+    required: false,
+  },
+  content:{
+    type: String,
     required: false,
   },
   category: {

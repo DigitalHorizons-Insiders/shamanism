@@ -19,7 +19,8 @@
   "homepage": "https://github.com/DigitalHorizons-Insiders/shamanism#readme",
   "description": "",
   "dependencies": {
-    "date-fns": "^4.1.0"
+    "date-fns": "^4.1.0",
+    "react-slick": "^0.30.3"
   },
   "devDependencies": {
     "@types/react-responsive-masonry": "^2.6.0"

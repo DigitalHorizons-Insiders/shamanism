@@ -101,11 +101,11 @@ const Retreats = () => {
         <div className="z-10 md:mx-auto px-4">
           <div className="absolute left-[50%] translate-x-[-50%] w-[95%] 2xl:bottom-[15%] max-2xl:bottom-[15%] sm:w-[90%] lg:w-[70%]">
             <h2 className="text-white text-center uppercase mx-8 md:text-5xl lg:text-6xl mb-8">
-              <span className="font-polysans text-4xl md:text-7xl">
+              <span className="font-polysans text-4xl md:text-7xl xl:text-5xl 2xl:text-7xl">
                 Shamanic
               </span>
               <br />
-              <span className="font-polysans text-5xl font-extrabold md:text-8xl">
+              <span className="font-polysans text-5xl font-extrabold md:text-8xl xl:text-6xl 2xl:text-8xl">
                 Retreats
               </span>
             </h2>

@@ -29,6 +29,7 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
         `${process.env.BACKEND_BASE_URL}/articles/${articleId}`
       );
       if (response.status === 200) {
+        console.log(response.data);
         setArticleInfo(response.data);
         setIsLoading(false);
       }
@@ -37,6 +38,20 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
       fetchArticle();
     }
   }, [articleId]);
+
+  const renderHTMLContent = (htmlContent: string) => {
+    return (
+      <div
+        className="prose prose-lg max-w-none  font-inter"
+        dangerouslySetInnerHTML={{
+          __html: htmlContent
+            .replace(/\n\s*\n/g, '</p><p>')
+            .replace(/\n/g, '<br/>')
+            .replace(/<p>\s*<\/p>/g, '')
+        }}
+      />
+    );
+  };
 
   if ((!articleId && !articleInfo) || isLoading) {
     return (
@@ -57,7 +72,7 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
       author,
       authorInfo,
       authorBookImgUrl,
-      content,
+      htmlContent
     } = articleInfo;
 
     return (
@@ -65,7 +80,7 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
         <section
           style={{
             position: "relative",
-            background: `url(${backgroundImageUrl})`,
+            background: `url('${backgroundImageUrl}')`,
             backgroundSize: "cover",
             backgroundPosition: "center",
             backgroundAttachment: "fixed",
@@ -94,53 +109,11 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
         </section>
 
         {/* Article Section */}
-        <section className="flex ml-0 sm:ml-40 mt-6 sm:mt-[2rem] mb-[5rem]">
-          <div className="flex flex-col px-4 sm:px-6 lg:px-8 max-w-full sm:max-w-[70%] relative z-10">
-            {content &&
-              content.length > 0 &&
-              content.map((item, index) => {
-                const { title, paragraph, imageUrl, quote } = item;
-
-                return (
-                  <React.Fragment key={index}>
-                    {title && (
-                      <h2 className="font-inter text-lg sm:text-xl text-orange-600 font-bold mt-8 sm:mt-12">
-                        {title}
-                      </h2>
-                    )}
-
-                    {!title && <p className="my-4"></p>}
-
-                    {paragraph && (
-                      <p className="font-inter text-base sm:text-lg tracking-tight mt-3 mr-4 sm:mr-[8rem]">
-                        {paragraph}
-                      </p>
-                    )}
-
-                    {quote && (
-                      <div className="flex gap-2 text-gray-500 w-full sm:w-[80%] my-6 sm:my-[3rem]">
-                        <FaQuoteLeft className="w-6 h-6 sm:w-8 sm:h-8" />
-                        <h1 className="font-satisfy font-extralight text-2xl sm:text-[3rem] leading-[1.2] sm:leading-[1]">
-                          {quote}
-                        </h1>
-                      </div>
-                    )}
-
-                    {imageUrl && (
-                      <div className="rounded-sm overflow-hidden mt-6 sm:mt-8 w-full sm:w-[600px] h-[250px] sm:h-[400px]">
-                        <Image
-                          loading="lazy"
-                          src={imageUrl}
-                          alt="article image"
-                          width={800}
-                          height={800}
-                          className="w-full h-full object-cover"
-                        />
-                      </div>
-                    )}
-                  </React.Fragment>
-                );
-              })}
+        <section className="">
+          <div className="">
+            {htmlContent && htmlContent.trim() !== '' && (
+              renderHTMLContent(htmlContent)
+            )}
           </div>
         </section>
 

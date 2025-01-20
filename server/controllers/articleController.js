@@ -1,6 +1,8 @@
 import {
   getAllArticlesService,
   getArticleByIdService,
+  updateArticlesService,
+  deleteArticleService
 } from "../services/articleService.js";
 import { createArticle } from "../repositories/articleRepository.js";
 
@@ -44,6 +46,51 @@ export const getArticleByIdController = async (req, res) => {
     return res.status(200).json(article);
   } catch (error) {
     return res.status(500).json({ message: error.message });
+  }
+};
+
+
+export const deleteArticleController = async (req, res) => {
+  const articleId = req.params.articleId;
+
+  if (!articleId) {
+    return res.status(400).json({ message: "Article ID is required" });
+  }
+
+  try {
+    const result = await deleteArticleService(articleId);
+
+    if (result.success) {
+      return res.status(200).json({ message: "Article deleted successfully" });
+    } else {
+      return res.status(404).json({ message: result.message || "Article not found" });
+    }
+  } catch (error) {
+    return res.status(500).json({ message: error.message || "Error deleting article" });
+  }
+};
+
+export const updateArticleController = async (req, res) => {
+  const articleId = req.params.articleId;
+  const articleBody = req.body;  
+
+  if (!articleId) {
+    return res.status(400).json({ message: "Article ID is required" });
+  }
+
+  if (!articleBody) {
+    return res.status(400).json({ message: "Article body is required" });
+  }
+
+  try {
+    const result = await updateArticlesService(articleId, articleBody);
+    if (result.success) {
+      return res.status(200).json({ message: "Article updated successfully" });
+    } else {
+      return res.status(500).json({ message: result.message || "Error updating article" });
+    }
+  } catch (error) {
+    return res.status(500).json({ message: error.message || "Error updating article" });
   }
 };
 
