@@ -25,7 +25,6 @@ const AllQnA = () => {
   const [loading, setLoading] = useState<boolean>(true);
   const [isGridView, setIsGridView] = useState<boolean>(true);
 
-
   useEffect(() => {
     const fetchQnas = async () => {
       try {
@@ -40,7 +39,9 @@ const AllQnA = () => {
         if (response.data.success) {
           setQnas(response.data.data);
         } else {
-          console.error("Failed to fetch QnAs: Response marked as unsuccessful");
+          console.error(
+            "Failed to fetch QnAs: Response marked as unsuccessful"
+          );
         }
       } catch (error) {
         console.error("Error fetching QnAs:", error);
