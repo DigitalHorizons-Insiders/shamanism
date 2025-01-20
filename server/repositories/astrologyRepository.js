@@ -16,3 +16,10 @@ export async function findAll_Repo() {
     return astrologyData;
   }
 }
+
+export async function updateSign_Repo(id, zodiacData) {
+  const updatedAstrology = await Astrology.findByIdAndUpdate(id, zodiacData, {
+    new: true,
+  });
+  logger.info("Updated astrology data with _id: ", id);
+}
