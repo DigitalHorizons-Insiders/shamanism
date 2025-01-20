@@ -11,7 +11,6 @@ import Link from "next/link";
 import { ArticleFormData } from "../dashboard/editor/page";
 import { Book, FileText, Mic, Video } from "lucide-react";
 
-// Heights for different screen sizes
 const heights = {
   odd: {
     mobile: "300px",
