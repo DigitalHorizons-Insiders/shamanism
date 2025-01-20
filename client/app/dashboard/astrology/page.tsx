@@ -122,7 +122,7 @@ const ZodiacManager: React.FC = () => {
           .filter(Boolean),
       };
       const response = await axios.put<ApiResponse>(
-        `${process.env.BACKEND_BASE_URL}/astrology/zodiac-signs`,
+        `${process.env.BACKEND_BASE_URL}/astrology/zodiac-signs/${updatedSign._id}`,
         updatedSign
       );
       if (response.status === 200) {

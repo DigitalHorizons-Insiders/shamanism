@@ -70,6 +70,7 @@ const Retreats = () => {
 
         if (success) {
           setRetreats(data);
+          console.log(data);
         } else {
           setError("Failed to fetch retreats data.");
         }
@@ -151,7 +152,7 @@ const Retreats = () => {
         {/** Retreats section */}
         <section className="py-24 -mb-[6rem] mt-4">
           <div className="container mx-auto px-4">
-            {retreats.length > 0 ? (
+            {retreats && retreats.length > 0 ? (
               <div className=" mx-auto">
                 <Slider {...slickSettings}>
                   {retreats.map((retreat, index) => (

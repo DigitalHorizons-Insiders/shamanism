@@ -132,7 +132,6 @@ const PageContent = () => {
         // Check if data has the articles property
         if (data && data.articles) {
           setArticles(data.articles);
-          
         } else {
           console.error("Invalid data format:", data);
           toast.error("Error loading articles");
@@ -483,7 +482,7 @@ const PageContent = () => {
                             <Image
                               width={200}
                               height={200}
-                              src={"https://shamanism-bucket.s3.us-east-1.amazonaws.com/articles/1737112314940-man-6581171.jpg"}
+                              src={article.backgroundImageUrl}
                               alt={article?.heading}
                               className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
                             />
