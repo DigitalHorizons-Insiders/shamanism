@@ -76,8 +76,8 @@ const AskShaman = () => {
       `${process.env.BACKEND_BASE_URL}/qna/search`,
       {
         isAnswered: true,
-        month: "February",
-        year: "2024",
+        //  month: "January",
+        //  year: "2025",
       }
     );
     if (response.status === 200) {
@@ -336,6 +336,7 @@ const AskShaman = () => {
                 </Card>
               );
             })}
+
           </div>
         </section>
       </div>

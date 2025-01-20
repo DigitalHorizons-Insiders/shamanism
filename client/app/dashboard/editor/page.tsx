@@ -1,4 +1,4 @@
-"use client"
+"use client";
 import React, { useState, useEffect } from "react";
 import {
   Card,
@@ -55,12 +55,12 @@ const ArticleForm: React.FC = () => {
   const formatHTML = (html: string): string => {
     let formatted = html;
     let indent = 0;
-    const tab = '  ';
+    const tab = "  ";
 
     formatted = formatted.replace(/<\/?[^>]+>/g, (tag) => {
-      let newline = '\n';
-      const isClosingTag = tag.startsWith('</');
-      const isSelfClosingTag = tag.endsWith('/>');
+      let newline = "\n";
+      const isClosingTag = tag.startsWith("</");
+      const isSelfClosingTag = tag.endsWith("/>");
 
       if (isClosingTag) indent--;
       const indentation = tab.repeat(indent);
@@ -76,7 +76,7 @@ const ArticleForm: React.FC = () => {
     if (editorContent) {
       try {
         const formatted = formatHTML(editorContent);
-        setFormData(prev => ({ ...prev, htmlContent: formatted }));
+        setFormData((prev) => ({ ...prev, htmlContent: formatted }));
         setError(null);
       } catch (err) {
         setError("Invalid HTML format");
@@ -183,7 +183,9 @@ const ArticleForm: React.FC = () => {
         setError("Failed to create article");
       }
     } catch (error) {
-      setError(error instanceof Error ? error.message : "Error creating article");
+      setError(
+        error instanceof Error ? error.message : "Error creating article"
+      );
     } finally {
       setIsLoading(false);
     }
@@ -210,7 +212,7 @@ const ArticleForm: React.FC = () => {
   };
 
   const openPreviewInNewTab = () => {
-    const previewWindow = window.open('', '_blank');
+    const previewWindow = window.open("", "_blank");
     if (previewWindow) {
       const previewContent = `
         <!DOCTYPE html>
@@ -221,8 +223,6 @@ const ArticleForm: React.FC = () => {
             <style>
               body {
                 margin: 0;
-                padding: 20px;
-                min-height: 100vh;
                 font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
               }
             </style>
@@ -255,7 +255,9 @@ const ArticleForm: React.FC = () => {
       <Card className="w-full max-w-3xl mx-auto">
         <CardHeader>
           <CardTitle>Create Article</CardTitle>
-          <CardDescription>Fill in the details for your article</CardDescription>
+          <CardDescription>
+            Fill in the details for your article
+          </CardDescription>
         </CardHeader>
         <CardContent>
           {error && (
@@ -407,7 +409,11 @@ const ArticleForm: React.FC = () => {
               </div>
 
               <Button type="submit" className="w-full" disabled={isLoading}>
-                {isLoading ? <ClipLoader color="white" size={16} /> : "Submit Article"}
+                {isLoading ? (
+                  <ClipLoader color="white" size={16} />
+                ) : (
+                  "Submit Article"
+                )}
               </Button>
             </div>
           </form>
@@ -415,7 +421,9 @@ const ArticleForm: React.FC = () => {
       </Card>
 
       {isSidebarOpen && (
-        <div className={`fixed top-0 right-0 h-full w-[50%] bg-gray-100 shadow-lg z-50 transform transition-transform duration-300 translate-x-0`}>
+        <div
+          className={`fixed top-0 right-0 h-full w-[50%] bg-gray-100 shadow-lg z-50 transform transition-transform duration-300 translate-x-0`}
+        >
           <div className="flex h-screen flex-col">
             <div className="flex justify-between items-center p-4 border-b bg-gray-100">
               <h3 className="text-lg font-semibold">HTML Editor</h3>
