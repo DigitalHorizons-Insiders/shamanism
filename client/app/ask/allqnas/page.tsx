@@ -126,54 +126,54 @@ const AllQnA = () => {
                   }`}
                 />
               </div>
-              <CardContent
-                className={`p-6 flex flex-col gap-4 ${
-                  !isGridView ? "flex-1" : ""
-                }`}
-              >
-                <div className="flex flex-wrap gap-2 text-sm text-gray-600">
-                  <div className="flex items-center gap-1">
-                    <User className="w-4 h-4" />
-                    <span>
-                      {qna.firstname} {qna.lastname || ""}
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-1">
-                    <MapPin className="w-4 h-4" />
-                    <span>
-                      {qna.city}, {qna.country}
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-1">
-                    <Calendar className="w-4 h-4" />
-                    <span>{formatDate(qna.createdAt)}</span>
-                  </div>
-                </div>
+              <CardContent className={`p-6 flex flex-col gap-4 ${!isGridView ? "flex-1" : ""}`}>
+  <div className="flex flex-wrap gap-2 text-sm text-gray-600">
+    <div className="flex items-center gap-1">
+      <User className="w-4 h-4" />
+      <span>
+        {qna.firstname} {qna.lastname || ""}
+      </span>
+    </div>
 
-                <div>
-                  <h3 className="font-semibold text-lg mb-2">Question:</h3>
-                  <p className="text-gray-700">{qna.question}</p>
-                </div>
 
-                {qna.isAnswered && qna.answer && (
-                  <div>
-                    <h3 className="font-semibold text-lg mb-2">Answer:</h3>
-                    <p className="text-gray-700">{qna.answer}</p>
-                  </div>
-                )}
+   {
+    qna.city && qna.country && 
+   <div className="flex items-center gap-1">
+      <MapPin className="w-4 h-4" />
+      <span>
+        {qna.city}, {qna.country}
+      </span>
+    </div>} 
+    <div className="flex items-center gap-1">
+      <Calendar className="w-4 h-4" />
+      <span>{formatDate(qna.createdAt)}</span>
+    </div>
+  </div>
 
-                <div className="mt-auto pt-4">
-                  <span
-                    className={`px-3 py-1 rounded-full text-sm ${
-                      qna.isAnswered
-                        ? "bg-green-100 text-green-800"
-                        : "bg-yellow-100 text-yellow-800"
-                    }`}
-                  >
-                    {qna.isAnswered ? "Answered" : "Pending"}
-                  </span>
-                </div>
-              </CardContent>
+  {/* Question with matching styles from previous component */}
+  <p className="text-gray-800 text-base lg:text-lg font-medium tracking-tight">
+    {qna.question}
+  </p>
+
+  {/* Answer with matching styles from previous component */}
+  {qna.isAnswered && qna.answer && (
+    <p className="text-sm tracking-tight text-gray-400">
+      {qna.answer}
+    </p>
+  )}
+
+  <div className="mt-auto pt-4">
+    <span
+      className={`px-3 py-1 rounded-full text-sm ${
+        qna.isAnswered
+          ? "bg-green-100 text-green-800"
+          : "bg-yellow-100 text-yellow-800"
+      }`}
+    >
+      {qna.isAnswered ? "Answered" : "Pending"}
+    </span>
+  </div>
+</CardContent>
             </Card>
           ))}
         </div>
