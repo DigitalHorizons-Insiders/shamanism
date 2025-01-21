@@ -1,10 +1,30 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
-import { HotItem, Section, hotItems } from "@/components/hot/WhatsHot";
+import { useSession } from "next-auth/react";
+
+interface Section {
+  _id: string;
+  title: string;
+  author: string;
+  content: string;
+  price: number;
+  available: string;
+  image: string;
+}
+
+interface HotItem {
+  _id: string;
+  month: string;
+  year: string;
+  title: string;
+  description: string;
+  body: string;
+  coverImage: string;
+  sections: Section[];
+}
 
 const Header: React.FC<{
-  title: string;
   month: string;
   year: string;
   body: string;
@@ -44,9 +64,9 @@ const Header: React.FC<{
 );
 
 const SectionWithImage: React.FC<{ section: Section }> = ({ section }) => (
-  <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-0 mb-12 md:mb-24 w-[90%] md:w-2/3 xl:w-3/4 justify-center mx-auto">
-    <div className="md:col-span-6 min-h-[300px] md:h-[400px] relative flex flex-col items-start px-4 md:px-0">
-      <h2 className="text-xl sm:text-2xl md:text-3xl font-polysans uppercase font-bold mb-2 text-gray-800">
+  <div className="grid grid-cols-1 md:grid-cols-12 gap-0 mb-24 md:w-2/3 xl:w-3/4 lg:w-3/4 justify-center mx-auto">
+    <div className="md:col-span-6 h-[400px] relative lg:mb-0 mb-12 flex-col items-end">
+      <h2 className="text-2xl sm:text-3xl font-polysans uppercase font-bold mb-2 text-gray-800">
         {section.title}
       </h2>
       <p className="font-mono uppercase text-gray-700 text-xs md:text-sm mb-4 md:mb-6">
@@ -63,7 +83,7 @@ const SectionWithImage: React.FC<{ section: Section }> = ({ section }) => (
         dangerouslySetInnerHTML={{ __html: section.available }}
       />
     </div>
-    <div className="md:col-span-6 flex items-center justify-center mt-6 md:mt-0">
+    <div className="md:col-span-6">
       <img
         src={section.image}
         alt={section.title}
@@ -79,20 +99,72 @@ const Divider = () => (
 
 const ItemDetail: React.FC = () => {
   const params = useParams();
-  const id = params.id;
-  const [item, setItem] = useState<HotItem | undefined>(undefined);
+  const { data: session } = useSession();
+  const [item, setItem] = useState<HotItem | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (id) {
-      const foundItem = hotItems.find((item) => item.id === Number(id));
-      setItem(foundItem);
+    const fetchItem = async () => {
+      try {
+        setIsLoading(true);
+        setError(null);
+
+        const response = await fetch(
+          `${process.env.BACKEND_BASE_URL}/posts/${params.id}`,
+          {
+            headers: {
+              Authorization: `Bearer ${session?.user?.token || ""}`,
+            },
+          }
+        );
+
+        if (!response.ok) {
+          throw new Error('Failed to fetch item details');
+        }
+
+        const data = await response.json();
+        setItem(data);
+      } catch (err) {
+        setError(err instanceof Error ? err.message : 'An error occurred');
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    if (params.id) {
+      fetchItem();
     }
-  }, [id]);
+  }, [params.id, session]);
+
+  if (isLoading) {
+    return (
+      <div className="flex justify-center items-center min-h-screen">
+        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-gray-900"></div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="flex justify-center items-center min-h-screen">
+        <div className="text-center space-y-4">
+          <p className="text-red-600">{error}</p>
+          <button
+            onClick={() => window.location.reload()}
+            className="px-4 py-2 bg-gray-800 text-white rounded-full hover:bg-gray-700 transition-colors"
+          >
+            Try Again
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   if (!item) {
     return (
       <div className="flex justify-center items-center min-h-screen">
-        <p className="text-gray-800 text-lg">Item not found</p>
+        <p className="text-gray-600">Item not found</p>
       </div>
     );
   }
@@ -100,7 +172,6 @@ const ItemDetail: React.FC = () => {
   return (
     <div className="w-full">
       <Header
-        title={item.title}
         month={item.month}
         year={item.year}
         body={item.body}
@@ -108,7 +179,7 @@ const ItemDetail: React.FC = () => {
 
       <article className="max-w-7xl mx-auto px-4 sm:px-6">
         {item.sections?.map((section, index) => (
-          <React.Fragment key={index}>
+          <React.Fragment key={section._id}>
             <SectionWithImage section={section} />
             {index < item.sections.length - 1 && <Divider />}
           </React.Fragment>
