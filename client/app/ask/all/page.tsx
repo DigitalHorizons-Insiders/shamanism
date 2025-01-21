@@ -39,7 +39,9 @@ const AllQnA = () => {
         if (response.data.success) {
           setQnas(response.data.data);
         } else {
-          console.error("Failed to fetch QnAs: Response marked as unsuccessful");
+          console.error(
+            "Failed to fetch QnAs: Response marked as unsuccessful"
+          );
         }
       } catch (error) {
         console.error("Error fetching QnAs:", error);

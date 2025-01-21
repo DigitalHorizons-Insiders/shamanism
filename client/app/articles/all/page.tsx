@@ -119,7 +119,7 @@ const AllArticles = () => {
               </div>
               {isGridView && (
                 <div className="flex items-center mt-4 gap-2 text-gray-600">
-                  <User className="w-4 h-4"/>
+                  <User className="w-4 h-4" />
                   <span className="text-sm">By {article.author}</span>
                   <span className="text-sm">•</span>
                   <Calendar className="w-4 h-4" />

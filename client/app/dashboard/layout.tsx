@@ -23,12 +23,8 @@ export default function DashboardLayout({
     setIsClient(true);
   }, []);
 
-  // If the user is already authenticated, redirect to the requested path
   useEffect(() => {
-    if (status === "authenticated") {
-      const requestedPath = pathname === "/signin" ? "/dashboard" : pathname;
-      router.push(requestedPath);
-    } else {
+    if (status === "unauthenticated") {
       router.push("/signin");
     }
   }, [status, pathname, router]);
