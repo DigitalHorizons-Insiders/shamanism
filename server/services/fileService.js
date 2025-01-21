@@ -3,6 +3,7 @@ import { uploadFileToS3 } from "./s3Service.js";
 const TYPE_PREFIX_MAP = {
   magazine: process.env.MAGAZINE_PREFIX || "magazines",
   article: process.env.ARTICLE_IMAGE_PREFIX || "articles",
+  retreats: process.env.RETREAT_PREFIX || "retreats",
 };
 
 export const uploadFile = async (req, onProgress = () => {}) => {

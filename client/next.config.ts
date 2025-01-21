@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
       "localhost",
       "theshamanicpath.co.uk",
       "shamanism-bucket.s3.us-east-1.amazonaws.com",
+      "d2f3g4tz6bbrel.cloudfront.net"
     ],
   },
   eslint: {
