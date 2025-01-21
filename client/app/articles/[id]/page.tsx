@@ -7,6 +7,7 @@ import { PuffLoader } from "react-spinners";
 import { Article } from "../page";
 import { FaQuoteLeft, FaQuoteRight } from "react-icons/fa";
 import Image from "next/image";
+import parse from 'html-react-parser';
 
 export default function Page({ params }: { params: Promise<{ id: string }> }) {
   const [articleId, setArticleId] = useState<string | null>(null);
@@ -40,16 +41,11 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
   }, [articleId]);
 
   const renderHTMLContent = (htmlContent: string) => {
+ 
     return (
-      <div
-        className="prose prose-lg max-w-none  font-inter"
-        dangerouslySetInnerHTML={{
-          __html: htmlContent
-            .replace(/\n\s*\n/g, '</p><p>')
-            .replace(/\n/g, '<br/>')
-            .replace(/<p>\s*<\/p>/g, '')
-        }}
-      />
+      <div>
+      {parse(htmlContent)}
+    </div>
     );
   };
 

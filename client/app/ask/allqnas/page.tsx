@@ -21,10 +21,9 @@ interface QnA {
 }
 
 const AllQnA = () => {
+  const [isGridView, setIsGridView] = useState<boolean>(false);
   const [qnas, setQnas] = useState<QnA[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
-  const [isGridView, setIsGridView] = useState<boolean>(true);
-
 
   useEffect(() => {
     const fetchQnas = async () => {
@@ -61,23 +60,10 @@ const AllQnA = () => {
   };
 
   return (
-    <div className="container mt-24 mx-auto p-4 md:p-10">
-      <div className="flex flex-col md:flex-row justify-between items-center mb-6 gap-4">
-        <h1 className="text-2xl font-bold">Community Q&A</h1>
-        <div className="flex items-center gap-4">
-          <span className="text-gray-600">Showing {qnas.length} Questions</span>
+    <div className="container mx-auto px-4 sm:px-6 lg:px-8 mt-16 sm:mt-24">
+      <div className="flex flex-col sm:flex-row justify-end items-start sm:items-center mb-6 gap-4">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 w-full sm:w-auto">
           <div className="flex gap-2">
-            <button
-              className={`p-2 rounded transition-colors ${
-                isGridView
-                  ? "bg-orange-500 text-white"
-                  : "bg-gray-200 hover:bg-gray-300"
-              }`}
-              onClick={() => setIsGridView(true)}
-              aria-label="Grid View"
-            >
-              <LayoutGrid className="w-5 h-5" />
-            </button>
             <button
               className={`p-2 rounded transition-colors ${
                 !isGridView
@@ -87,21 +73,35 @@ const AllQnA = () => {
               onClick={() => setIsGridView(false)}
               aria-label="List View"
             >
-              <List className="w-5 h-5" />
+              <List className="w-4 h-4 sm:w-5 sm:h-5" />
+            </button>
+            <button
+              className={`p-2 rounded transition-colors ${
+                isGridView
+                  ? "bg-orange-500 text-white"
+                  : "bg-gray-200 hover:bg-gray-300"
+              }`}
+              onClick={() => setIsGridView(true)}
+              aria-label="Grid View"
+            >
+              <LayoutGrid className="w-4 h-4 sm:w-5 sm:h-5" />
             </button>
           </div>
+          <span className="text-sm sm:text-base text-gray-600">
+            Showing {qnas.length} Questions
+          </span>
         </div>
       </div>
 
       {loading ? (
-        <div className="flex h-96 justify-center items-center">
+        <div className="flex h-64 sm:h-96 justify-center items-center">
           <PuffLoader color="rgb(249 115 22)" />
         </div>
       ) : (
         <div
           className={
             isGridView
-              ? "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+              ? "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6"
               : "flex flex-col gap-4"
           }
         >
@@ -109,71 +109,59 @@ const AllQnA = () => {
             <Card
               key={qna._id}
               className={`overflow-hidden transition-all hover:shadow-lg
-                ${isGridView ? "" : "flex flex-col md:flex-row"}`}
+                ${isGridView ? "flex flex-col" : "flex flex-col sm:flex-row"}`}
             >
               <div
                 className={`relative ${
-                  !isGridView ? "md:w-72 flex-shrink-0" : ""
+                  !isGridView
+                    ? "sm:w-40 md:w-44 lg:w-48 flex-shrink-0 h-32 sm:h-full"
+                    : "w-full h-32 sm:h-40"
                 }`}
               >
                 <Image
-                  width={800}
-                  height={800}
                   src="/images/ask/ask.jpg"
                   alt="Q&A Cover"
-                  className={`object-cover ${
-                    isGridView ? "w-full h-48" : "w-full h-48 md:h-full"
-                  }`}
+                  width={320}
+                  height={240}
+                  className="object-cover w-full h-full"
+                  priority={true}
                 />
               </div>
-              <CardContent className={`p-6 flex flex-col gap-4 ${!isGridView ? "flex-1" : ""}`}>
-  <div className="flex flex-wrap gap-2 text-sm text-gray-600">
-    <div className="flex items-center gap-1">
-      <User className="w-4 h-4" />
-      <span>
-        {qna.firstname} {qna.lastname || ""}
-      </span>
-    </div>
+              <CardContent 
+                className={`p-4 sm:p-6 flex flex-col gap-3 flex-1`}
+              >
+                <div className="flex flex-wrap gap-2 text-xs sm:text-sm text-gray-600">
+                  <div className="flex items-center gap-1">
+                    <User className="w-3 h-3 sm:w-4 sm:h-4" />
+                    <span>
+                      {qna.firstname} {qna.lastname || ""}
+                    </span>
+                  </div>
 
+                  {qna.city && qna.country && (
+                    <div className="flex items-center gap-1">
+                      <MapPin className="w-3 h-3 sm:w-4 sm:h-4" />
+                      <span>
+                        {qna.city}, {qna.country}
+                      </span>
+                    </div>
+                  )}
+                  <div className="flex items-center gap-1">
+                    <Calendar className="w-3 h-3 sm:w-4 sm:h-4" />
+                    <span>{formatDate(qna.createdAt)}</span>
+                  </div>
+                </div>
 
-   {
-    qna.city && qna.country && 
-   <div className="flex items-center gap-1">
-      <MapPin className="w-4 h-4" />
-      <span>
-        {qna.city}, {qna.country}
-      </span>
-    </div>} 
-    <div className="flex items-center gap-1">
-      <Calendar className="w-4 h-4" />
-      <span>{formatDate(qna.createdAt)}</span>
-    </div>
-  </div>
+                <p className="text-base lg:text-lg font-medium tracking-tight text-gray-800">
+                  {qna.question}
+                </p>
 
-  {/* Question with matching styles from previous component */}
-  <p className="text-gray-800 text-base lg:text-lg font-medium tracking-tight">
-    {qna.question}
-  </p>
-
-  {/* Answer with matching styles from previous component */}
-  {qna.isAnswered && qna.answer && (
-    <p className="text-sm tracking-tight text-gray-400">
-      {qna.answer}
-    </p>
-  )}
-
-  <div className="mt-auto pt-4">
-    <span
-      className={`px-3 py-1 rounded-full text-sm ${
-        qna.isAnswered
-          ? "bg-green-100 text-green-800"
-          : "bg-yellow-100 text-yellow-800"
-      }`}
-    >
-      {qna.isAnswered ? "Answered" : "Pending"}
-    </span>
-  </div>
-</CardContent>
+                {qna.isAnswered && qna.answer && (
+                  <p className="text-sm tracking-tight text-gray-400">
+                    {qna.answer}
+                  </p>
+                )}
+              </CardContent>
             </Card>
           ))}
         </div>
