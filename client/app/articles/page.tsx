@@ -8,7 +8,7 @@ import axios from "axios";
 import { format } from "date-fns";
 import { enUS } from "date-fns/locale";
 import Link from "next/link";
-import { Book, FileText, Mic, Video } from "lucide-react";
+import { Book, FileText, Mic, Video,CircleChevronRight } from "lucide-react";
 
 const heights = {
   odd: {
@@ -307,6 +307,18 @@ const Articles = () => {
             </div>
             hello
           </div>
+
+
+
+          <div className="w-full flex justify-center mt-12 mb-16">
+  <Link 
+    href="/articles/all" 
+    className="group flex items-center gap-2 px-8 py-3.5 bg-gray-200/10 hover:bg-gray-200/20 text-gray-200 rounded-full transition-all duration-300 font-polysans text-lg backdrop-blur-sm border border-gray-200/20"
+  >
+    View All Articles
+    <CircleChevronRight className="w-6 h-6 group-hover:translate-x-1 transition-transform duration-300" />
+  </Link>
+</div>
         </div>
       </section>
     </div>

@@ -2,7 +2,7 @@ import { Schema, model } from "mongoose";
 
 const itemSchema = new Schema({
   title: { type: String, required: true },
-  author: { type: String, required: true },
+  author: { type: String, required: false },
   content: { type: String, required: true },
   price: { type: String, required: true },
   available: { type: String, required: true },

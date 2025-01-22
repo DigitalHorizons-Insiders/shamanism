@@ -102,7 +102,7 @@ export default function Page() {
     };
 
     return (
-        <div className="min-h-screen bg-gray-100">
+        <div className="h-full bg-gray-100">
             <div className="container mx-auto py-12 px-4 max-w-5xl">
                 {error && (
                     <Alert variant="destructive" className="mb-6">

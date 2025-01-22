@@ -350,7 +350,7 @@ const AskShaman = () => {
            {/* View All button centered at bottom */}
 <div className="flex justify-center mb-12">
   <Link 
-    href="/ask/allqnas"
+    href="/ask/all"
     className="group backdrop-blur-sm bg-black/80 text-white/90 hover:text-white px-8 py-4 rounded-full font-polysans font-medium transition-all duration-500 flex items-center gap-3 border border-white/10 shadow-[0_0_20px_rgba(0,0,0,0.15)] hover:shadow-[0_0_25px_rgba(255,255,255,0.1)] hover:-translate-y-0.5 relative overflow-hidden"
   >
     <span className="relative z-10">View All Questions</span>

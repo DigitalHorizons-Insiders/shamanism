@@ -32,6 +32,7 @@ export const PostForm: React.FC<PostFormProps> = ({ initialData, onSubmit, onCan
 
     const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>, itemIndex?: number) => {
         const file = e.target.files?.[0];
+        console.log("file: " + file)
         if (file) {
             const loadingKey = itemIndex !== undefined ? `item-${itemIndex}` : 'main';
             setLoading(prev => ({ ...prev, [loadingKey]: true }));
@@ -316,7 +317,7 @@ export const PostForm: React.FC<PostFormProps> = ({ initialData, onSubmit, onCan
                                                         setItems(newItems);
                                                     }}
                                                     className="focus:ring-1 focus:ring-gray-200"
-                                                    required
+                                                    
                                                 />
                                             </div>
 
