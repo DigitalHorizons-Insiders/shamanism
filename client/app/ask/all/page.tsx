@@ -107,14 +107,14 @@ const AllQnA = () => {
           >
             {qnas.map((qna) => (
               <Card
-                key={qna._id}
-                className={cn(
-                  "overflow-hidden transition-all duration-300 hover:shadow-lg bg-white border-gray-100",
-                  isGridView
-                    ? "flex flex-col max-w-sm mx-auto w-full" // Slightly reduced max-width
-                    : "flex flex-col md:flex-row max-w-4xl mx-auto w-full"
-                )}
-              >
+              key={qna._id}
+              className={cn(
+                "overflow-hidden transition-all duration-300 hover:shadow-lg bg-white border-gray-100 cursor-pointer",
+                isGridView
+                  ? "flex flex-col max-w-sm mx-auto w-full"
+                  : "flex flex-col md:flex-row max-w-4xl mx-auto w-full"
+              )}
+            >
                 <div
                   className={cn(
                     "relative",

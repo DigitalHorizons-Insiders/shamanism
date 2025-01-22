@@ -6,6 +6,13 @@ import { useRouter } from "next/navigation";
 import axios from "axios";
 import { PuffLoader } from "react-spinners";
 
+interface ContentBlock {
+  visibleFields?: {
+    paragraph?: boolean;
+  };
+  paragraph?: string;
+}
+
 interface Article {
   _id: string;
   author: string;
@@ -14,7 +21,7 @@ interface Article {
   createdAt: string;
   heading: string;
   subHeading: string;
-  content: any[];
+  content: string | ContentBlock[];  // Updated to handle both types
 }
 
 const AllArticles = () => {
@@ -42,6 +49,37 @@ const AllArticles = () => {
 
   const handleReadArticle = (articleId: string) => {
     router.push(`/articles/${articleId}`);
+  };
+
+  const renderParagraphs = (content: string | ContentBlock[]) => {
+    if (typeof content === "string") {
+      return (
+        <p className="line-clamp-2 text-gray-600">
+          {content.slice(0, 320)}
+          <span className="text-orange-500 hover:text-orange-600 hover:underline font-medium ml-1">
+            Read more
+          </span>
+        </p>
+      );
+    }
+
+    if (!Array.isArray(content)) {
+      return null;
+    }
+
+    return content.map((contentBlock, idx: number) => {
+      if (contentBlock?.visibleFields?.paragraph && contentBlock?.paragraph) {
+        return (
+          <p key={idx} className="line-clamp-2 text-gray-600">
+            {contentBlock.paragraph.slice(0, 320)}
+            <span className="text-orange-500 hover:text-orange-600 hover:underline font-medium ml-1">
+              Read more
+            </span>
+          </p>
+        );
+      }
+      return null;
+    });
   };
 
   return (
@@ -89,14 +127,14 @@ const AllArticles = () => {
         <div
           className={
             isGridView
-              ? "grid grid-cols-1 md:grid-cols-2 text-center lg:grid-cols-3 gap-6"
+              ? "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
               : "flex flex-col gap-4"
           }
         >
           {articles.map((article) => (
             <div
               key={article._id}
-              className={`p-5 overflow-hidden transition-all hover:shadow-lg shadow-md  cursor-pointer hover:scale-[1.02]
+              className={`p-5 overflow-hidden transition-all hover:shadow-lg shadow-md cursor-pointer hover:scale-[1.02]
                 ${isGridView ? "" : "flex flex-col md:flex-row"}`}
               onClick={() => handleReadArticle(article._id)}
             >
@@ -152,25 +190,10 @@ const AllArticles = () => {
                       </span>
                     </div>
                   )}
-                  {/* Render only paragraphs */}
-                  {!isGridView && (
-                    <div className="text-gray-700 mt-2">
-                      {article.content.map((contentBlock, idx: number) => {
-                        if (
-                          contentBlock?.visibleFields?.paragraph &&
-                          contentBlock?.paragraph
-                        ) {
-                          return (
-                            <p
-                              className="line-clamp-1"
-                              key={idx}
-                            >{`${contentBlock?.paragraph}`}</p>
-                          );
-                        }
-                        return null;
-                      })}
-                    </div>
-                  )}
+                  {/* Content preview for both grid and list views */}
+                  <div className="text-gray-700 mt-2">
+                    {article.content && renderParagraphs(article.content)}
+                  </div>
                 </div>
               </div>
             </div>

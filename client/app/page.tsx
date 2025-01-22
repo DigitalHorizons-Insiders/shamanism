@@ -513,16 +513,17 @@ const PageContent = () => {
                               </span>
                             </p>
                             <p className="text-sm lg:text-base font-inter text-gray-600">
-                              {article?.content[0]?.visibleFields
-                                ?.paragraph && (
-                                <>
-                                  {article?.content[0].paragraph?.slice(0, 320)}
-                                  <span className="text-[#F2842D] hover:text-[#F2842D]/80 hover:underline font-medium ml-1">
-                                    Read more
-                                  </span>
-                                </>
-                              )}
-                            </p>
+  {article?.content && (
+    <>
+      {typeof article.content === "string"
+        ? article.content.slice(0, 320)
+        : article.content.toString().slice(0, 320)}
+      <span className="text-[#F2842D] hover:text-[#F2842D]/80 hover:underline font-medium ml-1">
+        Read more
+      </span>
+    </>
+  )}
+</p>
                           </div>
                         </div>
                       </Link>
