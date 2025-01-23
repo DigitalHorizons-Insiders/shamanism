@@ -209,7 +209,7 @@ const Articles = () => {
           width={700}
           src={book.imageUrl}
           alt={book.bookName}
-          className="w-full h-full object-center object-contain bg-[#5a7b8f]"
+          className="w-full h-full object-center object-contain bg-[#e6f1f8]"
           style={{
             height:
               index % 2 === 0
