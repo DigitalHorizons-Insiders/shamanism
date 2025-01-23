@@ -9,6 +9,9 @@ export async function createQna_Repo(qnaData) {
 }
 
 export async function findQna_Repo(isAnswered, month, year) {
+  if (!month && !year) {
+    return await Qna.find({ isAnswered }).sort({ createdAt: -1 }).limit(10);
+  }
   return await Qna.find({
     isAnswered: isAnswered,
     month,

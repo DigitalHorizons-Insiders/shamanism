@@ -410,7 +410,7 @@ const DynamicParagraphsField: React.FC<DynamicParagraphsFieldProps> = ({
                   </div>
 
                   <div className="max-w-md">
-                    <p className="font-polysans-slim text-sm leading-relaxed">
+                    <p className="font-polysans-slim text-sm leading-relaxed h-[182px] overflow-hidden">
                       {retreat.topPara[0]}
                     </p>
                   </div>

@@ -8,9 +8,8 @@ import axios from "axios";
 import { format } from "date-fns";
 import { enUS } from "date-fns/locale";
 import Link from "next/link";
-import { Book, FileText, Mic, Video } from "lucide-react";
+import { Book, FileText, Mic, Video,CircleChevronRight } from "lucide-react";
 
-// Heights for different screen sizes
 const heights = {
   odd: {
     mobile: "300px",

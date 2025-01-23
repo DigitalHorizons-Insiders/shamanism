@@ -7,6 +7,7 @@ import { PuffLoader } from "react-spinners";
 import { Article } from "../page";
 import { FaQuoteLeft, FaQuoteRight } from "react-icons/fa";
 import Image from "next/image";
+import parse from 'html-react-parser';
 
 export default function Page({ params }: { params: Promise<{ id: string }> }) {
   const [articleId, setArticleId] = useState<string | null>(null);
@@ -40,63 +41,12 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
   }, [articleId]);
 
   const renderHTMLContent = (htmlContent: string) => {
+ 
     return (
-      <div
-        className="prose prose-lg max-w-none mr-[8rem] font-inter"
-        dangerouslySetInnerHTML={{
-          __html: htmlContent
-            .replace(/\n\s*\n/g, '</p><p>')
-            .replace(/\n/g, '<br/>')
-            .replace(/<p>\s*<\/p>/g, '')
-        }}
-      />
+      <div>
+      {parse(htmlContent)}
+    </div>
     );
-  };
-
-  const renderRegularContent = (content: any[]) => {
-    return content.map((item, index) => {
-      const { title, paragraph, imageUrl, quote } = item;
-
-      return (
-        <React.Fragment key={index}>
-          {title && (
-            <h2 className="font-inter text-xl text-orange-600 font-bold mt-12">
-              {title}
-            </h2>
-          )}
-
-          {!title && <p className="my-4"></p>}
-
-          {paragraph && (
-            <p className="font-inter text-lg tracking-tight mt-3 mr-[8rem]">
-              {paragraph}
-            </p>
-          )}
-
-          {quote && (
-            <div className="flex gap-2 text-gray-500 w-[80%] my-[3rem]">
-              <FaQuoteLeft className="w-8 h-8" />
-              <h1 className="font-satisfy font-extralight text-[3rem] leading-[1]">
-                {quote}
-              </h1>
-            </div>
-          )}
-
-          {imageUrl && (
-            <div className="rounded-sm overflow-hidden mt-8 w-[600px] h-[400px]">
-              <Image
-                loading="lazy"
-                src={`${imageUrl}`}
-                alt="avatar"
-                width={800}
-                height={800}
-                className="w-full h-full object-cover"
-              />
-            </div>
-          )}
-        </React.Fragment>
-      );
-    });
   };
 
   if ((!articleId && !articleInfo) || isLoading) {
@@ -155,8 +105,8 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
         </section>
 
         {/* Article Section */}
-        <section className="flex ml-40 mt-[2rem] mb-[5rem]">
-          <div className="flex flex-col px-4 sm:px-6 lg:px-8 max-w-[70%] relative z-10">
+        <section className="">
+          <div className="">
             {htmlContent && htmlContent.trim() !== '' && (
               renderHTMLContent(htmlContent)
             )}

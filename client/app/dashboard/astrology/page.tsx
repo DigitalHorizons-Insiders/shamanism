@@ -37,15 +37,14 @@ const ZodiacManager: React.FC = () => {
   const [error, setError] = useState<string>("");
   const [currentDate, setCurrentDate] = useState<string>("");
   const [currentMonth, setCurrentMonth] = useState<string>(""); // New state for current month
-  
+
   const [selectedMonth, setSelectedMonth] = useState<string>("");
 
-  
   const fetchSigns = async (): Promise<void> => {
     try {
       setError("");
       const response = await axios.get<ApiResponse>(
-        "http://localhost:8000/api/astrology/zodiac-signs"
+        `${process.env.BACKEND_BASE_URL}/astrology/zodiac-signs`
       );
       const signsData = response.data.data;
       setSigns(signsData || []);
@@ -105,8 +104,6 @@ const ZodiacManager: React.FC = () => {
     }));
   };
 
-  
-
   const handleSubmit = async (
     e: React.FormEvent<HTMLFormElement>
   ): Promise<void> => {
@@ -125,7 +122,7 @@ const ZodiacManager: React.FC = () => {
           .filter(Boolean),
       };
       const response = await axios.put<ApiResponse>(
-        `${process.env.BACKEND_BASE_URL}/api/astrology/zodiac-signs`,
+        `${process.env.BACKEND_BASE_URL}/astrology/zodiac-signs/${updatedSign._id}`,
         updatedSign
       );
       if (response.status === 200) {
@@ -183,8 +180,13 @@ const ZodiacManager: React.FC = () => {
         <div className=" text-3xl py-4  ">{currentMonth} </div>
         <ul className="space-y-12">
           {signs.map((sign) => (
-            <li key={sign._id} className="bg-white p-4 rounded shadow space-y-2 font-inter font-medium">
-              <h2 className="text-2xl font-polysans text-orange-700">{sign.name}</h2>
+            <li
+              key={sign._id}
+              className="bg-white p-4 rounded shadow space-y-2 font-inter font-medium"
+            >
+              <h2 className="text-2xl font-polysans text-orange-700">
+                {sign.name}
+              </h2>
               <p>
                 <strong>Date Range:</strong> {sign.date}
               </p>

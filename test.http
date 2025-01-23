@@ -24,3 +24,25 @@ Content-Type: application/json
 ###
 GET http://localhost:8000/api/retreats/byMonthandYear?year=2025&month=January
 Content-Type: application/json
+
+
+###
+GET http://localhost:8000/api/astrology/zodiac-signs
+
+###
+PUT http://localhost:8000/api/astrology/zodiac-signs/678dfbc0e0b4bf823aa5fe6b
+Content-Type: application/json
+
+{
+    "name" : "Aries",
+    "date" : "Aries (March 21 - April 19)",
+    "symbol" : "Medicine of the Thunderbird",
+    "element" : "Fire",
+    "traits" : [
+        "Confident",
+        "Courageous"
+    ],
+    "description" : "Testing",
+    "lucideIcon" : "Flame",
+    "color" : "text-red-500"
+}
