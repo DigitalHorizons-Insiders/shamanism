@@ -50,5 +50,5 @@ export const uploadFileToS3 = async (file, filename, onProgress) => {
 };
 
 export const getS3FileUrl = (filename) => {
-  return `https://${process.env.AWS_BUCKET_NAME}.s3.${process.env.AWS_REGION}.amazonaws.com/${filename}`;
+  return `${process.env.AWS_CLOUDFRONT_URL}/${filename}`;
 };

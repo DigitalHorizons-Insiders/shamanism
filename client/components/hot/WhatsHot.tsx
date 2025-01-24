@@ -18,6 +18,8 @@ export interface HotItem {
   coverImage: string;
 }
 
+
+
 export const whatshotItems: HotItem[] = [
   {
     id: 1,

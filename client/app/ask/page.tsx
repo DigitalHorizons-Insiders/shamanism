@@ -2,8 +2,11 @@
 
 import React, { useEffect, useState } from "react";
 import { Card } from "@/components/ui/card";
+import Link from "next/link";
 import axios from "axios";
 import { toast } from "sonner";
+import { ArrowRight } from "lucide-react";
+import { CircleChevronRight } from "lucide-react";
 
 interface AskShaman {
   _id?: string;
@@ -140,7 +143,7 @@ const AskShaman = () => {
         </section>
 
         {/* Form Section */}
-        <section className="w-full my-[8rem] flex items-center snap-start ">
+        <section className="w-full my-[8rem] flex items-center snap-start">
           <div className="container mx-auto px-4 max-w-[80%]">
             <form
               onSubmit={handleSubmit}
@@ -257,91 +260,104 @@ const AskShaman = () => {
         {/* QNA Section */}
         <section className="w-full">
           <div className="container mx-auto px-4 max-w-[80%]">
-            {qnas.map((qna: AskShaman, index) => {
-              const { _id, firstname, lastname, question, answer, createdAt } =
-                qna;
+            {/* QNA Cards */}
+            <div className="mb-8">
+              {qnas.map((qna: AskShaman, index) => {
+                const { _id, firstname, lastname, question, answer, createdAt } = qna;
+                const { id, expanded } = isExpanded;
 
-              const { id, expanded } = isExpanded;
-
-              return (
-                <Card
-                  key={index}
-                  className="container px-[2rem] py-[2rem] mb-[2rem] shadow-sm hover:shadow-md transition-transform duration-300 ease-in-out cursor-pointer"
-                >
-                  <div className="flex flex-col lg:flex-row lg:items-start gap-4 lg:gap-8">
-                    {/* Left side - Image */}
-                    <div className="relative w-full lg:w-auto lg:flex-shrink-0">
-                      <img
-                        loading="lazy"
-                        src="/images/ask/ask.jpg"
-                        alt="Shaman Icon"
-                        className="w-full lg:w-[300px] h-[200px] object-cover rounded-[5px] overflow-hidden object-top"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50 rounded-[5px]"></div>
-                    </div>
-                    {/* Right side - Content */}
-                    <div className="flex-grow">
-                      {/* Header row */}
-                      <div className="font-mono uppercase text-gray-400 text-xs mt-1">
-                        <span>
-                          By {firstname ? firstname : ""}{" "}
-                          {lastname ? lastname : ""}
-                          {!firstname && !lastname ? "ANONYMOUS" : ""}
-                        </span>
+                return (
+                  <Card
+                    key={index}
+                    className="container px-[2rem] py-[2rem] mb-[2rem] shadow-sm hover:shadow-md transition-transform duration-300 ease-in-out cursor-pointer"
+                  >
+                    <div className="flex flex-col lg:flex-row lg:items-start gap-4 lg:gap-8">
+                      {/* Left side - Image */}
+                      <div className="relative w-full lg:w-auto lg:flex-shrink-0">
+                        <img
+                          loading="lazy"
+                          src="/images/ask/ask.jpg"
+                          alt="Shaman Icon"
+                          className="w-full lg:w-[300px] h-[200px] object-cover rounded-[5px] overflow-hidden object-top"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50 rounded-[5px]"></div>
                       </div>
+                      {/* Right side - Content */}
+                      <div className="flex-grow">
+                        {/* Header row */}
+                        <div className="font-mono uppercase text-gray-400 text-xs mt-1">
+                          <span>
+                            By {firstname ? firstname : ""}{" "}
+                            {lastname ? lastname : ""}
+                            {!firstname && !lastname ? "ANONYMOUS" : ""}
+                          </span>
+                        </div>
 
-                      <p className="text-gray-800 text-base lg:text-lg font-medium tracking-tight mt-4">
-                        <span>{question}</span>
-                      </p>
+                        <p className="text-gray-800 text-base lg:text-lg font-medium tracking-tight mt-4">
+                          <span>{question}</span>
+                        </p>
 
-                      <p className="text-lg mt-2">
-                        <span className="text-sm tracking-tight text-gray-400">
-                          {answer &&
-                            answer.length > 0 &&
-                            (_id === id && expanded && answer ? (
-                              <>
-                                <span className="block transition-opacity duration-500 ease-in-out opacity-100">
-                                  {answer}
-                                </span>
-                                <button
-                                  className="text-blue-900"
-                                  onClick={() => {
-                                    setIsExpanded({
-                                      id: "",
-                                      expanded: false,
-                                    });
-                                  }}
-                                >
-                                  View less
-                                </button>
-                              </>
-                            ) : (
-                              <>
-                                <span className="relative block transition-opacity duration-500 ease-in-out opacity-100">
-                                  {answer?.slice(0, 400)}...
-                                  <span className="absolute bottom-0 left-0 right-0 h-[3rem] bg-gradient-to-t from-white to-transparent"></span>
-                                </span>
-                                <button
-                                  className="text-blue-800 font-normal"
-                                  onClick={() => {
-                                    setIsExpanded({
-                                      id: _id || "",
-                                      expanded: true,
-                                    });
-                                  }}
-                                >
-                                  View more
-                                </button>
-                              </>
-                            ))}
-                        </span>
-                      </p>
+                        <p className="text-lg mt-2">
+                          <span className="text-sm tracking-tight text-gray-400">
+                            {answer &&
+                              answer.length > 0 &&
+                              (_id === id && expanded && answer ? (
+                                <>
+                                  <span className="block transition-opacity duration-500 ease-in-out opacity-100">
+                                    {answer}
+                                  </span>
+                                  <button
+                                    className="text-blue-900"
+                                    onClick={() => {
+                                      setIsExpanded({
+                                        id: "",
+                                        expanded: false,
+                                      });
+                                    }}
+                                  >
+                                    View less
+                                  </button>
+                                </>
+                              ) : (
+                                <>
+                                  <span className="relative block transition-opacity duration-500 ease-in-out opacity-100">
+                                    {answer?.slice(0, 400)}...
+                                    <span className="absolute bottom-0 left-0 right-0 h-[3rem] bg-gradient-to-t from-white to-transparent"></span>
+                                  </span>
+                                  <button
+                                    className="text-blue-800 font-normal"
+                                    onClick={() => {
+                                      setIsExpanded({
+                                        id: _id || "",
+                                        expanded: true,
+                                      });
+                                    }}
+                                  >
+                                    View more
+                                  </button>
+                                </>
+                              ))}
+                          </span>
+                        </p>
+                      </div>
                     </div>
-                  </div>
-                </Card>
-              );
-            })}
+                  </Card>
+                );
+              })}
+            </div>
 
+            {/* View All button centered at bottom */}
+           {/* View All button centered at bottom */}
+<div className="flex justify-center mb-12">
+  <Link 
+    href="/ask/all"
+    className="group backdrop-blur-sm bg-black/80 text-white/90 hover:text-white px-8 py-4 rounded-full font-polysans font-medium transition-all duration-500 flex items-center gap-3 border border-white/10 shadow-[0_0_20px_rgba(0,0,0,0.15)] hover:shadow-[0_0_25px_rgba(255,255,255,0.1)] hover:-translate-y-0.5 relative overflow-hidden"
+  >
+    <span className="relative z-10">View All Questions</span>
+    <CircleChevronRight className="w-6 h-6 text-white/80 group-hover:text-white transition-transform duration-500 group-hover:translate-x-1 relative z-10" />
+    <div className="absolute inset-0 bg-gradient-to-r from-gray-900/50 via-black/50 to-gray-900/50 group-hover:via-gray-800/50 transition-all duration-500"></div>
+  </Link>
+</div>
           </div>
         </section>
       </div>

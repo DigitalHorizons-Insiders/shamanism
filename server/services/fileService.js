@@ -5,7 +5,7 @@ import sharp from "sharp";
 const TYPE_PREFIX_MAP = {
   magazine: process.env.MAGAZINE_PREFIX || "magazines",
   article: process.env.ARTICLE_IMAGE_PREFIX || "articles",
-  retreat: process.env.RETREAT_PREFIX || "retreats",
+  retreats: process.env.RETREAT_PREFIX || "retreats",
 };
 
 export const uploadFile = async (req, onProgress = () => {}) => {
