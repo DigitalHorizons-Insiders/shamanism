@@ -5,9 +5,8 @@ import { useRouter } from "next/navigation";
 import axios from "axios";
 import { PuffLoader } from "react-spinners";
 import { Article } from "../page";
-import { FaQuoteLeft, FaQuoteRight } from "react-icons/fa";
+import parse from "html-react-parser";
 import Image from "next/image";
-import parse from 'html-react-parser';
 
 export default function Page({ params }: { params: Promise<{ id: string }> }) {
   const [articleId, setArticleId] = useState<string | null>(null);
@@ -41,12 +40,7 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
   }, [articleId]);
 
   const renderHTMLContent = (htmlContent: string) => {
- 
-    return (
-      <div>
-      {parse(htmlContent)}
-    </div>
-    );
+    return <div>{parse(htmlContent)}</div>;
   };
 
   if ((!articleId && !articleInfo) || isLoading) {
@@ -68,48 +62,54 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
       author,
       authorInfo,
       authorBookImgUrl,
-      htmlContent
+      htmlContent,
     } = articleInfo;
 
     return (
       <React.Fragment>
-        <section
-          style={{
-            position: "relative",
-            background: `url('${backgroundImageUrl}')`,
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-            backgroundAttachment: "fixed",
-          }}
-          className="min-h-[40vh] sm:h-[40vh]"
-        >
-          {/* Overlay */}
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black pointer-events-none z-0" />
-
-          {/* Content container */}
-          <div className="container flex h-full px-4  sm:px-6 lg:px-8 max-w-[80%] relative z-10">
-            <div className="flex ml-0  mt-48 md:mt-0 sm:ml-40 flex-col justify-end w-[100%] pb-8 sm:pb-12 xl:pb-1 2xl:pb-12 ">
-              <h1 className="font-polysans text-2xl  sm:text-[3.5rem] xl:text-[1.9rem] 2xl:text-[3.5rem] font-extrabold text-[#FFFFFF] leading-tight sm:leading-[7rem]">
-                {heading}
-              </h1>
-              <h3 className="font-polysans font-medium text-xl sm:text-[2rem] text-white leading-snug sm:leading-[29.26px]">
-                {subHeading}
-              </h3>
-              <div className="mt-4 sm:mt-8">
-                <p className="font-mono uppercase text-white font-normal text-sm">
-                  {author ? `By ${author}` : ""}
-                </p>
+        <section className="max-w-[90%] xl:max-w-[60%] mx-auto">
+          <div className="flex flex-col w-full">
+            {/* Content container */}
+            <div className="container w-full mt-32 sm:mt-32 lg:mt-24 relative z-10">
+              <div className="flex flex-col justify-end w-full pb-8 sm:pb-12 xl:pb-1 2xl:pb-12">
+                <h1 className="font-polysans text-2xl md:text-4xl lg:text-5xl xl:text-6xl 2xl:text-7xl font-extrabold text-gray-900 leading-[2rem] md:leading-[4rem] text-left">
+                  {heading}
+                </h1>
+                <h3 className="font-polysans font-medium text-xl sm:text-[2rem] text-white leading-snug sm:leading-[29.26px]">
+                  {subHeading}
+                </h3>
+                <div className="mt-4 sm:mt-8">
+                  <p className="font-mono uppercase text-gray-500 font-normal text-sm">
+                    {author ? `By ${author}` : ""}
+                  </p>
+                </div>
               </div>
+            </div>
+
+            {/* Background Image */}
+            <div className="relative w-full 2xl:min-h-[50vh] min-h-[40vh]">
+              <Image
+                src={backgroundImageUrl}
+                alt="Background"
+                fill
+                style={{ objectFit: "cover" }}
+                className="fixed"
+              />
+
+              {/* Overlay */}
+              <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black pointer-events-none z-0" />
             </div>
           </div>
         </section>
 
+        <hr className="mt-[4rem]" />
+
         {/* Article Section */}
-        <section className="">
-          <div className="">
-            {htmlContent && htmlContent.trim() !== '' && (
-              renderHTMLContent(htmlContent)
-            )}
+        <section>
+          <div className="mx-w-[60rem]">
+            {htmlContent &&
+              htmlContent.trim() !== "" &&
+              renderHTMLContent(htmlContent)}
           </div>
         </section>
 
