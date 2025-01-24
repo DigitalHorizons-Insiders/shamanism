@@ -105,8 +105,8 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
         <hr className="mt-[4rem]" />
 
         {/* Article Section */}
-        <section>
-          <div className="mx-w-[60rem]">
+        <section className="max-w-[60rem] mx-auto">
+          <div>
             {htmlContent &&
               htmlContent.trim() !== "" &&
               renderHTMLContent(htmlContent)}
