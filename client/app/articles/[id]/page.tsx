@@ -70,7 +70,7 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
         <section className="max-w-[90%] xl:max-w-[60%] mx-auto">
           <div className="flex flex-col w-full">
             {/* Content container */}
-            <div className="container w-full mt-32 sm:mt-32 lg:mt-24 relative z-10">
+            <div className="container w-full mt-32 sm:mt-32 lg:mt-24 relative z-10 ">
               <div className="flex flex-col justify-end w-full pb-8 sm:pb-12 xl:pb-1 2xl:pb-12">
                 <h1 className="font-polysans text-2xl md:text-4xl lg:text-5xl xl:text-6xl 2xl:text-7xl font-extrabold text-gray-900 leading-[2rem] md:leading-[4rem] text-left">
                   {heading}
@@ -87,7 +87,7 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
             </div>
 
             {/* Background Image */}
-            <div className="relative w-full 2xl:min-h-[50vh] min-h-[40vh]">
+            <div className="relative w-full max-lg:min-h-[40vh] max-2xl:min-h-[50vh] 2xl:min-h-[50vh]">
               <Image
                 src={backgroundImageUrl}
                 alt="Background"
@@ -105,7 +105,7 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
         <hr className="mt-[4rem]" />
 
         {/* Article Section */}
-        <section className="max-w-[60rem] mx-auto">
+        <section className="max-lg:max-w-[100%] lg:max-w-[70%] xl:max-w-[55%] mx-auto mb-[4rem]">
           <div>
             {htmlContent &&
               htmlContent.trim() !== "" &&
