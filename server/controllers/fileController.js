@@ -1,10 +1,12 @@
 import { logger } from "../middleware/loggerMiddleware.js";
 import { uploadFile } from "../services/fileService.js";
+import fs from "fs";
 
 export const uploadFileController = async (req, res) => {
   if (!req.file) {
     return res.status(400).json({ message: "File is required" });
   }
+
   // Set headers for SSE
   res.setHeader("Content-Type", "text/event-stream");
   res.setHeader("Cache-Control", "no-cache");
