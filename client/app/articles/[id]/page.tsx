@@ -75,14 +75,14 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
                 <h1 className="font-polysans text-2xl md:text-4xl lg:text-5xl xl:text-6xl 2xl:text-7xl font-extrabold text-gray-900 leading-[2rem] md:leading-[4rem] text-left">
                   {heading}
                 </h1>
-                <h3 className="font-polysans font-medium text-xl sm:text-[2rem] text-white leading-snug sm:leading-[29.26px]">
-                  {subHeading}
-                </h3>
-                <div className="mt-4 sm:mt-8">
-                  <p className="font-mono uppercase text-gray-500 font-normal text-sm">
-                    {author ? `By ${author}` : ""}
-                  </p>
-                </div>
+                {subHeading && (
+                  <h3 className="font-inter font-regular text-xl sm:text-2xl text-gray-700 leading-snug sm:leading-[29.26px] my-[2rem]">
+                    {subHeading}
+                  </h3>
+                )}
+                <p className="font-mono uppercase text-gray-500 font-normal text-sm mt-[2rem] lg:mb-4">
+                  {author ? `By ${author}` : ""}
+                </p>
               </div>
             </div>
 

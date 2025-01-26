@@ -260,3 +260,11 @@
     font-size: 1rem;
   }
 }
+
+.content-cursive-h3 {
+  font-family: satisfy;
+  color: #1f2937;
+  line-height: 1.625;
+  font-size: 1.5rem;
+  letter-spacing: -0.025em;
+}
