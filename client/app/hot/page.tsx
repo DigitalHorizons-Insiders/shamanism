@@ -20,8 +20,18 @@ const WhatsHot: React.FC = () => {
 
   const getMonthName = (monthNumber: number): string => {
     const monthNames = [
-      "January", "February", "March", "April", "May", "June",
-      "July", "August", "September", "October", "November", "December"
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December",
     ];
     return monthNames[monthNumber - 1];
   };
@@ -33,27 +43,29 @@ const WhatsHot: React.FC = () => {
 
       const queryParams = new URLSearchParams();
       const currentDate = new Date();
-      queryParams.append('year', currentDate.getFullYear().toString());
-      queryParams.append('month', getMonthName(currentDate.getMonth() + 1));
+      queryParams.append("year", currentDate.getFullYear().toString());
+      queryParams.append("month", getMonthName(currentDate.getMonth() + 1));
 
       const response = await fetch(
-        `${process.env.BACKEND_BASE_URL}/posts/fetchPostOnly?${queryParams.toString()}`,
+        `${
+          process.env.BACKEND_BASE_URL
+        }/posts/fetchPostOnly?${queryParams.toString()}`,
         {
           headers: {
             Authorization: `Bearer ${session?.user?.token || ""}`,
-          }
+          },
         }
       );
 
       if (!response.ok) {
-        throw new Error('Failed to fetch hot items');
+        throw new Error("Failed to fetch hot items");
       }
 
       const data = await response.json();
 
       setHotItems(data);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'An error occurred');
+      setError(err instanceof Error ? err.message : "An error occurred");
     } finally {
       setIsLoading(false);
     }
@@ -122,7 +134,9 @@ const WhatsHot: React.FC = () => {
 
       <div className="space-y-16 max-w-5xl mx-auto px-4 py-16">
         {hotItems.length === 0 ? (
-          <p className="text-center text-gray-600">No hot items found for this period.</p>
+          <p className="text-center text-gray-600">
+            No hot items found for this period.
+          </p>
         ) : (
           hotItems.map((item: HotItem, index) => (
             <div

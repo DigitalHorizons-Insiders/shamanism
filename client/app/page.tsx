@@ -10,7 +10,7 @@ import { CiBookmarkCheck } from "react-icons/ci";
 import { AiOutlineSound } from "react-icons/ai";
 import ZodiacSign from "@/components/astrology/zodiacSign";
 import { Button } from "@/components/ui/button";
-import { Article } from "./articles/page";
+// import { Article } from "./articles/page";
 import { format } from "date-fns";
 import { enUS } from "date-fns/locale";
 import { useRouter } from "next/navigation";
@@ -204,7 +204,7 @@ const PageContent = () => {
                     (latestMagazine && latestMagazine.coverImage) ||
                     "/images/homepage/magazine.jpg"
                   }
-                  className="w-full xl:w-[250px] 2xl:w-[350px] rounded-lg overflow-hidden shadow-xl object-contain"
+                  className="w-full xl:w-[250px] 2xl:w-[350px] rounded-lg overflow-hidden shadow-xl object-contain border-2"
                 />
                 <div className="absolute transform scale-75 sm:scale-100 max-sm:left-[-15%] max-sm:top-[-6rem] sm:right-[70%] sm:top-[-6rem] z-[-1]">
                   <StickerBadge />

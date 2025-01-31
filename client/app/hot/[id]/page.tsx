@@ -64,8 +64,8 @@ const Header: React.FC<{
 );
 
 const SectionWithImage: React.FC<{ section: Section }> = ({ section }) => (
-  <div className="grid grid-cols-1 md:grid-cols-12 gap-0 mb-24 md:w-2/3 xl:w-3/4 lg:w-3/4 justify-center mx-auto">
-    <div className="md:col-span-6 h-[400px] relative lg:mb-0 mb-12 flex-col items-end">
+  <div className="grid grid-cols-1 md:grid-cols-12 gap-8 mb-24 md:w-2/3 xl:w-3/4 lg:w-3/4 justify-center mx-auto">
+    <div className="md:col-span-7 relative lg:mb-0 mb-12 flex-col items-end">
       <h2 className="text-2xl sm:text-3xl font-polysans uppercase font-bold mb-2 text-gray-800">
         {section.title}
       </h2>
@@ -83,7 +83,7 @@ const SectionWithImage: React.FC<{ section: Section }> = ({ section }) => (
         dangerouslySetInnerHTML={{ __html: section.available }}
       />
     </div>
-    <div className="md:col-span-6">
+    <div className="md:col-span-5 flex justify-center">
       <img
         src={section.image}
         alt={section.title}
@@ -120,13 +120,13 @@ const ItemDetail: React.FC = () => {
         );
 
         if (!response.ok) {
-          throw new Error('Failed to fetch item details');
+          throw new Error("Failed to fetch item details");
         }
 
         const data = await response.json();
         setItem(data);
       } catch (err) {
-        setError(err instanceof Error ? err.message : 'An error occurred');
+        setError(err instanceof Error ? err.message : "An error occurred");
       } finally {
         setIsLoading(false);
       }
@@ -171,13 +171,9 @@ const ItemDetail: React.FC = () => {
 
   return (
     <div className="w-full">
-      <Header
-        month={item.month}
-        year={item.year}
-        body={item.body}
-      />
+      <Header month={item.month} year={item.year} body={item.body} />
 
-      <article className="max-w-7xl mx-auto px-4 sm:px-6">
+      <article className="max-w-8xl mx-auto px-4 sm:px-6">
         {item.sections?.map((section, index) => (
           <React.Fragment key={section._id}>
             <SectionWithImage section={section} />
