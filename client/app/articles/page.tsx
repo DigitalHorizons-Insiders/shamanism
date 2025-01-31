@@ -250,6 +250,36 @@ const Articles = () => {
     );
   };
 
+
+
+  
+const renderViewAllButton = () => {
+  switch (activeItem) {
+    case "Articles":
+      return (
+        <Link 
+          href="/articles/all" 
+          className="group flex items-center gap-2 px-8 py-3.5 bg-gray-200/10 hover:bg-gray-200/20 text-gray-200 rounded-full transition-all duration-300 font-polysans text-lg backdrop-blur-sm border border-gray-200/20"
+        >
+          View All Articles
+          <CircleChevronRight className="w-6 h-6 group-hover:translate-x-1 transition-transform duration-300" />
+        </Link>
+      );
+    case "Books":
+      return (
+        <Link 
+          href="/books/all" 
+          className="group flex items-center gap-2 px-8 py-3.5 bg-gray-200/10 hover:bg-gray-200/20 text-gray-200 rounded-full transition-all duration-300 font-polysans text-lg backdrop-blur-sm border border-gray-200/20"
+        >
+          View All Books
+          <CircleChevronRight className="w-6 h-6 group-hover:translate-x-1 transition-transform duration-300" />
+        </Link>
+      );
+    default:
+      return null;
+  }
+};
+
   return (
     <div className="w-full min-h-screen">
       <section className="relative w-full h-full flex justify-center">
@@ -319,14 +349,9 @@ const Articles = () => {
           )}
 
  {/* View All Button */}
+{/* Conditional View All Button */}
 <div className="w-full flex justify-center mt-12 mb-16">
-  <Link 
-    href="/articles/all" 
-    className="group flex items-center gap-2 px-8 py-3.5 bg-gray-200/10 hover:bg-gray-200/20 text-gray-200 rounded-full transition-all duration-300 font-polysans text-lg backdrop-blur-sm border border-gray-200/20"
-  >
-    View All Articles
-    <CircleChevronRight className="w-6 h-6 group-hover:translate-x-1 transition-transform duration-300" />
-  </Link>
+  {renderViewAllButton()}
 </div>
         </div>
       </section>
