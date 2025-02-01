@@ -179,7 +179,7 @@ function Page() {
     const loadingToast = toast.loading("Fetching retreats...");
     try {
       const response = await fetch(
-        `${process.env.BACKEND_BASE_URL}/api/retreats/byMonthandYear?year=${filterYear}&month=${filterMonth}`
+        `${process.env.BACKEND_BASE_URL}/retreats/byMonthandYear?year=${filterYear}&month=${filterMonth}`
       );
       const data = await response.json();
       if (data.success) {
@@ -220,7 +220,7 @@ function Page() {
       const loadingToast = toast.loading("Deleting retreat...");
       try {
         const response = await fetch(
-          `${process.env.BACKEND_BASE_URL}/api/retreats/${id}`,
+          `${process.env.BACKEND_BASE_URL}/retreats/${id}`,
           {
             method: "DELETE",
             headers: {
@@ -260,7 +260,7 @@ function Page() {
       formData.append("type", "retreats");
 
       const uploadResponse = await fetch(
-        `${process.env.BACKEND_BASE_URL}/api/file/upload`,
+        `${process.env.BACKEND_BASE_URL}/file/upload`,
         {
           method: "POST",
           headers: {
@@ -352,7 +352,7 @@ function Page() {
       };
 
       const response = await fetch(
-        `${process.env.BACKEND_BASE_URL}/api/retreats/${selectedRetreat._id}`,
+        `${process.env.BACKEND_BASE_URL}/retreats/${selectedRetreat._id}`,
         {
           method: "PUT",
           headers: {

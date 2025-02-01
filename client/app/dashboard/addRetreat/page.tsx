@@ -182,7 +182,7 @@ export default function Page() {
       formData.append("type", "retreats");
 
       const uploadResponse = await fetch(
-        `${process.env.BACKEND_BASE_URL}/api/file/upload`,
+        `${process.env.BACKEND_BASE_URL}/file/upload`,
         {
           method: "POST",
           headers: {
@@ -277,7 +277,7 @@ export default function Page() {
       };
 
       const response = await fetch(
-        `${process.env.BACKEND_BASE_URL}/api/retreats/`,
+        `${process.env.BACKEND_BASE_URL}/retreats/`,
         {
           method: "POST",
           headers: {
