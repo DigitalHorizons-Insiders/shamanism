@@ -40,6 +40,7 @@ app.use(loggerMiddleware);
 app.use(errorLoggerMiddleware);
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 app.use(express.json());
+app.use(express.text({ type: "text/html" }));
 app.use(bodyParser.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(morgan("dev"));
