@@ -30,7 +30,7 @@ interface ColorScheme {
   ringColor: string;
 }
 
-export interface ZodiacSign extends Omit<ZodiacSignAPI, 'traits' | '__v'> {
+export interface ZodiacSign extends Omit<ZodiacSignAPI, "traits" | "__v"> {
   traits: string[];
   color: string;
   ringColor: string;
@@ -38,44 +38,51 @@ export interface ZodiacSign extends Omit<ZodiacSignAPI, 'traits' | '__v'> {
 
 const getColorsBySign = (signName: string): ColorScheme => {
   const colorMap: Record<string, ColorScheme> = {
-    'Aries': { color: 'text-red-500', ringColor: 'ring-red-300' },
-    'Taurus': { color: 'text-orange-500', ringColor: 'ring-orange-300' },
-    'Gemini': { color: 'text-blue-500', ringColor: 'ring-blue-300' },
-    'Cancer': { color: 'text-blue-600', ringColor: 'ring-blue-500' },
-    'Leo': { color: 'text-pink-400', ringColor: 'ring-pink-500' },
-    'Virgo': { color: 'text-orange-500', ringColor: 'ring-orange-300' },
-    'Libra': { color: 'text-blue-500', ringColor: 'ring-blue-300' },
-    'Scorpio': { color: 'text-blue-600', ringColor: 'ring-blue-500' },
-    'Sagittarius': { color: 'text-red-500', ringColor: 'ring-red-300' },
-    'Capricorn': { color: 'text-orange-500', ringColor: 'ring-orange-300' },
-    'Aquarius': { color: 'text-blue-500', ringColor: 'ring-blue-300' },
-    'Pisces': { color: 'text-blue-600', ringColor: 'ring-blue-500' }
+    Aries: { color: "text-red-500", ringColor: "ring-red-300" },
+    Taurus: { color: "text-orange-500", ringColor: "ring-orange-300" },
+    Gemini: { color: "text-blue-500", ringColor: "ring-blue-300" },
+    Cancer: { color: "text-blue-600", ringColor: "ring-blue-500" },
+    Leo: { color: "text-pink-400", ringColor: "ring-pink-500" },
+    Virgo: { color: "text-orange-500", ringColor: "ring-orange-300" },
+    Libra: { color: "text-blue-500", ringColor: "ring-blue-300" },
+    Scorpio: { color: "text-blue-600", ringColor: "ring-blue-500" },
+    Sagittarius: { color: "text-red-500", ringColor: "ring-red-300" },
+    Capricorn: { color: "text-orange-500", ringColor: "ring-orange-300" },
+    Aquarius: { color: "text-blue-500", ringColor: "ring-blue-300" },
+    Pisces: { color: "text-blue-600", ringColor: "ring-blue-500" },
   };
-  
-  return colorMap[signName] || { color: 'text-gray-500', ringColor: 'ring-gray-300' };
+
+  return (
+    colorMap[signName] || { color: "text-gray-500", ringColor: "ring-gray-300" }
+  );
 };
 
 export const fetchZodiacSigns = async (): Promise<ZodiacSign[]> => {
   try {
-    const response = await fetch('http://localhost:8000/api/astrology/zodiac-signs');
+    const response = await fetch(
+      `${process.env.BACKEND_BASE_URL}/api/astrology/zodiac-signs`
+    );
     if (!response.ok) {
       throw new Error(`HTTP error! status: ${response.status}`);
     }
-    
+
     const { data }: APIResponse = await response.json();
 
-    const transformedData: ZodiacSign[] = data.map(sign => {
+    const transformedData: ZodiacSign[] = data.map((sign) => {
       const { __v, ...rest } = sign;
       return {
         ...rest,
         traits: Array.isArray(sign.traits[0]) ? sign.traits[0] : sign.traits,
-        ...getColorsBySign(sign.name)
+        ...getColorsBySign(sign.name),
       };
     });
 
     return transformedData;
   } catch (error) {
-    throw new Error(`Error fetching zodiac signs: ${error instanceof Error ? error.message : 'Unknown error'}`);
+    throw new Error(
+      `Error fetching zodiac signs: ${
+        error instanceof Error ? error.message : "Unknown error"
+      }`
+    );
   }
 };
-
