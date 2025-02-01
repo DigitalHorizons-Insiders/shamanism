@@ -17,11 +17,11 @@ const nextConfig: NextConfig = {
     ignoreBuildErrors: true,
   },
   env: {
-    SESSION_SECRET: "xjsd9dsm2n428v2n23n239d7f8245bbsd",
-    BACKEND_BASE_URL: "https://api.theshamanicpath.co.uk/api",
-    NEXTAUTH_URL: "https://theshamanicpath.co.uk",
-    // BACKEND_BASE_URL: "http://localhost:8000/api",
-    // NEXTAUTH_URL: "http://localhost:3000",
+    // SESSION_SECRET: "xjsd9dsm2n428v2n23n239d7f8245bbsd",
+    // BACKEND_BASE_URL: "https://api.theshamanicpath.co.uk/api",
+    // NEXTAUTH_URL: "https://theshamanicpath.co.uk",
+    BACKEND_BASE_URL: "http://localhost:8000/api",
+    NEXTAUTH_URL: "http://localhost:3000",
   },
 };
 

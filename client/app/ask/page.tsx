@@ -263,7 +263,14 @@ const AskShaman = () => {
             {/* QNA Cards */}
             <div className="mb-8">
               {qnas.map((qna: AskShaman, index) => {
-                const { _id, firstname, lastname, question, answer, createdAt } = qna;
+                const {
+                  _id,
+                  firstname,
+                  lastname,
+                  question,
+                  answer,
+                  createdAt,
+                } = qna;
                 const { id, expanded } = isExpanded;
 
                 return (
@@ -276,9 +283,9 @@ const AskShaman = () => {
                       <div className="relative w-full lg:w-auto lg:flex-shrink-0">
                         <img
                           loading="lazy"
-                          src="/images/ask/ask.jpg"
+                          src="/images/ask/yogi-maharaj-ask.jpeg"
                           alt="Shaman Icon"
-                          className="w-full lg:w-[300px] h-[200px] object-cover rounded-[5px] overflow-hidden object-top"
+                          className="w-full lg:w-[300px] h-[200px] object-cover rounded-[5px] overflow-hidden"
                         />
                         <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50 rounded-[5px]"></div>
                       </div>
@@ -347,17 +354,17 @@ const AskShaman = () => {
             </div>
 
             {/* View All button centered at bottom */}
-           {/* View All button centered at bottom */}
-<div className="flex justify-center mb-12">
-  <Link 
-    href="/ask/all"
-    className="group backdrop-blur-sm bg-black/80 text-white/90 hover:text-white px-8 py-4 rounded-full font-polysans font-medium transition-all duration-500 flex items-center gap-3 border border-white/10 shadow-[0_0_20px_rgba(0,0,0,0.15)] hover:shadow-[0_0_25px_rgba(255,255,255,0.1)] hover:-translate-y-0.5 relative overflow-hidden"
-  >
-    <span className="relative z-10">View All Questions</span>
-    <CircleChevronRight className="w-6 h-6 text-white/80 group-hover:text-white transition-transform duration-500 group-hover:translate-x-1 relative z-10" />
-    <div className="absolute inset-0 bg-gradient-to-r from-gray-900/50 via-black/50 to-gray-900/50 group-hover:via-gray-800/50 transition-all duration-500"></div>
-  </Link>
-</div>
+            {/* View All button centered at bottom */}
+            <div className="flex justify-center mb-12">
+              <Link
+                href="/ask/all"
+                className="group backdrop-blur-sm bg-black/80 text-white/90 hover:text-white px-8 py-4 rounded-full font-polysans font-medium transition-all duration-500 flex items-center gap-3 border border-white/10 shadow-[0_0_20px_rgba(0,0,0,0.15)] hover:shadow-[0_0_25px_rgba(255,255,255,0.1)] hover:-translate-y-0.5 relative overflow-hidden"
+              >
+                <span className="relative z-10">View All Questions</span>
+                <CircleChevronRight className="w-6 h-6 text-white/80 group-hover:text-white transition-transform duration-500 group-hover:translate-x-1 relative z-10" />
+                <div className="absolute inset-0 bg-gradient-to-r from-gray-900/50 via-black/50 to-gray-900/50 group-hover:via-gray-800/50 transition-all duration-500"></div>
+              </Link>
+            </div>
           </div>
         </section>
       </div>

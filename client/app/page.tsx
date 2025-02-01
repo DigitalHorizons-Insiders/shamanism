@@ -519,7 +519,7 @@ const PageContent = () => {
                                 <>
                                   {typeof article.content === "string"
                                     ? article.content.slice(0, 320)
-                                    : article.content.toString().slice(0, 320)}
+                                    : article.content.slice(0, 320)}
                                   <span className="text-[#F2842D] hover:text-[#F2842D]/80 hover:underline font-medium ml-1">
                                     Read more
                                   </span>
@@ -542,7 +542,7 @@ const PageContent = () => {
                       >
                         <div className="w-full">
                           <div className="flex items-start">
-                            <div className="flex-shrink-0 w-[100px] h-[80px] overflow-hidden rounded-md">
+                            <div className="flex-shrink-0 w-[100px] h-[70px] overflow-hidden rounded-md">
                               <Image
                                 width={100}
                                 height={80}
@@ -559,20 +559,19 @@ const PageContent = () => {
                                     <span className="block pr-2">
                                       {article?.author}
                                     </span>
-                                    {/* Hide the dot and date on mobile to XL screens */}
-                                    <span className="hidden 2xl:inline ">
-                                      <FaCircle size={4} />
-                                    </span>
-                                    <span className="hidden 2xl:inline">
-                                      {format(
-                                        new Date(article?.createdAt),
-                                        "MMMM do, EEEE",
-                                        {
-                                          locale: enUS,
-                                        }
-                                      )}
-                                    </span>
                                   </>
+                                )}
+                                {/* Hide the dot and date on mobile to XL screens */}
+                                {!article.author && (
+                                  <span className="hidden 2xl:inline">
+                                    {format(
+                                      new Date(article?.createdAt),
+                                      "MMMM do, EEEE",
+                                      {
+                                        locale: enUS,
+                                      }
+                                    )}
+                                  </span>
                                 )}
                               </p>
                               <h3 className="text-base lg:text-lg font-polysans font-medium mt-1 text-gray-700 tracking-tight">
