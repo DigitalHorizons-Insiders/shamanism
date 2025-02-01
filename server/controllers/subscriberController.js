@@ -28,6 +28,7 @@ export const filterSubscriber = async (req, res) => {
       sort = "asc",
       filter,
       searchQuery,
+      type,
     } = req.body;
 
     const result = await filterSubscribers(
@@ -35,7 +36,8 @@ export const filterSubscriber = async (req, res) => {
       parseInt(pageSize),
       sort,
       filter,
-      searchQuery
+      searchQuery,
+      type
     );
 
     return res.status(200).json(result);

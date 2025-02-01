@@ -40,7 +40,8 @@ export const filterSubscribers = async (
   pageSize,
   sort,
   filter,
-  searchQuery
+  searchQuery,
+  type
 ) => {
   try {
     const query = { isDeleted: false };
@@ -59,6 +60,10 @@ export const filterSubscribers = async (
 
     if (searchQuery) {
       query.email = { $regex: searchQuery, $options: "i" };
+    }
+
+    if (type) {
+      query.type = type;
     }
 
     const subscribers = await Subscriber.find(query)

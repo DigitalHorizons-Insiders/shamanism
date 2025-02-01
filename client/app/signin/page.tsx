@@ -20,7 +20,7 @@ export default function SignIn() {
     if (status === "authenticated") {
       router.push("/dashboard");
     }
-  }, [status]);
+  }, [status, router]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import axios from "axios";
 import { PuffLoader } from "react-spinners";
 import { Article } from "../page";
-import { FaQuoteLeft, FaQuoteRight } from "react-icons/fa";
+import parse from "html-react-parser";
 import Image from "next/image";
 
 export default function Page({ params }: { params: Promise<{ id: string }> }) {
@@ -29,6 +29,7 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
         `${process.env.BACKEND_BASE_URL}/articles/${articleId}`
       );
       if (response.status === 200) {
+        console.log(response.data);
         setArticleInfo(response.data);
         setIsLoading(false);
       }
@@ -37,6 +38,10 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
       fetchArticle();
     }
   }, [articleId]);
+
+  const renderHTMLContent = (htmlContent: string) => {
+    return <div>{parse(htmlContent)}</div>;
+  };
 
   if ((!articleId && !articleInfo) || isLoading) {
     return (
@@ -57,89 +62,54 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
       author,
       authorInfo,
       authorBookImgUrl,
-      content,
+      htmlContent,
     } = articleInfo;
 
     return (
       <React.Fragment>
-        <section
-          style={{
-            position: "relative",
-            background: `url(${backgroundImageUrl})`,
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-            backgroundAttachment: "fixed",
-          }}
-        >
-          {/* Overlay */}
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black pointer-events-none z-0" />
-
-          {/* Content container */}
-          <div className="container flex h-[40vh] px-4 sm:px-6 lg:px-8 max-w-[80%] relative z-10">
-            <div className="flex ml-40 flex-col justify-end w-[100%] pb-12">
-              <h1 className="font-polysans text-[3.5rem] font-extrabold text-[#FFFFFF] leading-[7rem]">
-                {heading}
-              </h1>
-              <h3 className="font-polysans font-medium text-[2rem] text-white leading-[29.26px]">
-                {subHeading}
-              </h3>
-              <div className="mt-8">
-                <p className="font-mono uppercase text-white font-normal text-sm">
+        <section className="max-w-[90%] xl:max-w-[60%] mx-auto">
+          <div className="flex flex-col w-full">
+            {/* Content container */}
+            <div className="container w-full mt-32 sm:mt-32 lg:mt-24 relative z-10 ">
+              <div className="flex flex-col justify-end w-full pb-8 sm:pb-12 xl:pb-1 2xl:pb-12">
+                <h1 className="font-polysans text-2xl md:text-4xl lg:text-5xl xl:text-6xl 2xl:text-7xl font-extrabold text-gray-900 leading-[2rem] md:leading-[4rem] text-left">
+                  {heading}
+                </h1>
+                {subHeading && (
+                  <h3 className="font-inter font-regular text-xl sm:text-2xl text-gray-700 leading-snug sm:leading-[29.26px] my-[2rem]">
+                    {subHeading}
+                  </h3>
+                )}
+                <p className="font-mono uppercase text-gray-500 font-normal text-sm mt-[2rem] lg:mb-4">
                   {author ? `By ${author}` : ""}
                 </p>
               </div>
             </div>
+
+            {/* Background Image */}
+            <div className="relative w-full max-lg:min-h-[40vh] max-2xl:min-h-[50vh] 2xl:min-h-[50vh]">
+              <Image
+                src={backgroundImageUrl}
+                alt="Background"
+                fill
+                style={{ objectFit: "cover" }}
+                className="fixed"
+              />
+
+              {/* Overlay */}
+              <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black pointer-events-none z-0" />
+            </div>
           </div>
         </section>
 
+        <hr className="mt-[4rem]" />
+
         {/* Article Section */}
-        <section className="flex ml-40 mt-[2rem] mb-[5rem]">
-          <div className="flex flex-col px-4 sm:px-6 lg:px-8 max-w-[70%] relative z-10">
-            {content &&
-              content.length > 0 &&
-              content.map((item, index) => {
-                const { title, paragraph, imageUrl, quote } = item;
-
-                return (
-                  <React.Fragment key={index}>
-                    {title && (
-                      <h2 className="font-inter text-xl text-orange-600 font-bold mt-12">
-                        {title}
-                      </h2>
-                    )}
-
-                    {!title && <p className="my-4"></p>}
-
-                    {paragraph && (
-                      <p className="font-inter text-lg tracking-tight mt-3 mr-[8rem]">
-                        {paragraph}
-                      </p>
-                    )}
-
-                    {quote && (
-                      <div className="flex gap-2 text-gray-500 w-[80%] my-[3rem]">
-                        <FaQuoteLeft className="w-8 h-8" />
-                        <h1 className="font-satisfy font-extralight text-[3rem] leading-[1]">
-                          {quote}
-                        </h1>
-                      </div>
-                    )}
-
-                    {imageUrl && (
-                      <div className="rounded-sm overflow-hidden mt-8 w-[600px] h-[400px]">
-                        <Image
-                          loading="lazy"
-                          src={`${imageUrl}`}
-                          alt="avatar"
-                          width={800}
-                          height={800}
-                          className="w-full h-full object-cover"
-                        />
-                      </div>
-                    )}
-                  </React.Fragment>
-                );
-              })}
+        <section className="max-lg:max-w-[100%] lg:max-w-[70%] xl:max-w-[55%] mx-auto mb-[4rem]">
+          <div>
+            {htmlContent &&
+              htmlContent.trim() !== "" &&
+              renderHTMLContent(htmlContent)}
           </div>
         </section>
 
@@ -147,22 +117,22 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
         {author && authorInfo && (
           <>
             <hr className="mt-8" />
-            <section className="flex flex-col md:flex-row gap-10 my-[4rem] xl:w-[85%] mx-auto">
+            <section className="flex flex-col sm:flex-row gap-6 sm:gap-10 my-8 sm:my-[4rem] w-[90%] xl:w-[85%] mx-auto">
               {authorBookImgUrl && (
-                <div className="shadow-xl rounded-sm overflow-hidden w-[400] h-[250] rotate-[-10deg] hover:scale-110 transition-transform duration-500 ease-in-out">
+                <div className="shadow-xl rounded-sm overflow-hidden w-full sm:w-[400px] h-[200px] sm:h-[250px] rotate-[-5deg] sm:rotate-[-10deg] hover:scale-105 sm:hover:scale-110 transition-transform duration-500 ease-in-out">
                   <img
                     loading="lazy"
-                    src={`${authorBookImgUrl}`}
+                    src={authorBookImgUrl}
                     alt="Author book"
-                    className="w-full h-full"
+                    className="w-full h-full object-cover"
                   />
                 </div>
               )}
               <div className="w-full">
-                <h1 className="font-polysans font-medium text-gray-700 mb-5 text-[24px] leading-[26.5px]">
+                <h1 className="font-polysans font-medium text-gray-700 mb-3 sm:mb-5 text-xl sm:text-[24px] leading-tight sm:leading-[26.5px]">
                   Author: {author}
                 </h1>
-                <p className="font-inter mb-5 max-w-[90%] text-base text-gray-500 tracking-tight">
+                <p className="font-inter mb-4 sm:mb-5 max-w-full sm:max-w-[90%] text-sm sm:text-base text-gray-500 tracking-tight">
                   {authorInfo}
                 </p>
               </div>

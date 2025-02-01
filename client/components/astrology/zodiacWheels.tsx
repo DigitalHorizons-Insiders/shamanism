@@ -1,8 +1,7 @@
 "use client";
 import React, { useEffect, useState, useCallback } from "react";
 import Image from "next/image";
-
-import { zodiacSigns } from "./data";
+import {fetchZodiacSigns} from "./data";
 
 interface ZodiacWheelProps {
   selectedSign: string;
@@ -11,6 +10,7 @@ interface ZodiacWheelProps {
   rotationInterval?: number;
 }
 interface ZodiacSign {
+  ringColor: any;
   name: string;
   date: string;
   element: string;
@@ -60,10 +60,19 @@ export const ZodiacWheel: React.FC<ZodiacWheelProps> = ({
   const [wheelSize, setWheelSize] = useState({ width: 800, height: 800 });
   const [radius, setRadius] = useState(300);
   const [isMobile, setIsMobile] = useState(false);
+  const [zodiacSigns, setZodiacSigns] = useState<ZodiacSign[]>([])
   useEffect(() => {
     const updateSize = () => {
       const width = window.innerWidth;
       setIsMobile(width < 768);
+
+      const fetchZodiacSign = async() => {
+        const response = await fetchZodiacSigns();
+        setZodiacSigns(response);
+      }
+
+      fetchZodiacSign()
+      
   
       let size, wheelRadius;
       if (width < 768) {  // Mobile
@@ -74,10 +83,10 @@ export const ZodiacWheel: React.FC<ZodiacWheelProps> = ({
         wheelRadius = size * 0.4;
       } else if (width < 1536) {  // xl devices
         size = 600;  // Reduced size for xl
-        wheelRadius = 220;  // Adjusted radius for xl
+        wheelRadius = 215;  // Adjusted radius for xl
       } else {  // 2xl devices
         size = 800;
-        wheelRadius = 300;
+        wheelRadius = 290;
       }
   
       setWheelSize({ width: size, height: size });
@@ -92,7 +101,7 @@ export const ZodiacWheel: React.FC<ZodiacWheelProps> = ({
   const getNextSign = useCallback(() => {
     const currentIndex = zodiacSigns.findIndex((s) => s.name === selectedSign);
     const nextIndex = (currentIndex + 1) % zodiacSigns.length;
-    return zodiacSigns[nextIndex].name;
+    return zodiacSigns[nextIndex]?.name;
   }, [selectedSign]);
 
   useEffect(() => {
@@ -140,7 +149,7 @@ export const ZodiacWheel: React.FC<ZodiacWheelProps> = ({
   };
 
   const renderSignDetails = (signData: ZodiacSign) => (
-    <div className="space-y-2">
+    <div className="space-y-2 xl:space-y-1.5">
       <div className="flex items-center md:justify-center space-x-3">
         <Image
           width={200}
@@ -149,29 +158,29 @@ export const ZodiacWheel: React.FC<ZodiacWheelProps> = ({
           alt="image"
           className="h-6 w-6 sm:h-8 sm:w-8"
         />
-        <h2 className={`text-xl sm:text-2xl font-semibold ${signData.color}`}>
+        <h2 className={`text-xl sm:text-2xl xl:text-xl 2xl:text-2xl font-semibold ${signData.color}`}>
           {signData.name}
         </h2>
       </div>
-      <p className="text-sm sm:text-base text-gray-600 font-light">
+      <p className="text-sm sm:text-base xl:text-sm 2xl:text-base text-gray-600 font-light">
         {signData.date}
       </p>
       <div>
-        <p className="text-base sm:text-lg italic">
+        <p className="text-base sm:text-lg xl:text-base 2xl:text-lg italic">
           {signData.element} • {signData.symbol}
         </p>
         <div className="flex flex-wrap gap-2 mt-1 md:justify-center">
           {signData.traits.slice(0, 3).map((trait) => (
             <span
               key={trait}
-              className={`text-xs sm:text-sm ${signData.color}`}
+              className={`text-xs sm:text-sm xl:text-xs 2xl:text-sm ${signData.color}`}
             >
               {trait}
             </span>
           ))}
         </div>
       </div>
-      <p className="text-sm text-gray-700 leading-relaxed md:w-[90%] md:ml-[5%]">
+      <p className="text-sm text-gray-700 leading-relaxed md:w-[90%] md:ml-[5%] xl:text-xs 2xl:text-sm">
         {signData.description}
       </p>
     </div>
@@ -243,13 +252,13 @@ export const ZodiacWheel: React.FC<ZodiacWheelProps> = ({
         })}
       </svg>
 
-      <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full px-4 sm:px-0 sm:w-[60%] xl:w-[70%] 2xl:w-[60%] text-center">
+      <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full px-4 sm:px-0 sm:w-[60%] xl:w-[60%] 2xl:w-[60%] text-center">
   {sign && renderSignDetails(sign)}
 </div>
 
       {zodiacSigns.map((sign, index) => {
         const pos = getSignPosition(index);
-        const buttonSize = `w-12 h-12 xl:w-14 xl:h-14 2xl:w-16 2xl:h-16`;
+        const buttonSize = `w-12 h-12 xl:w-12 xl:h-12 2xl:w-16 2xl:h-16`;
         const iconSize = "text-2xl";
 
         return (

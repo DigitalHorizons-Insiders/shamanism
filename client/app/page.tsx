@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, Suspense } from "react";
-import { useSearchParams } from "next/navigation"; // Use useSearchParams from next/navigation
+import { useSearchParams } from "next/navigation";
 import { Toaster, toast } from "sonner";
 import Image from "next/image";
 import { FaCircle, FaLongArrowAltRight } from "react-icons/fa";
@@ -10,11 +10,13 @@ import { CiBookmarkCheck } from "react-icons/ci";
 import { AiOutlineSound } from "react-icons/ai";
 import ZodiacSign from "@/components/astrology/zodiacSign";
 import { Button } from "@/components/ui/button";
-import { Article } from "./articles/page";
+// import { Article } from "./articles/page";
 import { format } from "date-fns";
 import { enUS } from "date-fns/locale";
 import { useRouter } from "next/navigation";
-
+// import { Link } from "lucide-react";
+import Link from "next/link";
+import StickerBadge from "./StickerBadge";
 interface Magazine {
   _id: string;
   category: string; // Category of the magazine
@@ -27,6 +29,22 @@ interface Magazine {
   publishDate: string; // ISO string of when the magazine was published
   title: string; // Title of the magazine issue
   updatedAt: string; // ISO string of when the magazine was last updated
+}
+
+interface Article {
+  _id: string;
+  backgroundImageUrl: string;
+  heading: string;
+  subHeading?: string;
+  author?: string;
+  authorInfo?: string;
+  authorBookImgUrl?: string;
+  htmlContent?: string;
+  content?: string; // This is a string in your backend
+  category?: string;
+  createdAt: string;
+  updatedAt: string;
+  views: number;
 }
 
 const PageContent = () => {
@@ -102,14 +120,27 @@ const PageContent = () => {
         const response = await fetch(
           `${process.env.BACKEND_BASE_URL}/articles?limit=6`
         );
-        const data = await response.json();
-        setArticles(data?.articles);
-      } catch (error) {
-        if (error instanceof Error) {
-          toast.error(error.message);
-        } else {
-          toast.error("An unknown error occurred.");
+
+        if (!response.ok) {
+          console.error("Response not OK:", response.status);
+          throw new Error(`HTTP error! status: ${response.status}`);
         }
+
+        const data = await response.json();
+        console.log("Received data:", data);
+
+        // Check if data has the articles property
+        if (data && data.articles) {
+          setArticles(data.articles);
+        } else {
+          console.error("Invalid data format:", data);
+          toast.error("Error loading articles");
+        }
+      } catch (error) {
+        console.error("Error fetching articles:", error);
+        toast.error(
+          error instanceof Error ? error.message : "An unknown error occurred"
+        );
       }
     };
 
@@ -140,80 +171,83 @@ const PageContent = () => {
           fill
           className="object-cover inset-0"
         />
-        <div className="absolute inset-0 3xl:bg-black/30 max-lg:bg-black/50" />
         {/* Dark overlay */}
+        <div className="absolute inset-0 3xl:bg-black/30 max-lg:bg-black/50" />
+
         {/** Content */}
         <div className="container z-10 flex 2xl:flex-row max-xl:flex-col justify-between max-xl:justify-center mx-auto px-4 sm:px-6 lg:px-8 2xl:max-w-[95%] xl:max-w-[100%] py-8 lg:py-0">
           {/* Left title */}
           <div className="flex justify-between max-xl:hidden w-full items-center lg:items-end mb-12 lg:mb-4 lg:mt-12">
             <div className="mb-8 lg:mb-[1rem] xl:mb-[1rem] 2xl:mb-[2rem]">
-              <h2 className="text-white font-polysans 2xl:text-[7rem] sm:text-6xl md:text-7xl lg:text-[4.48rem] xl:text-[5.3rem] font-extrabold">
+              <h2 className="text-white font-polysans 2xl:text-[6rem] sm:text-6xl md:text-7xl lg:text-[4.48rem] xl:text-[5.3rem] font-extrabold">
                 <span className="block">The</span>
                 <span className="block">Shamanic Path</span>
               </h2>
-              <p className="font-polysans text-base sm:text-lg md:text-2xl lg:text-[1.6rem] xl:text-[1.9rem] 2xl:text-[2.5rem] text-gray-200 2xl:mt-4 xl:text-justify leading-relaxed">
+              <p className="font-polysans text-base sm:text-lg md:text-2xl lg:text-[1.6rem] xl:text-[1.9rem] 2xl:text-[2.1rem] text-gray-200 2xl:mt-4 xl:text-justify leading-relaxed">
                 Exploring Ancient Wisdom for Modern Times
               </p>
             </div>
           </div>
 
           {/* Right content */}
-          <div className="flex flex-col max-lg:justify-start lg:justify-center 2xl:items-end max-xl:items-center items-end gap-3 lg:gap-8 lg:mr-12 cursor-pointer w-full">
-            <div onClick={handleClick}>
-              <p className="font-polysans font-medium 2xl:text-[2.8rem] xl:text-[2.5rem] max-xl:text-[2.5rem] text-gray-200 text-left mb-4">
-                <span className="block uppercase mono bg-gray-950 w-fit px-2 rounded-lg">
-                  Free!
-                </span>
-                <span className="block">monthly magazine</span>
-              </p>
-              <Image
-                alt="Latest Shamanic Magazine"
-                height={400}
-                width={400}
-                src={
-                  (latestMagazine && latestMagazine.coverImage) ||
-                  "/images/homepage/magazine.jpg"
-                }
-                className="w-[full] h-[full] rounded-lg overflow-hidden shadow-xl object-contain"
-              />
+          <div className="flex flex-col max-lg:justify-start lg:justify-center 2xl:items-end max-xl:items-center items-end gap-3 lg:gap-8 lg:mr-12 xl:mr-6 2xl:mr-12 cursor-pointer w-full  max-sm:mt-8">
+            <div
+              onClick={handleClick}
+              className="max-sm:w-full max-sm:flex max-sm:flex-col max-sm:items-center  max-sm:space-y-4"
+            >
+              <div className="relative max-sm:flex max-sm:justify-center max-sm:w-[80%]">
+                <Image
+                  alt="Latest Shamanic Magazine"
+                  height={400}
+                  width={400}
+                  src={
+                    (latestMagazine && latestMagazine.coverImage) ||
+                    "/images/homepage/magazine.jpg"
+                  }
+                  className="w-full xl:w-[250px] 2xl:w-[350px] rounded-lg overflow-hidden shadow-xl object-contain border-2"
+                />
+                <div className="absolute transform scale-75 sm:scale-100 max-sm:left-[-15%] max-sm:top-[-6rem] sm:right-[70%] sm:top-[-6rem] z-[-1]">
+                  <StickerBadge />
+                </div>
+              </div>
               <Button
-                className="bg-[#F2842D] font-mono uppercase 2xl:text-lg 2xl:py-6 2xl:px-6 2xl:rounded-xl hover:bg-[#F2842D]/80 xl:text-md xl:py-4 xl:px-4 xl:rounded-lg mt-4 w-full flex items-center"
+                className="bg-[#F2842D] font-mono uppercase 2xl:text-md 2xl:rounded-xl hover:bg-[#F2842D]/80 xl:text-xs 2xl:text-lg xl:py-4 xl:w-[250px] 2xl:w-[360px] xl:rounded-lg mt-4 max-sm:w-[80%] flex 2xl:py-6 items-center justify-center"
                 onClick={handleClick}
               >
-                Click to read this month's issue
+                Read this month&apos;s issue
               </Button>
             </div>
           </div>
         </div>
       </section>
+
       <div>
         {/** Shamanism */}
-        <section className="w-full flex items-center min-h-screen bg-gray-50 py-8 lg:py-[2rem]">
-          <div className="flex flex-col lg:flex-row justify-between items-center h-auto  w-[90%] xl:w-[88%] 2xl:w-[80%] mx-auto gap-8  lg:gap-0">
-            <div className="flex flex-col items-start flex-1 xl:pr-[5.5rem] 2xl:pr-[8rem]">
-              <h2 className="  lg:text-2xl xl:text-[1.7rem] 2xl:text-4xl  font-polysans xl:mb-3 2xl:mb-4 text-gray-800 leading-tight xl:leading-[4rem] 2xl:leading-[3.5rem]">
+        <section className="w-full flex items-center  max-sm:min-h-[60vh] min-h-screen bg-gray-50 py-16 sm:py-20 md:py-24 lg:py-[2rem]">
+          <div className="flex flex-col lg:flex-row justify-between items-center h-auto w-[95%] sm:w-[90%] xl:w-[88%] 2xl:w-[80%] mx-auto gap-3 lg:gap-0">
+            {/* Left Content Column */}
+            <div className="flex flex-col items-start flex-1 w-full px-3 sm:px-0 xl:pr-[5.5rem] 2xl:pr-[8rem]">
+              {/* Heading */}
+              <h2 className="text-2xl sm:text-3xl lg:text-2xl xl:text-[1.95rem] 2xl:text-4xl font-polysans mb-2 sm:mb-4 xl:mb-1 2xl:mb-4 text-gray-800 leading-tight sm:leading-normal xl:leading-[4rem] 2xl:leading-[3.5rem]">
                 <span className="font-light">
                   We are proud to present{" "}
                   <span className="font-medium">The Shamanic Path</span>
                 </span>
               </h2>
 
-              <div className="flex flex-col sm:flex-row items-start xl:mb-[0.5rem]  2xl:mb-[1rem] xl:mt-[0.5rem]  2xl:mt-[2rem] xl:gap-3 2xl:gap-4 sm:gap-8">
-                <span className="flex items-center font-medium text-base lg:text-base xl:text-sm 2xl:text-lg lg:tracking-[-0.15px] xl:tracking-[-0.2px]  2xl:tracking-[-0.25px]">
-                  <GoBook size={18} />
-                  <span className="font-inter text-md pl-2">
-                    Monthly Magazine
-                  </span>
+              {/* Features */}
+              <div className="flex flex-col gap-2 sm:flex-row items-start w-full xl:mb-[0.3rem] 2xl:mb-[1rem] xl:mt-[0.5rem] 2xl:mt-[2rem] xl:gap-3 2xl:gap-4 sm:gap-8 my-3 sm:my-6">
+                <span className="flex items-center font-medium text-sm sm:text-base lg:text-base xl:text-sm 2xl:text-lg lg:tracking-[-0.15px] xl:tracking-[-0.2px] 2xl:tracking-[-0.25px]">
+                  <GoBook className="w-[18px] h-[18px]" />
+                  <span className="font-inter pl-2">Monthly Magazine</span>
                 </span>
-                <span className="flex items-center font-medium text-base lg:text-base xl:text-sm 2xl:text-lg lg:tracking-[-0.15px] xl:tracking-[-0.2px] 2xl:tracking-[-0.25px]">
-                  <CiBookmarkCheck size={18} />
-                  <span className="font-inter text-md pl-2">
-                    Always Accessible
-                  </span>
+                <span className="flex items-center font-medium text-sm sm:text-base lg:text-base xl:text-sm 2xl:text-lg lg:tracking-[-0.15px] xl:tracking-[-0.2px] 2xl:tracking-[-0.25px]">
+                  <CiBookmarkCheck className="w-[18px] h-[18px]" />
+                  <span className="font-inter pl-2">Always Accessible</span>
                 </span>
-                <span className="flex items-center font-medium text-base lg:text-base xl:text-sm  lg:tracking-[-0.15px] xl:tracking-[-0.2px] 2xl:text-lg 2xl:tracking-[-0.25px]">
-                  <AiOutlineSound />
-                  <span className="font-inter text-md pl-2">
+                <span className="flex items-center font-medium text-sm sm:text-base lg:text-base xl:text-sm 2xl:text-lg lg:tracking-[-0.15px] xl:tracking-[-0.2px] 2xl:tracking-[-0.25px]">
+                  <AiOutlineSound className="w-[18px] h-[18px]" />
+                  <span className="font-inter pl-2">
                     Completely{" "}
                     <span className="bg-gray-900 text-gray-200 font-mono px-2 py-1 rounded-xl">
                       FREE!
@@ -222,9 +256,10 @@ const PageContent = () => {
                 </span>
               </div>
 
-              <p className="text-base lg:text-lg my-[1rem] font-inter tracking-[-0.25px] text-gray-500">
+              {/* First Paragraph */}
+              <p className="text-sm sm:text-base lg:text-lg xl:text-base 2xl:text-lg my-2 sm:my-[1rem] xl:my-[0.5rem] 2xl:my-[1rem] font-inter tracking-[-0.25px] text-gray-500">
                 This is founded by renowned yogi and spiritual teacher,{" "}
-                <span className="font-satisfy text-2xl">
+                <span className="font-satisfy text-xl sm:text-2xl">
                   Yogi Maharaj & Shaman{" "}
                 </span>
                 who also serves as the Editor. Our publication is dedicated to
@@ -234,31 +269,33 @@ const PageContent = () => {
                 awakening.
               </p>
 
-              <p className="text-base lg:text-lg my-[1rem] text-gray-500 tracking-[-0.25px]">
+              {/* Second Paragraph */}
+              <p className="text-sm sm:text-base lg:text-lg xl:text-base 2xl:text-lg my-2 sm:my-[1rem] xl:my-[0.5rem] 2xl:my-[1rem] text-gray-500 tracking-[-0.25px]">
                 At{" "}
-                <span className="font-satisfy font-light text-2xl">
+                <span className="font-satisfy font-light text-xl sm:text-2xl">
                   The Shamanic Path
                 </span>
                 , we aim to bridge the gap between ancient traditions and modern
                 seekers. Through insightful articles, expert interviews, and
                 inspiring personal stories, we bring you knowledge and practices
                 that reconnect us with nature, spirit, and our own true selves.
-                Whether you’re an experienced practitioner or just beginning
+                Whether you're an experienced practitioner or just beginning
                 your journey into shamanism, our content is designed to guide,
                 inspire, and awaken.
               </p>
 
-              <div className="mb-6">
-                <p className="text-base lg:text-lg my-[1rem] text-gray-500 tracking-[-0.25px]">
-                  <span className="font-light font-satisfy text-2xl">
-                    Don’t miss a single issue!
+              {/* CTA Section */}
+              <div className="mb-4 sm:mb-6 w-full">
+                <p className="text-sm sm:text-base lg:text-lg xl:text-base 2xl:text-lg my-2 sm:my-[1rem] xl:my-[0.5rem] 2xl:my-[1rem] text-gray-500 tracking-[-0.25px]">
+                  <span className="font-light font-satisfy text-xl sm:text-2xl">
+                    Don't miss a single issue!
                   </span>{" "}
                   Subscribe now and be the first to receive The Shamanic Path in
                   your inbox each month. Stay connected with a community that
                   celebrates the spirit of the earth and the magic within.
                 </p>
                 <Button
-                  className="font-mono uppercase lg:rounded-md xl:rounded-md xl:py-[0.15rem] xl:px-3 2xl:rounded-lg lg:text-base xl:text-sm 2xl:text-lg  xl-mt-1 2xl:mt-2 bg-[#F2842D] hover:bg-[#F2842D]"
+                  className="w-full sm:w-auto font-mono uppercase lg:rounded-md xl:rounded-md xl:py-[0.15rem] xl:px-3 2xl:rounded-lg lg:text-base xl:text-sm 2xl:text-lg xl-mt-1 2xl:mt-2 bg-[#F2842D] hover:bg-[#F2842D]"
                   onClick={() => {
                     const newsletterSection = document.getElementById(
                       "newsletter-subscription"
@@ -266,9 +303,8 @@ const PageContent = () => {
                     if (newsletterSection) {
                       newsletterSection.scrollIntoView({
                         behavior: "smooth",
-                        block: "center", // This will center the newsletter section in the viewport
+                        block: "center",
                       });
-                      // Optional: Focus on the input field
                       const inputField =
                         newsletterSection.querySelector("input");
                       if (inputField) {
@@ -282,7 +318,8 @@ const PageContent = () => {
               </div>
             </div>
 
-            <div className="flex justify-end w-full xl:w-[30vw] 2xl:w-[30vw] h-[65vh] xl:h-[72vh]  relative bg-red-300 rounded-lg overflow-hidden">
+            {/* Right Image Column - Hidden on mobile, visible from sm breakpoint */}
+            <div className="hidden sm:flex justify-end w-full lg:w-[45%] xl:w-[30vw] 2xl:w-[30vw] h-[40vh] sm:h-[45vh] md:h-[50vh] lg:h-[65vh] xl:h-[80vh] relative bg-red-300 rounded-lg overflow-hidden mt-4 lg:mt-0">
               <Image
                 fill
                 src="/images/homepage/homepage_ancient_wisdom.jpg"
@@ -291,11 +328,11 @@ const PageContent = () => {
                 priority
               />
               <div className="absolute bg-gradient-to-b from-gray-100/0 to-gray-900/100 w-full h-full"></div>
-              <div className="absolute bottom-5 left-5 text-gray-50">
-                <p className="font-inter text-xl lg:text-2xl font-bold text-gray-200">
+              <div className="absolute bottom-3 sm:bottom-5 left-3 sm:left-5 text-gray-50">
+                <p className="font-inter text-base sm:text-xl lg:text-2xl font-bold text-gray-200">
                   Sacred Earth
                 </p>
-                <p className="font-inter text-sm text-gray-200">
+                <p className="font-inter text-xs sm:text-sm text-gray-200">
                   Connecting with nature's rhythms and celebrating Earth's
                   awakening
                 </p>
@@ -303,109 +340,255 @@ const PageContent = () => {
             </div>
           </div>
         </section>
+
         {/** Articles Content */}
-        <section className="grid grid-cols-1 lg:grid-cols-[70%_30%] w-[90%] 2xl:w-[80%] xl:w-[88%] mx-auto   2xl:mx-auto my-[5rem] xl:my-[5rem] 2xl:my-[10rem] gap-8 lg:gap-0">
-          {/** Left column */}
-          {articles && articles.length >= 6 && (
-            <>
-              {/* Left Column */}
-              <div className="flex flex-col lg:pr-[8rem]">
-                {articles.slice(0, 2).map((article, index) => (
-                  <div
-                    className="flex flex-col sm:flex-row items-start mb-8"
-                    key={index}
-                  >
-                    <div className="flex-shrink-0 w-[200px] h-[200px] overflow-hidden rounded-md">
-                      <Image
-                        width={200}
-                        height={200}
-                        src={article?.backgroundImageUrl}
-                        alt={article?.heading}
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                    <div className="mt-4 sm:mt-0 sm:ml-4 flex-1">
-                      <h3 className="text-xl lg:text-2xl font-polysans font-medium mb-4">
-                        {article?.heading}
-                      </h3>
-                      <p className="flex items-center text-xs text-gray-500 font-polysans mb-4">
-                        {article.author && (
-                          <>
-                            <span className="block pr-2">
-                              {article?.author}
-                            </span>
-                            <span className="block pr-2">
-                              <FaCircle size={4} />
-                            </span>
-                          </>
-                        )}
-                        <span className="block">
-                          {format(
-                            new Date(article?.createdAt),
-                            "MMMM do, EEEE",
-                            {
-                              locale: enUS,
+        {/** Articles Content */}
+        <section className="w-full px-4 lg:px-0 py-0 sm:py-0 md:py-0 lg:py-[0.1rem]">
+          <div className="w-[90%] 2xl:w-[80%] xl:w-[88%] mx-auto my-8 lg:my-[5rem] xl:my-[5rem] 2xl:my-[10rem]">
+            {articles && articles.length >= 0 && (
+              <>
+                {/* Mobile View (Less than lg breakpoint) */}
+                <div className="lg:hidden space-y-8">
+                  {/* Featured Articles */}
+                  {articles.slice(0, 2).map((article, index) => (
+                    <Link
+                      href={`/articles/${article._id}`}
+                      key={index}
+                      className="block mb-8 w-full"
+                    >
+                      <div className="flex flex-col sm:flex-row items-start">
+                        <div className="w-full sm:w-[200px] h-[250px] sm:h-[200px] mb-4 sm:mb-0 sm:mr-4 overflow-hidden rounded-md">
+                          <Image
+                            width={400}
+                            height={300}
+                            src={
+                              article?.backgroundImageUrl ||
+                              "/placeholder-image.jpg"
                             }
-                          )}
-                        </span>
-                      </p>
-                      <p className="text-sm lg:text-base font-inter text-gray-600">
-                        {article?.content.length > 0 &&
-                          article?.content[0].visibleFields.paragraph &&
-                          article?.content[0].paragraph?.slice(0, 320)}
-                        ...more
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-              {/* Right Column */}
-              <div className="flex flex-col justify-start items-center">
-                {articles.slice(2, 6).map((article, index) => (
-                  <div key={index} className="w-full">
-                    <div className="flex items-start">
-                      <div className="flex-shrink-0 w-[100px] h-[80px] overflow-hidden rounded-md">
-                        <Image
-                          width={100}
-                          height={80}
-                          src={article?.backgroundImageUrl}
-                          alt={article?.heading}
-                          className="w-full h-full object-cover"
-                        />
-                      </div>
-                      <div className="ml-4 flex-1">
-                        <p className="flex items-center text-xs text-gray-500 font-polysans mb-1">
-                          {article.author && (
-                            <>
-                              <span className="block pr-2">
-                                {article?.author}
-                              </span>
-                              <span className="block pr-2">
-                                <FaCircle size={4} />
-                              </span>
-                            </>
-                          )}
-                          <span className="block">
-                            {format(
-                              new Date(article?.createdAt),
-                              "MMMM do, EEEE",
-                              {
-                                locale: enUS,
-                              }
+                            alt={article?.heading}
+                            className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
+                            sizes="(max-width: 640px) 100vw, 200px"
+                          />
+                        </div>
+                        <div className="flex-1">
+                          <h3 className="text-xl font-polysans font-medium mb-3 line-clamp-2">
+                            {article?.heading}
+                          </h3>
+                          <p className="flex items-center text-xs text-gray-500 font-polysans mb-3">
+                            {article.author && (
+                              <>
+                                <span className="block pr-2">
+                                  {article.author}
+                                </span>
+                                <span className="block pr-2">
+                                  <FaCircle size={4} />
+                                </span>
+                              </>
                             )}
-                          </span>
-                        </p>
-                        <h3 className="text-base lg:text-lg font-polysans font-medium mt-1 text-gray-700 tracking-tight">
-                          {article?.heading}
-                        </h3>
+                            <span className="block">
+                              {format(
+                                new Date(article.createdAt),
+                                "MMMM do, EEEE",
+                                {
+                                  locale: enUS,
+                                }
+                              )}
+                            </span>
+                          </p>
+                          <p className="text-sm font-inter text-gray-600 line-clamp-3">
+                            {article?.content && (
+                              <>
+                                {typeof article.content === "string"
+                                  ? article.content.slice(0, 250)
+                                  : article.content.toString().slice(0, 250)}
+                                <span className="text-[#F2842D] hover:text-[#F2842D]/80 hover:underline font-medium ml-1">
+                                  Read more
+                                </span>
+                              </>
+                            )}
+                          </p>
+                        </div>
                       </div>
-                    </div>
-                    <hr className="h-[1px] bg-gray-200 w-full my-[1.5rem]" />
+                    </Link>
+                  ))}
+
+                  {/* Secondary Articles */}
+                  <div className="space-y-4">
+                    {articles.slice(2, 6).map((article, index) => (
+                      <Link
+                        href={`/articles/${article._id}`}
+                        key={index}
+                        className="block w-full transition-transform duration-300 hover:scale-[1.01]"
+                      >
+                        <div className="w-full">
+                          <div className="flex items-start">
+                            <div className="flex-shrink-0 w-[120px] h-[90px] overflow-hidden rounded-md mr-4">
+                              <Image
+                                width={120}
+                                height={90}
+                                src={
+                                  article?.backgroundImageUrl ||
+                                  "/placeholder-image.jpg"
+                                }
+                                alt={article?.heading}
+                                className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
+                                sizes="(max-width: 640px) 120px"
+                              />
+                            </div>
+                            <div className="flex-1">
+                              <p className="flex items-center text-xs text-gray-500 font-polysans mb-1">
+                                {article.author && (
+                                  <>
+                                    <span className="block pr-2">
+                                      {article.author}
+                                    </span>
+                                    <span className="hidden pr-2 2xl:inline  ">
+                                      <FaCircle size={4} />
+                                    </span>
+                                    <span className="hidden 2xl:inline ">
+                                      {format(
+                                        new Date(article.createdAt),
+                                        "MMMM do, EEEE",
+                                        {
+                                          locale: enUS,
+                                        }
+                                      )}
+                                    </span>
+                                  </>
+                                )}
+                              </p>
+                              <h3 className="text-base font-polysans font-medium mt-1 text-gray-700 tracking-tight line-clamp-2">
+                                {article?.heading}
+                              </h3>
+                            </div>
+                          </div>
+                          <hr className="h-[1px] bg-gray-200 w-full my-4" />
+                        </div>
+                      </Link>
+                    ))}
                   </div>
-                ))}
-              </div>
-            </>
-          )}
+                </div>
+
+                {/* Desktop View (lg and above breakpoint) */}
+                <div className="hidden lg:grid lg:grid-cols-[70%_30%] gap-8  xl:grid-cols-[62.5%_37%] 2xl:grid-cols-[70%_30%]">
+                  {/* Left Column */}
+                  <div className="flex flex-col lg:pr-2rem] 2xl:pr-[8rem]">
+                    {articles.slice(0, 2).map((article, index) => (
+                      <Link
+                        href={`/articles/${article._id}`}
+                        key={index}
+                        className="block mb-8"
+                      >
+                        <div className="flex flex-col sm:flex-row items-start">
+                          <div className="flex-shrink-0 w-[200px] h-[200px] overflow-hidden rounded-md">
+                            <Image
+                              width={200}
+                              height={200}
+                              src={article.backgroundImageUrl}
+                              alt={article?.heading}
+                              className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
+                            />
+                          </div>
+                          <div className="mt-4 sm:mt-0 sm:ml-4 flex-1">
+                            <h3 className="text-xl lg:text-2xl font-polysans font-medium mb-4 transition-colors">
+                              {article?.heading}
+                            </h3>
+                            <p className="flex items-center text-xs text-gray-500 font-polysans mb-4">
+                              {article.author && (
+                                <>
+                                  <span className="block pr-2">
+                                    {article?.author}
+                                  </span>
+                                  <span className="block pr-2">
+                                    <FaCircle size={4} />
+                                  </span>
+                                </>
+                              )}
+                              <span className="block">
+                                {format(
+                                  new Date(article?.createdAt),
+                                  "MMMM do, EEEE",
+                                  {
+                                    locale: enUS,
+                                  }
+                                )}
+                              </span>
+                            </p>
+                            <p className="text-sm lg:text-base font-inter text-gray-600">
+                              {article?.content && (
+                                <>
+                                  {typeof article.content === "string"
+                                    ? article.content.slice(0, 320)
+                                    : article.content.toString().slice(0, 320)}
+                                  <span className="text-[#F2842D] hover:text-[#F2842D]/80 hover:underline font-medium ml-1">
+                                    Read more
+                                  </span>
+                                </>
+                              )}
+                            </p>
+                          </div>
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
+
+                  {/* Right Column */}
+                  <div className="flex flex-col justify-start items-center">
+                    {articles.slice(2, 6).map((article, index) => (
+                      <Link
+                        href={`/articles/${article._id}`}
+                        key={index}
+                        className="block w-full transition-transform duration-300 hover:scale-[1.01]"
+                      >
+                        <div className="w-full">
+                          <div className="flex items-start">
+                            <div className="flex-shrink-0 w-[100px] h-[80px] overflow-hidden rounded-md">
+                              <Image
+                                width={100}
+                                height={80}
+                                src={article?.backgroundImageUrl}
+                                alt={article?.heading}
+                                className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
+                              />
+                            </div>
+                            <div className="ml-4 flex-1">
+                              {/* Updated Code */}
+                              <p className="flex items-center text-xs text-gray-500 font-polysans mb-1">
+                                {article.author && (
+                                  <>
+                                    <span className="block pr-2">
+                                      {article?.author}
+                                    </span>
+                                    {/* Hide the dot and date on mobile to XL screens */}
+                                    <span className="hidden 2xl:inline ">
+                                      <FaCircle size={4} />
+                                    </span>
+                                    <span className="hidden 2xl:inline">
+                                      {format(
+                                        new Date(article?.createdAt),
+                                        "MMMM do, EEEE",
+                                        {
+                                          locale: enUS,
+                                        }
+                                      )}
+                                    </span>
+                                  </>
+                                )}
+                              </p>
+                              <h3 className="text-base lg:text-lg font-polysans font-medium mt-1 text-gray-700 tracking-tight">
+                                {article?.heading}
+                              </h3>
+                            </div>
+                          </div>
+                          <hr className="h-[1px] bg-gray-200 w-full my-[1.5rem]" />
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              </>
+            )}
+          </div>
         </section>
         {/** Astrology Component */}
         <ZodiacSign />

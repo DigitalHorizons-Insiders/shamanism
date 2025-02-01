@@ -23,12 +23,8 @@ export default function DashboardLayout({
     setIsClient(true);
   }, []);
 
-  // If the user is already authenticated, redirect to the requested path
   useEffect(() => {
-    if (status === "authenticated") {
-      const requestedPath = pathname === "/signin" ? "/dashboard" : pathname;
-      router.push(requestedPath);
-    } else {
+    if (status === "unauthenticated") {
       router.push("/signin");
     }
   }, [status, pathname, router]);
@@ -51,7 +47,7 @@ export default function DashboardLayout({
             </div>
             <Sidebar />
             {toggle && <MobileSidebar toggle={toggle} setToggle={setToggle} />}
-            <main className="flex-1 p-8">{children}</main>
+            <main className="flex-1 ">{children}</main>
           </div>
         </>
       )}

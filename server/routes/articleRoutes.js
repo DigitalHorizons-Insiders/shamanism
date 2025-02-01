@@ -3,6 +3,8 @@ import {
   getAllArticlesController,
   getArticleByIdController,
   createArticleController,
+  deleteArticleController,
+  updateArticleController
 } from "../controllers/articleController.js";
 import { authenticateToken } from "../middleware/authMiddleware.js";
 
@@ -11,5 +13,7 @@ const router = express.Router();
 router.post("/create", authenticateToken, createArticleController);
 router.get("/", getAllArticlesController);
 router.get("/:articleId", getArticleByIdController);
+router.delete("/:articleId", deleteArticleController);
+router.put("/:articleId", updateArticleController);
 
 export default router;

@@ -19,10 +19,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
-  const showNavAndFooter =
+  const isNotDashboardSignin =
     !pathname?.includes("/dashboard") && !pathname?.includes("/signin");
-
-  const showHorizontalTextScroll = !pathname?.includes("/magazine");
 
   return (
     <SessionProvider>
@@ -37,10 +35,10 @@ export default function RootLayout({
           <meta name="viewport" content="width=device-width, initial-scale=1" />
         </head>
         <body className="font-inter min-h-screen flex flex-col relative">
-          {showHorizontalTextScroll && <HeaderTextHorizontal />}
+          {isNotDashboardSignin && <HeaderTextHorizontal />}
 
           {/** Removing headers in dashboard and signin page */}
-          {showNavAndFooter && (
+          {isNotDashboardSignin && (
             <ClientWrapper>
               <HamburgerMenu />
               <HoverEffect />
@@ -52,13 +50,13 @@ export default function RootLayout({
               <div className="">{children}</div>
             </ClientWrapper>
           </main>
-          {showNavAndFooter && (
+          {isNotDashboardSignin && (
             <ClientWrapper>
               <Footer />
             </ClientWrapper>
           )}
 
-          <NewsletterSubscriptionSticky />
+          {isNotDashboardSignin && <NewsletterSubscriptionSticky />}
         </body>
       </html>
     </SessionProvider>

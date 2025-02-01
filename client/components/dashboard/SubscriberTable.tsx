@@ -1,6 +1,16 @@
 import { SubscribersResponse } from "@/app/hooks/useSubscribers";
 import { sub } from "date-fns";
 import React from "react";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import { Button } from "../ui/button";
+import { ArrowLeftCircle, ArrowRightCircle } from "lucide-react";
 
 interface UserTableProps {
   subscribers: SubscribersResponse;
@@ -8,44 +18,66 @@ interface UserTableProps {
   onPageChange: (page: number) => void;
 }
 
-export const UserTable: React.FC<UserTableProps> = ({ subscribers, pageNumber,onPageChange }) => {
+export const UserTable: React.FC<UserTableProps> = ({
+  subscribers,
+  pageNumber,
+  onPageChange,
+}) => {
   const totalPages = subscribers.pages;
+
   return (
-    <div>
-      <table className="min-w-full bg-white">
-        <thead>
-          <tr>
-            <th className="py-2 text-left">Email</th>
-            <th className="py-2 text-left">Subscribed At</th>
-          </tr>
-        </thead>
-        <tbody>
+    <div className="w-full pt-8 pr-8">
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead>Email</TableHead>
+            <TableHead>Type</TableHead>
+            <TableHead>Subscribed At</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
           {subscribers.subscribers.map((subscriber) => (
-            <tr key={subscriber._id}>
-              <td className="py-2">{subscriber.email}</td>
-              <td className="py-2">{new Date(subscriber.subscribedAt).toLocaleDateString()}</td>
-            </tr>
+            <TableRow key={subscriber._id}>
+              <TableCell>{subscriber.email}</TableCell>
+              <TableCell>{subscriber.type}</TableCell>
+              <TableCell>
+                {new Date(subscriber.subscribedAt).toLocaleDateString()}
+              </TableCell>
+            </TableRow>
           ))}
-        </tbody>
-      </table>
-      <div className="flex justify-between items-center mt-4">
-        <button
+        </TableBody>
+      </Table>
+
+      <div className="flex justify-start mt-8">
+        <Button
+          variant="ghost"
+          size="icon"
           onClick={() => onPageChange(pageNumber - 1)}
           disabled={pageNumber === 1}
-          className="px-4 py-2 bg-gray-300 rounded"
+          className="h-10 w-10 rounded-full hover:bg-gray-100 transition-colors duration-200"
         >
-          Previous
-        </button>
-        <span>
-          Page {pageNumber} of {totalPages}
-        </span>
-        <button
+          <ArrowLeftCircle className="h-6 w-6 text-gray-600 hover:text-gray-800" />
+          <span className="sr-only">Previous page</span>
+        </Button>
+
+        <div className="mx-2 flex items-center space-x-2">
+          <span className="font-medium text-gray-700 text-lg">
+            {pageNumber}
+          </span>
+          <span className="text-gray-400 text-lg">/</span>
+          <span className="text-gray-500 text-lg">{totalPages}</span>
+        </div>
+
+        <Button
+          variant="ghost"
+          size="icon"
           onClick={() => onPageChange(pageNumber + 1)}
           disabled={pageNumber === totalPages}
-          className="px-4 py-2 bg-gray-300 rounded"
+          className="h-10 w-10 rounded-full hover:bg-gray-100 transition-colors duration-200"
         >
-          Next
-        </button>
+          <ArrowRightCircle className="h-6 w-6 text-gray-600 hover:text-gray-800" />
+          <span className="sr-only">Next page</span>
+        </Button>
       </div>
     </div>
   );
