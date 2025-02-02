@@ -4,6 +4,7 @@ import {
   resetBulkEmailStatus,
   getBulkEmailStatus,
   updateBatchStatusInDB,
+  sendEmail
 } from "../services/magazineEmailService.js";
 
 export const sendBulkEmails = async (req, res) => {
@@ -57,3 +58,4 @@ export const updateBatchStatus = async (req, res) => {
     res.status(500).json({ message: err.message });
   }
 };
+

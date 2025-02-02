@@ -1,7 +1,7 @@
 import EmailJob from "../models/emailJobModels.js";
 import Subscriber from "../models/subscriberModels.js";
 import { findMagazineById } from "../repositories/magazineRepository.js";
-import { sqs } from "../config/awsConfig.js";
+import { sqs, ses } from "../config/awsConfig.js";
 import { v4 as uuidv4 } from "uuid";
 import { logger } from "../middleware/loggerMiddleware.js";
 
@@ -62,7 +62,7 @@ const sendBatchesToSQS = async (batches, emailContent, jobId) => {
     } batches to SQS. Timestamp: ${new Date().toISOString()}`
   );
   for (const [index, batch] of batches.entries()) {
-    const params = {
+    const params = {  
       MessageBody: JSON.stringify({
         jobId,
         batchId: `${jobId}-${index}`,
@@ -94,6 +94,102 @@ const createBatches = (subscribers) => {
   }
   return batches;
 };
+
+export const sendEmail = async (email) => {
+  try {
+    if (!email || !email.includes('@') || !email.includes('.')) {
+      throw new Error('Invalid email address');
+    }
+    const params = {
+      Source: process.env.FROM_EMAIL_ADDRESS,
+      Destination: {
+        ToAddresses: [email]
+      },
+      Message: {
+        Subject: {
+          Data: "Welcome to Shamanism - Thank You for Subscribing!",
+          Charset: 'UTF-8'
+        },
+        Body: {
+          Text: {
+            Data: "Thank you for subscribing to Shamanism! We're excited to have you join our spiritual journey. You'll receive our latest updates, insights, and spiritual guidance directly in your inbox.",
+            Charset: 'UTF-8'
+          },
+          Html: {
+            Data: `
+              <!DOCTYPE html>
+              <html>
+                <head>
+                  <meta charset="UTF-8">
+                  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                </head>
+                <body style="margin: 0; padding: 0; font-family: Arial, sans-serif; background-color: #f4f4f4;">
+                  <table role="presentation" style="width: 100%; border-collapse: collapse;">
+                    <tr>
+                      <td style="padding: 0;">
+                        <table role="presentation" style="width: 100%; max-width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);">
+                          <!-- Header -->
+                          <tr>
+                            <td style="background: linear-gradient(135deg, #e67e22, #f39c12); padding: 40px 20px; text-align: center;">
+                              <h1 style="color: #ffffff; margin: 0; font-size: 28px;">Welcome to Shamanism</h1>
+                            </td>
+                          </tr>
+                          
+                          <!-- Main Content -->
+                          <tr>
+                            <td style="padding: 40px 30px;">
+                              <table role="presentation" style="width: 100%;">
+                                <tr>
+                                  <td>
+                                    <h2 style="color: #e67e22; margin: 0 0 20px; font-size: 24px;">Thank You for Subscribing!</h2>
+                                    <p style="color: #666666; font-size: 16px; line-height: 1.6; margin: 0 0 20px;">
+                                      We're thrilled to welcome you to our spiritual community. Your journey into the ancient wisdom of Shamanism begins here. Stay tuned for our latest updates and spiritual guidance.
+                                    </p>
+                                  </td>
+                                </tr>
+                              </table>
+                            </td>
+                          </tr>
+    
+                          <!-- Divider -->
+                          <tr>
+                            <td style="padding: 0 30px;">
+                              <div style="height: 1px; background-color: #e0e0e0;"></div>
+                            </td>
+                          </tr>
+    
+                          <!-- Footer -->
+                          <tr>
+                            <td style="padding: 20px 30px; background-color: #e67e22; color: #ffffff; text-align: center; font-size: 14px;">
+                              <p style="margin: 0;">© 2025 Shamanism. All rights reserved.</p>
+                              <p style="margin: 10px 0 0;">
+                                <a href="#" style="color: #ffffff; text-decoration: underline;">Unsubscribe</a> |
+                                <a href="#" style="color: #ffffff; text-decoration: underline;">Privacy Policy</a>
+                              </p>
+                            </td>
+                          </tr>
+                        </table>
+                      </td>
+                    </tr>
+                  </table>
+                </body>
+              </html>
+            `,
+            Charset: 'UTF-8'
+          }
+        }
+      }
+    };
+    console.log("this is the param", params)
+    const result = await ses.sendEmail(params).promise();
+    console.log(result)
+    return { success: true, messageId: result.MessageId };
+  } catch (error) {
+    console.error('Error sending email:', error);
+    throw new Error('Failed to send email');
+  }
+};
+
 
 export const resetBulkEmailStatus = async () => {
   await EmailJob.updateMany({ isProcessing: true }, { isProcessing: false });
