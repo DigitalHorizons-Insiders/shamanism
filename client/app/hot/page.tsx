@@ -18,26 +18,15 @@ const WhatsHot: React.FC = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const getMonthName = (monthNumber: number): string => {
-    const monthNames = [
-      "January", "February", "March", "April", "May", "June",
-      "July", "August", "September", "October", "November", "December"
-    ];
-    return monthNames[monthNumber - 1];
-  };
+
 
   const fetchHotItems = async () => {
     try {
       setIsLoading(true);
       setError(null);
 
-      const queryParams = new URLSearchParams();
-      const currentDate = new Date();
-      queryParams.append('year', currentDate.getFullYear().toString());
-      queryParams.append('month', getMonthName(currentDate.getMonth() + 1));
-
       const response = await fetch(
-        `${process.env.BACKEND_BASE_URL}/posts/fetchPostOnly?${queryParams.toString()}`,
+        `${process.env.BACKEND_BASE_URL}/posts/getallposts`,
         {
           headers: {
             Authorization: `Bearer ${session?.user?.token || ""}`,

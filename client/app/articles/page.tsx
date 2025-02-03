@@ -184,7 +184,7 @@ const Articles = () => {
               {content &&
                 content.length > 0 &&
                 content &&
-                content.slice(0, 300)}
+                content.slice(0, 350)}
               ...
               <span className="text-blue-400"> more</span>
             </p>

@@ -15,6 +15,14 @@ export const getAllPosts = async (month, year) => {
     throw new Error(`Error fetching posts: ${error.message}`);
   }
 };
+
+export const getAllPost = async () => {
+  try {
+    return await postRepository.findAllPost();
+  } catch (error) {
+    throw new Error(`Error fetching posts: ${error.message}`);
+  }
+};
 export const getPosts = async (month, year) => {
   try {
     return await postRepository.findPosts(month, year);

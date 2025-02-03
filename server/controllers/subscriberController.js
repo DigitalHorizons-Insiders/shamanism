@@ -4,6 +4,8 @@ import {
   unsubscribeService,
 } from "../services/subscriberService.js";
 
+import { sendEmail } from "../services/magazineEmailService.js";
+
 export const addSubscriber = async (req, res) => {
   try {
     const { email, type } = req.body;
@@ -12,9 +14,17 @@ export const addSubscriber = async (req, res) => {
     }
 
     const subscriber = await addSubscribers(email, type);
-    return res
+    const emailSent = await sendEmail(email);
+    if(emailSent.success){
+      return res
       .status(200)
       .json({ message: "Subscribed successfully", subscriber });
+    } else {
+      return res
+      .status(200)
+      .json({ message: "Couldn't send email", subscriber });
+    }
+    
   } catch (error) {
     return res.status(400).json({ message: error.message });
   }

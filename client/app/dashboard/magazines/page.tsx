@@ -92,7 +92,6 @@ export default function MagazinesPage() {
     setDescription("");
     setPrice("");
     setCoverImageFile(null);
-    setPdfFile(null);
     if (coverImageRef.current) coverImageRef.current.value = "";
     if (pdfRef.current) pdfRef.current.value = "";
   };
@@ -303,25 +302,7 @@ export default function MagazinesPage() {
                 </div>
               </div>
 
-              <div className="grid w-full max-w-full items-center gap-1.5">
-                <Label>Upload your Magazine Pdf</Label>
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-4">
-                    <Input
-                      disabled={magazineFileUploadStatus.upload}
-                      type="file"
-                      onChange={handleMagazinePdfFileUrlChange}
-                      className="cursor-pointer"
-                    />
-                    {magazineFileUploadStatus.upload && (
-                      <>
-                        <Progress value={magazineFileUploadStatus.progress} />
-                        {`${Math.round(magazineFileUploadStatus.progress)}%`}
-                      </>
-                    )}
-                  </div>
-                </div>
-              </div>
+            
             </div>
 
             <DialogFooter className="mt-6">

@@ -9,6 +9,12 @@ export const findAllPosts = async (month, year) => {
   return await Post.find({month : month, year: year}).sort({ createdAt: -1 });
 };
 
+export const findAllPost = async () => {
+  return await Post.find().sort({ _id: -1 });
+};
+
+
+
 export const findPosts = async (month, year) => {
   return await Post.find({month : month, year: year}).select('month year title description body coverImage').sort({ createdAt: -1 });
 };
