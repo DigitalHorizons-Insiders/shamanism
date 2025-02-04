@@ -119,14 +119,14 @@ const AskShaman = () => {
           <div className="z-10 mx-auto px-4">
             <div className="absolute left-[50%] translate-x-[-50%] w-[90%] sm:w-[70%] bottom-[15%]">
               <h2 className="text-white mb-6 uppercase text-center">
-                <span className="font-polysans text-4xl sm:text-4xl md:text-8xl xl:text-6xl 2xl:text-8xl block sm:inline">
+                <span className="font-primary text-4xl sm:text-4xl md:text-8xl xl:text-6xl 2xl:text-8xl block sm:inline">
                   Ask{" "}
                 </span>
-                <span className="font-polysans text-4xl sm:text-4xl md:text-8xl xl:text-6xl 2xl:text-8xl font-extrabold">
+                <span className="font-primary text-4xl sm:text-4xl md:text-8xl xl:text-6xl 2xl:text-8xl font-extrabold">
                   The Shaman
                 </span>
               </h2>
-              <p className="font-inter text-white text-base sm:text-lg mx-auto leading-relaxed text-center w-full">
+              <p className="font-secondary text-white text-base sm:text-lg mx-auto leading-relaxed text-center w-full">
                 Welcome to the New Year with Clarity, Healing, and Positive
                 Change. As the New Year rolls in, many of us find ourselves
                 filled with intentions for a fresh start whether it's to get
@@ -147,12 +147,12 @@ const AskShaman = () => {
           <div className="container mx-auto px-4 max-w-[80%]">
             <form
               onSubmit={handleSubmit}
-              className="space-y-6 font-inter text-lg"
+              className="space-y-6 font-secondary text-lg"
             >
               {/* Name Row */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="flex flex-col">
-                  <label className="font-polysans font-normal mb-2 text-gray-600">
+                  <label className="font-primary font-normal mb-2 text-gray-600">
                     Firstname
                   </label>
                   <input
@@ -165,7 +165,7 @@ const AskShaman = () => {
                   />
                 </div>
                 <div className="flex flex-col">
-                  <label className="font-polysans font-normal mb-2 text-gray-700">
+                  <label className="font-primary font-normal mb-2 text-gray-700">
                     Lastname
                   </label>
                   <input
@@ -182,7 +182,7 @@ const AskShaman = () => {
               {/* Location Row */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="flex flex-col">
-                  <label className="font-polysans font-normal mb-2 text-gray-700">
+                  <label className="font-primary font-normal mb-2 text-gray-700">
                     Country
                   </label>
                   <input
@@ -195,7 +195,7 @@ const AskShaman = () => {
                   />
                 </div>
                 <div className="flex flex-col">
-                  <label className="font-polysans font-normal mb-2 text-gray-700">
+                  <label className="font-primary font-normal mb-2 text-gray-700">
                     City
                   </label>
                   <input
@@ -211,7 +211,7 @@ const AskShaman = () => {
 
               {/* Email */}
               <div className="flex flex-col">
-                <label className="font-polysans font-normal mb-2 text-gray-700">
+                <label className="font-primary font-normal mb-2 text-gray-700">
                   Email
                 </label>
                 <input
@@ -226,7 +226,7 @@ const AskShaman = () => {
 
               {/* Question */}
               <div className="flex flex-col">
-                <label className="font-polysans font-normal mb-2 text-gray-700">
+                <label className="font-primary font-normal mb-2 text-gray-700">
                   Question <span className="text-red-500">*</span>
                 </label>
                 <textarea
@@ -244,7 +244,7 @@ const AskShaman = () => {
                 <button
                   disabled={isLoading}
                   type="submit"
-                  className="bg-[#F2842D] hover:bg-[#F2842D]/90 text-white px-4 py-3 rounded-[5px] font-polysans font-medium text-lg transition-colors flex items-center gap-1"
+                  className="bg-[#F2842D] hover:bg-[#F2842D]/90 text-white px-4 py-3 rounded-[5px] font-primary font-medium text-lg transition-colors flex items-center gap-1"
                 >
                   {isLoading ? (
                     <span className="pb-[2px]">Sharing...</span>
@@ -347,17 +347,17 @@ const AskShaman = () => {
             </div>
 
             {/* View All button centered at bottom */}
-           {/* View All button centered at bottom */}
-<div className="flex justify-center mb-12">
-  <Link 
-    href="/ask/all"
-    className="group backdrop-blur-sm bg-black/80 text-white/90 hover:text-white px-8 py-4 rounded-full font-polysans font-medium transition-all duration-500 flex items-center gap-3 border border-white/10 shadow-[0_0_20px_rgba(0,0,0,0.15)] hover:shadow-[0_0_25px_rgba(255,255,255,0.1)] hover:-translate-y-0.5 relative overflow-hidden"
-  >
-    <span className="relative z-10">View All Questions</span>
-    <CircleChevronRight className="w-6 h-6 text-white/80 group-hover:text-white transition-transform duration-500 group-hover:translate-x-1 relative z-10" />
-    <div className="absolute inset-0 bg-gradient-to-r from-gray-900/50 via-black/50 to-gray-900/50 group-hover:via-gray-800/50 transition-all duration-500"></div>
-  </Link>
-</div>
+            {/* View All button centered at bottom */}
+            <div className="flex justify-center mb-12">
+              <Link
+                href="/ask/all"
+                className="group backdrop-blur-sm bg-black/80 text-white/90 hover:text-white px-8 py-4 rounded-full font-primary font-medium transition-all duration-500 flex items-center gap-3 border border-white/10 shadow-[0_0_20px_rgba(0,0,0,0.15)] hover:shadow-[0_0_25px_rgba(255,255,255,0.1)] hover:-translate-y-0.5 relative overflow-hidden"
+              >
+                <span className="relative z-10">View All Questions</span>
+                <CircleChevronRight className="w-6 h-6 text-white/80 group-hover:text-white transition-transform duration-500 group-hover:translate-x-1 relative z-10" />
+                <div className="absolute inset-0 bg-gradient-to-r from-gray-900/50 via-black/50 to-gray-900/50 group-hover:via-gray-800/50 transition-all duration-500"></div>
+              </Link>
+            </div>
           </div>
         </section>
       </div>

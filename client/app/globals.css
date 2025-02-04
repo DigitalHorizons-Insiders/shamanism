@@ -188,6 +188,13 @@
 }
 
 @font-face {
+  font-family: "Mosvita";
+  src: url("/fonts/Mosvita/Mosvita-Medium.ttf") format("truetype");
+  font-weight: 300; /* Light */
+  font-style: normal;
+}
+
+@font-face {
   font-family: "Polysans";
   src: url("/fonts/Polysans/polysans_slim.ttf") format("truetype");
   font-weight: 300; /* Light */

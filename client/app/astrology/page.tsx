@@ -29,10 +29,10 @@ function page() {
             </p>
             <h2 className="text-white text-4xl sm:text-5xl lg:text-6xl uppercase">
               <div className="flex justify-center items-center flex-wrap">
-                <span className="font-polysans text-5xl sm:text-7xl lg:text-8xl xl:text-6xl 2xl:text-8xl">
+                <span className="font-primary text-5xl sm:text-7xl lg:text-8xl xl:text-6xl 2xl:text-8xl">
                   Astro
                 </span>
-                <span className="font-polysans font-extrabold text-5xl sm:text-7xl lg:text-8xl xl:text-6xl 2xl:text-8xl">
+                <span className="font-primary font-extrabold text-5xl sm:text-7xl lg:text-8xl xl:text-6xl 2xl:text-8xl">
                   logy
                 </span>
               </div>

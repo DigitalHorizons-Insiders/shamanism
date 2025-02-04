@@ -57,7 +57,7 @@ const getColorsBySign = (signName: string): ColorScheme => {
 
 export const fetchZodiacSigns = async (): Promise<ZodiacSign[]> => {
   try {
-    const response = await fetch('http://localhost:8000/api/astrology/zodiac-signs');
+    const response = await fetch(`${process.env.BACKEND_BASE_URL}/astrology/zodiac-signs`);
     if (!response.ok) {
       throw new Error(`HTTP error! status: ${response.status}`);
     }

@@ -75,7 +75,7 @@ const DynamicParagraphsField: React.FC<DynamicParagraphsFieldProps> = ({
   });
 
   const addParagraph = () => {
-    append(''); 
+    append('');
   };
 
   const removeParagraph = (index: number) => {
@@ -133,7 +133,7 @@ const DynamicParagraphsField: React.FC<DynamicParagraphsFieldProps> = ({
   );
 };
 
- function Page() {
+function Page() {
   const [retreats, setRetreats] = useState<Retreat[]>([]);
   const [filterMonth, setFilterMonth] = useState(months[0]);
   const [filterYear, setFilterYear] = useState(new Date().getFullYear());
@@ -205,7 +205,7 @@ const DynamicParagraphsField: React.FC<DynamicParagraphsFieldProps> = ({
       try {
         const response = await fetch(`http://localhost:8000/api/retreats/${id}`, {
           method: 'DELETE',
-          headers:{
+          headers: {
             Authorization: `Bearer ${session?.user?.token || ''}`
           }
         });
@@ -382,65 +382,65 @@ const DynamicParagraphsField: React.FC<DynamicParagraphsFieldProps> = ({
         </div>
 
         <div className="space-y-6">
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-          {retreats.map((retreat, index) => (
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+            {retreats.map((retreat, index) => (
               <div key={index} className="px-4 group">
-              <div className="relative h-[450px] overflow-hidden">
-                <div
-                  className="absolute inset-0 w-full h-full bg-cover bg-center transform transition-transform duration-700 group-hover:scale-110"
-                  style={{
-                    backgroundImage: `url('${retreat.imgUrl}')`,
-                  }}
-                >
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent"></div>
-                </div>
+                <div className="relative h-[450px] overflow-hidden">
+                  <div
+                    className="absolute inset-0 w-full h-full bg-cover bg-center transform transition-transform duration-700 group-hover:scale-110"
+                    style={{
+                      backgroundImage: `url('${retreat.imgUrl}')`,
+                    }}
+                  >
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent"></div>
+                  </div>
 
-                <div className="relative h-full flex flex-col justify-between p-8 text-white">
-                  <div className="space-y-4">
-                    <div className="overflow-hidden">
-                      <h3 className="font-polysans-median text-3xl">
-                        {retreat.inn}
-                      </h3>
+                  <div className="relative h-full flex flex-col justify-between p-8 text-white">
+                    <div className="space-y-4">
+                      <div className="overflow-hidden">
+                        <h3 className="font-primary-median text-3xl">
+                          {retreat.inn}
+                        </h3>
+                      </div>
+                      <div className="overflow-hidden">
+                        <p className="font-primary-slim text-xl text-gray-200">
+                          {retreat.location}
+                        </p>
+                      </div>
                     </div>
-                    <div className="overflow-hidden">
-                      <p className="font-polysans-slim text-xl text-gray-200">
-                        {retreat.location}
+
+                    <div className="max-w-md">
+                      <p className="font-primary-slim text-sm leading-relaxed h-[182px] overflow-hidden">
+                        {retreat.topPara[0]}
                       </p>
                     </div>
-                  </div>
 
-                  <div className="max-w-md">
-                    <p className="font-polysans-slim text-sm leading-relaxed h-[182px] overflow-hidden">
-                      {retreat.topPara[0]}
-                    </p>
-                  </div>
 
-                  
 
-                  <div className="flex justify-between items-center mt-4">
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      className="text-blue-600 flex items-center gap-2"
-                      onClick={() => handleEdit(retreat)}
-                    >
-                      <Pencil className="h-4 w-4" />
-                      Edit
-                    </Button>
-                    <Button
-                      variant="destructive"
-                      size="sm"
-                      className="text-white flex items-center gap-2"
-                      onClick={() => handleDelete(retreat._id)}
-                    >
-                      <Trash2 className="h-4 w-4" />
-                      Delete
-                    </Button>
+                    <div className="flex justify-between items-center mt-4">
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="text-blue-600 flex items-center gap-2"
+                        onClick={() => handleEdit(retreat)}
+                      >
+                        <Pencil className="h-4 w-4" />
+                        Edit
+                      </Button>
+                      <Button
+                        variant="destructive"
+                        size="sm"
+                        className="text-white flex items-center gap-2"
+                        onClick={() => handleDelete(retreat._id)}
+                      >
+                        <Trash2 className="h-4 w-4" />
+                        Delete
+                      </Button>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-          ))}
+            ))}
           </div>
 
           {retreats.length === 0 && (
@@ -482,7 +482,7 @@ const DynamicParagraphsField: React.FC<DynamicParagraphsFieldProps> = ({
                             <Upload className="h-4 w-4" />
                             {isUploading ? `Uploading ${uploadProgress}%` : 'Upload Image'}
                           </label>
-                          {field.value && ( <Check className='mt-2 text-green-500'/>) }
+                          {field.value && (<Check className='mt-2 text-green-500' />)}
                         </div>
                         {isUploading && (
                           <div className="w-full bg-gray-200 rounded-full h-2.5">
@@ -492,7 +492,7 @@ const DynamicParagraphsField: React.FC<DynamicParagraphsFieldProps> = ({
                             ></div>
                           </div>
                         )}
-                        
+
                       </div>
                     </FormControl>
                     <FormMessage />

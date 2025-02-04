@@ -52,10 +52,10 @@ const OurShamans: React.FC = () => {
               Wisdom Keepers: Shamans of the Sacred Path
             </p>
             <h2 className="text-white md:text-5xl lg:text-6xl mb-[4rem] uppercase text-center">
-              <span className="font-polysans text-5xl md:text-8xl xl:text-6xl 2xl:text-8xl">
+              <span className="font-primary text-5xl md:text-8xl xl:text-6xl 2xl:text-8xl">
                 Our{" "}
               </span>
-              <span className="font-polysans font-extrabold text-5xl md:text-8xl xl:text-6xl 2xl:text-8xl">
+              <span className="font-primary font-extrabold text-5xl md:text-8xl xl:text-6xl 2xl:text-8xl">
                 Shamans
               </span>
             </h2>
@@ -76,13 +76,13 @@ const OurShamans: React.FC = () => {
           </div>
 
           <section className="flex h-fit justify-center flex-col lg:w-1/2 xl:w-[35%] 2xl:w-1/2">
-            <p className="text-xs xl:text-[9px] 2xl:text-xs font-inter text-[#F2842D] uppercase">
+            <p className="text-xs xl:text-[9px] 2xl:text-xs font-secondary text-[#F2842D] uppercase">
               Wisdom Keepers
             </p>
-            <h2 className="text-4xl xl:text-2xl 2xl:text-4xl font-polysans font-semibold text-gray-800 mt-4 xl:mt-2 2xl:mt-4">
+            <h2 className="text-4xl xl:text-2xl 2xl:text-4xl font-primary font-semibold text-gray-800 mt-4 xl:mt-2 2xl:mt-4">
               Shamans of the Sacred Path
             </h2>
-            <p className="font-inter text-base xl:text-xs 2xl:text-base text-gray-600 mt-8 xl:mt-6 2xl:mt-8">
+            <p className="font-secondary text-base xl:text-xs 2xl:text-base text-gray-600 mt-8 xl:mt-6 2xl:mt-8">
               The following profiles highlight the profound wisdom and healing traditions of some of the
               most revered shamans from around the world. Each of these spiritual leaders embodies a
               unique connection to the Earth, the sacred, and the ancient practices that have been
@@ -113,7 +113,7 @@ const OurShamans: React.FC = () => {
               />
               <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-transparent to-black/80"></div>
               <div className="absolute bottom-4 left-4 right-4">
-                <h3 className="text-white text-base sm:text-lg font-bold font-inter">
+                <h3 className="text-white text-base sm:text-lg font-bold font-secondary">
                   {profile.name}
                 </h3>
                 <p className="text-gray-300 text-xs sm:text-sm mt-1">

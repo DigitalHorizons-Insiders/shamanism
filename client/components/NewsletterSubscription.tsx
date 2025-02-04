@@ -71,7 +71,7 @@ const NewsletterSubscription = () => {
       />
       <input
         type="email"
-        className="bg-white w-96 border rounded-full px-6 py-4 focus:outline-none focus:ring-2 focus:ring-orange-500 placeholder:font-inter placeholder:font-normal"
+        className="bg-white w-96 border rounded-full px-6 py-4 focus:outline-none focus:ring-2 focus:ring-orange-500 placeholder:font-secondary placeholder:font-normal"
         placeholder="Your email"
         value={email}
         onChange={(e) => setEmail(e.target.value)}

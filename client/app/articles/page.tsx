@@ -8,7 +8,7 @@ import axios from "axios";
 import { format } from "date-fns";
 import { enUS } from "date-fns/locale";
 import Link from "next/link";
-import { Book, FileText, Mic, Video,CircleChevronRight } from "lucide-react";
+import { Book, FileText, Mic, Video, CircleChevronRight } from "lucide-react";
 
 const heights = {
   odd: {
@@ -165,7 +165,7 @@ const Articles = () => {
             }}
           >
             {author && (
-              <p className="flex items-center text-xs text-gray-300 font-polysans">
+              <p className="flex items-center text-xs text-gray-300 font-primary">
                 <span className="block pr-2">{author}</span>
                 <span className="block pr-2">
                   <FaCircle size={4} />
@@ -177,7 +177,7 @@ const Articles = () => {
                 </span>
               </p>
             )}
-            <h2 className="text-gray-100 mt-3 text-lg font-polysans font-semibold">
+            <h2 className="text-gray-100 mt-3 text-lg font-primary font-semibold">
               {heading} {subHeading && ` - ${subHeading}`}
             </h2>
             <p className="mt-4 text-sm text-gray-200">
@@ -203,24 +203,24 @@ const Articles = () => {
     return (
       <a href={book.link} target="_blank" rel="noopener noreferrer" key={book._id}>
         <div className="w-full flex flex-col items-center rounded-md overflow-hidden">
-        <Image
-          loading="lazy"
-          height={700}
-          width={700}
-          src={book.imageUrl}
-          alt={book.bookName}
-          className="w-full h-full object-center object-contain bg-[#e6f1f8]"
-          style={{
-            height:
-              index % 2 === 0
-                ? heights.even.mobile === "250px" 
-                  ? "350px"
-                  : heights.even.mobile
-                : heights.odd.mobile === "300px"
-                  ? "400px"
-                  : heights.odd.mobile,
-          }}
-        />
+          <Image
+            loading="lazy"
+            height={700}
+            width={700}
+            src={book.imageUrl}
+            alt={book.bookName}
+            className="w-full h-full object-center object-contain bg-[#e6f1f8]"
+            style={{
+              height:
+                index % 2 === 0
+                  ? heights.even.mobile === "250px"
+                    ? "350px"
+                    : heights.even.mobile
+                  : heights.odd.mobile === "300px"
+                    ? "400px"
+                    : heights.odd.mobile,
+            }}
+          />
           <div
             className="button-content w-full px-4 pt-6 pb-8"
             style={{
@@ -231,7 +231,7 @@ const Articles = () => {
                   : heights.bottom.oddMobile,
             }}
           >
-            <h2 className="text-gray-100 mt-3 text-lg font-polysans font-semibold">
+            <h2 className="text-gray-100 mt-3 text-lg font-primary font-semibold">
               {book.bookName}
             </h2>
             <p className="mt-4 text-sm text-gray-200">
@@ -240,7 +240,7 @@ const Articles = () => {
             <div className="flex mt-4 items-center justify-start">
               <p className="text-gray-100 font-semibold w-[255px]">{book.price}</p>
               <span className="block pr-2">
-                <FaCircle size={4} className="text-[#cacaca] "/>
+                <FaCircle size={4} className="text-[#cacaca] " />
               </span>
               <span className="block pr-2 text-[#cacaca] w-[40%]">{book.author}</span>
             </div>
@@ -252,33 +252,33 @@ const Articles = () => {
 
 
 
-  
-const renderViewAllButton = () => {
-  switch (activeItem) {
-    case "Articles":
-      return (
-        <Link 
-          href="/articles/all" 
-          className="group flex items-center gap-2 px-8 py-3.5 bg-gray-200/10 hover:bg-gray-200/20 text-gray-200 rounded-full transition-all duration-300 font-polysans text-lg backdrop-blur-sm border border-gray-200/20"
-        >
-          View All Articles
-          <CircleChevronRight className="w-6 h-6 group-hover:translate-x-1 transition-transform duration-300" />
-        </Link>
-      );
-    case "Books":
-      return (
-        <Link 
-          href="/books/all" 
-          className="group flex items-center gap-2 px-8 py-3.5 bg-gray-200/10 hover:bg-gray-200/20 text-gray-200 rounded-full transition-all duration-300 font-polysans text-lg backdrop-blur-sm border border-gray-200/20"
-        >
-          View All Books
-          <CircleChevronRight className="w-6 h-6 group-hover:translate-x-1 transition-transform duration-300" />
-        </Link>
-      );
-    default:
-      return null;
-  }
-};
+
+  const renderViewAllButton = () => {
+    switch (activeItem) {
+      case "Articles":
+        return (
+          <Link
+            href="/articles/all"
+            className="group flex items-center gap-2 px-8 py-3.5 bg-gray-200/10 hover:bg-gray-200/20 text-gray-200 rounded-full transition-all duration-300 font-primary text-lg backdrop-blur-sm border border-gray-200/20"
+          >
+            View All Articles
+            <CircleChevronRight className="w-6 h-6 group-hover:translate-x-1 transition-transform duration-300" />
+          </Link>
+        );
+      case "Books":
+        return (
+          <Link
+            href="/books/all"
+            className="group flex items-center gap-2 px-8 py-3.5 bg-gray-200/10 hover:bg-gray-200/20 text-gray-200 rounded-full transition-all duration-300 font-primary text-lg backdrop-blur-sm border border-gray-200/20"
+          >
+            View All Books
+            <CircleChevronRight className="w-6 h-6 group-hover:translate-x-1 transition-transform duration-300" />
+          </Link>
+        );
+      default:
+        return null;
+    }
+  };
 
   return (
     <div className="w-full min-h-screen">
@@ -293,7 +293,7 @@ const renderViewAllButton = () => {
           <div className="absolute inset-0 bg-black opacity-80"></div>
         </div>
         <div className="z-10 w-full px-4 md:px-6 lg:w-[65%] xl:w-[60%] 2xl:w-[55%] mx-auto mt-28 lg:mt-[8rem] xl:mt-[9rem] 2xl:mt-[15rem]">
-          <h1 className="text-2xl md:text-4xl lg:text-[50px] xl:text-[50px] 2xl:text-[60px] ml-2 leading-tight lg:leading-[1] font-polysans font-extrabold text-gray-300 mb-8 lg:mb-12 xl:mb-14 2xl:mb-16">
+          <h1 className="text-2xl md:text-4xl lg:text-[50px] xl:text-[50px] 2xl:text-[60px] ml-2 leading-tight lg:leading-[1] font-primary font-extrabold text-gray-300 mb-8 lg:mb-12 xl:mb-14 2xl:mb-16">
             <span className="block">Discovering the Harmony</span>
             <span className="block">Between Spirit and Nature</span>
           </h1>
@@ -308,7 +308,7 @@ const renderViewAllButton = () => {
               <button
                 key={item.name}
                 onClick={() => handleDataFetch(item.name)}
-                className={` px-3 py-1 md:px-4 md:py-2 border border-spacing-2 font-polysans border-gray-300  font-bold rounded-full hover:bg-gray-300 hover:text-black transition-colors flex items-center gap-2 text-xs md:text-base ${activeItem === item.name ? "bg-gray-300 text-black" : "text-gray-300"}`}
+                className={` px-3 py-1 md:px-4 md:py-2 border border-spacing-2 font-primary border-gray-300  font-bold rounded-full hover:bg-gray-300 hover:text-black transition-colors flex items-center gap-2 text-xs md:text-base ${activeItem === item.name ? "bg-gray-300 text-black" : "text-gray-300"}`}
               >
                 {item.icon}
                 {item.name}
@@ -348,11 +348,11 @@ const renderViewAllButton = () => {
             </>
           )}
 
- {/* View All Button */}
-{/* Conditional View All Button */}
-<div className="w-full flex justify-center mt-12 mb-16">
-  {renderViewAllButton()}
-</div>
+          {/* View All Button */}
+          {/* Conditional View All Button */}
+          <div className="w-full flex justify-center mt-12 mb-16">
+            {renderViewAllButton()}
+          </div>
         </div>
       </section>
     </div>
