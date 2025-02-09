@@ -102,15 +102,15 @@ const Retreats = () => {
         <div className="z-10 md:mx-auto px-4">
           <div className="absolute left-[50%] translate-x-[-50%] w-[95%] 2xl:bottom-[15%] max-2xl:bottom-[15%] sm:w-[90%] lg:w-[70%]">
             <h2 className="text-white text-center uppercase mx-8 md:text-5xl lg:text-6xl mb-8">
-              <span className="font-polysans text-4xl md:text-7xl xl:text-5xl 2xl:text-7xl">
+              <span className="font-primary text-4xl md:text-7xl xl:text-5xl 2xl:text-7xl">
                 Shamanic
               </span>
               <br />
-              <span className="font-polysans text-5xl font-extrabold md:text-8xl xl:text-6xl 2xl:text-8xl">
+              <span className="font-primary text-5xl font-extrabold md:text-8xl xl:text-6xl 2xl:text-8xl">
                 Retreats
               </span>
             </h2>
-            <p className="font-polysans-slim text-gray-200 text-lg  md:mx-auto lg:leading-relaxed text-center w-full font-inter">
+            <p className="font-primary-slim text-gray-200 text-lg  md:mx-auto lg:leading-relaxed text-center w-full font-secondary">
               In the heart of the modern Americas lies a world of unspoilt
               ancient wisdom, waiting to be rediscovered. While the bustling
               cities and fast-paced lifestyle often steal the spotlight, there
@@ -138,7 +138,7 @@ const Retreats = () => {
           <p className="font-satisfy font-light text-5xl md:text-6xl text-center mt-[2rem] text-gray-700">
             Want to try <span className="text-red-800">something new?</span>
           </p>
-          <p className="mt-[1rem] text-center font-inter text-lg text-gray-700">
+          <p className="mt-[1rem] text-center font-secondary text-lg text-gray-700">
             Try a Shamanic Retreat, Resort or just a hideaway for peaceful
             relaxation, rejuvenating and wellness. Here are a few we recommend.
             These Native American resorts that offer visitors a chance to
@@ -170,19 +170,19 @@ const Retreats = () => {
                         <div className="relative h-full flex flex-col justify-between p-8 text-white">
                           <div className="space-y-4">
                             <div className="">
-                              <h3 className="font-polysans h-[30px] overflow-hidden text-3xl transform translate-y-[18rem] group-hover:h-full group-hover:translate-y-0 transition-transform duration-500">
+                              <h3 className="font-primary h-[30px] overflow-hidden text-3xl transform translate-y-[18rem] group-hover:h-full group-hover:translate-y-0 transition-transform duration-500">
                                 {retreat.inn}
                               </h3>
                             </div>
                             <div className="overflow-hidden">
-                              <p className="font-polysans-slim text-xl text-gray-200 transform translate-y-full group-hover:translate-y-0 transition-transform duration-500">
+                              <p className="font-primary-slim text-xl text-gray-200 transform translate-y-full group-hover:translate-y-0 transition-transform duration-500">
                                 {retreat.location}
                               </p>
                             </div>
                           </div>
 
                           <div className="max-w-md">
-                            <p className="font-polysans-slim text-sm leading-relaxed opacity-0 transform translate-y-8 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500">
+                            <p className="font-primary-slim text-sm leading-relaxed opacity-0 transform translate-y-8 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500">
                               {retreat.topPara[0]}
                             </p>
                           </div>
@@ -198,7 +198,7 @@ const Retreats = () => {
                               >
                                 Visit Website
                               </a>
-                              <span className="text-sm font-polysans-slim opacity-75">
+                              <span className="text-sm font-primary-slim opacity-75">
                                 {retreat.number}
                               </span>
                             </div>
@@ -213,7 +213,7 @@ const Retreats = () => {
               <div className="h-[450px] w-full flex items-center justify-center">
                 {/* Centered text container */}
                 <div className="relative h-full w-full flex items-center justify-center">
-                  <p className="text-center text-gray-600 font-polysans text-xl md:text-2xl lg:text-3xl px-4">
+                  <p className="text-center text-gray-600 font-primary text-xl md:text-2xl lg:text-3xl px-4">
                     Our next series of transformative shamanic retreats is
                     currently being planned.
                   </p>

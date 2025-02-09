@@ -4,6 +4,7 @@ import {
   fetchMagazineById,
   saveMagazine,
   getAllMagazineServices,
+  updateMagazineEmailContent
 } from "../services/magazineService.js";
 
 export const getAllMagazinesController = async (req, res) => {
@@ -21,6 +22,30 @@ export const getAllMagazinesController = async (req, res) => {
     res
       .status(500)
       .json({ message: "Error fetching magazine", error: error.message });
+  }
+};
+
+export const updateEmailContent = async (req, res) => {
+  try {
+    const { magazineId } = req.params;
+    const { emailSubject, emailHtmlContent } = req.body;
+
+    const updatedMagazine = await updateMagazineEmailContent(
+      magazineId,
+      emailSubject,
+      emailHtmlContent
+    );
+
+    return res.status(200).json({
+      success: true,
+      data: updatedMagazine,
+      message: 'Magazine email content updated successfully'
+    });
+  } catch (error) {
+    return res.status(400).json({
+      success: false,
+      error: error.message
+    });
   }
 };
 

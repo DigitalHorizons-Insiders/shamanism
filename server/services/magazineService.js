@@ -4,6 +4,7 @@ import {
   findMagazineByFilename,
   findMagazineById,
   saveNewMagazine,
+  updateEmailContent
 } from "../repositories/magazineRepository.js";
 import Magazine from "../models/magazinesModels.js";
 
@@ -14,6 +15,32 @@ export const getAllMagazineServices = async () => {
     return magazines;
   } catch (error) {
     throw new Error(`Error fetching magazines: ${error.message}`);
+  }
+};
+// service to update the email field
+export const updateMagazineEmailContent = async (magazineId, emailSubject, emailHtmlContent) => {
+  if (!magazineId) {
+    throw new Error('Magazine ID is required');
+  }
+
+  if (!emailSubject || !emailHtmlContent) {
+    throw new Error('Email subject and HTML content are required');
+  }
+
+  try {
+    const updatedMagazine = await updateEmailContent(
+      magazineId,
+      emailSubject,
+      emailHtmlContent
+    );
+
+    if (!updatedMagazine) {
+      throw new Error('Magazine not found');
+    }
+
+    return updatedMagazine;
+  } catch (error) {
+    throw new Error(`Error in magazine service: ${error.message}`);
   }
 };
 

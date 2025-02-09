@@ -8,16 +8,7 @@ const config: Config = {
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
-
-
-    
     extend: {
-
-
-
-
-
-
       backgroundImage: {
         "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
         "gradient-conic":
@@ -99,9 +90,10 @@ const config: Config = {
       },
       fontFamily: {
         inter: ["Inter", "sans-serif"],
-        polysans: ["Polysans", "sans-serif"],
+        primary: ["Polysans", "sans-serif"],
         cookie: ["Cookie", "cursive"],
         satisfy: ["satisfy", "cursive"],
+        secondary: ['Mosvita', "sans-serif"]
       },
     },
   },

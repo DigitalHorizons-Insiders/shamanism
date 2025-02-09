@@ -18,38 +18,13 @@ const WhatsHot: React.FC = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const getMonthName = (monthNumber: number): string => {
-    const monthNames = [
-      "January",
-      "February",
-      "March",
-      "April",
-      "May",
-      "June",
-      "July",
-      "August",
-      "September",
-      "October",
-      "November",
-      "December",
-    ];
-    return monthNames[monthNumber - 1];
-  };
-
   const fetchHotItems = async () => {
     try {
       setIsLoading(true);
       setError(null);
 
-      const queryParams = new URLSearchParams();
-      const currentDate = new Date();
-      queryParams.append("year", currentDate.getFullYear().toString());
-      queryParams.append("month", getMonthName(currentDate.getMonth() + 1));
-
       const response = await fetch(
-        `${
-          process.env.BACKEND_BASE_URL
-        }/posts/fetchPostOnly?${queryParams.toString()}`,
+        `${process.env.BACKEND_BASE_URL}/posts/getallposts`,
         {
           headers: {
             Authorization: `Bearer ${session?.user?.token || ""}`,
@@ -121,10 +96,10 @@ const WhatsHot: React.FC = () => {
               Explore what&apos;s hot right now
             </p>
             <h2 className="text-gray-200 text-4xl sm:text-4xl lg:text-6xl mb-4 sm:mb-6 uppercase text-center mt-3 md:mt-0 xl:mt-1 2xl:mt-0">
-              <span className="font-polysans text-5xl sm:text-6xl lg:text-8xl xl:text-6xl 2xl:text-8xl">
+              <span className="font-primary text-5xl sm:text-6xl lg:text-8xl xl:text-6xl 2xl:text-8xl">
                 What&apos;s{" "}
               </span>
-              <span className="font-polysans font-extrabold text-5xl sm:text-6xl lg:text-8xl xl:text-6xl 2xl:text-8xl">
+              <span className="font-primary font-extrabold text-5xl sm:text-6xl lg:text-8xl xl:text-6xl 2xl:text-8xl">
                 Hot
               </span>
             </h2>
@@ -161,18 +136,24 @@ const WhatsHot: React.FC = () => {
     </div>
   );
 };
-
+const currentMonth = new Date().toLocaleString("en-US", { month: "long" });
 const ItemContent: React.FC<{ item: HotItem }> = ({ item }) => (
   <div className="flex-1 space-y-2 sm:space-y-3 order-2 lg:order-1 px-2 sm:px-0 ">
-    <div className="font-mono text-xs tracking-wider text-gray-600">
+    <div
+      className={`font-mono text-xs tracking-wider ${
+        item.month === currentMonth
+          ? "inline-block px-4 py-2 rounded-2xl bg-[#fbf9f4] border text-[#f07930] border-[#f07930] font-bold"
+          : "text-gray-600"
+      }`}
+    >
       WHAT&apos;S HOT {item.month} {item.year}
     </div>
 
-    <h2 className="text-lg sm:text-xl lg:text-2xl font-medium tracking-tight text-gray-900 font-polysans ">
+    <h2 className="text-lg sm:text-xl lg:text-2xl font-medium tracking-tight text-gray-900 font-primary ">
       {item.title}
     </h2>
 
-    <p className="font-inter text-sm sm:text-base text-gray-600 leading-relaxed">
+    <p className="font-secondary text-sm sm:text-base text-gray-600 leading-relaxed">
       {item.description}
     </p>
 

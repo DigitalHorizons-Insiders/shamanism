@@ -99,7 +99,7 @@ const NewsletterSubscriptionSticky: React.FC = () => {
   if (!isVisible) return null;
 
   return (
-    <div className="fixed z-10 hidden md:block font-polysans bottom-0 left-0 border-none right-0 bg-gray-700 shadow-lg py-2">
+    <div className="fixed z-10 hidden md:block font-primary bottom-0 left-0 border-none right-0 bg-gray-700 shadow-lg py-2">
       <Toaster
         expand={true}
         richColors
@@ -116,9 +116,8 @@ const NewsletterSubscriptionSticky: React.FC = () => {
         <MdOutlineCancel className="text-white w-6 h-6" size={16} />
       </button>
       <div
-        className={`max-w-4xl ${
-          status.type === "success" ? "hidden" : "block"
-        } mx-auto relative`}
+        className={`max-w-4xl ${status.type === "success" ? "hidden" : "block"
+          } mx-auto relative`}
       >
         <form
           onSubmit={handleSubmit}

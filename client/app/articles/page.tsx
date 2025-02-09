@@ -166,29 +166,27 @@ const Articles = () => {
                   : heights.bottom.oddMobile,
             }}
           >
-            <p className="flex items-center text-xs text-gray-300 font-polysans">
-              {author && (
-                <>
-                  <span className="block pr-2">{author}</span>
-                  <span className="block pr-2">
-                    <FaCircle size={4} />
-                  </span>
-                </>
-              )}
-              <span className="block">
-                {format(new Date(createdAt), "MMMM do, EEEE", {
-                  locale: enUS,
-                })}
-              </span>
-            </p>
-            <h2 className="text-gray-100 mt-3 text-lg font-polysans font-semibold">
+            {author && (
+              <p className="flex items-center text-xs text-gray-300 font-primary">
+                <span className="block pr-2">{author}</span>
+                <span className="block pr-2">
+                  <FaCircle size={4} />
+                </span>
+                <span className="block">
+                  {format(new Date(createdAt), "MMMM do, EEEE", {
+                    locale: enUS,
+                  })}
+                </span>
+              </p>
+            )}
+            <h2 className="text-gray-100 mt-3 text-lg font-primary font-semibold">
               {heading} {subHeading && ` - ${subHeading}`}
             </h2>
             <p className="mt-4 text-sm text-gray-200">
               {content &&
                 content.length > 0 &&
                 content &&
-                content.slice(0, 300)}
+                content.slice(0, 350)}
               ...
               <span className="text-blue-400"> more</span>
             </p>
@@ -240,7 +238,7 @@ const Articles = () => {
                   : heights.bottom.oddMobile,
             }}
           >
-            <h2 className="text-gray-100 mt-3 text-lg font-polysans font-semibold">
+            <h2 className="text-gray-100 mt-3 text-lg font-primary font-semibold">
               {book.bookName}
             </h2>
             <p className="mt-4 text-sm text-gray-200">
@@ -252,9 +250,6 @@ const Articles = () => {
               </p>
               <span className="block pr-2">
                 <FaCircle size={4} className="text-[#cacaca] " />
-              </span>
-              <span className="block pr-2 text-[#cacaca] w-[40%]">
-                {book.author}
               </span>
             </div>
           </div>
@@ -269,7 +264,7 @@ const Articles = () => {
         return (
           <Link
             href="/articles/all"
-            className="group flex items-center gap-2 px-8 py-3.5 bg-gray-200/10 hover:bg-gray-200/20 text-gray-200 rounded-full transition-all duration-300 font-polysans text-lg backdrop-blur-sm border border-gray-200/20"
+            className="group flex items-center gap-2 px-8 py-3.5 bg-gray-200/10 hover:bg-gray-200/20 text-gray-200 rounded-full transition-all duration-300 font-primary text-lg backdrop-blur-sm border border-gray-200/20"
           >
             View All Articles
             <CircleChevronRight className="w-6 h-6 group-hover:translate-x-1 transition-transform duration-300" />
@@ -279,7 +274,7 @@ const Articles = () => {
         return (
           <Link
             href="/books/all"
-            className="group flex items-center gap-2 px-8 py-3.5 bg-gray-200/10 hover:bg-gray-200/20 text-gray-200 rounded-full transition-all duration-300 font-polysans text-lg backdrop-blur-sm border border-gray-200/20"
+            className="group flex items-center gap-2 px-8 py-3.5 bg-gray-200/10 hover:bg-gray-200/20 text-gray-200 rounded-full transition-all duration-300 font-primary text-lg backdrop-blur-sm border border-gray-200/20"
           >
             View All Books
             <CircleChevronRight className="w-6 h-6 group-hover:translate-x-1 transition-transform duration-300" />
@@ -303,7 +298,7 @@ const Articles = () => {
           <div className="absolute inset-0 bg-black opacity-80"></div>
         </div>
         <div className="z-10 w-full px-4 md:px-6 lg:w-[65%] xl:w-[60%] 2xl:w-[55%] mx-auto mt-28 lg:mt-[8rem] xl:mt-[9rem] 2xl:mt-[15rem]">
-          <h1 className="text-2xl md:text-4xl lg:text-[50px] xl:text-[50px] 2xl:text-[60px] ml-2 leading-tight lg:leading-[1] font-polysans font-extrabold text-gray-300 mb-8 lg:mb-12 xl:mb-14 2xl:mb-16">
+          <h1 className="text-2xl md:text-4xl lg:text-[50px] xl:text-[50px] 2xl:text-[60px] ml-2 leading-tight lg:leading-[1] font-primary font-extrabold text-gray-300 mb-8 lg:mb-12 xl:mb-14 2xl:mb-16">
             <span className="block">Discovering the Harmony</span>
             <span className="block">Between Spirit and Nature</span>
           </h1>
@@ -318,7 +313,7 @@ const Articles = () => {
               <button
                 key={item.name}
                 onClick={() => handleDataFetch(item.name)}
-                className={` px-3 py-1 md:px-4 md:py-2 border border-spacing-2 font-polysans border-gray-300  font-bold rounded-full hover:bg-gray-300 hover:text-black transition-colors flex items-center gap-2 text-xs md:text-base ${
+                className={` px-3 py-1 md:px-4 md:py-2 border border-spacing-2 font-primary border-gray-300  font-bold rounded-full hover:bg-gray-300 hover:text-black transition-colors flex items-center gap-2 text-xs md:text-base ${
                   activeItem === item.name
                     ? "bg-gray-300 text-black"
                     : "text-gray-300"

@@ -124,7 +124,7 @@ const HamburgerMenu = () => {
                 >
                   <Link href={item.href}>
                     <div
-                      className="text-2xl font-polysans md:text-2xl hover:text-orange-500 transition-colors duration-300"
+                      className="text-2xl font-primary md:text-2xl hover:text-orange-500 transition-colors duration-300"
                       onClick={toggleMenu}
                     >
                       {item.label}

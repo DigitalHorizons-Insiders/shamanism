@@ -5,6 +5,7 @@ import {
   sortMagazines,
   getMagazinesById,
   getAllMagazinesController,
+  updateEmailContent
 } from "../controllers/magazineController.js";
 import { getLatestMagazine } from "../services/magazineService.js";
 import { authenticateToken } from "../middleware/authMiddleware.js";
@@ -18,6 +19,7 @@ router.get("/get_magazine/:filename", getMagazines);
 router.get("/get_magazine/:id", getMagazinesById);
 router.get("/latest", getLatestMagazine);
 router.get("/sort", sortMagazines);
+<<<<<<< HEAD
 router.put("/:magazineId", async (req, res) => {
   try {
     const magazineId = req.params.magazineId;
@@ -35,5 +37,11 @@ router.put("/:magazineId", async (req, res) => {
     res.status(500).json({ message: error.message });
   }
 });
+=======
+router.patch(
+  '/updatemagazine/:magazineId',
+  updateEmailContent
+);
+>>>>>>> origin/ujj
 
 export default router;

@@ -5,7 +5,6 @@ const magazineSchema = new mongoose.Schema(
     title: { type: String, required: true },
     category: { type: String, required: false, default: "Shamanism" },
     description: { type: String, required: true },
-    filePath: { type: String, required: true }, // Path of the magazine file
     coverImage: { type: String, required: true }, // Path of the cover image
     price: { type: Number, required: false, default: 0 },
     createdBy: {

@@ -92,7 +92,7 @@ const Footer = () => {
         }}
       />
       <footer
-        className="relative font-polysans w-full flex flex-col justify-center bg-gray-100 min-h-[35rem] p-8 gap-[2rem]"
+        className="relative font-primary w-full flex flex-col justify-center bg-gray-100 min-h-[35rem] p-8 gap-[2rem]"
         id="newsletter-subscription"
       >
         <div className="relative flex w-full items-center justify-center">
@@ -102,7 +102,7 @@ const Footer = () => {
               placeholder="Enter your mail to subscribe. It's free"
               onChange={(e) => setEmail(e.target.value)}
               value={email}
-              className="font-polysans outline-none border-none rounded-full py-4 pr-20 text-lg pl-5 w-full bg-white"
+              className="font-primary outline-none border-none rounded-full py-4 pr-20 text-lg pl-5 w-full bg-white"
             />
             <button
               className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white rounded-full"

@@ -72,11 +72,11 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
             {/* Content container */}
             <div className="container w-full mt-32 sm:mt-32 lg:mt-24 relative z-10 ">
               <div className="flex flex-col justify-end w-full pb-8 sm:pb-12 xl:pb-1 2xl:pb-12">
-                <h1 className="font-polysans text-2xl md:text-4xl lg:text-5xl xl:text-6xl 2xl:text-7xl font-extrabold text-gray-900 leading-[2rem] md:leading-[4rem] text-left">
+                <h1 className="font-primary text-2xl md:text-4xl lg:text-5xl xl:text-6xl 2xl:text-7xl font-extrabold text-gray-900 leading-[2rem] md:leading-[4rem] text-left">
                   {heading}
                 </h1>
                 {subHeading && (
-                  <h3 className="font-inter font-regular text-xl sm:text-2xl text-gray-700 leading-snug sm:leading-[29.26px] my-[2rem]">
+                  <h3 className="font-secondary font-regular text-xl sm:text-2xl text-gray-700 leading-snug sm:leading-[29.26px] my-[2rem]">
                     {subHeading}
                   </h3>
                 )}
@@ -129,10 +129,10 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
                 </div>
               )}
               <div className="w-full">
-                <h1 className="font-polysans font-medium text-gray-700 mb-3 sm:mb-5 text-xl sm:text-[24px] leading-tight sm:leading-[26.5px]">
+                <h1 className="font-primary font-medium text-gray-700 mb-3 sm:mb-5 text-xl sm:text-[24px] leading-tight sm:leading-[26.5px]">
                   Author: {author}
                 </h1>
-                <p className="font-inter mb-4 sm:mb-5 max-w-full sm:max-w-[90%] text-sm sm:text-base text-gray-500 tracking-tight">
+                <p className="font-secondary mb-4 sm:mb-5 max-w-full sm:max-w-[90%] text-sm sm:text-base text-gray-500 tracking-tight">
                   {authorInfo}
                 </p>
               </div>

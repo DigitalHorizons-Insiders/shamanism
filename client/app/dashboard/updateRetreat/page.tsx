@@ -89,7 +89,11 @@ const DynamicParagraphsField: React.FC<DynamicParagraphsFieldProps> = ({
   });
 
   const addParagraph = () => {
+<<<<<<< HEAD
     append("");
+=======
+    append('');
+>>>>>>> origin/ujj
   };
 
   const removeParagraph = (index: number) => {
@@ -219,6 +223,7 @@ function Page() {
     if (window.confirm("Are you sure you want to delete this retreat?")) {
       const loadingToast = toast.loading("Deleting retreat...");
       try {
+<<<<<<< HEAD
         const response = await fetch(
           `${process.env.BACKEND_BASE_URL}/retreats/${id}`,
           {
@@ -226,6 +231,12 @@ function Page() {
             headers: {
               Authorization: `Bearer ${session?.user?.token || ""}`,
             },
+=======
+        const response = await fetch(`http://localhost:8000/api/retreats/${id}`, {
+          method: 'DELETE',
+          headers: {
+            Authorization: `Bearer ${session?.user?.token || ''}`
+>>>>>>> origin/ujj
           }
         );
         if (response.ok) {
@@ -430,23 +441,40 @@ function Page() {
                   <div className="relative h-full flex flex-col justify-between p-8 text-white">
                     <div className="space-y-4">
                       <div className="overflow-hidden">
+<<<<<<< HEAD
                         <h3 className="font-polysans-median text-3xl">
+=======
+                        <h3 className="font-primary-median text-3xl">
+>>>>>>> origin/ujj
                           {retreat.inn}
                         </h3>
                       </div>
                       <div className="overflow-hidden">
+<<<<<<< HEAD
                         <p className="font-polysans-slim text-xl text-gray-200">
+=======
+                        <p className="font-primary-slim text-xl text-gray-200">
+>>>>>>> origin/ujj
                           {retreat.location}
                         </p>
                       </div>
                     </div>
 
                     <div className="max-w-md">
+<<<<<<< HEAD
                       <p className="font-polysans-slim text-sm leading-relaxed h-[182px] overflow-hidden">
+=======
+                      <p className="font-primary-slim text-sm leading-relaxed h-[182px] overflow-hidden">
+>>>>>>> origin/ujj
                         {retreat.topPara[0]}
                       </p>
                     </div>
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/ujj
                     <div className="flex justify-between items-center mt-4">
                       <Button
                         variant="outline"
@@ -514,9 +542,13 @@ function Page() {
                               ? `Uploading ${uploadProgress}%`
                               : "Upload Image"}
                           </label>
+<<<<<<< HEAD
                           {field.value && (
                             <Check className="mt-2 text-green-500" />
                           )}
+=======
+                          {field.value && (<Check className='mt-2 text-green-500' />)}
+>>>>>>> origin/ujj
                         </div>
                         {isUploading && (
                           <div className="w-full bg-gray-200 rounded-full h-2.5">
@@ -526,6 +558,10 @@ function Page() {
                             ></div>
                           </div>
                         )}
+<<<<<<< HEAD
+=======
+
+>>>>>>> origin/ujj
                       </div>
                     </FormControl>
                     <FormMessage />
