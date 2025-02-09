@@ -215,6 +215,13 @@ const PageContent = () => {
               >
                 Read this month&apos;s issue
               </Button>
+              <div className="w-full flex justify-end">
+                <Button className="bg-transparent shadow-none underline hover:bg-transparent hover:text-gray-300 " onClick={() => router.push('/magazines')}>
+                  View More
+                </Button>
+
+              </div>
+
             </div>
           </div>
         </div>
