@@ -190,12 +190,10 @@ const PageContent = () => {
 
           {/* Right content */}
           <div className="flex flex-col max-lg:justify-start lg:justify-center 2xl:items-end max-xl:items-center items-end gap-3 lg:gap-8 lg:mr-12 xl:mr-6 2xl:mr-12 cursor-pointer w-full  max-sm:mt-8">
-            <div
-              onClick={handleClick}
-              className="max-sm:w-full max-sm:flex max-sm:flex-col max-sm:items-center  max-sm:space-y-4"
-            >
+            <div className="max-sm:w-full max-sm:flex max-sm:flex-col max-sm:items-center  max-sm:space-y-4">
               <div className="relative max-sm:flex max-sm:justify-center max-sm:w-[80%]">
                 <Image
+                  onClick={handleClick}
                   alt="Latest Shamanic Magazine"
                   height={400}
                   width={400}
@@ -210,18 +208,18 @@ const PageContent = () => {
                 </div>
               </div>
               <Button
-                className="bg-[#F2842D] font-mono uppercase 2xl:text-md 2xl:rounded-xl hover:bg-[#F2842D]/80 xl:text-xs 2xl:text-lg xl:py-4 xl:w-[250px] 2xl:w-[360px] xl:rounded-lg mt-4 max-sm:w-[80%] flex 2xl:py-6 items-center justify-center"
+                className="bg-[#F2842D] font-mono uppercase 2xl:text-md 2xl:rounded-xl hover:bg-[#F2842D]/80 xl:text-xs 2xl:text-lg xl:py-4 xl:w-[250px] 2xl:w-[360px] xl:rounded-lg mt-4 max-sm:w-[80%] flex 2xl:py-6 items-center justify-center w-full"
                 onClick={handleClick}
               >
                 Read this month&apos;s issue
               </Button>
-              <div className="w-full flex justify-end">
-                <Button className="bg-transparent shadow-none underline hover:bg-transparent hover:text-gray-300 " onClick={() => router.push('/magazines')}>
-                  View More
-                </Button>
 
-              </div>
-
+              <Button
+                className="shadow-none underline bg-transparent border-0 font-mono uppercase 2xl:text-md hover:bg-transparent xl:text-xs 2xl:text-lg xl:py-4 xl:w-[250px] 2xl:w-[360px] xl:rounded-lg mt-1 max-sm:w-[80%] flex 2xl:py-6 items-center justify-center w-full"
+                onClick={() => router.push("/magazines")}
+              >
+                View all issues
+              </Button>
             </div>
           </div>
         </div>
