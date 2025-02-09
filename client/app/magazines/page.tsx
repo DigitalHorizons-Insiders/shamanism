@@ -1,6 +1,6 @@
 "use client";
 import React, { useState, useEffect } from "react";
-import { LayoutGrid, List, ShoppingCart, BookOpen } from "lucide-react";
+import { LayoutGrid, List, BookOpen } from "lucide-react";
 import Image from "next/image";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
@@ -11,6 +11,7 @@ interface Magazine {
   _id: string;
   title: string;
   coverImage: string;
+  filePath: string;
   price: number;
   description: string;
   publishDate: string;
@@ -44,8 +45,9 @@ const MagazineView = () => {
     fetchMagazines();
   }, []);
 
-  const handleRead = () => {
-    router.push("/magazine");
+  const handleRead = (magazineFilePath: string) => {
+    const flipBookRoute = btoa(magazineFilePath);
+    router.push("/magazine?route=" + flipBookRoute);
   };
 
   return (
@@ -154,7 +156,7 @@ const MagazineView = () => {
                 {!isGridView && (
                   <div className="flex gap-5 mt-4">
                     <button
-                      onClick={() => handleRead()}
+                      onClick={() => handleRead(magazine.filePath)}
                       className="px-3 py-1 font-bold bg-orange-600 flex gap-4 items-center rounded-full text-white hover:bg-orange-700 transition-colors"
                     >
                       <BookOpen className="w-5 h-5" />

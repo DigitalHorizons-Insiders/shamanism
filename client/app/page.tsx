@@ -218,7 +218,7 @@ const PageContent = () => {
                 className="shadow-none underline bg-transparent border-0 font-mono uppercase 2xl:text-md hover:bg-transparent xl:text-xs 2xl:text-lg xl:py-4 xl:w-[250px] 2xl:w-[360px] xl:rounded-lg mt-1 max-sm:w-[80%] flex 2xl:py-6 items-center justify-center w-full"
                 onClick={() => router.push("/magazines")}
               >
-                View all issues
+                View all
               </Button>
             </div>
           </div>
