@@ -6,7 +6,7 @@ const itemSchema = new Schema({
   content: { type: String, required: true },
   price: { type: String, required: true },
   available: { type: String, required: true },
-  image: { type: String, required: true }
+  image: { type: String, required: true },
 });
 
 const postSchema = new Schema({
@@ -16,9 +16,8 @@ const postSchema = new Schema({
   description: { type: String, required: true },
   body: { type: String, required: true },
   coverImage: { type: String, required: true },
-  sections: [itemSchema]
+  sections: [itemSchema],
 });
 
-
-const Post = model('Post', postSchema);
+const Post = model("Post", postSchema);
 export default Post;

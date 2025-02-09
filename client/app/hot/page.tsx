@@ -23,14 +23,11 @@ const WhatsHot: React.FC = () => {
       setIsLoading(true);
       setError(null);
 
-      const response = await fetch(
-        `${process.env.BACKEND_BASE_URL}/posts/getallposts`,
-        {
-          headers: {
-            Authorization: `Bearer ${session?.user?.token || ""}`,
-          },
-        }
-      );
+      const response = await fetch(`${process.env.BACKEND_BASE_URL}/posts`, {
+        headers: {
+          Authorization: `Bearer ${session?.user?.token || ""}`,
+        },
+      });
 
       if (!response.ok) {
         throw new Error("Failed to fetch hot items");
