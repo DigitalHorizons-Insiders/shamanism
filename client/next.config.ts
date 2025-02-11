@@ -8,6 +8,8 @@ const nextConfig: NextConfig = {
       "theshamanicpath.co.uk",
       "shamanism-bucket.s3.us-east-1.amazonaws.com",
       "d2f3g4tz6bbrel.cloudfront.net",
+
+       'm.media-amazon.com'
     ],
   },
   eslint: {
@@ -22,6 +24,8 @@ const nextConfig: NextConfig = {
     // NEXTAUTH_URL: "https://theshamanicpath.co.uk",
     BACKEND_BASE_URL: "http://localhost:8000/api",
     NEXTAUTH_URL: "http://localhost:3000",
+
+    
   },
 };
 
