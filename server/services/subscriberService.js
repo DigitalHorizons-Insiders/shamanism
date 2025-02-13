@@ -13,6 +13,33 @@ export const addSubscribers = async (email, type) => {
   }
 };
 
+export const deleteBulkSubscribersService = async (emails) => {
+  try {
+
+      if (emails.length === 0) {
+          throw new Error('No valid emails provided');
+      }
+
+
+      const result = await Subscriber.updateMany(
+        { 
+            email: { $in: emails },
+            isDeleted: false 
+        },
+        { 
+            $set: { 
+                isDeleted: true 
+            }
+        }
+    );
+
+    return result.modifiedCount;
+  } catch (error) {
+      console.error('Error in deleteBulkSubscribers service:', error);
+      throw error;
+  }
+};
+
 export const unsubscribeService = async (email) => {
   try {
     const result = await Subscriber.findOneAndUpdate(
