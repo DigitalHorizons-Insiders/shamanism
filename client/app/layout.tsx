@@ -25,7 +25,7 @@ export default function RootLayout({
   return (
     <SessionProvider>
       <html lang="en" className="h-full overflow-x-hidden">
-        <head>
+        {/* <head>
           <title>The Shamanic Path</title>
           <link
             rel="icon"
@@ -33,7 +33,7 @@ export default function RootLayout({
             type="image/png"
           />
           <meta name="viewport" content="width=device-width, initial-scale=1" />
-        </head>
+        </head> */}
         <body className="font-secondary min-h-screen flex flex-col relative">
           {isNotDashboardSignin && <HeaderTextHorizontal />}
 

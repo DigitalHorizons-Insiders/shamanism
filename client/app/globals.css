@@ -127,7 +127,12 @@
 .--right {
   transform-origin: left center !important;
 }
-
+         
+@layer utilities {
+  .break-inside-avoid {
+    break-inside: avoid;
+  }
+}
 /* Page flip animation */
 @keyframes pageFlipLeft {
   0% {

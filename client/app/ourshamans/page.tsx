@@ -1,38 +1,101 @@
-"use client";
-
-import React, { useState } from "react";
 import Image from "next/image";
 import ClientWrapper from "@/components/ClientWrapper";
-import shamansProfile from "./shamans.json";
-import { Card } from "@/components/ui/card";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import { ShamansClient } from "@/components/ourShamansClient/shamansClient";
+import { Metadata } from "next";
 
-interface ShamanProfile {
-  name: string;
-  tagline: string;
-  content: string[];
-  profileImage: string;
-  quote: string;
+export const metadata: Metadata = {
+  title: 'Our Shamans - Wisdom Keepers | Shamanism Digital Magazine',
+  description: 'Discover our respected shamanic healers and spiritual teachers from ancient traditions worldwide. Learn about their healing practices, ceremonies, and spiritual wisdom.',
+  keywords: 'shamans, spiritual healers, Q\'ero tradition, Andean wisdom, shamanic healing, spiritual teachers, indigenous wisdom, sacred ceremonies',
+  openGraph: {
+    title: 'Our Shamans - Wisdom Keepers | Shamanism Digital Magazine',
+    description: 'Meet our respected shamanic healers and spiritual teachers preserving ancient wisdom traditions. Experience healing ceremonies and spiritual teachings.',
+    images: [
+      {
+        url: '/images/shared/primary_logo.png',
+        width: 1200,
+        height: 630,
+        alt: 'Shamanic Healers and Wisdom Keepers'
+      }
+    ],
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Our Shamans - Wisdom Keepers | Shamanism Digital Magazine',
+    description: 'Discover authentic shamanic healers and spiritual teachers sharing ancient wisdom traditions.',
+    images: ['/images/shared/primary_logo.png'],
+  }
 }
-
 const OurShamans: React.FC = () => {
-  const [selectedShaman, setSelectedShaman] = useState<ShamanProfile | null>(null);
-
-  const openModal = (profile: ShamanProfile) => {
-    setSelectedShaman(profile);
-  };
-
-  const closeModal = () => {
-    setSelectedShaman(null);
-  };
-
+  const shamanSchemaMarkup = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "mainEntity": {
+      "@type": "ItemList",
+      "itemListElement": [
+        {
+          "@type": "Person",
+          "name": "Maestra Lena Franklin",
+          "jobTitle": "Integrative Psychotherapist and Shamanic Healer",
+          "description": "An integrative psychotherapist and mindfulness teacher merging Eastern spiritual practices with modern therapeutic techniques.",
+          "image": "/images/ourshamans/profiles/lena.png",
+          "knowsAbout": ["Mindfulness", "Energy Healing", "Shamanic Journeying", "Clinical Psychology"]
+        },
+        {
+          "@type": "Person",
+          "name": "Maestro Jeff Glattstein",
+          "jobTitle": "Shamanic Healer and Teacher",
+          "description": "An internationally respected shamanic healer trained in indigenous wisdom traditions from the Andes, Amazon, and Central America.",
+          "image": "/images/ourshamans/profiles/jeff.jpeg",
+          "knowsAbout": ["Soul Retrieval", "Energy Medicine", "Ceremonial Practices", "Shamanic Wisdom"]
+        },
+        {
+          "@type": "Person",
+          "name": "Yogi Maharaj",
+          "jobTitle": "Yoga Master and Holistic Healer",
+          "description": "A spiritual leader and yoga master combining ancient yogic wisdom with modern healing techniques.",
+          "image": "/images/ourshamans/profiles/yogimaharaj.jpeg",
+          "knowsAbout": ["Yoga", "Meditation", "Ayurveda", "Energy Healing"]
+        },
+        {
+          "@type": "Person",
+          "name": "Don Agustín Quispe Q'ero",
+          "jobTitle": "Q'ero Elder and Andean Priest",
+          "description": "A revered elder from the Q'ero Nation, preserving ancient Incan spiritual practices and wisdom.",
+          "image": "/images/ourshamans/profiles/augustin.jpeg",
+          "knowsAbout": ["Andean Shamanism", "Despacho Ceremonies", "Q'ero Traditions", "Energy Healing"]
+        },
+        {
+          "@type": "Person",
+          "name": "Don Beto Quechua",
+          "jobTitle": "Quechua Shaman and Spiritual Elder",
+          "description": "A traditional healer from the Quechua community specializing in Andean spiritual practices and plant medicine.",
+          "image": "/images/ourshamans/profiles/beto.jpeg",
+          "knowsAbout": ["Plant Medicine", "Despacho Ceremonies", "Andean Healing", "Traditional Ceremonies"]
+        },
+        {
+          "@type": "Person",
+          "name": "Santos Q'ero",
+          "jobTitle": "Q'ero Shaman and Spiritual Leader",
+          "description": "An Andean shaman preserving Q'ero traditions and sharing ancestral wisdom through ceremonies and teachings.",
+          "image": "/images/ourshamans/profiles/santos.jpeg",
+          "knowsAbout": ["Q'ero Traditions", "Despacho Ceremonies", "Energy Work", "Andean Cosmology"]
+        }
+      ]
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Shamanism Digital Magazine",
+      "description": "A digital magazine dedicated to sharing authentic shamanic wisdom and spiritual teachings."
+    }
+  }
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(shamanSchemaMarkup) }}
+      />
       <ClientWrapper>
         <section className="relative h-[40vh] w-full flex justify-center snap-start">
           <div
@@ -95,76 +158,7 @@ const OurShamans: React.FC = () => {
           </section>
         </div>
       </section>
-
-      <div className="w-full md:w-[90%] lg:w-[80%] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 lg:gap-10 px-4 md:px-6 mb-28">
-        {shamansProfile.map((profile, index) => (
-          <Card
-            key={index}
-            className="rounded-lg relative hover:scale-105 hover:shadow-md transition-transform duration-500 ease-in-out cursor-pointer"
-            onClick={() => openModal(profile)}
-          >
-            <div className="relative aspect-[3/4] w-full">
-              <Image
-                fill
-                alt={profile.name}
-                src={`/images/ourshamans/profiles/${profile.profileImage}`}
-                className="object-cover rounded-t-lg"
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-              />
-              <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-transparent to-black/80"></div>
-              <div className="absolute bottom-4 left-4 right-4">
-                <h3 className="text-white text-base sm:text-lg font-bold font-secondary">
-                  {profile.name}
-                </h3>
-                <p className="text-gray-300 text-xs sm:text-sm mt-1">
-                  {profile.tagline}
-                </p>
-              </div>
-            </div>
-          </Card>
-        ))}
-      </div>
-
-      <Dialog open={selectedShaman !== null} onOpenChange={closeModal}>
-        <DialogContent className="max-w-6xl w-[90vw] sm:w-[85vw] p-0 max-h-[90vh] overflow-hidden rounded-3xl z-[200]">
-          {selectedShaman && (
-            <div className="flex flex-col lg:flex-row h-full max-h-[90vh]">
-              <div className="lg:w-1/2 relative h-[60vh] sm:h-[60vh] lg:h-[90vh]">
-                <Image
-                  src={`/images/ourshamans/profiles/${selectedShaman.profileImage}`}
-                  alt={selectedShaman.name}
-                  className="object-cover object-center"
-                  fill
-                  priority
-                />
-                <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/60 lg:bg-gradient-to-r"></div>
-              </div>
-
-              <div className="lg:w-1/2 p-4 sm:p-6 lg:p-8 overflow-y-auto">
-                <DialogHeader className="mb-4">
-                  <DialogTitle className="text-2xl sm:text-3xl lg:text-4xl font-bold">
-                    {selectedShaman.name}
-                  </DialogTitle>
-                  <p className="text-gray-600 font-medium text-sm sm:text-base">
-                    {selectedShaman.tagline}
-                  </p>
-                </DialogHeader>
-
-                <div className="space-y-4">
-                  {selectedShaman.content.map((paragraph, index) => (
-                    <p key={index} className="text-sm sm:text-base text-gray-600 leading-relaxed">
-                      {paragraph}
-                    </p>
-                  ))}
-                  <blockquote className="mt-6 italic text-[#d99d6e] font-satisfy text-xl sm:text-2xl lg:text-3xl">
-                    {selectedShaman.quote}
-                  </blockquote>
-                </div>
-              </div>
-            </div>
-          )}
-        </DialogContent>
-      </Dialog>
+      <ShamansClient />
     </>
   );
 };

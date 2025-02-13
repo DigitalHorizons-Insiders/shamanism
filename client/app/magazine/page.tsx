@@ -24,7 +24,7 @@ function page() {
           seamless="seamless"
           scrolling="no"
           frameBorder="0"
-          allowTransparency="true"
+          allowtransparency="true"
           allowFullScreen={true}
           title="Flipbook Viewer"
         ></iframe>
