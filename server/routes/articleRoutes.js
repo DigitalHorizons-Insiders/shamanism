@@ -4,7 +4,8 @@ import {
   getArticleByIdController,
   createArticleController,
   deleteArticleController,
-  updateArticleController
+  updateArticleController,
+  handleSearch
 } from "../controllers/articleController.js";
 import { authenticateToken } from "../middleware/authMiddleware.js";
 
@@ -15,5 +16,6 @@ router.get("/", getAllArticlesController);
 router.get("/:articleId", getArticleByIdController);
 router.delete("/:articleId", deleteArticleController);
 router.put("/:articleId", updateArticleController);
+router.get('/search/articles', handleSearch);
 
 export default router;
