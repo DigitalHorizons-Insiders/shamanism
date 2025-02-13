@@ -494,7 +494,7 @@ const PageContent = () => {
                             />
                           </div>
                           <div className="mt-4 sm:mt-0 sm:ml-4 flex-1">
-                            <h3 className="text-xl lg:text-2xl font-primary font-medium mb-4 transition-colors">
+                            <h3 className="text-xl lg:text-xl font-primary font-medium mb-4 transition-colors">
                               {article?.heading}
                             </h3>
                             <p className="flex items-center text-xs text-gray-500 font-primary mb-4">

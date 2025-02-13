@@ -5,11 +5,12 @@ import { FaCircle } from "react-icons/fa";
 import Masonry from "react-responsive-masonry";
 import Image from "next/image";
 import axios from "axios";
-import { format } from "date-fns";
+import { format, isThisMonth, parseISO } from "date-fns";
 import { enUS } from "date-fns/locale";
 import Link from "next/link";
 import { Book, FileText, Mic, Video, CircleChevronRight } from "lucide-react";
 
+// Constants for heights
 const heights = {
   odd: {
     mobile: "300px",
@@ -35,6 +36,7 @@ const heights = {
   },
 };
 
+// Background colors for cards
 const bgColors = [
   "#354A18",
   "#118592",
@@ -44,6 +46,7 @@ const bgColors = [
   "#118592",
 ];
 
+// Interface definitions
 export interface Article {
   _id: string;
   createdAt: string;
@@ -69,19 +72,17 @@ interface Book {
   author: string;
 }
 
+// Sample books data
 const dummyBooks = [
   {
     _id: "book1",
     bookName: "The Way of the Shaman",
-    description:
-      "Considered a foundational text in modern shamanic studies, Harner's book introduces core shamanism principles and provides practical exercises for beginners.  His anthropological insights offer a bridge between indigenous practices and contemporary spiritual seekers.",
-    imageUrl:
-      "https://d2f3g4tz6bbrel.cloudfront.net/retreat/1737453958976-51LfYqU4JIL._SY445_SX342_.jpg",
+    description: "Considered a foundational text in modern shamanic studies, Harner's book introduces core shamanism principles and provides practical exercises for beginners.",
+    imageUrl: "https://d2f3g4tz6bbrel.cloudfront.net/retreat/1737453958976-51LfYqU4JIL._SY445_SX342_.jpg",
     price: "£12.99 (Paperback)",
-    availableOn:
-      "Available from all major books stores and online retailers.  Available on Amazon UK",
+    availableOn: "Available from all major books stores and online retailers.",
     link: "https://www.amazon.com",
-    author: "Michael Harner",
+    author: "Michael Harner"
   },
   {
     _id: "book2",
@@ -91,7 +92,7 @@ const dummyBooks = [
     imageUrl:
       "https://d2f3g4tz6bbrel.cloudfront.net/retreat/1737454068519-71HWmDBgkyL._SL1500_.jpg",
     price: "£16.50 (Paperback)",
-    availableOn: "Available from all major book stores and online retailers.",
+    availableOn: "Available from all major book stores and online retailers.",
     link: "https://www.amazon.com",
     author: "Mircea Eliade",
   },
@@ -161,34 +162,39 @@ const dummyBooks = [
 }
 
 
-
 ];
 
 const Articles = () => {
   const [articles, setArticles] = useState<Article[]>([]);
+  const [filteredArticles, setFilteredArticles] = useState<Article[]>([]);
   const [activeItem, setActiveItem] = useState("Articles");
+  const [isLoading, setIsLoading] = useState(true);
 
   const fetchArticles = async () => {
+    setIsLoading(true);
     try {
       const response = await axios.get(
         `${process.env.BACKEND_BASE_URL}/articles`
       );
-      setArticles(response.data.articles);
+      const allArticles = response.data.articles;
+      setArticles(allArticles);
+      
+      // Filter articles for current month
+      const thisMonthArticles = allArticles
+      .filter((article: Article) => isThisMonth(parseISO(article.createdAt)))
+      .slice(0, 8);
+      setFilteredArticles(thisMonthArticles);
     } catch (error) {
       console.error("Error fetching articles:", error);
+    } finally {
+      setIsLoading(false);
     }
   };
 
-  const handleDataFetch = (item: String) => {
-    if (item === "Articles") {
-      if (articles.length === 0) {
-        fetchArticles();
-      } else {
-        setActiveItem("Articles");
-      }
-    }
-    if (item === "Books") {
-      setActiveItem("Books");
+  const handleDataFetch = (item: string) => {
+    setActiveItem(item);
+    if (item === "Articles" && articles.length === 0) {
+      fetchArticles();
     }
   };
 
@@ -210,27 +216,25 @@ const Articles = () => {
 
     return (
       <Link href={`/articles/${_id}`} key={_id}>
-        <div className="w-full flex flex-col items-center rounded-md overflow-hidden">
+        <div className="w-full flex flex-col items-center rounded-md overflow-hidden hover:opacity-90 transition-opacity">
           <Image
             loading="lazy"
             height={700}
             width={700}
             src={backgroundImageUrl}
-            alt=""
+            alt={heading}
             className="w-full object-center object-cover"
             style={{
-              height:
-                index % 2 === 0 ? heights.even.mobile : heights.odd.mobile,
+              height: index % 2 === 0 ? heights.even.mobile : heights.odd.mobile,
             }}
           />
           <div
             className="button-content w-full px-4 pt-6 pb-8"
             style={{
               backgroundColor: bgColors[index % bgColors.length],
-              minHeight:
-                index % 2 === 0
-                  ? heights.bottom.evenMobile
-                  : heights.bottom.oddMobile,
+              minHeight: index % 2 === 0 
+                ? heights.bottom.evenMobile 
+                : heights.bottom.oddMobile,
             }}
           >
             {author && (
@@ -250,11 +254,7 @@ const Articles = () => {
               {heading} {subHeading && ` - ${subHeading}`}
             </h2>
             <p className="mt-4 text-sm text-gray-200">
-              {content &&
-                content.length > 0 &&
-                content &&
-                content.slice(0, 350)}
-              ...
+              {content && content.slice(0, 350)}...
               <span className="text-blue-400"> more</span>
             </p>
             {category && (
@@ -275,6 +275,7 @@ const Articles = () => {
         target="_blank"
         rel="noopener noreferrer"
         key={book._id}
+        className="hover:opacity-90 transition-opacity"
       >
         <div className="w-full flex flex-col items-center rounded-md overflow-hidden">
           <Image
@@ -285,24 +286,16 @@ const Articles = () => {
             alt={book.bookName}
             className="w-full h-full object-center object-contain bg-[#e6f1f8]"
             style={{
-              height:
-                index % 2 === 0
-                  ? heights.even.mobile === "250px"
-                    ? "350px"
-                    : heights.even.mobile
-                  : heights.odd.mobile === "300px"
-                  ? "400px"
-                  : heights.odd.mobile,
+              height: index % 2 === 0 ? heights.even.mobile : heights.odd.mobile,
             }}
           />
           <div
             className="button-content w-full px-4 pt-6 pb-8"
             style={{
               backgroundColor: bgColors[index % bgColors.length],
-              minHeight:
-                index % 2 === 0
-                  ? heights.bottom.evenMobile
-                  : heights.bottom.oddMobile,
+              minHeight: index % 2 === 0 
+                ? heights.bottom.evenMobile 
+                : heights.bottom.oddMobile,
             }}
           >
             <h2 className="text-gray-100 mt-3 text-lg font-primary font-semibold">
@@ -316,7 +309,7 @@ const Articles = () => {
                 {book.price}
               </p>
               <span className="block pr-2">
-                <FaCircle size={4} className="text-[#cacaca] " />
+                <FaCircle size={4} className="text-[#cacaca]" />
               </span>
             </div>
           </div>
@@ -326,30 +319,28 @@ const Articles = () => {
   };
 
   const renderViewAllButton = () => {
-    switch (activeItem) {
-      case "Articles":
-        return (
-          <Link
-            href="/articles/all"
-            className="group flex items-center gap-2 px-8 py-3.5 bg-gray-200/10 hover:bg-gray-200/20 text-gray-200 rounded-full transition-all duration-300 font-primary text-lg backdrop-blur-sm border border-gray-200/20"
-          >
-            View All Articles
-            <CircleChevronRight className="w-6 h-6 group-hover:translate-x-1 transition-transform duration-300" />
-          </Link>
-        );
-      case "Books":
-        return (
-          <Link
-            href="/books/all"
-            className="group flex items-center gap-2 px-8 py-3.5 bg-gray-200/10 hover:bg-gray-200/20 text-gray-200 rounded-full transition-all duration-300 font-primary text-lg backdrop-blur-sm border border-gray-200/20"
-          >
-            View All Books
-            <CircleChevronRight className="w-6 h-6 group-hover:translate-x-1 transition-transform duration-300" />
-          </Link>
-        );
-      default:
-        return null;
-    }
+    const buttonConfig = {
+      Articles: {
+        href: "/articles/all",
+        text: "View All Articles"
+      },
+      Books: {
+        href: "/books/all",
+        text: "View All Books"
+      }
+    }[activeItem];
+
+    if (!buttonConfig) return null;
+
+    return (
+      <Link
+        href={buttonConfig.href}
+        className="group flex items-center gap-2 px-8 py-3.5 bg-gray-200/10 hover:bg-gray-200/20 text-gray-200 rounded-full transition-all duration-300 font-primary text-lg backdrop-blur-sm border border-gray-200/20"
+      >
+        {buttonConfig.text}
+        <CircleChevronRight className="w-6 h-6 group-hover:translate-x-1 transition-transform duration-300" />
+      </Link>
+    );
   };
 
   return (
@@ -364,6 +355,7 @@ const Articles = () => {
         >
           <div className="absolute inset-0 bg-black opacity-80"></div>
         </div>
+        
         <div className="z-10 w-full px-4 md:px-6 lg:w-[65%] xl:w-[60%] 2xl:w-[55%] mx-auto mt-28 lg:mt-[8rem] xl:mt-[9rem] 2xl:mt-[15rem]">
           <h1 className="text-2xl md:text-4xl lg:text-[50px] xl:text-[50px] 2xl:text-[60px] ml-2 leading-tight lg:leading-[1] font-primary font-extrabold text-gray-300 mb-8 lg:mb-12 xl:mb-14 2xl:mb-16">
             <span className="block">Discovering the Harmony</span>
@@ -380,7 +372,7 @@ const Articles = () => {
               <button
                 key={item.name}
                 onClick={() => handleDataFetch(item.name)}
-                className={` px-3 py-1 md:px-4 md:py-2 border border-spacing-2 font-primary border-gray-300  font-bold rounded-full hover:bg-gray-300 hover:text-black transition-colors flex items-center gap-2 text-xs md:text-base ${
+                className={`px-3 py-1 md:px-4 md:py-2 border border-spacing-2 font-primary border-gray-300 font-bold rounded-full hover:bg-gray-300 hover:text-black transition-colors flex items-center gap-2 text-xs md:text-base ${
                   activeItem === item.name
                     ? "bg-gray-300 text-black"
                     : "text-gray-300"
@@ -392,48 +384,62 @@ const Articles = () => {
             ))}
           </div>
 
-          {activeItem === "Articles" && (
+          {isLoading ? (
+            <div className="text-gray-300 text-center">Loading...</div>
+          ) : (
             <>
-              <div className="hidden lg:block">
-                <Masonry columnsCount={2} gutter="1rem">
-                  {articles.length > 0 &&
-                    articles.map((article, index) =>
-                      renderArticleContent(article, index)
-                    )}
-                </Masonry>
-              </div>
-              <div className="lg:hidden">
-                <div className="flex flex-col gap-6">
-                  {articles.length > 0 &&
-                    articles.map((article, index) =>
-                      renderArticleContent(article, index)
-                    )}
-                </div>
-              </div>
+              {activeItem === "Articles" && (
+                <>
+                  <div className="hidden lg:block">
+                    <Masonry columnsCount={2} gutter="1rem">
+                      {filteredArticles.length > 0 ? (
+                        filteredArticles.map((article, index) =>
+                          renderArticleContent(article, index)
+                        )
+                      ) : (
+                        <div className="text-gray-300 text-center w-full col-span-2">
+                          No articles published this month yet.
+                        </div>
+                      )}
+                    </Masonry>
+                  </div>
+                  <div className="lg:hidden">
+                    <div className="flex flex-col gap-6">
+                      {filteredArticles.length > 0 ? (
+                        filteredArticles.map((article, index) =>
+                          renderArticleContent(article, index)
+                        )
+                      ) : (
+                        <div className="text-gray-300 text-center w-full">
+                          No articles published this month yet.
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </>
+              )}
+
+              {activeItem === "Books" && (
+                <>
+                  <div className="hidden lg:block">
+                    <Masonry columnsCount={2} gutter="1rem">
+                      {dummyBooks.map((book, index) =>
+                        renderBookContent(book, index)
+                      )}
+                    </Masonry>
+                  </div>
+                  <div className="lg:hidden">
+                    <div className="flex flex-col gap-6">
+                      {dummyBooks.map((book, index) =>
+                        renderBookContent(book, index)
+                      )}
+                    </div>
+                  </div>
+                </>
+              )}
             </>
           )}
 
-          {activeItem === "Books" && (
-            <>
-              <div className="hidden lg:block">
-                <Masonry columnsCount={2} gutter="1rem">
-                  {dummyBooks.map((book, index) =>
-                    renderBookContent(book, index)
-                  )}
-                </Masonry>
-              </div>
-              <div className="lg:hidden">
-                <div className="flex flex-col gap-6">
-                  {dummyBooks.map((book, index) =>
-                    renderBookContent(book, index)
-                  )}
-                </div>
-              </div>
-            </>
-          )}
-
-          {/* View All Button */}
-          {/* Conditional View All Button */}
           <div className="w-full flex justify-center mt-12 mb-16">
             {renderViewAllButton()}
           </div>
