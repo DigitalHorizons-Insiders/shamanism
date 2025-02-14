@@ -7,6 +7,7 @@ import { PuffLoader } from "react-spinners";
 import { Article } from "../page";
 import parse from "html-react-parser";
 import Image from "next/image";
+import {ArrowLeft,ArrowRight } from "lucide-react"
 
 export default function Page({ params }: { params: Promise<{ id: string }> }) {
   const [articleId, setArticleId] = useState<string | null>(null);
@@ -85,7 +86,10 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
                 </p>
               </div>
             </div>
-
+<div className="flex ">
+  <div><ArrowLeft /></div>
+  <ArrowRight />
+</div>
             {/* Background Image */}
             <div className="relative w-full max-lg:min-h-[40vh] max-2xl:min-h-[50vh] 2xl:min-h-[50vh]">
               <Image
