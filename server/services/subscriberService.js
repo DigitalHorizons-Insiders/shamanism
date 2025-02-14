@@ -27,7 +27,7 @@ export const deleteBulkSubscribersService = async (emails, res) => {
           message: `Invalid email format. There should be email field in this array `
       });
       }
-
+      
       const result = await Subscriber.updateMany(
         { email: { $in: emails }, isDeleted: false },
         { $set: { isDeleted: true } }
