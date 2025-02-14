@@ -36,14 +36,12 @@ export const deleteBulkSubscribers = async (req, res) => {
       const emails = req.body;
       
       if (!Array.isArray(emails)) {
-          return res.status(400).json({
-              success: false,
-              message: 'Invalid input format. Expected array of email objects'
-          });
-      }
-
-      const emailList = emails.map(item => item.Email);
-      const result = await deleteBulkSubscribersService(emailList);
+        return res.status(400).json({
+            success: false,
+            message: 'Invalid input format. Expected array of email objects'
+        });
+    } 
+      const result = await deleteBulkSubscribersService(emails, res);
 
       return res.status(200).json({
           success: true,
