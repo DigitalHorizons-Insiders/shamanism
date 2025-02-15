@@ -1,10 +1,10 @@
-"use client"
-import { useState, useEffect } from 'react';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import * as z from 'zod';
-import { Input } from '@/components/ui/input';
-import { Button } from '@/components/ui/button';
+"use client";
+import { useState, useEffect } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import * as z from "zod";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 import {
   Form,
   FormControl,
@@ -12,40 +12,54 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from '@/components/ui/form';
+} from "@/components/ui/form";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@/components/ui/select';
-import { Textarea } from '@/components/ui/textarea';
-import toast from 'react-hot-toast';
-import { Pencil, Trash2, Upload, Plus, Minus, Check } from 'lucide-react';
+} from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
+import toast from "react-hot-toast";
+import { Pencil, Trash2, Upload, Plus, Minus, Check } from "lucide-react";
 import {
   Dialog,
   DialogContent,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { useSession } from 'next-auth/react';
+import { useSession } from "next-auth/react";
 
 const months = [
-  'January', 'February', 'March', 'April', 'May', 'June',
-  'July', 'August', 'September', 'October', 'November', 'December'
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
 ] as const;
 
 const formSchema = z.object({
-  imgUrl: z.string().url('Please enter a valid URL'),
-  topPara: z.array(z.string().min(1, 'Paragraph is required')).min(1, 'At least one paragraph is required'),
-  inn: z.string().min(1, 'Inn name is required'),
-  location: z.string().min(1, 'Location is required'),
-  website: z.string().url('Please enter a valid URL'),
-  number: z.string().min(1, 'Phone number is required'),
-  bottomPara: z.array(z.string().min(1, 'Paragraph is required')).min(1, 'At least one paragraph is required'),
-  createdForMonth: z.string().min(1, 'Month is required'),
-  createdForYear: z.number().min(2024, 'Year must be 2024 or later'),
+  imgUrl: z.string().url("Please enter a valid URL"),
+  topPara: z
+    .array(z.string().min(1, "Paragraph is required"))
+    .min(1, "At least one paragraph is required"),
+  inn: z.string().min(1, "Inn name is required"),
+  location: z.string().min(1, "Location is required"),
+  website: z.string().url("Please enter a valid URL"),
+  number: z.string().min(1, "Phone number is required"),
+  bottomPara: z
+    .array(z.string().min(1, "Paragraph is required"))
+    .min(1, "At least one paragraph is required"),
+  createdForMonth: z.string().min(1, "Month is required"),
+  createdForYear: z.number().min(2024, "Year must be 2024 or later"),
 });
 
 type FormValues = z.infer<typeof formSchema>;
@@ -55,19 +69,19 @@ type Retreat = FormValues & {
 };
 
 interface DynamicParagraphsFieldProps {
-  name: 'topPara' | 'bottomPara';
+  name: "topPara" | "bottomPara";
   control: any;
   label: string;
   defaultParagraphs?: string[];
 }
 
-import { useFieldArray } from 'react-hook-form';
+import { useFieldArray } from "react-hook-form";
 
 const DynamicParagraphsField: React.FC<DynamicParagraphsFieldProps> = ({
   name,
   control,
   label,
-  defaultParagraphs = ['']
+  defaultParagraphs = [""],
 }) => {
   const { fields, append, remove } = useFieldArray({
     control,
@@ -75,7 +89,11 @@ const DynamicParagraphsField: React.FC<DynamicParagraphsFieldProps> = ({
   });
 
   const addParagraph = () => {
+<<<<<<< HEAD
+    append("");
+=======
     append('');
+>>>>>>> origin/ujj
   };
 
   const removeParagraph = (index: number) => {
@@ -109,7 +127,9 @@ const DynamicParagraphsField: React.FC<DynamicParagraphsFieldProps> = ({
                 <FormControl>
                   <Textarea
                     {...field}
-                    placeholder={`Enter ${label.toLowerCase()} paragraph ${index + 1}`}
+                    placeholder={`Enter ${label.toLowerCase()} paragraph ${
+                      index + 1
+                    }`}
                   />
                 </FormControl>
                 <FormMessage />
@@ -147,33 +167,33 @@ function Page() {
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      imgUrl: '',
-      topPara: [''],
-      inn: '',
-      location: '',
-      website: '',
-      number: '',
-      bottomPara: [''],
-      createdForMonth: '',
+      imgUrl: "",
+      topPara: [""],
+      inn: "",
+      location: "",
+      website: "",
+      number: "",
+      bottomPara: [""],
+      createdForMonth: "",
       createdForYear: new Date().getFullYear(),
     },
   });
 
   const fetchRetreats = async () => {
-    const loadingToast = toast.loading('Fetching retreats...');
+    const loadingToast = toast.loading("Fetching retreats...");
     try {
       const response = await fetch(
-        `http://localhost:8000/api/retreats/byMonthandYear?year=${filterYear}&month=${filterMonth}`
+        `${process.env.BACKEND_BASE_URL}/retreats/byMonthandYear?year=${filterYear}&month=${filterMonth}`
       );
       const data = await response.json();
       if (data.success) {
         setRetreats(data.data);
-        toast.success('Retreats loaded successfully', {
+        toast.success("Retreats loaded successfully", {
           id: loadingToast,
         });
       }
     } catch (error) {
-      toast.error('Failed to fetch retreats', {
+      toast.error("Failed to fetch retreats", {
         id: loadingToast,
       });
     }
@@ -200,59 +220,74 @@ function Page() {
   };
 
   const handleDelete = async (id: string) => {
-    if (window.confirm('Are you sure you want to delete this retreat?')) {
-      const loadingToast = toast.loading('Deleting retreat...');
+    if (window.confirm("Are you sure you want to delete this retreat?")) {
+      const loadingToast = toast.loading("Deleting retreat...");
       try {
+<<<<<<< HEAD
+        const response = await fetch(
+          `${process.env.BACKEND_BASE_URL}/retreats/${id}`,
+          {
+            method: "DELETE",
+            headers: {
+              Authorization: `Bearer ${session?.user?.token || ""}`,
+            },
+=======
         const response = await fetch(`http://localhost:8000/api/retreats/${id}`, {
           method: 'DELETE',
           headers: {
             Authorization: `Bearer ${session?.user?.token || ''}`
+>>>>>>> origin/ujj
           }
-        });
+        );
         if (response.ok) {
-          toast.success('Retreat deleted successfully', {
+          toast.success("Retreat deleted successfully", {
             id: loadingToast,
           });
           fetchRetreats();
         } else {
-          throw new Error('Failed to delete retreat');
+          throw new Error("Failed to delete retreat");
         }
       } catch (error) {
-        toast.error('Failed to delete retreat', {
+        toast.error("Failed to delete retreat", {
           id: loadingToast,
         });
       }
     }
   };
 
-  const handleFileUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileUpload = async (
+    event: React.ChangeEvent<HTMLInputElement>
+  ) => {
     const file = event.target.files?.[0];
     if (!file) return;
 
-    const loadingToast = toast.loading('Starting upload...');
+    const loadingToast = toast.loading("Starting upload...");
     setIsUploading(true);
     setUploadProgress(0);
 
     try {
       const formData = new FormData();
-      formData.append('file', file);
-      formData.append('type', 'retreats');
+      formData.append("file", file);
+      formData.append("type", "retreats");
 
-      const uploadResponse = await fetch('http://localhost:8000/api/file/upload', {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${session?.user?.token || ""}`
-        },
-        body: formData
-      });
+      const uploadResponse = await fetch(
+        `${process.env.BACKEND_BASE_URL}/file/upload`,
+        {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${session?.user?.token || ""}`,
+          },
+          body: formData,
+        }
+      );
 
       if (!uploadResponse.ok) {
-        throw new Error('Failed to initiate upload');
+        throw new Error("Failed to initiate upload");
       }
 
       const reader = uploadResponse.body?.getReader();
       if (!reader) {
-        throw new Error('Response body is not readable');
+        throw new Error("Response body is not readable");
       }
 
       const decoder = new TextDecoder();
@@ -262,26 +297,31 @@ function Page() {
         if (done) break;
 
         const chunk = decoder.decode(value, { stream: true });
-        const messages = chunk.split('\n').filter(line => line.trim().startsWith('data: '));
+        const messages = chunk
+          .split("\n")
+          .filter((line) => line.trim().startsWith("data: "));
 
         for (const message of messages) {
           try {
-            const jsonStr = message.replace('data: ', '');
+            const jsonStr = message.replace("data: ", "");
             const data = JSON.parse(jsonStr);
 
             switch (data.status) {
-              case 'uploading':
+              case "uploading":
                 setUploadProgress(parseFloat(data.progress));
-                toast.loading(`Uploading: ${Math.round(parseFloat(data.progress))}%`, {
-                  id: loadingToast,
-                });
+                toast.loading(
+                  `Uploading: ${Math.round(parseFloat(data.progress))}%`,
+                  {
+                    id: loadingToast,
+                  }
+                );
                 break;
 
-              case 'complete':
+              case "complete":
                 if (data.url) {
                   setUploadProgress(100);
-                  form.setValue('imgUrl', data.url);
-                  toast.success(data.message || 'Upload complete!', {
+                  form.setValue("imgUrl", data.url);
+                  toast.success(data.message || "Upload complete!", {
                     id: loadingToast,
                   });
                   setIsUploading(false);
@@ -289,7 +329,7 @@ function Page() {
                 }
                 break;
 
-              case 'error':
+              case "error":
                 toast.error(`Upload failed: ${data.message}`, {
                   id: loadingToast,
                 });
@@ -297,12 +337,12 @@ function Page() {
                 return;
             }
           } catch (e) {
-            console.error('Error parsing message:', e);
+            console.error("Error parsing message:", e);
           }
         }
       }
     } catch (error) {
-      toast.error('Upload failed', {
+      toast.error("Upload failed", {
         id: loadingToast,
       });
       setIsUploading(false);
@@ -312,36 +352,39 @@ function Page() {
   const onSubmit = async (values: FormValues) => {
     if (!selectedRetreat) return;
 
-    const loadingToast = toast.loading('Updating retreat...');
+    const loadingToast = toast.loading("Updating retreat...");
     try {
       setIsLoading(true);
 
       const cleanedValues = {
         ...values,
-        topPara: values.topPara.filter(para => para.trim() !== ''),
-        bottomPara: values.bottomPara.filter(para => para.trim() !== ''),
+        topPara: values.topPara.filter((para) => para.trim() !== ""),
+        bottomPara: values.bottomPara.filter((para) => para.trim() !== ""),
       };
 
-      const response = await fetch(`http://localhost:8000/api/retreats/${selectedRetreat._id}`, {
-        method: 'PUT',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${session?.user?.token || ''}`
-        },
-        body: JSON.stringify(cleanedValues),
-      });
+      const response = await fetch(
+        `${process.env.BACKEND_BASE_URL}/retreats/${selectedRetreat._id}`,
+        {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${session?.user?.token || ""}`,
+          },
+          body: JSON.stringify(cleanedValues),
+        }
+      );
 
       if (!response.ok) {
-        throw new Error('Failed to update retreat');
+        throw new Error("Failed to update retreat");
       }
 
-      toast.success('Retreat updated successfully', {
+      toast.success("Retreat updated successfully", {
         id: loadingToast,
       });
       setIsEditDialogOpen(false);
       fetchRetreats();
     } catch (error) {
-      toast.error('Failed to update retreat', {
+      toast.error("Failed to update retreat", {
         id: loadingToast,
       });
     } finally {
@@ -398,25 +441,40 @@ function Page() {
                   <div className="relative h-full flex flex-col justify-between p-8 text-white">
                     <div className="space-y-4">
                       <div className="overflow-hidden">
+<<<<<<< HEAD
+                        <h3 className="font-polysans-median text-3xl">
+=======
                         <h3 className="font-primary-median text-3xl">
+>>>>>>> origin/ujj
                           {retreat.inn}
                         </h3>
                       </div>
                       <div className="overflow-hidden">
+<<<<<<< HEAD
+                        <p className="font-polysans-slim text-xl text-gray-200">
+=======
                         <p className="font-primary-slim text-xl text-gray-200">
+>>>>>>> origin/ujj
                           {retreat.location}
                         </p>
                       </div>
                     </div>
 
                     <div className="max-w-md">
+<<<<<<< HEAD
+                      <p className="font-polysans-slim text-sm leading-relaxed h-[182px] overflow-hidden">
+=======
                       <p className="font-primary-slim text-sm leading-relaxed h-[182px] overflow-hidden">
+>>>>>>> origin/ujj
                         {retreat.topPara[0]}
                       </p>
                     </div>
 
+<<<<<<< HEAD
+=======
 
 
+>>>>>>> origin/ujj
                     <div className="flex justify-between items-center mt-4">
                       <Button
                         variant="outline"
@@ -480,9 +538,17 @@ function Page() {
                             className="flex items-center gap-2 px-4 py-2 border rounded-md cursor-pointer hover:bg-gray-50"
                           >
                             <Upload className="h-4 w-4" />
-                            {isUploading ? `Uploading ${uploadProgress}%` : 'Upload Image'}
+                            {isUploading
+                              ? `Uploading ${uploadProgress}%`
+                              : "Upload Image"}
                           </label>
+<<<<<<< HEAD
+                          {field.value && (
+                            <Check className="mt-2 text-green-500" />
+                          )}
+=======
                           {field.value && (<Check className='mt-2 text-green-500' />)}
+>>>>>>> origin/ujj
                         </div>
                         {isUploading && (
                           <div className="w-full bg-gray-200 rounded-full h-2.5">
@@ -492,7 +558,10 @@ function Page() {
                             ></div>
                           </div>
                         )}
+<<<<<<< HEAD
+=======
 
+>>>>>>> origin/ujj
                       </div>
                     </FormControl>
                     <FormMessage />
@@ -636,7 +705,7 @@ function Page() {
                   className="bg-black text-white hover:bg-gray-800"
                   disabled={isLoading}
                 >
-                  {isLoading ? 'Updating...' : 'Update Retreat'}
+                  {isLoading ? "Updating..." : "Update Retreat"}
                 </Button>
               </div>
             </form>

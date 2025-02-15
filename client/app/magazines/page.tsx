@@ -1,6 +1,6 @@
 "use client";
 import React, { useState, useEffect } from "react";
-import { LayoutGrid, List, ShoppingCart, BookOpen } from "lucide-react";
+import { LayoutGrid, List, BookOpen } from "lucide-react";
 import Image from "next/image";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
@@ -11,6 +11,7 @@ interface Magazine {
   _id: string;
   title: string;
   coverImage: string;
+  filePath: string;
   price: number;
   description: string;
   publishDate: string;
@@ -19,7 +20,7 @@ interface Magazine {
 const MagazineView = () => {
   const router = useRouter();
 
-  const [isGridView, setIsGridView] = useState(true);
+  const [isGridView, setIsGridView] = useState(false);
   const [magazines, setMagazines] = useState<Magazine[]>([]);
   const [hoveredMagazine, setHoveredMagazine] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -44,12 +45,9 @@ const MagazineView = () => {
     fetchMagazines();
   }, []);
 
-  const handleBuy = (magazineId: string) => {
-    console.log("Buy magazine:", magazineId);
-  };
-
-  const handleRead = () => {
-    router.push("/magazine");
+  const handleRead = (magazineFilePath: string) => {
+    const flipBookRoute = btoa(magazineFilePath);
+    router.push("/magazine?route=" + flipBookRoute);
   };
 
   return (
@@ -57,7 +55,7 @@ const MagazineView = () => {
       {/* View toggle buttons Grid/List */}
 
       <div className="flex flex-col md:flex-row justify-between items-center mb-6 gap-4">
-        <h1 className="text-2xl font-bold">Magazine</h1>
+        <h1 className="text-2xl font-bold">All Magazines</h1>
         <div className="flex items-center gap-4">
           <span className="text-gray-600">
             Showing {magazines.length} Magazines
@@ -131,12 +129,6 @@ const MagazineView = () => {
                 {isGridView && hoveredMagazine === magazine._id && (
                   <div className="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center">
                     <button
-                      onClick={() => handleBuy(magazine._id)}
-                      className="p-3 bg-gray-800 text-white hover:bg-orange-600 transition-colors"
-                    >
-                      <ShoppingCart className="w-10 h-10" />
-                    </button>
-                    <button
                       onClick={() => handleRead()}
                       className="p-3 bg-gray-800 text-white hover:bg-orange-600 transition-colors"
                     >
@@ -152,11 +144,11 @@ const MagazineView = () => {
                   <h2 className="font-semibold text-lg mb-2  hover:text-orange-500 cursor-pointer  text-gray-800 ">
                     {magazine.title}
                   </h2>
-                  <span className="text-3xl font-semibold text-black">
-                    £{magazine.price}
-                  </span>
                   <span className="text-gray-700">
                     {!isGridView ? magazine.description : ""}
+                  </span>
+                  <span className="text-green-500 bg-green-100 px-2 py-1 rounded-full w-fit">
+                    Totally Free
                   </span>
                 </div>
 
@@ -164,14 +156,7 @@ const MagazineView = () => {
                 {!isGridView && (
                   <div className="flex gap-5 mt-4">
                     <button
-                      onClick={() => handleBuy(magazine._id)}
-                      className="px-3 py-2 font-bold bg-orange-600 flex gap-4 items-center rounded-full text-white hover:bg-orange-700 transition-colors"
-                    >
-                      <ShoppingCart className="w-5 h-5" />
-                      BUY
-                    </button>
-                    <button
-                      onClick={() => handleRead()}
+                      onClick={() => handleRead(magazine.filePath)}
                       className="px-3 py-1 font-bold bg-orange-600 flex gap-4 items-center rounded-full text-white hover:bg-orange-700 transition-colors"
                     >
                       <BookOpen className="w-5 h-5" />

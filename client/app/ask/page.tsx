@@ -263,7 +263,14 @@ const AskShaman = () => {
             {/* QNA Cards */}
             <div className="mb-8">
               {qnas.map((qna: AskShaman, index) => {
-                const { _id, firstname, lastname, question, answer, createdAt } = qna;
+                const {
+                  _id,
+                  firstname,
+                  lastname,
+                  question,
+                  answer,
+                  createdAt,
+                } = qna;
                 const { id, expanded } = isExpanded;
 
                 return (
@@ -276,9 +283,9 @@ const AskShaman = () => {
                       <div className="relative w-full lg:w-auto lg:flex-shrink-0">
                         <img
                           loading="lazy"
-                          src="/images/ask/ask.jpg"
+                          src="/images/ask/yogi-maharaj-ask.jpeg"
                           alt="Shaman Icon"
-                          className="w-full lg:w-[300px] h-[200px] object-cover rounded-[5px] overflow-hidden object-top"
+                          className="w-full lg:w-[300px] h-[200px] object-cover rounded-[5px] overflow-hidden"
                         />
                         <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50 rounded-[5px]"></div>
                       </div>

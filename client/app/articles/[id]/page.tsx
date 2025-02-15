@@ -66,45 +66,51 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
       htmlContent,
     } = articleInfo;
 
+
+    const handlePrevious = () => {
+
+    }
+    const handleNext = () => {
+      
+    }
+
     return (
       <React.Fragment>
-        <section className="max-w-[90%] xl:max-w-[60%] mx-auto">
-          <div className="flex flex-col w-full">
-            {/* Content container */}
-            <div className="container w-full mt-32 sm:mt-32 lg:mt-24 relative z-10 ">
-              <div className="flex flex-col justify-end w-full pb-8 sm:pb-12 xl:pb-1 2xl:pb-12">
-                <h1 className="font-primary text-2xl md:text-4xl lg:text-5xl xl:text-6xl 2xl:text-7xl font-extrabold text-gray-900 leading-[2rem] md:leading-[4rem] text-left">
-                  {heading}
-                </h1>
-                {subHeading && (
-                  <h3 className="font-secondary font-regular text-xl sm:text-2xl text-gray-700 leading-snug sm:leading-[29.26px] my-[2rem]">
-                    {subHeading}
-                  </h3>
-                )}
-                <p className="font-mono uppercase text-gray-500 font-normal text-sm mt-[2rem] lg:mb-4">
-                  {author ? `By ${author}` : ""}
-                </p>
-              </div>
-            </div>
-<div className="flex ">
-  <div><ArrowLeft /></div>
-  <ArrowRight />
+      <section className="max-w-[90%] xl:max-w-[70%] mx-auto">
+  <div className="flex flex-col w-full">
+    {/* Content container */}
+    <div className="container w-full mt-32 sm:mt-32 lg:mt-24 relative z-10">
+      <div className="flex flex-col justify-end w-full pb-8 sm:pb-12 xl:pb-1 2xl:pb-12">
+        <h1 className="font-primary text-2xl md:text-4xl lg:text-5xl xl:text-6xl 2xl:text-7xl font-extrabold text-gray-900 leading-[2rem] md:leading-[4rem] text-left">
+          {heading}
+        </h1>
+        {subHeading && (
+          <h3 className="font-secondary font-regular text-xl sm:text-2xl text-gray-700 leading-snug sm:leading-[29.26px] my-[2rem]">
+            {subHeading}
+          </h3>
+        )}
+        <p className="font-mono uppercase text-gray-500 font-normal text-sm mt-[2rem] lg:mb-4">
+          {author ? `By ${author}` : ""}
+        </p>
+      </div>
+    </div>
+<div className="flex items-end justify-end">
+  <div onClick={handlePrevious} className="w-10 h-9 lg:w-16 lg:h-12  hover:text-orange-600 ">  <ArrowLeft size={42} /></div>
+  <div  onClick={handleNext}  className="w-10 h-9 lg:w-16 lg:h-12  hover:text-orange-600"><ArrowRight size={42}/></div>
 </div>
-            {/* Background Image */}
-            <div className="relative w-full max-lg:min-h-[40vh] max-2xl:min-h-[50vh] 2xl:min-h-[50vh]">
-              <Image
-                src={backgroundImageUrl}
-                alt="Background"
-                fill
-                style={{ objectFit: "cover" }}
-                className="fixed"
-              />
-
-              {/* Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black pointer-events-none z-0" />
-            </div>
-          </div>
-        </section>
+    {/* Image Section */}
+    <div className="relative w-full max-lg:min-h-[40vh] lg:h-[600px] xl:h-[750px] 2xl:h-screen">
+      <Image
+        src={backgroundImageUrl}
+        alt="Background"
+        fill
+        priority
+        className="object-cover"
+      />
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black pointer-events-none z-0" />
+    </div>
+  </div>
+</section>
 
         <hr className="mt-[4rem]" />
 

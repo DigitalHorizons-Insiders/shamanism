@@ -5,7 +5,7 @@ import {
   sortMagazines,
   getMagazinesById,
   getAllMagazinesController,
-  updateEmailContent
+  updateEmailContent,
 } from "../controllers/magazineController.js";
 import { getLatestMagazine } from "../services/magazineService.js";
 import { authenticateToken } from "../middleware/authMiddleware.js";
@@ -18,9 +18,6 @@ router.get("/get_magazine/:filename", getMagazines);
 router.get("/get_magazine/:id", getMagazinesById);
 router.get("/latest", getLatestMagazine);
 router.get("/sort", sortMagazines);
-router.patch(
-  '/updatemagazine/:magazineId',
-  updateEmailContent
-);
+router.patch("/updatemagazine/:magazineId", updateEmailContent);
 
 export default router;
