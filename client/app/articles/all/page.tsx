@@ -1,11 +1,21 @@
 "use client";
-import React, { useState, useEffect, TouchEvent, useCallback, KeyboardEvent, WheelEvent } from "react";
-import { LayoutGrid, List, User, Calendar, ChevronLeft, ChevronRight, Filter } from "lucide-react";
+import React, { useState, useEffect, useCallback } from "react";
+import {
+  LayoutGrid,
+  List,
+  User,
+  Calendar,
+  ChevronLeft,
+  ChevronRight,
+  Filter,
+  Search,
+} from "lucide-react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import axios from "axios";
 import { PuffLoader } from "react-spinners";
 import { format, parseISO } from "date-fns";
+import debounce from "lodash/debounce";
 
 interface ContentBlock {
   visibleFields?: {
@@ -36,27 +46,74 @@ const AllArticles = () => {
   const [articles, setArticles] = useState<Article[]>([]);
   const [filteredArticles, setFilteredArticles] = useState<Article[]>([]);
   const [loading, setLoading] = useState(true);
+  const [searchLoading, setSearchLoading] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
-  
+  const [searchQuery, setSearchQuery] = useState("");
+
   // Pagination states (only for desktop)
   const [currentPage, setCurrentPage] = useState(1);
   const [articlesPerPage] = useState(9);
-  
+
   // Enhanced filter states
   const [selectedYear, setSelectedYear] = useState<string>("");
   const [selectedMonth, setSelectedMonth] = useState<string>("");
-  const [yearMonthFilters, setYearMonthFilters] = useState<YearMonthFilter[]>([]);
-  
+  const [yearMonthFilters, setYearMonthFilters] = useState<YearMonthFilter[]>(
+    []
+  );
+
   // Check for mobile view
   useEffect(() => {
     const checkMobile = () => {
       setIsMobile(window.innerWidth <= 768);
     };
-    
+
     checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
+    window.addEventListener("resize", checkMobile);
+    return () => window.removeEventListener("resize", checkMobile);
   }, []);
+
+  // Debounced search function
+  const debouncedSearch = useCallback(
+    debounce(async (query: string) => {
+      if (!query.trim()) {
+        setFilteredArticles(articles);
+        return;
+      }
+
+      try {
+        setSearchLoading(true);
+        const response = await axios.get(
+          `${
+            process.env.BACKEND_BASE_URL
+          }/articles/search/articles?query=${encodeURIComponent(query)}`
+        );
+        if (response.data.success) {
+          setFilteredArticles(response.data.results);
+          setCurrentPage(1); // Reset to first page when search results change
+        }
+      } catch (error) {
+        console.error("Search error:", error);
+        // Fallback to original articles if search fails
+        setFilteredArticles(articles);
+      } finally {
+        setSearchLoading(false);
+      }
+    }, 300),
+    [articles]
+  );
+
+  // Handle search input
+  const handleSearchInput = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const query = e.target.value;
+    setSearchQuery(query);
+
+    if (!query.trim()) {
+      setFilteredArticles(articles);
+      return;
+    }
+
+    debouncedSearch(query);
+  };
 
   // Calculate total pages (only for desktop)
   const totalPages = Math.ceil(filteredArticles.length / articlesPerPage);
@@ -71,29 +128,34 @@ const AllArticles = () => {
         );
         const fetchedArticles = response.data.articles;
         setArticles(fetchedArticles);
-        
+
         // Organize articles by year and month
-        const yearsAndMonths = fetchedArticles.reduce((acc: YearMonthFilter[], article: Article) => {
-          const date = parseISO(article.createdAt);
-          const year = format(date, 'yyyy');
-          const month = format(date, 'MMMM');
-          
-          const yearFilter = acc.find(yf => yf.year === year);
-          if (yearFilter) {
-            if (!yearFilter.months.includes(month)) {
-              yearFilter.months.push(month);
-              yearFilter.months.sort((a, b) => {
-                return new Date(Date.parse(`${a} 1, ${year}`)).getTime() -
-                       new Date(Date.parse(`${b} 1, ${year}`)).getTime();
-              });
+        const yearsAndMonths = fetchedArticles.reduce(
+          (acc: YearMonthFilter[], article: Article) => {
+            const date = parseISO(article.createdAt);
+            const year = format(date, "yyyy");
+            const month = format(date, "MMMM");
+
+            const yearFilter = acc.find((yf) => yf.year === year);
+            if (yearFilter) {
+              if (!yearFilter.months.includes(month)) {
+                yearFilter.months.push(month);
+                yearFilter.months.sort((a, b) => {
+                  return (
+                    new Date(Date.parse(`${a} 1, ${year}`)).getTime() -
+                    new Date(Date.parse(`${b} 1, ${year}`)).getTime()
+                  );
+                });
+              }
+            } else {
+              acc.push({ year, months: [month] });
             }
-          } else {
-            acc.push({ year, months: [month] });
-          }
-          
-          return acc;
-        }, []);
-        
+
+            return acc;
+          },
+          []
+        );
+
         yearsAndMonths.sort((a, b) => parseInt(b.year) - parseInt(a.year));
         setYearMonthFilters(yearsAndMonths);
         setFilteredArticles(fetchedArticles);
@@ -110,21 +172,21 @@ const AllArticles = () => {
   const filterArticles = (year: string, month: string) => {
     setSelectedYear(year);
     setSelectedMonth(month);
-    
-    let filtered = articles;
-    
+
+    let filtered = searchQuery ? filteredArticles : articles;
+
     if (year) {
-      filtered = filtered.filter(article => 
-        format(parseISO(article.createdAt), 'yyyy') === year
+      filtered = filtered.filter(
+        (article) => format(parseISO(article.createdAt), "yyyy") === year
       );
     }
-    
+
     if (month) {
-      filtered = filtered.filter(article => 
-        format(parseISO(article.createdAt), 'MMMM') === month
+      filtered = filtered.filter(
+        (article) => format(parseISO(article.createdAt), "MMMM") === month
       );
     }
-    
+
     setFilteredArticles(filtered);
     if (!isMobile) {
       setCurrentPage(1);
@@ -136,8 +198,8 @@ const AllArticles = () => {
   };
 
   // Get current articles for pagination (desktop only)
-  const displayedArticles = isMobile 
-    ? filteredArticles 
+  const displayedArticles = isMobile
+    ? filteredArticles
     : filteredArticles.slice(
         (currentPage - 1) * articlesPerPage,
         currentPage * articlesPerPage
@@ -145,10 +207,27 @@ const AllArticles = () => {
 
   return (
     <div className="container mt-[10rem] mx-auto px-4 md:px-10 mb-6">
-      {/* Enhanced Header with filters */}
+      {/* Enhanced Header with search and filters */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
         <h1 className="text-2xl font-bold">Articles</h1>
         <div className="flex flex-col w-full md:w-auto md:flex-row items-start md:items-center gap-4">
+          {/* Search Input */}
+          <div className="relative w-full md:w-64">
+            <input
+              type="text"
+              placeholder="Search articles..."
+              value={searchQuery}
+              onChange={handleSearchInput}
+              className="w-full p-2 pl-10 border rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500"
+            />
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
+            {searchLoading && (
+              <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
+                <PuffLoader color="rgb(249 115 22)" size={20} />
+              </div>
+            )}
+          </div>
+
           {/* Year and Month filters */}
           <div className="flex flex-col md:flex-row items-start md:items-center gap-2 w-full md:w-auto">
             <div className="flex items-center gap-2 w-full md:w-auto">
@@ -166,7 +245,7 @@ const AllArticles = () => {
                 ))}
               </select>
             </div>
-            
+
             <select
               value={selectedMonth}
               onChange={(e) => filterArticles(selectedYear, e.target.value)}
@@ -175,7 +254,7 @@ const AllArticles = () => {
             >
               <option value="">All Months</option>
               {yearMonthFilters
-                .find(yf => yf.year === selectedYear)
+                .find((yf) => yf.year === selectedYear)
                 ?.months.map((month) => (
                   <option key={month} value={month}>
                     {month}
@@ -235,57 +314,73 @@ const AllArticles = () => {
                 : "flex flex-col gap-4"
             }
           >
-            {displayedArticles.map((article) => (
-              <div
-                key={article._id}
-                className={`p-4 md:p-5 overflow-hidden transition-all hover:shadow-lg shadow-md cursor-pointer hover:scale-[1.02]
-                  ${isMobile ? "w-full" : isGridView ? "" : "flex flex-col md:flex-row"}`}
-                onClick={() => handleReadArticle(article._id)}
-              >
+            {displayedArticles.length === 0 ? (
+              <div className="col-span-full text-center py-10">
+                <p className="text-gray-600 text-lg">
+                  No articles found matching your criteria
+                </p>
+              </div>
+            ) : (
+              displayedArticles.map((article) => (
                 <div
-                  className={`relative ${
-                    !isGridView && !isMobile ? "md:w-72 md:h-96 flex-shrink-0" : ""
-                  }`}
-                >
-                  <Image
-                    width={800}
-                    height={800}
-                    src={article.backgroundImageUrl}
-                    alt={`Article cover`}
-                    className={`object-cover ${
+                  key={article._id}
+                  className={`p-4 md:p-5 overflow-hidden transition-all hover:shadow-lg shadow-md cursor-pointer hover:scale-[1.02]
+                    ${
                       isMobile
-                        ? "w-full h-[200px]"
+                        ? "w-full"
                         : isGridView
-                        ? "w-full h-[200px]"
-                        : "w-full h-full md:w-72 md:h-96"
+                        ? ""
+                        : "flex flex-col md:flex-row"
                     }`}
-                  />
-                </div>
+                  onClick={() => handleReadArticle(article._id)}
+                >
+                  <div
+                    className={`relative ${
+                      !isGridView && !isMobile
+                        ? "md:w-72 md:h-96 flex-shrink-0"
+                        : ""
+                    }`}
+                  >
+                    <Image
+                      width={800}
+                      height={800}
+                      src={article.backgroundImageUrl}
+                      alt={`Article cover`}
+                      className={`object-cover ${
+                        isMobile
+                          ? "w-full h-[200px]"
+                          : isGridView
+                          ? "w-full h-[200px]"
+                          : "w-full h-full md:w-72 md:h-96"
+                      }`}
+                    />
+                  </div>
 
-                <div className="p-4 flex flex-col justify-between">
-                  <div className="flex flex-col gap-2">
-                    <span className="text-sm text-orange-500 font-semibold">
-                      {article.category}
-                    </span>
-                    <h2 className="font-semibold text-lg mb-2 hover:text-orange-500 text-gray-800">
-                      {article.heading}
-                    </h2>
-                    <h3 className="text-lg text-gray-600">
-                      {article.subHeading}
-                    </h3>
-                    <div className="flex items-center gap-2 text-gray-600 flex-wrap">
-                      <User className="w-4 h-4" />
-                      <span className="text-sm">{article.author}</span>
-                      <span className="text-sm">•</span>
-                      <Calendar className="w-4 h-4" />
-                      <span className="text-sm">
-                        {format(parseISO(article.createdAt), 'MMMM d, yyyy')}
+                  <div className="p-4 flex flex-col justify-between">
+                    <div className="flex flex-col gap-2">
+                      <span className="text-sm text-orange-500 font-semibold">
+                        {article.category}
                       </span>
+                      <h2 className="font-semibold text-lg mb-2 hover:text-orange-500 text-gray-800">
+                        {article.heading}
+                      </h2>
+                      <h3 className="text-lg text-gray-600">
+                        {article.subHeading}
+                      </h3>
+                      <div className="flex items-center gap-2 text-gray-600 flex-wrap">
+                        <User className="w-4 h-4" />
+                        <span className="text-sm">{article.author}</span>
+                        <span className="text-sm">•</span>
+                        <Calendar className="w-4 h-4" />
+                        <span className="text-sm">
+                          {format(parseISO(article.createdAt), "MMMM d, yyyy")}
+                        </span>
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              ))
+            )}
           </div>
 
           {/* Pagination - only show on desktop */}
@@ -300,23 +395,25 @@ const AllArticles = () => {
                 >
                   <ChevronLeft className="w-5 h-5" />
                 </button>
-                
+
                 <div className="flex items-center gap-2">
-                  {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
-                    <button
-                      key={page}
-                      onClick={() => setCurrentPage(page)}
-                      className={`w-8 h-8 rounded-full ${
-                        currentPage === page
-                          ? "bg-orange-500 text-white"
-                          : "hover:bg-gray-100"
-                      }`}
-                      aria-label={`Page ${page}`}
-                      aria-current={currentPage === page ? 'page' : undefined}
-                    >
-                      {page}
-                    </button>
-                  ))}
+                  {Array.from({ length: totalPages }, (_, i) => i + 1).map(
+                    (page) => (
+                      <button
+                        key={page}
+                        onClick={() => setCurrentPage(page)}
+                        className={`w-8 h-8 rounded-full ${
+                          currentPage === page
+                            ? "bg-orange-500 text-white"
+                            : "hover:bg-gray-100"
+                        }`}
+                        aria-label={`Page ${page}`}
+                        aria-current={currentPage === page ? "page" : undefined}
+                      >
+                        {page}
+                      </button>
+                    )
+                  )}
                 </div>
 
                 <button
@@ -327,6 +424,9 @@ const AllArticles = () => {
                 >
                   <ChevronRight className="w-5 h-5" />
                 </button>
+              </div>
+              <div className="text-sm text-gray-600">
+                Page {currentPage} of {totalPages}
               </div>
             </div>
           )}

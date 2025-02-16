@@ -34,7 +34,7 @@ export const searchArticles = async (searchQuery) => {
     
     return {
       count: articles.length,
-      results: articles
+      results: articles 
     };
   } catch (error) {
     throw new Error(`Search service error: ${error.message}`);

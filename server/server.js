@@ -74,7 +74,7 @@ app.use("/api/retreats", retreatRoutes);
 
 app.get("/", async (req, res) => {
   res.json({ message: "Welcome to the Shamanism." });
-});
+}); 
 
 // Start server
 const PORT = process.env.PORT || 3000;
