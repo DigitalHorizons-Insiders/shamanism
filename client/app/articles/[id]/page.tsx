@@ -4,9 +4,33 @@ import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import axios from "axios";
 import { PuffLoader } from "react-spinners";
-import { Article } from "../page";
-import parse from "html-react-parser";
 import Image from "next/image";
+import parse from "html-react-parser";
+import ArticleNavigation from "./articlenavigation";
+
+interface Article {
+  _id: string;
+  heading: string;
+  subHeading?: string;
+  backgroundImageUrl: string;
+  category?: string;
+  author?: string;
+  authorInfo?: string;
+  authorBookImgUrl?: string;
+  htmlContent?: string;
+  adjacentArticles?: {
+    next: {
+      _id: string;
+      heading: string;
+      backgroundImageUrl: string;
+    } | null;
+    previous: {
+      _id: string;
+      heading: string;
+      backgroundImageUrl: string;
+    } | null;
+  };
+}
 
 export default function Page({ params }: { params: Promise<{ id: string }> }) {
   const [articleId, setArticleId] = useState<string | null>(null);
@@ -25,15 +49,20 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
   useEffect(() => {
     const fetchArticle = async () => {
       setIsLoading(true);
-      const response = await axios.get(
-        `${process.env.BACKEND_BASE_URL}/articles/${articleId}`
-      );
-      if (response.status === 200) {
-        console.log(response.data);
-        setArticleInfo(response.data);
+      try {
+        const response = await axios.get(
+          `${process.env.BACKEND_BASE_URL}/articles/${articleId}`
+        );
+        if (response.status === 200) {
+          setArticleInfo(response.data);
+        }
+      } catch (error) {
+        console.error("Error fetching article:", error);
+      } finally {
         setIsLoading(false);
       }
     };
+
     if (articleId) {
       fetchArticle();
     }
@@ -46,9 +75,7 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
   if ((!articleId && !articleInfo) || isLoading) {
     return (
       <div className="h-screen flex items-center justify-center">
-        <div>
-          <PuffLoader />
-        </div>
+        <PuffLoader />
       </div>
     );
   }
@@ -63,47 +90,49 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
       authorInfo,
       authorBookImgUrl,
       htmlContent,
+      adjacentArticles,
     } = articleInfo;
 
     return (
       <React.Fragment>
-      <section className="max-w-[90%] xl:max-w-[70%] mx-auto">
-  <div className="flex flex-col w-full">
-    {/* Content container */}
-    <div className="container w-full mt-32 sm:mt-32 lg:mt-24 relative z-10">
-      <div className="flex flex-col justify-end w-full pb-8 sm:pb-12 xl:pb-1 2xl:pb-12">
-        <h1 className="font-primary text-2xl md:text-4xl lg:text-5xl xl:text-6xl 2xl:text-7xl font-extrabold text-gray-900 leading-[2rem] md:leading-[4rem] text-left">
-          {heading}
-        </h1>
-        {subHeading && (
-          <h3 className="font-secondary font-regular text-xl sm:text-2xl text-gray-700 leading-snug sm:leading-[29.26px] my-[2rem]">
-            {subHeading}
-          </h3>
-        )}
-        <p className="font-mono uppercase text-gray-500 font-normal text-sm mt-[2rem] lg:mb-4">
-          {author ? `By ${author}` : ""}
-        </p>
-      </div>
-    </div>
+        <section className="max-w-[90%] xl:max-w-[70%] mx-auto">
+          <div className="flex flex-col w-full">
+            {/* Content container */}
+            <div className="container w-full mt-32 sm:mt-32 lg:mt-24 relative z-10">
+              <div className="flex flex-col justify-end w-full pb-8 sm:pb-12 xl:pb-1 2xl:pb-12">
+                <h1 className="font-secondary text-2xl md:text-4xl lg:text-5xl xl:text-6xl  mt-8 2xl:text-7xl font-extrabold text-gray-900 leading-[2rem] md:leading-[4rem] text-left">
+                  {heading}
+                </h1>
+                {subHeading && (
+                  <h3 className="font-secondary font-regular text-xl sm:text-2xl text-gray-700 leading-snug sm:leading-[29.26px] my-[2rem]">
+                    {subHeading}
+                  </h3>
+                )}
+                <p className="font-inter uppercase text-gray-500 font-normal text-sm mt-[2rem] lg:mb-4">
+                  {author ? `By ${author}` : ""}
+                </p>
+              </div>
+            </div>
 
-    {/* Image Section */}
-    <div className="relative w-full max-lg:min-h-[40vh] lg:h-[600px] xl:h-[750px] 2xl:h-[1000px]">
-      <Image
-        src={backgroundImageUrl}
-        alt="Background"
-        fill
-        priority
-        className="object-cover"
-      />
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black pointer-events-none z-0" />
-    </div>
-  </div>
-</section>
+            {/* Image Section */}
+            <div className="relative w-full max-lg:min-h-[40vh] lg:h-[600px] xl:h-[750px] 2xl:h-[1000px]">
+              <Image
+                src={backgroundImageUrl}
+                alt={heading}
+                fill
+                priority
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black pointer-events-none z-0" />
+            </div>
+          </div>
+        </section>
 
         <hr className="mt-[4rem]" />
 
         {/* Article Section */}
-        <section className="max-lg:max-w-[100%] lg:max-w-[70%] xl:max-w-[55%] mx-auto mb-[4rem]">
+        <section className="max-lg:max-w-[100%] lg:max-w-[70%] xl:max-w-[65%] 2xl:max-w-[70%] mx-auto mb-[4rem] font-inter">
+          {" "}
           <div>
             {htmlContent &&
               htmlContent.trim() !== "" &&
@@ -111,7 +140,9 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
           </div>
         </section>
 
-        {/** Author Information */}
+       
+
+        {/* Author Information */}
         {author && authorInfo && (
           <>
             <hr className="mt-8" />
@@ -137,7 +168,14 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
             </section>
           </>
         )}
+
+         {/* Article Navigation */}
+         {adjacentArticles && (
+          <ArticleNavigation adjacentArticles={adjacentArticles} />
+        )}
       </React.Fragment>
     );
   }
+
+  return null;
 }

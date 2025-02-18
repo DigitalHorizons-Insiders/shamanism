@@ -80,6 +80,41 @@ export const searchArticlesInDB = async (query) => {
   }
 };
 
+
+// In articleRepository.js - Add this new function
+export const getAdjacentArticles = async (currentArticleId) => {
+  try {
+    // 1. Get current article
+    const currentArticle = await Article.findById(currentArticleId);
+    if (!currentArticle) {
+      throw new Error("Article not found");
+    }
+
+    // 2. Get next article (older post)
+    const nextArticle = await Article.findOne({
+      createdAt: { $lt: currentArticle.createdAt }
+    })
+    .sort({ createdAt: -1 })
+    .lean();
+
+    // 3. Get previous article (newer post)
+    const previousArticle = await Article.findOne({
+      createdAt: { $gt: currentArticle.createdAt }
+    })
+    .sort({ createdAt: 1 })
+    .lean();
+
+    return {
+      next: nextArticle,
+      previous: previousArticle
+    };
+  } catch (error) {
+    throw new Error(`Error fetching adjacent articles: ${error.message}`);
+  }
+};
+
+
+
 export default {
   getArticleByIdRepository,
   findAllArticles,
@@ -87,5 +122,6 @@ export default {
   createArticle,
   updateArticle,
   deleteArticleRepo,
-  searchArticlesInDB
+  searchArticlesInDB,
+  getAdjacentArticles 
 };

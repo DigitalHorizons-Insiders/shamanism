@@ -24,6 +24,7 @@ const nextConfig: NextConfig = {
     // NEXTAUTH_URL: "https://theshamanicpath.co.uk",
     // BACKEND_BASE_URL: "https://dvg8q1ue46.execute-api.us-east-1.amazonaws.com/prod/api",
     BACKEND_BASE_URL: "http://localhost:8000/api",
+    
     NEXTAUTH_URL: "http://localhost:3000",
   },
 };

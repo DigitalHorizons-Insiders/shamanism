@@ -163,6 +163,11 @@ const PageContent = () => {
         }}
       />
       {/** Hero image */}
+
+
+
+
+
       <section className="relative w-full min-h-screen flex justify-center">
         <Image
           src="/images/homepage/shamanism.jpg"
@@ -224,6 +229,19 @@ const PageContent = () => {
           </div>
         </div>
       </section>
+
+
+
+
+
+
+
+
+
+
+
+
+      
 
       <div>
         {/** Shamanism */}
