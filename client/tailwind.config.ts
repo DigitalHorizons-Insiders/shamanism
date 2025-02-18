@@ -90,6 +90,7 @@ const config: Config = {
       },
       fontFamily: {
         inter: ["Inter", "sans-serif"],
+        poppins: ['Poppins', 'sans-serif'],
         primary: ["Polysans", "sans-serif"],
         cookie: ["Cookie", "cursive"],
         satisfy: ["satisfy", "cursive"],
