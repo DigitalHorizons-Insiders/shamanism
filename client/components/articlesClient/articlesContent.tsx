@@ -160,7 +160,7 @@ const heights = {
 
 async function getArticles() {
     const res = await fetch(`${process.env.BACKEND_BASE_URL}/articles`, {
-        cache: "no-store",
+        next: { revalidate: 60 },
     });
     if (!res.ok) throw new Error("Failed to fetch articles");
     const data = await res.json();
