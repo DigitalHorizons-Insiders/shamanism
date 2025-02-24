@@ -425,9 +425,7 @@ const AllArticles = () => {
                   <ChevronRight className="w-5 h-5" />
                 </button>
               </div>
-              <div className="text-sm text-gray-600">
-                Page {currentPage} of {totalPages}
-              </div>
+             
             </div>
           )}
         </>

@@ -1,20 +1,12 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { motion } from 'framer-motion';
 import Slider from 'react-slick';
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
 
-// ... MovingBanner component remains the same ...
-
-
 const MovingBanner = ({ direction = 'left', speed = 20, children }) => {
   const [isHovered, setIsHovered] = useState(false);
-  
-  // Calculate the animation duration based on speed and hover state
   const duration = isHovered ? speed / 30 : speed;
-  
-  
-  // Determine the animation direction
   const initialX = direction === 'left' ? '0%' : '-100%';
   const animateX = direction === 'left' ? '-100%' : '0%';
 
@@ -24,13 +16,10 @@ const MovingBanner = ({ direction = 'left', speed = 20, children }) => {
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      {/* Gradient overlays */}
       <div className="absolute left-0 top-0 bottom-0 w-12 bg-gradient-to-r from-[#03536E] to-transparent z-10" />
       <div className="absolute right-0 top-0 bottom-0 w-12 bg-gradient-to-l from-[#03536E] to-transparent z-10" />
       
-      {/* Animated content wrapper */}
       <div className="flex relative whitespace-nowrap">
-        {/* First moving section */}
         <motion.div
           className="flex-none py-4 px-4"
           initial={{ x: initialX }}
@@ -45,7 +34,6 @@ const MovingBanner = ({ direction = 'left', speed = 20, children }) => {
           {children}
         </motion.div>
 
-        {/* Second moving section (duplicate for seamless loop) */}
         <motion.div
           className="flex-none py-4 px-4"
           initial={{ x: initialX }}
@@ -64,11 +52,28 @@ const MovingBanner = ({ direction = 'left', speed = 20, children }) => {
   );
 };
 
-
 const BookCarousel = () => {
-  const books = [
-    // ... books array remains the same ...
+  const sliderRef = useRef(null);
+  const carouselRef = useRef(null);
 
+  const handleKeyDown = (e) => {
+    switch (e.key) {
+      case 'ArrowLeft':
+        e.preventDefault();
+        sliderRef.current?.slickPrev();
+        break;
+      case 'ArrowRight':
+        e.preventDefault();
+        sliderRef.current?.slickNext();
+        break;
+    }
+  };
+
+  const handleMouseEnter = () => {
+    carouselRef.current?.focus();
+  };
+
+  const books = [
     {
       id: "book1",
       imageUrl: "https://d2f3g4tz6bbrel.cloudfront.net/retreat/1737453958976-51LfYqU4JIL._SY445_SX342_.jpg",
@@ -126,12 +131,12 @@ const BookCarousel = () => {
     speed: 500,
     slidesToShow: 4.4,
     slidesToScroll: 1,
-    arrows: false,
+    arrows: true,
     swipeToSlide: true,
     touchThreshold: 10,
     autoplay: false,
     centerMode: true,
-    centerPadding: '60px', // Added consistent padding
+    centerPadding: '60px',
     responsive: [
       {
         breakpoint: 1440,
@@ -159,7 +164,7 @@ const BookCarousel = () => {
         settings: {
           slidesToShow: 1,
           centerMode: true,
-          centerPadding: '60px', // This ensures partial visibility of adjacent slides
+          centerPadding: '60px',
           infinite: true,
         }
       }
@@ -168,24 +173,30 @@ const BookCarousel = () => {
 
   return (
     <div className="w-full bg-white">
-      {/* Top Banner */}
       <MovingBanner direction="right" speed={20}>
         <h2 className="text-2xl font-semibold text-white">
           What's Trending in Books? 🔥 New & Noteworthy Reads 📚 Discover Amazing Stories 
         </h2>
       </MovingBanner>
 
-      {/* Books Carousel */}
-      <div className="carousel-wrapper w-full gap-80 overflow-hidden py-8 bg-gray-50">
-        <div className="w-full relative px-0"> {/* Removed padding here */}
-          <Slider {...settings}>
+      <div 
+        ref={carouselRef}
+        className="carousel-wrapper w-full gap-80 overflow-hidden py-8 bg-gray-50"
+        tabIndex={0}
+        onKeyDown={handleKeyDown}
+        onMouseEnter={handleMouseEnter}
+      >
+        <div className="w-full relative px-0">
+          <Slider ref={sliderRef} {...settings}>
             {books.map((book) => (
               <div key={book.id} className="book-slide">
                 <div className="group relative px-2">
-                  <a href={book.purchaseLink} 
-                     target="_blank" 
-                     rel="noopener noreferrer" 
-                     className="block transform transition-all duration-300 hover:scale-105">
+                  <a 
+                    href={book.purchaseLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block transform transition-all duration-300 hover:scale-105"
+                  >
                     <div className="relative aspect-[3/4] rounded-xl overflow-hidden shadow-lg">
                       <img
                         src={book.imageUrl}
@@ -217,7 +228,6 @@ const BookCarousel = () => {
         </div>
       </div>
 
-      {/* Bottom Banner */}
       <MovingBanner direction="left" speed={20}>
         <h2 className="text-2xl font-semibold text-white">
           Subscribe to Stay Updated 🔥 Follow the path to Shamanism ✨ Join Our Community Today 
@@ -243,6 +253,7 @@ const BookCarousel = () => {
         .book-slide {
           height: 100%;
           transition: all 0.3s ease;
+          padding: 0 0.5rem; 
         }
         .slick-slide {
           opacity: 0.5;
@@ -273,6 +284,10 @@ const BookCarousel = () => {
             opacity: 1;
             transform: scale(1);
           }
+
+          .slick-slide {
+      margin: 0 0.5rem;  /* Reduced margin for mobile */
+    }
         }
       `}</style>
     </div>

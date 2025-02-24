@@ -42,7 +42,7 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
   // Swipe detection
   const touchStartX = useRef<number>(0);
   const touchEndX = useRef<number>(0);
-  const minSwipeDistance = 80; // Reduced threshold for easier detection
+  const minSwipeDistance = 80;
 
   const getArticleId = async () => {
     const id = (await params).id;
@@ -75,7 +75,7 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
     }
   }, [articleId]);
 
-  // Improved swipe navigation
+  // Swipe navigation
   useEffect(() => {
     const handleTouchStart = (e: TouchEvent) => {
       touchStartX.current = e.touches[0].clientX;
@@ -90,27 +90,22 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
 
       const swipeDistance = touchEndX.current - touchStartX.current;
       
-      // Check if we have a valid swipe
       if (Math.abs(swipeDistance) < minSwipeDistance) return;
       
       const isLeftSwipe = swipeDistance < 0;
       const isRightSwipe = swipeDistance > 0;
 
       if (isRightSwipe && articleInfo?.adjacentArticles?.previous) {
-        // Swipe right -> go to previous article (note the direction is correct here)
         navigateToArticle(articleInfo.adjacentArticles.previous._id);
       } else if (isLeftSwipe && articleInfo?.adjacentArticles?.next) {
-        // Swipe left -> go to next article
         navigateToArticle(articleInfo.adjacentArticles.next._id);
       }
     };
 
-    // Add event listeners to document instead of a specific ref
     document.addEventListener("touchstart", handleTouchStart);
     document.addEventListener("touchmove", handleTouchMove);
     document.addEventListener("touchend", handleTouchEnd);
 
-    // Cleanup
     return () => {
       document.removeEventListener("touchstart", handleTouchStart);
       document.removeEventListener("touchmove", handleTouchMove);
@@ -123,21 +118,17 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (isNavigating) return;
       
-      // Left arrow key
       if (e.key === 'ArrowLeft' && articleInfo?.adjacentArticles?.previous) {
         navigateToArticle(articleInfo.adjacentArticles.previous._id);
       }
       
-      // Right arrow key
       if (e.key === 'ArrowRight' && articleInfo?.adjacentArticles?.next) {
         navigateToArticle(articleInfo.adjacentArticles.next._id);
       }
     };
     
-    // Add event listener
     window.addEventListener('keydown', handleKeyDown);
     
-    // Cleanup
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
     };
@@ -147,7 +138,6 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
     return <div>{parse(htmlContent)}</div>;
   };
 
-  // Improved navigation with proper state handling
   const navigateToArticle = async (articleId: string) => {
     if (isNavigating) return;
     
@@ -221,66 +211,12 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
 
         {/* Article Section */}
         <section className="max-lg:max-w-[100%] lg:max-w-[70%] xl:max-w-[65%] 2xl:max-w-[70%] mx-auto mb-[4rem] font-inter">
-          {" "}
           <div>
             {htmlContent &&
               htmlContent.trim() !== "" &&
               renderHTMLContent(htmlContent)}
           </div>
         </section>
-
-        {/* Visual Swipe Indicators - Updated to be clickable */}
-        {(adjacentArticles?.next || adjacentArticles?.previous) && (
-          <div className="fixed top-1/2 left-0 right-0 flex justify-between items-center z-20">
-            {adjacentArticles.previous && (
-              <button
-                onClick={() => navigateToArticle(adjacentArticles.previous._id)}
-                disabled={isNavigating}
-                className=" text-primary-600 hover:bg-primary-50 p-4 ml-2 rounded-r-lg shadow-lg transform transition-all disabled:opacity-50 "
-                aria-label="Previous Article"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="32"
-                  height="32"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="md:w-10 md:h-10"
-                >
-                  <path d="m15 18-6-6 6-6" />
-                </svg>
-              </button>
-            )}
-            
-            {adjacentArticles.next && (
-              <button
-                onClick={() => navigateToArticle(adjacentArticles.next._id)}
-                disabled={isNavigating}
-                className=" text-primary-600 hover:bg-primary-50 p-4 mr-2 rounded-l-lg shadow-lg transform transition-all disabled:opacity-50 "
-                aria-label="Next Article"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="32"
-                  height="32"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="md:w-10 md:h-10"
-                >
-                  <path d="m9 18 6-6-6-6" />
-                </svg>
-              </button>
-            )}
-          </div>
-        )}
 
         {/* Author Information */}
         {author && authorInfo && (

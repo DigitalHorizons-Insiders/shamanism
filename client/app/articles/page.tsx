@@ -350,6 +350,8 @@ const Articles = () => {
           className="absolute inset-0 w-full min-h-screen"
           style={{
             backgroundImage: "url('/images/articles/article_bg.jpg')",
+
+            
             backgroundSize: "cover",
           }}
         >

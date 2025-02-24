@@ -3,7 +3,7 @@ import React from "react";
 
 const StickerBadge = () => {
   return (
-    <div className={`relative inline-block`}>
+    <div className="relative inline-block lg:rotate-[-9deg]">
       <svg
         viewBox="0 0 200 200"
         className="w-36 h-36"
@@ -52,45 +52,48 @@ const StickerBadge = () => {
           opacity="0.5"
         />
 
-        {/* FREE text */}
-        <text
-          x="100"
-          y="70"
-          fontFamily="Polysans"
-          fontWeight="900"
-          fill="white"
-          fontSize="45"
-          textAnchor="middle"
-          letterSpacing="2"
-        >
-          FREE
-        </text>
+        {/* Text group with responsive rotation */}
+        <g className="lg:rotate-[-15deg] origin-center">
+          {/* FREE text */}
+          <text
+            x="100"
+            y="70"
+            fontFamily="Polysans"
+            fontWeight="900"
+            fill="white"
+            fontSize="45"
+            textAnchor="middle"
+            letterSpacing="2"
+          >
+            FREE
+          </text>
 
-        {/* Monthly text */}
-        <text
-          x="100"
-          y="95"
-          fontFamily="Polysans, Arial, sans-serif"
-          fontWeight="600"
-          fill="white"
-          fontSize="20"
-          textAnchor="middle"
-        >
-          Monthly
-        </text>
+          {/* Monthly text */}
+          <text
+            x="100"
+            y="95"
+            fontFamily="Polysans, Arial, sans-serif"
+            fontWeight="600"
+            fill="white"
+            fontSize="20"
+            textAnchor="middle"
+          >
+            Monthly
+          </text>
 
-        {/* Magazine text */}
-        <text
-          x="100"
-          y="120"
-          fontFamily="Polysans, Arial, sans-serif"
-          fontWeight="600"
-          fill="white"
-          fontSize="20"
-          textAnchor="middle"
-        >
-          Magazine
-        </text>
+          {/* Magazine text */}
+          <text
+            x="100"
+            y="120"
+            fontFamily="Polysans, Arial, sans-serif"
+            fontWeight="600"
+            fill="white"
+            fontSize="20"
+            textAnchor="middle"
+          >
+            Magazine
+          </text>
+        </g>
       </svg>
     </div>
   );
