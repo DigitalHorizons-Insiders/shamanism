@@ -1,5 +1,5 @@
 "use client";
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import {
   Card,
   CardContent,
@@ -33,8 +33,9 @@ import axios from "axios";
 import { useSession } from "next-auth/react";
 import { FaTrashAlt, FaEdit } from "react-icons/fa";
 import { Maximize2, Minimize2 } from "lucide-react";
+import debounce from 'lodash/debounce';
 
-// Enhanced FullScreen Editor Component
+// Enhanced FullScreen Editor Component with Auto-Save
 const FullScreenHtmlEditor = ({ 
   value, 
   onChange, 
@@ -42,6 +43,27 @@ const FullScreenHtmlEditor = ({
   onUpdate, 
   isLoading 
 }) => {
+  // Create a debounced version of the complete update function
+  const debouncedFullUpdate = useCallback(
+    debounce(async (newContent) => {
+      onChange(newContent); // Update parent state
+      await onUpdate(); // This triggers handleUpdateSubmit which updates backend and frontend
+    }, 1000),
+    [onChange, onUpdate]
+  );
+
+  useEffect(() => {
+    return () => {
+      debouncedFullUpdate.cancel();
+    };
+  }, [debouncedFullUpdate]);
+
+  const handleContentChange = (e) => {
+    const newContent = e.target.value;
+    onChange(newContent); // Update immediately for smooth typing
+    debouncedFullUpdate(newContent); // Trigger the full update after debounce
+  };
+
   useEffect(() => {
     const handleKeyPress = (e) => {
       if (e.key === "ArrowLeft") {
@@ -50,7 +72,6 @@ const FullScreenHtmlEditor = ({
     };
 
     window.addEventListener("keydown", handleKeyPress);
-    
     return () => {
       window.removeEventListener("keydown", handleKeyPress);
     };
@@ -68,7 +89,7 @@ const FullScreenHtmlEditor = ({
           </Label>
           <Button
             variant="default"
-            onClick={onUpdate}
+            onClick={() => onUpdate()}
             disabled={isLoading}
             className="ml-4 bg-blue-600 hover:bg-blue-700"
           >
@@ -91,7 +112,7 @@ const FullScreenHtmlEditor = ({
       </div>
       <Textarea
         value={value}
-        onChange={(e) => onChange(e.target.value)}
+        onChange={handleContentChange}
         className="flex-1 resize-none font-mono text-sm p-4 h-full border-0 focus-visible:ring-0 rounded-none bg-slate-800 text-white"
         style={{
           caretColor: 'white',
@@ -192,7 +213,6 @@ const ArticlesManagement = () => {
   const [htmlContent, setHtmlContent] = useState("");
   const { data: session } = useSession();
 
-  // Add event listener for right arrow key
   useEffect(() => {
     const handleKeyPress = (e) => {
       if (e.key === "ArrowRight" && showUpdateDialog && !isFullScreen) {
@@ -361,7 +381,7 @@ const ArticlesManagement = () => {
             <div className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {articles.map((article) => (
-                  <ArticleCard
+                  <ArticleCard 
                     key={article._id}
                     article={article}
                     onUpdate={handleUpdate}
@@ -408,7 +428,6 @@ const ArticlesManagement = () => {
               </DialogTitle>
             </DialogHeader>
             <form onSubmit={handleUpdateSubmit} className="space-y-6">
-              {/* Rest of the form fields remain the same */}
               <div>
                 <Label>Background Image</Label>
                 <Input
@@ -431,9 +450,9 @@ const ArticlesManagement = () => {
                   className="mt-1"
                 />
               </div>
-
               <div>
-                <Label>Sub-heading</Label>
+
+              <Label>Sub-heading</Label>
                 <Input
                   value={formData.subHeading}
                   onChange={(e) => handleInputChange("subHeading", e.target.value)}
@@ -456,94 +475,96 @@ const ArticlesManagement = () => {
                   value={formData.author}
                   onChange={(e) => handleInputChange("author", e.target.value)}
                   className="mt-1"
-                /></div>
+                />
+              </div>
 
-                <div>
-                  <Label>Author Information</Label>
-                  <Textarea
-                    value={formData.authorInfo}
-                    onChange={(e) => handleInputChange("authorInfo", e.target.value)}
-                    className="mt-1"
-                  />
-                </div>
-  
-                <div>
-                  <Label>Author Book Image</Label>
-                  <Input
-                    type="file"
-                    onChange={(e) => handleFileChange(e, "authorBookImgUrl")}
-                    className="mt-1"
-                  />
-                  {formData.authorBookImgUrl && (
-                    <p className="text-sm text-blue-600 mt-1">
-                      {formData.authorBookImgUrl}
-                    </p>
-                  )}
-                </div>
-  
-                <div>
-                  <Label>Articles Content</Label>
-                  <Textarea
-                    value={formData.content}
-                    onChange={(e) => handleInputChange("content", e.target.value)}
-                    className="mt-1"
-                  />
-                </div>
-  
-                <div>
-                  <div className="flex justify-between items-center mb-2">
-                    <Label>HTML Content</Label>
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="sm"
-                      onClick={handleEnterFullScreen}
-                      className="flex items-center gap-2"
-                    >
-                      <Maximize2 className="w-4 h-4" />
-                      Full Screen
-                    </Button>
-                  </div>
-                  <Textarea
-                    value={htmlContent}
-                    onChange={(e) => setHtmlContent(e.target.value)}
-                    className="mt-1 min-h-[200px] font-mono text-sm"
-                  />
-                </div>
-  
-                <div className="flex justify-end space-x-2">
+              <div>
+                <Label>Author Information</Label>
+                <Textarea
+                  value={formData.authorInfo}
+                  onChange={(e) => handleInputChange("authorInfo", e.target.value)}
+                  className="mt-1"
+                />
+              </div>
+
+              <div>
+                <Label>Author Book Image</Label>
+                <Input
+                  type="file"
+                  onChange={(e) => handleFileChange(e, "authorBookImgUrl")}
+                  className="mt-1"
+                />
+                {formData.authorBookImgUrl && (
+                  <p className="text-sm text-blue-600 mt-1">
+                    {formData.authorBookImgUrl}
+                  </p>
+                )}
+              </div>
+
+              <div>
+                <Label>Articles Content</Label>
+                <Textarea
+                  value={formData.content}
+                  onChange={(e) => handleInputChange("content", e.target.value)}
+                  className="mt-1"
+                />
+              </div>
+
+              <div>
+                <div className="flex justify-between items-center mb-2">
+                  <Label>HTML Content</Label>
                   <Button
                     type="button"
                     variant="outline"
-                    onClick={() => setShowUpdateDialog(false)}
+                    size="sm"
+                    onClick={handleEnterFullScreen}
+                    className="flex items-center gap-2"
                   >
-                    Cancel
-                  </Button>
-                  <Button type="submit" disabled={loading}>
-                    {loading ? (
-                      <ClipLoader color="white" size={16} />
-                    ) : (
-                      "Update Article"
-                    )}
+                    <Maximize2 className="w-4 h-4" />
+                    Full Screen
                   </Button>
                 </div>
-              </form>
-            </DialogContent>
-          </Dialog>
-        )}
-  
-        {/* Full Screen Editor */}
-        {isFullScreen && (
-          <FullScreenHtmlEditor
-            value={htmlContent}
-            onChange={setHtmlContent}
-            onClose={handleExitFullScreen}
-            onUpdate={handleUpdateSubmit}
-            isLoading={loading}
-          />
-        )}
-      </div>
-    );
-  };
-  
-  export default ArticlesManagement;
+                <Textarea
+                  value={htmlContent}
+                  onChange={(e) => setHtmlContent(e.target.value)}
+                  className="mt-1 min-h-[200px] font-mono text-sm"
+                />
+              </div>
+
+              <div className="flex justify-end space-x-2">
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => setShowUpdateDialog(false)}
+                >
+                  Cancel
+                </Button>
+                <Button type="submit" disabled={loading}>
+                  {loading ? (
+                    <ClipLoader color="white" size={16} />
+                  ) : (
+                    "Update Article"
+                  )}
+                </Button>
+              </div>
+            </form>
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {/* Full Screen Editor */}
+      {isFullScreen && (
+        <FullScreenHtmlEditor
+          value={htmlContent}
+          onChange={setHtmlContent}
+          onClose={handleExitFullScreen}
+          onUpdate={handleUpdateSubmit}
+          isLoading={loading}
+        />
+      )}
+    </div>
+  );
+};
+
+export default ArticlesManagement;
+

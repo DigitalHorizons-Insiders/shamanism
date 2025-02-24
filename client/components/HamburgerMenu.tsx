@@ -14,6 +14,8 @@ const HamburgerMenu = () => {
   const { status } = useSession();
   const menuRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
+  // Store the initial scroll position
+  const scrollPositionRef = useRef(0);
 
   useEffect(() => {
     const handleResize = () => {
@@ -49,6 +51,58 @@ const HamburgerMenu = () => {
       document.removeEventListener("mousedown", handleClickOutside);
     };
   }, []);
+
+  // Enhanced scroll locking
+  useEffect(() => {
+    // Only apply on mobile
+    if (!isMobile) return;
+    
+    if (isMenuOpen) {
+      // Save current scroll position
+      scrollPositionRef.current = window.scrollY;
+      
+      // Apply multiple techniques to prevent scrolling
+      document.body.style.overflow = 'hidden';
+      document.body.style.height = '100%';
+      document.body.style.position = 'fixed';
+      document.body.style.top = `-${scrollPositionRef.current}px`;
+      document.body.style.width = '100%';
+      
+      // Additional touch event prevention
+      document.addEventListener('touchmove', preventTouchMove, { passive: false });
+    } else {
+      // Restore scrolling and position
+      document.body.style.overflow = '';
+      document.body.style.height = '';
+      document.body.style.position = '';
+      document.body.style.top = '';
+      document.body.style.width = '';
+      
+      // Restore scroll position
+      window.scrollTo(0, scrollPositionRef.current);
+      
+      // Remove touch event prevention
+      document.removeEventListener('touchmove', preventTouchMove);
+    }
+    
+    return () => {
+      // Clean up on unmount
+      document.body.style.overflow = '';
+      document.body.style.height = '';
+      document.body.style.position = '';
+      document.body.style.top = '';
+      document.body.style.width = '';
+      document.removeEventListener('touchmove', preventTouchMove);
+    };
+  }, [isMenuOpen, isMobile]);
+  
+  // Function to prevent touch move events
+  const preventTouchMove = (e: TouchEvent) => {
+    // Allow scrolling inside the menu but not on the body
+    if (!menuRef.current?.contains(e.target as Node)) {
+      e.preventDefault();
+    }
+  };
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
@@ -105,7 +159,7 @@ const HamburgerMenu = () => {
             animate={{ x: 0, opacity: 1 }}
             exit={{ x: "100%", opacity: 0 }}
             transition={{ type: "spring", stiffness: 300, damping: 30 }}
-            className="fixed top-0 right-0 w-full md:w-96 h-screen bg-zinc-900/65 backdrop-blur-md text-white font-montserrat z-[90]"
+            className="fixed top-0 right-0 w-full md:w-96 h-screen bg-zinc-900/90 md:bg-zinc-900/65 backdrop-blur-lg md:backdrop-blur-md text-white font-montserrat z-[90] overflow-y-auto"
           >
             <motion.nav
               initial="hidden"

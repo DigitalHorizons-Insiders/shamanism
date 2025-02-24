@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import axios from "axios";
 import { PuffLoader } from "react-spinners";
@@ -36,6 +36,13 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
   const [articleId, setArticleId] = useState<string | null>(null);
   const [articleInfo, setArticleInfo] = useState<Article | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [isNavigating, setIsNavigating] = useState<boolean>(false);
+  const router = useRouter();
+  
+  // Swipe detection
+  const touchStartX = useRef<number>(0);
+  const touchEndX = useRef<number>(0);
+  const minSwipeDistance = 80; // Reduced threshold for easier detection
 
   const getArticleId = async () => {
     const id = (await params).id;
@@ -68,8 +75,90 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
     }
   }, [articleId]);
 
+  // Improved swipe navigation
+  useEffect(() => {
+    const handleTouchStart = (e: TouchEvent) => {
+      touchStartX.current = e.touches[0].clientX;
+    };
+
+    const handleTouchMove = (e: TouchEvent) => {
+      touchEndX.current = e.touches[0].clientX;
+    };
+
+    const handleTouchEnd = () => {
+      if (isNavigating) return;
+
+      const swipeDistance = touchEndX.current - touchStartX.current;
+      
+      // Check if we have a valid swipe
+      if (Math.abs(swipeDistance) < minSwipeDistance) return;
+      
+      const isLeftSwipe = swipeDistance < 0;
+      const isRightSwipe = swipeDistance > 0;
+
+      if (isRightSwipe && articleInfo?.adjacentArticles?.previous) {
+        // Swipe right -> go to previous article (note the direction is correct here)
+        navigateToArticle(articleInfo.adjacentArticles.previous._id);
+      } else if (isLeftSwipe && articleInfo?.adjacentArticles?.next) {
+        // Swipe left -> go to next article
+        navigateToArticle(articleInfo.adjacentArticles.next._id);
+      }
+    };
+
+    // Add event listeners to document instead of a specific ref
+    document.addEventListener("touchstart", handleTouchStart);
+    document.addEventListener("touchmove", handleTouchMove);
+    document.addEventListener("touchend", handleTouchEnd);
+
+    // Cleanup
+    return () => {
+      document.removeEventListener("touchstart", handleTouchStart);
+      document.removeEventListener("touchmove", handleTouchMove);
+      document.removeEventListener("touchend", handleTouchEnd);
+    };
+  }, [articleInfo, isNavigating]);
+  
+  // Keyboard navigation
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (isNavigating) return;
+      
+      // Left arrow key
+      if (e.key === 'ArrowLeft' && articleInfo?.adjacentArticles?.previous) {
+        navigateToArticle(articleInfo.adjacentArticles.previous._id);
+      }
+      
+      // Right arrow key
+      if (e.key === 'ArrowRight' && articleInfo?.adjacentArticles?.next) {
+        navigateToArticle(articleInfo.adjacentArticles.next._id);
+      }
+    };
+    
+    // Add event listener
+    window.addEventListener('keydown', handleKeyDown);
+    
+    // Cleanup
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [articleInfo, isNavigating]);
+
   const renderHTMLContent = (htmlContent: string) => {
     return <div>{parse(htmlContent)}</div>;
+  };
+
+  // Improved navigation with proper state handling
+  const navigateToArticle = async (articleId: string) => {
+    if (isNavigating) return;
+    
+    try {
+      setIsNavigating(true);
+      console.log(`Navigating to article: ${articleId}`);
+      router.push(`/articles/${articleId}`);
+    } catch (error) {
+      console.error("Navigation error:", error);
+      setIsNavigating(false);
+    }
   };
 
   if ((!articleId && !articleInfo) || isLoading) {
@@ -94,13 +183,13 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
     } = articleInfo;
 
     return (
-      <React.Fragment>
+      <div className="article-container">
         <section className="max-w-[90%] xl:max-w-[70%] mx-auto">
           <div className="flex flex-col w-full">
             {/* Content container */}
             <div className="container w-full mt-32 sm:mt-32 lg:mt-24 relative z-10">
               <div className="flex flex-col justify-end w-full pb-8 sm:pb-12 xl:pb-1 2xl:pb-12">
-                <h1 className="font-secondary text-2xl md:text-4xl lg:text-5xl xl:text-6xl  mt-8 2xl:text-7xl font-extrabold text-gray-900 leading-[2rem] md:leading-[4rem] text-left">
+                <h1 className="font-secondary text-2xl md:text-4xl lg:text-5xl xl:text-6xl mt-8 2xl:text-7xl font-extrabold text-gray-900 leading-[2rem] md:leading-[4rem] text-left">
                   {heading}
                 </h1>
                 {subHeading && (
@@ -140,7 +229,58 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
           </div>
         </section>
 
-       
+        {/* Visual Swipe Indicators - Updated to be clickable */}
+        {(adjacentArticles?.next || adjacentArticles?.previous) && (
+          <div className="fixed top-1/2 left-0 right-0 flex justify-between items-center z-20">
+            {adjacentArticles.previous && (
+              <button
+                onClick={() => navigateToArticle(adjacentArticles.previous._id)}
+                disabled={isNavigating}
+                className=" text-primary-600 hover:bg-primary-50 p-4 ml-2 rounded-r-lg shadow-lg transform transition-all disabled:opacity-50 "
+                aria-label="Previous Article"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="32"
+                  height="32"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="md:w-10 md:h-10"
+                >
+                  <path d="m15 18-6-6 6-6" />
+                </svg>
+              </button>
+            )}
+            
+            {adjacentArticles.next && (
+              <button
+                onClick={() => navigateToArticle(adjacentArticles.next._id)}
+                disabled={isNavigating}
+                className=" text-primary-600 hover:bg-primary-50 p-4 mr-2 rounded-l-lg shadow-lg transform transition-all disabled:opacity-50 "
+                aria-label="Next Article"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="32"
+                  height="32"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="md:w-10 md:h-10"
+                >
+                  <path d="m9 18 6-6-6-6" />
+                </svg>
+              </button>
+            )}
+          </div>
+        )}
 
         {/* Author Information */}
         {author && authorInfo && (
@@ -169,11 +309,13 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
           </>
         )}
 
-         {/* Article Navigation */}
-         {adjacentArticles && (
-          <ArticleNavigation adjacentArticles={adjacentArticles} />
+        {/* Article Navigation */}
+        {adjacentArticles && (
+          <ArticleNavigation 
+            adjacentArticles={adjacentArticles}
+          />
         )}
-      </React.Fragment>
+      </div>
     );
   }
 

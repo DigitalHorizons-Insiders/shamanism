@@ -1,1 +1,1 @@
-{ "dependencies": { "lodash": "^4.17.21" } }
+{"dependencies":{"lodash":"^4.17.21","react-slick":"^0.30.3","slick-carousel":"^1.8.1"}}
