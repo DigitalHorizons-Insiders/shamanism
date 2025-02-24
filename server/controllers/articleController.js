@@ -6,14 +6,17 @@ import {
   searchArticles
 } from "../services/articleService.js";
 import { createArticle } from "../repositories/articleRepository.js";
+import Article from "../models/articlesModels.js";
 
 export const getAllArticlesController = async (req, res) => {
   try {
-    const { page = 1, limit = 10, status, category } = req.query;
-
+    const { page = 1, limit = 10, status, category, month, year } = req.query;
     const filters = {};
+   
     if (status) filters.status = status;
     if (category) filters.category = category;
+    if (month) filters.month = parseInt(month);
+    if (year) filters.year = parseInt(year);
 
     const articlesData = await getAllArticlesService({
       page: parseInt(page),
@@ -31,6 +34,7 @@ export const getAllArticlesController = async (req, res) => {
     return res.status(500).json({ message: error.message });
   }
 };
+
 
 export const handleSearch = async (req, res) => {
   try {

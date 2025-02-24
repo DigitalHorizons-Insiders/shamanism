@@ -12,7 +12,7 @@ import { createArticle } from "../repositories/articleRepository.js";
 export const getAllArticlesService = async ({ page, limit, filters }) => {
   const skip = (page - 1) * limit;
 
-  const articles = await findAllArticles({ skip, limit, filters });
+  const articles = await findAllArticles({ skip, limit, filters});
   const totalArticles = await getArticlesCount(filters);
   const totalPages = Math.ceil(totalArticles / limit);
 

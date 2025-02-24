@@ -23,7 +23,7 @@ export const deleteArticleRepo = async (articleId) => {
     return await Article.deleteOne({ _id: articleId })
 };
 
-export const findAllArticles = async ({ skip, limit, filters }) => {
+export const findAllArticles = async ({ skip, limit, filters}) => {
   return await Article.find(filters)
     .sort({ createdAt: -1 }) // Sort by newest first
     .skip(skip)

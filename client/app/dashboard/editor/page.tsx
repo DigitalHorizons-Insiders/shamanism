@@ -16,6 +16,13 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import axios from "axios";
 import { ClipLoader } from "react-spinners";
 import { useSession } from "next-auth/react";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 interface ArticleFormData {
   backgroundImageUrl: string;
@@ -27,6 +34,8 @@ interface ArticleFormData {
   authorBookImgUrl?: string;
   htmlContent?: string;
   content: string;
+  month: number;
+  year: number;
 }
 
 const initialData: ArticleFormData = {
@@ -39,6 +48,8 @@ const initialData: ArticleFormData = {
   authorBookImgUrl: "",
   htmlContent: "",
   content: "",
+  month: 0,
+  year: new Date().getFullYear()
 };
 
 const ArticleForm: React.FC = () => {
@@ -71,6 +82,24 @@ const ArticleForm: React.FC = () => {
 
     return formatted.trim();
   };
+
+  const months = [
+    { value: 1, label: "January" },
+    { value: 2, label: "February" },
+    { value: 3, label: "March" },
+    { value: 4, label: "April" },
+    { value: 5, label: "May" },
+    { value: 6, label: "June" },
+    { value: 7, label: "July" },
+    { value: 8, label: "August" },
+    { value: 9, label: "September" },
+    { value: 10, label: "October" },
+    { value: 11, label: "November" },
+    { value: 12, label: "December" },
+  ];
+
+  const currentYear = new Date().getFullYear();
+  const years = Array.from({ length: 3 }, (_, i) => currentYear + i);
 
   useEffect(() => {
     if (editorContent) {
@@ -392,6 +421,59 @@ const ArticleForm: React.FC = () => {
                     <span className="text-xs text-blue-600">
                       {isLoading ? "Loading..." : formData.authorBookImgUrl}
                     </span>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <Label>Month</Label>
+                    <Select
+                      value={formData.month.toString()}
+                      onValueChange={(value) =>
+                        setFormData((prev) => ({
+                          ...prev,
+                          month: parseInt(value),
+                        }))
+                      }
+                    >
+                      <SelectTrigger>
+                        <SelectValue placeholder="Select month" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {months.map((month) => (
+                          <SelectItem
+                            key={month.value}
+                            value={month.value.toString()}
+                          >
+                            {month.label}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+
+                  <div>
+                    <Label>Year</Label>
+                    <Select
+                      value={formData.year.toString()}
+                      onValueChange={(value) =>
+                        setFormData((prev) => ({
+                          ...prev,
+                          year: parseInt(value),
+                        }))
+                      }
+                    >
+                      <SelectTrigger>
+                        <SelectValue placeholder="Select year" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {years.map((year) => (
+                          <SelectItem key={year} value={year.toString()}>
+                            {year}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
                   </div>
                 </div>
               </Card>

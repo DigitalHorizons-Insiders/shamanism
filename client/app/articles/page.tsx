@@ -99,8 +99,14 @@ const Articles = () => {
 
   const fetchArticles = async () => {
     try {
+      const currentMonth = new Date().getMonth() + 1; 
       const response = await axios.get(
-        `${process.env.BACKEND_BASE_URL}/articles`
+        `${process.env.BACKEND_BASE_URL}/articles`,
+        {
+          params: {
+            month: currentMonth,
+          },
+        }
       );
       setArticles(response.data.articles);
     } catch (error) {
