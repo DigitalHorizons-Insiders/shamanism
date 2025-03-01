@@ -20,7 +20,7 @@ function page() {
             left: 0,
             top: 0,
           }}
-          src="https://online.fliphtml5.com/rajeshbasnet/jvey/"
+          src="https://online.fliphtml5.com/eynvi/abix"
           seamless="seamless"
           scrolling="no"
           frameBorder="0"
