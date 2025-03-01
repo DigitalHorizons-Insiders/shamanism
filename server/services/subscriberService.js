@@ -28,15 +28,18 @@ export const deleteBulkSubscribersService = async (emails, res) => {
       });
       }
       
-      const result = await Subscriber.updateMany(
-        { email: { $in: emails }, isDeleted: false },
-        { $set: { isDeleted: true } }
-      );
+      // const result = await Subscriber.updateMany(
+      //   { email: { $in: emails }, isDeleted: false },
+      //   { $set: { isDeleted: true } }
+      // );
+
+      const matchingSubscribers = await Subscriber.find({ email: { $in: emailList } });
+      console.log(matchingSubscribers.length)
 
       ///This will completely delete the object
-      // const result = await Subscriber.deleteMany({
-      //   email: { $in: emails }
-      // });
+      const result = await Subscriber.deleteMany({
+        email: { $in: emailList }
+      });
 
     return result.modifiedCount;
   } catch (error) {
