@@ -1,10 +1,10 @@
 "use client";
 
-import { useSearchParams, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import React, { Suspense } from "react";
+import { FaSpinner } from "react-icons/fa";
 
 function FlipBookViewMagazine() {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const flipBookRoute = searchParams.get("route");
   const decodedFlipBookRoute = atob(flipBookRoute as string);
@@ -43,4 +43,18 @@ function FlipBookViewMagazine() {
   }
 }
 
-export default FlipBookViewMagazine;
+export default function Page() {
+  return (
+    <Suspense
+      fallback={
+        <div className="w-screen h-screen grid justify-center items-center">
+          <div>
+            <FaSpinner />
+          </div>
+        </div>
+      }
+    >
+      <FlipBookViewMagazine />
+    </Suspense>
+  );
+}
