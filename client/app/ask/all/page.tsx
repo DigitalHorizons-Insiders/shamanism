@@ -29,10 +29,11 @@ const AllQnA = () => {
         setLoading(true);
         const response = await axios.post<{ success: boolean; data: QnA[] }>(
           `${process.env.BACKEND_BASE_URL}/qna/search`,
-          { isAnswered: true }
+          { isAnswered: true}
         );
 
         if (response.data.success) {
+          console.log(response.data.data)
           setQnas(response.data.data);
         }
       } catch (error) {

@@ -7,6 +7,7 @@ import {
   findByMonthAndYear_Repo,
   findPreviousRetreats_Repo,
   updateRetreat_Repo,
+  retrieveRetreatsWithFallback
 } from "../repositories/retreatsRepository.js";
 
 export async function createRetreat_S(retreatData) {
@@ -51,6 +52,33 @@ export async function getRetreatsByMonthAndYear_S(month, year) {
 
   return await findByMonthAndYear_Repo(month, yearNum);
 }
+
+export async function fetchRetreatDataForPeriod(month, year) {
+  const validMonths = [
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December"
+  ];
+
+  if (!validMonths.includes(month)) {
+    throw new Error(
+      "Invalid month format. Please use full month name (e.g., January)"
+    );
+  }
+  
+  const yearNum = parseInt(year);
+  if (
+    isNaN(yearNum) ||
+    yearNum < 2000 ||
+    yearNum > new Date().getFullYear() + 5
+  ) {
+    throw new Error("Invalid year format or range");
+  }
+  
+  const retreatResult = await retrieveRetreatsWithFallback(month, yearNum);
+  
+  return retreatResult;
+}
+
 
 export async function updateRetreat_S(id, retreatData) {
   const retreat = await updateRetreat_Repo(id, retreatData);

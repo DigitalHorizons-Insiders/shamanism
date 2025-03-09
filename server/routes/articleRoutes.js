@@ -14,8 +14,8 @@ const router = express.Router();
 router.post("/create", authenticateToken, createArticleController);
 router.get("/", getAllArticlesController);
 router.get("/:articleId", getArticleByIdController);
-router.delete("/:articleId", deleteArticleController);
-router.put("/:articleId", updateArticleController);
+router.delete("/:articleId", authenticateToken, deleteArticleController);
+router.put("/:articleId", authenticateToken, updateArticleController);
 router.get('/search/articles', handleSearch);
 
 export default router;

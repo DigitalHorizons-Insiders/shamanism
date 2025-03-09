@@ -51,6 +51,7 @@ const Retreats = () => {
   const currentDate = new Date();
   const filterYear = currentDate.getFullYear();
   const filterMonth = currentDate.toLocaleString("default", { month: "long" });
+  const [newRetreats, setNewRetreats] = useState(false)
   const years = Array.from({ length: 5 }, (_, i) =>
     (currentDate.getFullYear() - i).toString()
   );
@@ -59,7 +60,7 @@ const Retreats = () => {
     const fetchRetreats = async () => {
       try {
         const response = await fetch(
-          `${process.env.BACKEND_BASE_URL}/retreats/byMonthandYear?year=${filterYear}&month=${filterMonth}`
+          `${process.env.BACKEND_BASE_URL}/retreats/getNewRetreats?year=${filterYear}&month=${filterMonth}`
         );
 
         if (!response.ok) {
@@ -69,8 +70,9 @@ const Retreats = () => {
         const { success, data } = await response.json();
 
         if (success) {
-          setRetreats(data);
-          console.log(data);
+          setRetreats(data.retreats);
+          setNewRetreats(!data.isPreviousPeriod)
+
         } else {
           setError("Failed to fetch retreats data.");
         }
@@ -148,12 +150,18 @@ const Retreats = () => {
             experiences while also offering modern amenities
           </p>
         </div>
-
+        { }
         {/** Retreats section */}
-        <section className="py-24 -mb-[6rem] mt-4">
+
+
+        <section className="py-24 -mb-[6rem]">
+
           <div className="container mx-auto px-4">
+            <span className="flex justify-center items-center text-3xl font-semibold">
+              {newRetreats ? "Our New Retreats" : "Our Previous Retreats"}
+            </span>
             {retreats && retreats.length > 0 ? (
-              <div className=" mx-auto">
+              <div className=" mx-auto  mt-4">
                 <Slider {...slickSettings}>
                   {retreats.map((retreat, index) => (
                     <div key={index} className="px-4 group">

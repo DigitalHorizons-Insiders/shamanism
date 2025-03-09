@@ -19,7 +19,7 @@ router.get("/get_magazine/:id", getMagazinesById);
 router.get("/latest", getLatestMagazine);
 router.get("/sort", sortMagazines);
 router.patch(
-  '/updatemagazine/:magazineId',
+  '/updatemagazine/:magazineId',authenticateToken,
   updateEmailContent
 );
 

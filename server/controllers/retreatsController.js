@@ -4,6 +4,7 @@ import {
   getRetreatsByMonthAndYear_S,
   updateRetreat_S,
   deleteRetreat_S,
+  fetchRetreatDataForPeriod
 } from "../services/retreatsService.js";
 
 import { findAllRetreat_Repo } from "../repositories/retreatsRepository.js";
@@ -58,6 +59,27 @@ export async function getRetreatsByMonthAndYear(req, res) {
     res.status(200).json({
       success: true,
       data: retreats,
+    });
+  } catch (error) {
+    res.status(400).json({ error: error.message });
+  }
+}
+
+export async function getNewRetreats(req, res) {
+  try {
+    const { month, year } = req.query;
+    
+    if (!month || !year) {
+      return res
+        .status(400)
+        .json({ error: "Month and year are required query parameters" });
+    }
+    
+    const retreatsData = await fetchRetreatDataForPeriod(month, year);
+    
+    res.status(200).json({
+      success: true,
+      data: retreatsData,
     });
   } catch (error) {
     res.status(400).json({ error: error.message });

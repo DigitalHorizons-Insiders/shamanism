@@ -1,9 +1,10 @@
 import express from 'express';
 import * as postService from '../services/whatsHotService.js';
+import { authenticateToken } from "../middleware/authMiddleware.js";
 
   const router = express.Router();
 
-  router.post('/', async (req, res) => {
+  router.post('/', authenticateToken, async (req, res) => {
     try {
       const post = await postService.createPost(req.body);
       res.status(201).json(post);
@@ -64,7 +65,7 @@ import * as postService from '../services/whatsHotService.js';
 
   
 
-  router.put('/:id', async (req, res) => {
+  router.put('/:id', authenticateToken, async (req, res) => {
     try {
       const updatedPost = await postService.updateExistingPost(req.params.id, req.body);
       res.json(updatedPost);
@@ -78,7 +79,7 @@ import * as postService from '../services/whatsHotService.js';
     }
   });
 
-  router.delete('/:id', async (req, res) => {
+  router.delete('/:id', authenticateToken, async (req, res) => {
     try {
       const deletedPost = await postService.removePost(req.params.id);
       res.json({ message: 'Post deleted successfully', deletedPost });
