@@ -80,6 +80,7 @@ app.use((err, req, res, next) => {
   res.status(500).json({ message: "Something went wrong!" });
 });
 
+// Uncomment this when we want to deploy in lambda
 // export const handler = async (event, context) => {
 //   await initializeDB(); // Initialize DB on first invocation
 //   return serverless(app)(event, context);
