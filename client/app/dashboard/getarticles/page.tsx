@@ -32,6 +32,13 @@ import { ClipLoader } from "react-spinners";
 import axios from "axios";
 import { useSession } from "next-auth/react";
 import { FaTrashAlt, FaEdit } from "react-icons/fa";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 interface Article {
   _id: string;
@@ -44,6 +51,8 @@ interface Article {
   authorBookImgUrl: string;
   htmlContent: string;
   content: string;
+  month: number;
+  year: number;
 }
 
 interface FormData {
@@ -55,6 +64,8 @@ interface FormData {
   backgroundImageUrl: string;
   authorBookImgUrl: string;
   content: string;
+  month: number;
+  year: number;
 }
 
 const ArticleCard: React.FC<{
@@ -145,6 +156,23 @@ const ArticlesManagement: React.FC = () => {
     authorBookImgUrl: "",
     content: "",
   });
+  const months = [
+    { value: 1, label: "January" },
+    { value: 2, label: "February" },
+    { value: 3, label: "March" },
+    { value: 4, label: "April" },
+    { value: 5, label: "May" },
+    { value: 6, label: "June" },
+    { value: 7, label: "July" },
+    { value: 8, label: "August" },
+    { value: 9, label: "September" },
+    { value: 10, label: "October" },
+    { value: 11, label: "November" },
+    { value: 12, label: "December" },
+  ];
+
+  const currentYear = new Date().getFullYear();
+  const years = Array.from({ length: 10 }, (_, i) => currentYear - 5 + i);
 
   const [htmlContent, setHtmlContent] = useState<string>("");
   const { data: session } = useSession();
@@ -189,6 +217,8 @@ const ArticlesManagement: React.FC = () => {
       backgroundImageUrl: article.backgroundImageUrl,
       authorBookImgUrl: article.authorBookImgUrl,
       content: article.content,
+      month: article.month,
+      year: article.year,
     });
     setHtmlContent(article.htmlContent);
     setShowUpdateDialog(true);
@@ -275,6 +305,14 @@ const ArticlesManagement: React.FC = () => {
 
   const handleInputChange = (field: keyof FormData, value: string): void => {
     setFormData((prev) => ({ ...prev, [field]: value }));
+  };
+
+  const handleMonthChange = (value: string): void => {
+    setFormData((prev) => ({ ...prev, month: parseInt(value) }));
+  };
+
+  const handleYearChange = (value: string): void => {
+    setFormData((prev) => ({ ...prev, year: parseInt(value) }));
   };
 
   return (
@@ -381,6 +419,48 @@ const ArticlesManagement: React.FC = () => {
                 onChange={(e) => handleInputChange("author", e.target.value)}
                 className="mt-1"
               />
+            </div>
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <Label>Month</Label>
+                <Select
+                  value={formData.month?.toString()}
+                  onValueChange={handleMonthChange}
+                >
+                  <SelectTrigger>
+                    <SelectValue placeholder="Select month" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {months.map((month) => (
+                      <SelectItem
+                        key={month.value}
+                        value={month.value.toString()}
+                      >
+                        {month.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+
+              <div>
+                <Label>Year</Label>
+                <Select
+                  value={formData.year?.toString()}
+                  onValueChange={handleYearChange}
+                >
+                  <SelectTrigger>
+                    <SelectValue placeholder="Select year" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {years.map((year) => (
+                      <SelectItem key={year} value={year.toString()}>
+                        {year}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
             </div>
 
             <div>

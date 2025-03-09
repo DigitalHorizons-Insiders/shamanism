@@ -173,8 +173,14 @@ const Articles = () => {
   const fetchArticles = async () => {
     setIsLoading(true);
     try {
+      const currentMonth = new Date().getMonth() + 1; 
       const response = await axios.get(
-        `${process.env.BACKEND_BASE_URL}/articles`
+        `${process.env.BACKEND_BASE_URL}/articles`,
+        {
+          params: {
+            month: currentMonth,
+          },
+        }
       );
       const allArticles = response.data.articles;
       setArticles(allArticles);

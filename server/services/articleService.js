@@ -3,7 +3,8 @@ import {
   findAllArticles,
   getArticlesCount,
   deleteArticleRepo,
-  updateArticle
+  updateArticle,
+  searchArticlesInDB
 } from "../repositories/articleRepository.js";
 
 import { createArticle } from "../repositories/articleRepository.js";
@@ -11,7 +12,7 @@ import { createArticle } from "../repositories/articleRepository.js";
 export const getAllArticlesService = async ({ page, limit, filters }) => {
   const skip = (page - 1) * limit;
 
-  const articles = await findAllArticles({ skip, limit, filters });
+  const articles = await findAllArticles({ skip, limit, filters});
   const totalArticles = await getArticlesCount(filters);
   const totalPages = Math.ceil(totalArticles / limit);
 
@@ -21,6 +22,23 @@ export const getAllArticlesService = async ({ page, limit, filters }) => {
     totalPages,
     totalArticles,
   };
+};
+
+export const searchArticles = async (searchQuery) => {
+  try {
+    if (!searchQuery || typeof searchQuery !== 'string') {
+      throw new Error('Invalid search query');
+    }
+
+    const articles = await searchArticlesInDB(searchQuery);
+    
+    return {
+      count: articles.length,
+      results: articles
+    };
+  } catch (error) {
+    throw new Error(`Search service error: ${error.message}`);
+  }
 };
 
 export const getArticleByIdService = async (articleId) => {
@@ -62,5 +80,6 @@ export default {
   getArticleByIdService,
   getAllArticlesService,
   updateArticlesService,
-  deleteArticleService
+  deleteArticleService,
+  searchArticles
 };
