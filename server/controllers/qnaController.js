@@ -1,4 +1,3 @@
-import { logger } from "../middleware/loggerMiddleware.js";
 import {
   createQna_S,
   getQnas_S,
@@ -7,7 +6,7 @@ import {
 } from "../services/qnaService.js";
 
 export async function createQna(req, res) {
-  logger.info("Request for create QnA: ", req.body);
+  console.log("Request for create QnA: ", req.body);
 
   try {
     const qnaId = await createQna_S(req.body);

@@ -51,7 +51,7 @@ export async function updateSign(req, res) {
       message: "Zodiac sign updated successfully",
     });
   } catch (error) {
-    logger.error("Error updating zodiac sign:", error);
+    console.error("Error updating zodiac sign:", error);
     res.status(500).json({
       success: false,
       message: "Error updating zodiac sign",

@@ -1,4 +1,3 @@
-import { logger } from "../middleware/loggerMiddleware.js";
 import { uploadFile } from "../services/fileService.js";
 import fs from "fs";
 
@@ -19,7 +18,7 @@ export const uploadFileController = async (req, res) => {
     };
 
     req.on("close", () => {
-      logger.info("File Upload Connection Closed");
+      console.log("File Upload Connection Closed");
     });
     const s3Url = await uploadFile(req, sendProgress);
 

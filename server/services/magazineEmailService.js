@@ -3,7 +3,6 @@ import Subscriber from "../models/subscriberModels.js";
 import { findMagazineById } from "../repositories/magazineRepository.js";
 import { sqs, ses } from "../config/awsConfig.js";
 import { v4 as uuidv4 } from "uuid";
-import { logger } from "../middleware/loggerMiddleware.js";
 
 const BATCH_SIZE = parseInt(process.env.EMAIL_BATCH_SIZE, 10) || 10;
 
@@ -14,7 +13,7 @@ export const processEmailBatches = async (mode, testEmails, magazineId) => {
   }
 
   const subscribers = await getSubscribers(mode, testEmails);
-  logger.info(`Total subscribers: ${subscribers.length}`);
+  console.log(`Total subscribers: ${subscribers.length}`);
   const totalSubscribers = subscribers.length;
 
   if (totalSubscribers === 0) {
@@ -56,13 +55,13 @@ export const processEmailBatches = async (mode, testEmails, magazineId) => {
 
 const sendBatchesToSQS = async (batches, emailContent, jobId) => {
   const startTime = new Date();
-  logger.info(
+  console.log(
     `Sending ${
       batches.length
     } batches to SQS. Timestamp: ${new Date().toISOString()}`
   );
   for (const [index, batch] of batches.entries()) {
-    const params = {  
+    const params = {
       MessageBody: JSON.stringify({
         jobId,
         batchId: `${jobId}-${index}`,
@@ -74,10 +73,10 @@ const sendBatchesToSQS = async (batches, emailContent, jobId) => {
     };
     await sqs.sendMessage(params).promise();
     const endTime = new Date();
-    logger.info(
+    console.log(
       `Batch ${index} sent to SQS. Timestamp: ${new Date().toISOString()}`
     );
-    logger.info(`Time taken: ${(endTime - startTime) / 1000}s`);
+    console.log(`Time taken: ${(endTime - startTime) / 1000}s`);
   }
 };
 
@@ -97,23 +96,23 @@ const createBatches = (subscribers) => {
 
 export const sendEmail = async (email) => {
   try {
-    if (!email || !email.includes('@') || !email.includes('.')) {
-      throw new Error('Invalid email address');
+    if (!email || !email.includes("@") || !email.includes(".")) {
+      throw new Error("Invalid email address");
     }
     const params = {
       Source: process.env.FROM_EMAIL_ADDRESS,
       Destination: {
-        ToAddresses: [email]
+        ToAddresses: [email],
       },
       Message: {
         Subject: {
           Data: "Welcome to Shamanism - Thank You for Subscribing!",
-          Charset: 'UTF-8'
+          Charset: "UTF-8",
         },
         Body: {
           Text: {
             Data: "Thank you for subscribing to Shamanism! We're excited to have you join our spiritual journey. You'll receive our latest updates, insights, and spiritual guidance directly in your inbox.",
-            Charset: 'UTF-8'
+            Charset: "UTF-8",
           },
           Html: {
             Data: `
@@ -174,21 +173,20 @@ export const sendEmail = async (email) => {
                 </body>
               </html>
             `,
-            Charset: 'UTF-8'
-          }
-        }
-      }
+            Charset: "UTF-8",
+          },
+        },
+      },
     };
-    console.log("this is the param", params)
+    console.log("this is the param", params);
     const result = await ses.sendEmail(params).promise();
-    console.log(result)
+    console.log(result);
     return { success: true, messageId: result.MessageId };
   } catch (error) {
-    console.error('Error sending email:', error);
-    throw new Error('Failed to send email');
+    console.error("Error sending email:", error);
+    throw new Error("Failed to send email");
   }
 };
-
 
 export const resetBulkEmailStatus = async () => {
   await EmailJob.updateMany({ isProcessing: true }, { isProcessing: false });

@@ -1,4 +1,3 @@
-import { logger } from "../middleware/loggerMiddleware.js";
 import {
   processEmailBatches,
   resetBulkEmailStatus,
@@ -28,7 +27,7 @@ export const sendBulkEmails = async (req, res) => {
     const response = await processEmailBatches(mode, testEmails, magazineId);
     res.status(202).json(response);
   } catch (err) {
-    logger.error(`Error occurred while sending bulk email: ${err.message}`);
+    console.error(`Error occurred while sending bulk email: ${err.message}`);
     await resetBulkEmailStatus();
     res.status(500).json({ message: err.message });
   }
@@ -53,7 +52,7 @@ export const updateBatchStatus = async (req, res) => {
     await updateBatchStatusInDB(jobId, batchId, status, errorEmails);
     res.status(200).json({ message: "Batch status updated successfully." });
   } catch (err) {
-    logger.error(`Error occurred while updating batch status: ${err.message}`);
+    console.error(`Error occurred while updating batch status: ${err.message}`);
     res.status(500).json({ message: err.message });
   }
 };
