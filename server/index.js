@@ -65,7 +65,7 @@ app.use("/api/astrology", astrologyRoutes);
 app.use("/api/retreats", retreatRoutes);
 
 app.get("/", async (req, res) => {
-  res.send("Welcome to the Shamanism.");
+  res.json({ message: "Welcome to the Shamanism." });
 });
 
 const PORT = process.env.PORT || 8000;

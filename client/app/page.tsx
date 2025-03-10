@@ -9,6 +9,9 @@ import { GoBook } from "react-icons/go";
 import { CiBookmarkCheck } from "react-icons/ci";
 import { AiOutlineSound } from "react-icons/ai";
 import ZodiacSign from "@/components/astrology/zodiacSign";
+
+import Books from "@/components/book/Books";
+
 import { Button } from "@/components/ui/button";
 import { format } from "date-fns";
 import { enUS } from "date-fns/locale";
@@ -163,6 +166,11 @@ const PageContent = () => {
         }}
       />
       {/** Hero image */}
+
+
+
+
+
       <section className="relative w-full min-h-screen flex justify-center">
         <Image
           src="/images/homepage/shamanism.jpg"
@@ -224,6 +232,19 @@ const PageContent = () => {
           </div>
         </div>
       </section>
+
+
+
+
+
+
+
+
+
+
+
+
+      
 
       <div>
         {/** Shamanism */}
@@ -349,6 +370,21 @@ const PageContent = () => {
         {/** Articles Content */}
         <section className="w-full px-4 lg:px-0 py-0 sm:py-0 md:py-0 lg:py-[0.1rem]">
           <div className="w-[90%] 2xl:w-[80%] xl:w-[88%] mx-auto my-8 lg:my-[5rem] xl:my-[5rem] 2xl:my-[10rem]">
+
+
+
+             {/* Just the View All link aligned to the right */}
+    <div className="flex justify-end mb-6">
+      <Link 
+        href="/articles/all" 
+        className="flex items-center text-[#0D477A] hover:text-[#0D477A]/80 font-medium"
+      >
+        View All
+        <FaLongArrowAltRight className="ml-2" />
+      </Link>
+    </div>
+    
+    
             {articles && articles.length >= 0 && (
               <>
                 {/* Mobile View (Less than lg breakpoint) */}
@@ -593,6 +629,12 @@ const PageContent = () => {
             )}
           </div>
         </section>
+
+
+    
+         <Books />
+        
+         {/* <BookCarousel /> */}
         {/** Astrology Component */}
         <ZodiacSign />
       </div>

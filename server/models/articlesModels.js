@@ -25,24 +25,16 @@ const articleSchema = new mongoose.Schema({
     type: String,
     required: false,
   },
-  htmlContent:{
+  htmlContent: {
     type: String,
     required: false,
   },
-  content:{
+  content: {
     type: String,
     required: false,
   },
   category: {
     type: String,
-    required: false,
-  },
-  month: {
-    type: Number,
-    required: false,
-  },
-  year: {
-    type: Number,
     required: false,
   },
   createdAt: {
@@ -58,6 +50,30 @@ const articleSchema = new mongoose.Schema({
     default: 0,
   },
 });
+
+// Add index for article navigation
+articleSchema.index({ createdAt: -1 });
+
+// Text search index
+articleSchema.index(
+  {
+    author: "text",
+    heading: "text",
+    category: "text",
+    subHeading: "text",
+    content: "text",
+  },
+  {
+    weights: {
+      author: 10,
+      heading: 8,
+      category: 8,
+      subHeading: 5,
+      content: 3,
+    },
+    name: "ArticleSearchIndex",
+  }
+);
 
 // Middleware to update the updatedAt timestamp before saving
 articleSchema.pre("save", function (next) {

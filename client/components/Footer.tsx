@@ -2,7 +2,8 @@ import React from "react";
 
 import Link from "next/link";
 import { toast, Toaster } from "sonner";
-import { FaFacebook, FaTwitter, FaYoutube } from "react-icons/fa";
+
+import { FaFacebook, FaTwitter, FaYoutube, FaInstagram } from "react-icons/fa";
 import axios from "axios";
 
 const footerLinks = {
@@ -96,26 +97,26 @@ const Footer = () => {
         id="newsletter-subscription"
       >
         <div className="relative flex w-full items-center justify-center">
-          <div className="relative flex items-center w-full max-w-[420px]">
-            <input
-              type="text"
-              placeholder="Enter your mail to subscribe. It's free"
-              onChange={(e) => setEmail(e.target.value)}
-              value={email}
-              className="font-primary outline-none border-none rounded-full py-4 pr-20 text-lg pl-5 w-full bg-white"
-            />
-            <button
-              className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white rounded-full"
-              disabled={isButtonDisabled}
-              onClick={handleSubmit}
-            >
-              <img
-                src={"/images/footer/sendIcon.png"}
-                alt="sendIcon"
-                className="h-12 w-12"
-              />
-            </button>
-          </div>
+        <div className="relative flex items-center w-full max-w-[420px]">
+  <input
+    type="text"
+    placeholder="Enter your mail to subscribe. It's free"
+    onChange={(e) => setEmail(e.target.value)}
+    value={email}
+    className="font-primary outline-none border-none rounded-full py-3 md:py-4 pr-16 md:pr-20 text-xs md:text-lg pl-3 md:pl-5 w-full bg-white"
+  />
+  <button
+    className="absolute right-2 md:right-4 top-1/2 transform -translate-y-1/2 bg-white rounded-full"
+    disabled={isButtonDisabled}
+    onClick={handleSubmit}
+  >
+    <img
+      src={"/images/footer/sendIcon.png"}
+      alt="sendIcon"
+      className="h-8 w-8 md:h-12 md:w-12"
+    />
+  </button>
+</div>
         </div>
 
         <div>
@@ -155,13 +156,34 @@ const Footer = () => {
               </li>
             </nav>
           </div>
+{/* 
           <div className="flex gap-4 md:gap-11 mb-3">
             {[<FaFacebook />, <FaTwitter />, <FaYoutube />].map(
               (iconElement, index) => (
                 <React.Fragment key={index}>{iconElement}</React.Fragment>
               )
             )}
-          </div>
+          </div> */}
+
+
+          <div className="flex gap-4 md:gap-11 mb-3">
+  {[
+    { icon: <FaFacebook />, url: "https://www.facebook.com/profile.php?id=61571187734848" },
+    { icon: <FaTwitter />, url: "#" }, 
+    { icon: <FaYoutube />, url: "#" },
+    { icon: <FaInstagram />, url: "https://www.instagram.com/theshamanicpath0/" }
+  ].map((social, index) => (
+    <a 
+      href={social.url}
+      key={index}
+      target="_blank" 
+      rel="noopener noreferrer"
+      className="text-gray-600 hover:text-orange-500 transition-colors text-xl md:text-2xl"
+    >
+      {social.icon}
+    </a>
+  ))}
+</div>
           <div className="text-center text-gray-500 mt-4 text-xs md:text-sm px-4">
             <p>&copy; Copyright 2024 - Digital Horizons</p>
           </div>
