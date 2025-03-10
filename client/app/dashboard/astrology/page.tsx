@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import axios, { AxiosError } from "axios";
+import { useSession } from "next-auth/react";
 
 interface ZodiacSign {
   _id: string;
@@ -12,6 +13,7 @@ interface ZodiacSign {
   traits: string[];
   description: string;
 }
+
 
 interface EditFormData extends Omit<ZodiacSign, "traits"> {
   traits: string;
@@ -37,7 +39,7 @@ const ZodiacManager: React.FC = () => {
   const [error, setError] = useState<string>("");
   const [currentDate, setCurrentDate] = useState<string>("");
   const [currentMonth, setCurrentMonth] = useState<string>(""); // New state for current month
-
+  const { data: session } = useSession();
   const [selectedMonth, setSelectedMonth] = useState<string>("");
 
   const fetchSigns = async (): Promise<void> => {
@@ -123,7 +125,12 @@ const ZodiacManager: React.FC = () => {
       };
       const response = await axios.put<ApiResponse>(
         `${process.env.BACKEND_BASE_URL}/astrology/zodiac-signs/${updatedSign._id}`,
-        updatedSign
+        updatedSign,
+        {
+          headers: {
+            Authorization: `Bearer ${session?.user?.token || ""}`,
+          },
+        }
       );
       if (response.status === 200) {
         setIsEditing(false);

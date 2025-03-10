@@ -141,7 +141,7 @@ const ArticlesManagement: React.FC = () => {
 
     const currentYear = new Date().getFullYear();
     const years = Array.from(
-        { length: 10 }, 
+        { length: 10 },
         (_, i) => currentYear - 5 + i
     );
 
@@ -169,7 +169,13 @@ const ArticlesManagement: React.FC = () => {
 
     const handleDelete = async (id: string): Promise<void> => {
         try {
-            await axios.delete(`${process.env.BACKEND_BASE_URL}/articles/${id}`);
+            await axios.delete(`${process.env.BACKEND_BASE_URL}/articles/${id}`,
+                {
+                    headers: {
+                        Authorization: `Bearer ${session?.user?.token || ""}`,
+                    },
+                }
+            );
             fetchArticles(currentPage);
         } catch (error) {
             console.error('Error deleting article:', error);
@@ -187,7 +193,7 @@ const ArticlesManagement: React.FC = () => {
             backgroundImageUrl: article.backgroundImageUrl,
             authorBookImgUrl: article.authorBookImgUrl,
             content: article.content,
-            month: article.month,   
+            month: article.month,
             year: article.year
         });
         setHtmlContent(article.htmlContent);
@@ -202,7 +208,13 @@ const ArticlesManagement: React.FC = () => {
                 ...formData,
                 htmlContent: htmlContent
             };
-            await axios.put(`${process.env.BACKEND_BASE_URL}/articles/${selectedArticle?._id}`, updatedData);
+            await axios.put(`${process.env.BACKEND_BASE_URL}/articles/${selectedArticle?._id}`, updatedData,
+                {
+                    headers: {
+                        Authorization: `Bearer ${session?.user?.token || ""}`,
+                    },
+                }
+            );
             setShowUpdateDialog(false);
             fetchArticles(currentPage);
         } catch (error) {
@@ -241,7 +253,7 @@ const ArticlesManagement: React.FC = () => {
 
                     const chunk = decoder.decode(value, { stream: true });
                     const lines = chunk.split('\n\n');
-                    
+
                     for (const line of lines) {
                         if (line.startsWith('data: ')) {
                             const data = JSON.parse(line.slice(6));
@@ -383,8 +395,8 @@ const ArticlesManagement: React.FC = () => {
                                     </SelectTrigger>
                                     <SelectContent>
                                         {months.map((month) => (
-                                            <SelectItem 
-                                                key={month.value} 
+                                            <SelectItem
+                                                key={month.value}
                                                 value={month.value.toString()}
                                             >
                                                 {month.label}
@@ -405,8 +417,8 @@ const ArticlesManagement: React.FC = () => {
                                     </SelectTrigger>
                                     <SelectContent>
                                         {years.map((year) => (
-                                            <SelectItem 
-                                                key={year} 
+                                            <SelectItem
+                                                key={year}
                                                 value={year.toString()}
                                             >
                                                 {year}
