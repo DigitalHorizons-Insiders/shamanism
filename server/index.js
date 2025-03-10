@@ -14,7 +14,8 @@ import whatsHotRoutes from "./routes/whatsHotRoutes.js";
 import astrologyRoutes from "./routes/astologyRoutes.js";
 import connectDB from "./config/database.js";
 import { retreatRoutes } from "./routes/retreatsRoutes.js";
-import bcrypt from "bcrypt";
+import bcrypt from "bcryptjs";
+import serverless from "serverless-http";
 
 dotenv.config();
 
@@ -45,6 +46,7 @@ const initializeDB = async () => {
           password: admin_password,
         },
       ]);
+      console.log("Admin user created successfully.");
     }
     dbInitialized = true;
   }
@@ -66,11 +68,9 @@ app.get("/", async (req, res) => {
   res.send("Welcome to the Shamanism.");
 });
 
-// Start server
-initializeDB();
-
 const PORT = process.env.PORT || 8000;
 app.listen(PORT, () => {
+  initializeDB();
   console.log(`Server running on port ${PORT}`);
 });
 
@@ -80,8 +80,7 @@ app.use((err, req, res, next) => {
   res.status(500).json({ message: "Something went wrong!" });
 });
 
-// Uncomment this when we want to deploy in lambda
-// export const handler = async (event, context) => {
-//   await initializeDB(); // Initialize DB on first invocation
-//   return serverless(app)(event, context);
-// };
+export const handler = async (event, context) => {
+  await initializeDB(); // Initialize DB on first invocation
+  return serverless(app)(event, context);
+};
