@@ -1,10 +1,9 @@
-import { logger } from "../middleware/loggerMiddleware.js";
 import Qna from "../models/qnaModels.js";
 
 export async function createQna_Repo(qnaData) {
   const qna = new Qna(qnaData);
   const newQna = await qna.save();
-  logger.info("Created qna with: ", qnaData);
+  console.log("Created qna with: ", qnaData);
   return newQna;
 }
 

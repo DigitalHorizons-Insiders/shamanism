@@ -182,9 +182,9 @@ const ZodiacManager: React.FC = () => {
           {signs.map((sign) => (
             <li
               key={sign._id}
-              className="bg-white p-4 rounded shadow space-y-2 font-inter font-medium"
+              className="bg-white p-4 rounded shadow space-y-2 font-secondary font-medium"
             >
-              <h2 className="text-2xl font-polysans text-orange-700">
+              <h2 className="text-2xl font-primary text-orange-700">
                 {sign.name}
               </h2>
               <p>

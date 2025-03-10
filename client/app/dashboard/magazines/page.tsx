@@ -15,7 +15,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useState, useRef } from "react";
-import { Plus, Upload, FileImage, FileText } from "lucide-react";
+import { Plus, Upload, FileImage, FileText, Check, Loader2 } from "lucide-react";
 import axios from "axios";
 import { Progress } from "@/components/ui/progress";
 import { useSession } from "next-auth/react";
@@ -34,10 +34,12 @@ export default function MagazinesPage() {
   const [description, setDescription] = useState("");
   const [price, setPrice] = useState("");
   const [coverImageUrl, setCoverImageUrl] = useState("");
+  const [isCoverImageUploaded, setIsCoverImageUploaded] = useState(false);
   const [magazinePdfFileUrl, setMagazinePdfFileUrl] = useState("");
   const [magazineFileUploadStatus, setMagazineFileUploadStatus] = useState(
     initialMagazineFileUploadStatus
   );
+  const [isCoverImageUploading, setIsCoverImageUploading] = useState(false);
   const { data: session } = useSession();
 
   const [coverImageFile, setCoverImageFile] = useState<File | null>(null);
@@ -92,7 +94,6 @@ export default function MagazinesPage() {
     setDescription("");
     setPrice("");
     setCoverImageFile(null);
-    setPdfFile(null);
     if (coverImageRef.current) coverImageRef.current.value = "";
     if (pdfRef.current) pdfRef.current.value = "";
   };
@@ -103,10 +104,14 @@ export default function MagazinesPage() {
     const file = e.target.files?.[0];
     if (file) {
       setCoverImageFile(file);
+      setIsCoverImageUploaded(false);
+      setIsCoverImageUploading(true);
       try {
         const url = await uploadFile(file, false);
         if (url) {
           setCoverImageUrl(url);
+          setIsCoverImageUploading(false);
+          setIsCoverImageUploaded(true);
         }
       } catch (error) {
         console.error("Error uploading file:", error);
@@ -291,37 +296,26 @@ export default function MagazinesPage() {
               {/** Cover Image */}
               <div className="grid w-full max-w-full items-center gap-1.5">
                 <Label>Upload your Cover Image</Label>
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-4">
-                    <Input
-                      type="file"
-                      accept="image/*"
-                      onChange={handleCoverImageChange}
-                      className="cursor-pointer"
-                    />
-                  </div>
-                </div>
-              </div>
-
-              <div className="grid w-full max-w-full items-center gap-1.5">
-                <Label>Upload your Magazine Pdf</Label>
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-4">
-                    <Input
-                      disabled={magazineFileUploadStatus.upload}
-                      type="file"
-                      onChange={handleMagazinePdfFileUrlChange}
-                      className="cursor-pointer"
-                    />
-                    {magazineFileUploadStatus.upload && (
-                      <>
-                        <Progress value={magazineFileUploadStatus.progress} />
-                        {`${Math.round(magazineFileUploadStatus.progress)}%`}
-                      </>
+                <div className="flex items-center justify-between gap-2">
+                  <Input
+                    type="file"
+                    accept="image/*"
+                    onChange={handleCoverImageChange}
+                    className="cursor-pointer"
+                    disabled={isCoverImageUploading}
+                  />
+                  <div className="w-5">
+                    {isCoverImageUploading && (
+                      <Loader2 className="h-5 w-5 animate-spin text-primary" />
+                    )}
+                    {!isCoverImageUploading && isCoverImageUploaded && (
+                      <Check className="h-5 w-5 text-green-500" />
                     )}
                   </div>
                 </div>
               </div>
+
+
             </div>
 
             <DialogFooter className="mt-6">

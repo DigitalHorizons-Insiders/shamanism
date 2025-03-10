@@ -3,7 +3,9 @@ import {
   findAllArticles,
   getArticlesCount,
   deleteArticleRepo,
-  updateArticle
+  updateArticle,
+  searchArticlesInDB,
+  getAdjacentArticles  
 } from "../repositories/articleRepository.js";
 
 import { createArticle } from "../repositories/articleRepository.js";
@@ -11,7 +13,7 @@ import { createArticle } from "../repositories/articleRepository.js";
 export const getAllArticlesService = async ({ page, limit, filters }) => {
   const skip = (page - 1) * limit;
 
-  const articles = await findAllArticles({ skip, limit, filters });
+  const articles = await findAllArticles({ skip, limit, filters});
   const totalArticles = await getArticlesCount(filters);
   const totalPages = Math.ceil(totalArticles / limit);
 
@@ -23,17 +25,57 @@ export const getAllArticlesService = async ({ page, limit, filters }) => {
   };
 };
 
+export const searchArticles = async (searchQuery) => {
+  try {
+    if (!searchQuery || typeof searchQuery !== 'string') {
+      throw new Error('Invalid search query');
+    }
+
+    const articles = await searchArticlesInDB(searchQuery);
+    
+    return {
+      count: articles.length,
+      results: articles 
+    };
+  } catch (error) {
+    throw new Error(`Search service error: ${error.message}`);
+  }
+};
+
+// export const getArticleByIdService = async (articleId) => {
+//   try {
+//     const article = await getArticleByIdRepository(articleId);
+//     if (!article) {
+//       throw new Error("Article not found");
+//     }
+//     return article;
+//   } catch (error) {
+//     throw new Error(error.message);
+//   }
+// };
+
 export const getArticleByIdService = async (articleId) => {
   try {
+    // 1. Get main article
     const article = await getArticleByIdRepository(articleId);
     if (!article) {
       throw new Error("Article not found");
     }
-    return article;
+
+    // 2. Get adjacent articles
+    const adjacentArticles = await getAdjacentArticles(articleId);
+
+    // 3. Convert to plain object and combine data
+    const articleData = article.toObject();
+    return {
+      ...articleData,
+      adjacentArticles
+    };
   } catch (error) {
-    throw new Error(error.message);
+    throw new Error(`Error fetching article: ${error.message}`);
   }
 };
+
 
 export const deleteArticleService = async (articleId) => {
   try {
@@ -62,5 +104,6 @@ export default {
   getArticleByIdService,
   getAllArticlesService,
   updateArticlesService,
-  deleteArticleService
+  deleteArticleService,
+  searchArticles
 };

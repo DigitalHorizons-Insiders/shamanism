@@ -9,6 +9,24 @@ export const fetchMagazines = async () => {
   }
 };
 
+export const updateEmailContent = async (magazineId, emailSubject, emailHtmlContent) => {
+  try {
+    const updatedMagazine = await Magazine.findByIdAndUpdate(
+      magazineId,
+      {
+        $set: {
+          emailSubject,
+          emailHtmlContent
+        }
+      },
+      { new: true }
+    );
+    return updatedMagazine;
+  } catch (error) {
+    throw new Error(`Error updating magazine email content: ${error.message}`);
+  }
+};
+
 export const findMagazineByFilename = async (filename) => {
   return await Magazine.findOne({ filePath: filename });
 };

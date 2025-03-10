@@ -17,9 +17,7 @@ router.post("/", async (req, res) => {
 
 router.get("/", async (req, res) => {
   try {
-    const month = req.query.month;
-    const year = req.query.year;
-    const posts = await postService.getAllPosts(month, year);
+    const posts = await postService.getAllPost();
     res.json(posts);
   } catch (error) {
     console.error("Get all posts error:", error);
@@ -78,19 +76,17 @@ router.put("/:id", async (req, res) => {
   }
 });
 
-router.delete("/:id", async (req, res) => {
+router.get("/fetchPostOnly", async (req, res) => {
   try {
-    const deletedPost = await postService.removePost(req.params.id);
-    res.json({ message: "Post deleted successfully", deletedPost });
+    const month = req.query.month;
+    const year = req.query.year;
+    const posts = await postService.getPosts(month, year);
+    res.json(posts);
   } catch (error) {
-    console.error("Delete post error:", error);
-    if (error.message === "Post not found") {
-      res.status(404).json({ error: error.message });
-    } else {
-      res
-        .status(500)
-        .json({ error: "Failed to delete post", details: error.message });
-    }
+    console.error("Get all posts error:", error);
+    res
+      .status(500)
+      .json({ error: "Failed to fetch posts", details: error.message });
   }
 });
 

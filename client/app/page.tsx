@@ -9,8 +9,10 @@ import { GoBook } from "react-icons/go";
 import { CiBookmarkCheck } from "react-icons/ci";
 import { AiOutlineSound } from "react-icons/ai";
 import ZodiacSign from "@/components/astrology/zodiacSign";
+
+import Books from "@/components/book/Books";
+
 import { Button } from "@/components/ui/button";
-// import { Article } from "./articles/page";
 import { format } from "date-fns";
 import { enUS } from "date-fns/locale";
 import { useRouter } from "next/navigation";
@@ -164,6 +166,11 @@ const PageContent = () => {
         }}
       />
       {/** Hero image */}
+
+
+
+
+
       <section className="relative w-full min-h-screen flex justify-center">
         <Image
           src="/images/homepage/shamanism.jpg"
@@ -179,11 +186,11 @@ const PageContent = () => {
           {/* Left title */}
           <div className="flex justify-between max-xl:hidden w-full items-center lg:items-end mb-12 lg:mb-4 lg:mt-12">
             <div className="mb-8 lg:mb-[1rem] xl:mb-[1rem] 2xl:mb-[2rem]">
-              <h2 className="text-white font-polysans 2xl:text-[6rem] sm:text-6xl md:text-7xl lg:text-[4.48rem] xl:text-[5.3rem] font-extrabold">
+              <h2 className="text-white font-primary 2xl:text-[6rem] sm:text-6xl md:text-7xl lg:text-[4.48rem] xl:text-[5.3rem] font-extrabold">
                 <span className="block">The</span>
                 <span className="block">Shamanic Path</span>
               </h2>
-              <p className="font-polysans text-base sm:text-lg md:text-2xl lg:text-[1.6rem] xl:text-[1.9rem] 2xl:text-[2.1rem] text-gray-200 2xl:mt-4 xl:text-justify leading-relaxed">
+              <p className="font-primary text-base sm:text-lg md:text-2xl lg:text-[1.6rem] xl:text-[1.9rem] 2xl:text-[2.1rem] text-gray-200 2xl:mt-4 xl:text-justify leading-relaxed">
                 Exploring Ancient Wisdom for Modern Times
               </p>
             </div>
@@ -191,12 +198,10 @@ const PageContent = () => {
 
           {/* Right content */}
           <div className="flex flex-col max-lg:justify-start lg:justify-center 2xl:items-end max-xl:items-center items-end gap-3 lg:gap-8 lg:mr-12 xl:mr-6 2xl:mr-12 cursor-pointer w-full  max-sm:mt-8">
-            <div
-              onClick={handleClick}
-              className="max-sm:w-full max-sm:flex max-sm:flex-col max-sm:items-center  max-sm:space-y-4"
-            >
+            <div className="max-sm:w-full max-sm:flex max-sm:flex-col max-sm:items-center  max-sm:space-y-4">
               <div className="relative max-sm:flex max-sm:justify-center max-sm:w-[80%]">
                 <Image
+                  onClick={handleClick}
                   alt="Latest Shamanic Magazine"
                   height={400}
                   width={400}
@@ -211,15 +216,35 @@ const PageContent = () => {
                 </div>
               </div>
               <Button
-                className="bg-[#F2842D] font-mono uppercase 2xl:text-md 2xl:rounded-xl hover:bg-[#F2842D]/80 xl:text-xs 2xl:text-lg xl:py-4 xl:w-[250px] 2xl:w-[360px] xl:rounded-lg mt-4 max-sm:w-[80%] flex 2xl:py-6 items-center justify-center"
+                className="bg-[#F2842D] font-mono uppercase 2xl:text-md 2xl:rounded-xl hover:bg-[#F2842D]/80 xl:text-xs 2xl:text-lg xl:py-4 xl:w-[250px] 2xl:w-[360px] xl:rounded-lg mt-4 max-sm:w-[80%] flex 2xl:py-6 items-center justify-center w-full"
                 onClick={handleClick}
               >
                 Read this month&apos;s issue
+              </Button>
+
+              <Button
+                className="shadow-none underline bg-transparent border-0 font-mono uppercase 2xl:text-md hover:bg-transparent xl:text-xs 2xl:text-lg xl:py-4 xl:w-[250px] 2xl:w-[360px] xl:rounded-lg mt-1 max-sm:w-[80%] flex 2xl:py-6 items-center justify-center w-full"
+                onClick={() => router.push("/magazines")}
+              >
+                View all
               </Button>
             </div>
           </div>
         </div>
       </section>
+
+
+
+
+
+
+
+
+
+
+
+
+      
 
       <div>
         {/** Shamanism */}
@@ -228,7 +253,7 @@ const PageContent = () => {
             {/* Left Content Column */}
             <div className="flex flex-col items-start flex-1 w-full px-3 sm:px-0 xl:pr-[5.5rem] 2xl:pr-[8rem]">
               {/* Heading */}
-              <h2 className="text-2xl sm:text-3xl lg:text-2xl xl:text-[1.95rem] 2xl:text-4xl font-polysans mb-2 sm:mb-4 xl:mb-1 2xl:mb-4 text-gray-800 leading-tight sm:leading-normal xl:leading-[4rem] 2xl:leading-[3.5rem]">
+              <h2 className="text-2xl sm:text-3xl lg:text-2xl xl:text-[1.95rem] 2xl:text-4xl font-primary mb-2 sm:mb-4 xl:mb-1 2xl:mb-4 text-gray-800 leading-tight sm:leading-normal xl:leading-[4rem] 2xl:leading-[3.5rem]">
                 <span className="font-light">
                   We are proud to present{" "}
                   <span className="font-medium">The Shamanic Path</span>
@@ -239,15 +264,15 @@ const PageContent = () => {
               <div className="flex flex-col gap-2 sm:flex-row items-start w-full xl:mb-[0.3rem] 2xl:mb-[1rem] xl:mt-[0.5rem] 2xl:mt-[2rem] xl:gap-3 2xl:gap-4 sm:gap-8 my-3 sm:my-6">
                 <span className="flex items-center font-medium text-sm sm:text-base lg:text-base xl:text-sm 2xl:text-lg lg:tracking-[-0.15px] xl:tracking-[-0.2px] 2xl:tracking-[-0.25px]">
                   <GoBook className="w-[18px] h-[18px]" />
-                  <span className="font-inter pl-2">Monthly Magazine</span>
+                  <span className="font-secondary pl-2">Monthly Magazine</span>
                 </span>
                 <span className="flex items-center font-medium text-sm sm:text-base lg:text-base xl:text-sm 2xl:text-lg lg:tracking-[-0.15px] xl:tracking-[-0.2px] 2xl:tracking-[-0.25px]">
                   <CiBookmarkCheck className="w-[18px] h-[18px]" />
-                  <span className="font-inter pl-2">Always Accessible</span>
+                  <span className="font-secondary pl-2">Always Accessible</span>
                 </span>
                 <span className="flex items-center font-medium text-sm sm:text-base lg:text-base xl:text-sm 2xl:text-lg lg:tracking-[-0.15px] xl:tracking-[-0.2px] 2xl:tracking-[-0.25px]">
                   <AiOutlineSound className="w-[18px] h-[18px]" />
-                  <span className="font-inter pl-2">
+                  <span className="font-secondary pl-2">
                     Completely{" "}
                     <span className="bg-gray-900 text-gray-200 font-mono px-2 py-1 rounded-xl">
                       FREE!
@@ -257,7 +282,7 @@ const PageContent = () => {
               </div>
 
               {/* First Paragraph */}
-              <p className="text-sm sm:text-base lg:text-lg xl:text-base 2xl:text-lg my-2 sm:my-[1rem] xl:my-[0.5rem] 2xl:my-[1rem] font-inter tracking-[-0.25px] text-gray-500">
+              <p className="text-sm sm:text-base lg:text-lg xl:text-base 2xl:text-lg my-2 sm:my-[1rem] xl:my-[0.5rem] 2xl:my-[1rem] font-secondary tracking-[-0.25px] text-gray-500">
                 This is founded by renowned yogi and spiritual teacher,{" "}
                 <span className="font-satisfy text-xl sm:text-2xl">
                   Yogi Maharaj & Shaman{" "}
@@ -329,10 +354,10 @@ const PageContent = () => {
               />
               <div className="absolute bg-gradient-to-b from-gray-100/0 to-gray-900/100 w-full h-full"></div>
               <div className="absolute bottom-3 sm:bottom-5 left-3 sm:left-5 text-gray-50">
-                <p className="font-inter text-base sm:text-xl lg:text-2xl font-bold text-gray-200">
+                <p className="font-secondary text-base sm:text-xl lg:text-2xl font-bold text-gray-200">
                   Sacred Earth
                 </p>
-                <p className="font-inter text-xs sm:text-sm text-gray-200">
+                <p className="font-secondary text-xs sm:text-sm text-gray-200">
                   Connecting with nature's rhythms and celebrating Earth's
                   awakening
                 </p>
@@ -345,6 +370,21 @@ const PageContent = () => {
         {/** Articles Content */}
         <section className="w-full px-4 lg:px-0 py-0 sm:py-0 md:py-0 lg:py-[0.1rem]">
           <div className="w-[90%] 2xl:w-[80%] xl:w-[88%] mx-auto my-8 lg:my-[5rem] xl:my-[5rem] 2xl:my-[10rem]">
+
+
+
+             {/* Just the View All link aligned to the right */}
+    <div className="flex justify-end mb-6">
+      <Link 
+        href="/articles/all" 
+        className="flex items-center text-[#0D477A] hover:text-[#0D477A]/80 font-medium"
+      >
+        View All
+        <FaLongArrowAltRight className="ml-2" />
+      </Link>
+    </div>
+    
+    
             {articles && articles.length >= 0 && (
               <>
                 {/* Mobile View (Less than lg breakpoint) */}
@@ -371,10 +411,10 @@ const PageContent = () => {
                           />
                         </div>
                         <div className="flex-1">
-                          <h3 className="text-xl font-polysans font-medium mb-3 line-clamp-2">
+                          <h3 className="text-xl font-primary font-medium mb-3 line-clamp-2">
                             {article?.heading}
                           </h3>
-                          <p className="flex items-center text-xs text-gray-500 font-polysans mb-3">
+                          <p className="flex items-center text-xs text-gray-500 font-primary mb-3">
                             {article.author && (
                               <>
                                 <span className="block pr-2">
@@ -395,12 +435,12 @@ const PageContent = () => {
                               )}
                             </span>
                           </p>
-                          <p className="text-sm font-inter text-gray-600 line-clamp-3">
+                          <p className="text-sm font-secondary text-gray-600 line-clamp-3">
                             {article?.content && (
                               <>
                                 {typeof article.content === "string"
                                   ? article.content.slice(0, 250)
-                                  : article.content.toString().slice(0, 250)}
+                                  : String(article.content).slice(0, 320)}
                                 <span className="text-[#F2842D] hover:text-[#F2842D]/80 hover:underline font-medium ml-1">
                                   Read more
                                 </span>
@@ -436,7 +476,7 @@ const PageContent = () => {
                               />
                             </div>
                             <div className="flex-1">
-                              <p className="flex items-center text-xs text-gray-500 font-polysans mb-1">
+                              <p className="flex items-center text-xs text-gray-500 font-primary mb-1">
                                 {article.author && (
                                   <>
                                     <span className="block pr-2">
@@ -457,7 +497,7 @@ const PageContent = () => {
                                   </>
                                 )}
                               </p>
-                              <h3 className="text-base font-polysans font-medium mt-1 text-gray-700 tracking-tight line-clamp-2">
+                              <h3 className="text-base font-primary font-medium mt-1 text-gray-700 tracking-tight line-clamp-2">
                                 {article?.heading}
                               </h3>
                             </div>
@@ -490,10 +530,10 @@ const PageContent = () => {
                             />
                           </div>
                           <div className="mt-4 sm:mt-0 sm:ml-4 flex-1">
-                            <h3 className="text-xl lg:text-2xl font-polysans font-medium mb-4 transition-colors">
+                            <h3 className="text-xl lg:text-xl font-primary font-medium mb-4 transition-colors">
                               {article?.heading}
                             </h3>
-                            <p className="flex items-center text-xs text-gray-500 font-polysans mb-4">
+                            <p className="flex items-center text-xs text-gray-500 font-primary mb-4">
                               {article.author && (
                                 <>
                                   <span className="block pr-2">
@@ -514,12 +554,12 @@ const PageContent = () => {
                                 )}
                               </span>
                             </p>
-                            <p className="text-sm lg:text-base font-inter text-gray-600">
+                            <p className="text-sm lg:text-base font-secondary text-gray-600">
                               {article?.content && (
                                 <>
                                   {typeof article.content === "string"
                                     ? article.content.slice(0, 320)
-                                    : article.content.slice(0, 320)}
+                                    : String(article.content).slice(0, 320)}
                                   <span className="text-[#F2842D] hover:text-[#F2842D]/80 hover:underline font-medium ml-1">
                                     Read more
                                   </span>
@@ -553,7 +593,7 @@ const PageContent = () => {
                             </div>
                             <div className="ml-4 flex-1">
                               {/* Updated Code */}
-                              <p className="flex items-center text-xs text-gray-500 font-polysans mb-1">
+                              <p className="flex items-center text-xs text-gray-500 font-primary mb-1">
                                 {article.author && (
                                   <>
                                     <span className="block pr-2">
@@ -574,7 +614,7 @@ const PageContent = () => {
                                   </span>
                                 )}
                               </p>
-                              <h3 className="text-base lg:text-lg font-polysans font-medium mt-1 text-gray-700 tracking-tight">
+                              <h3 className="text-base lg:text-lg font-primary font-medium mt-1 text-gray-700 tracking-tight">
                                 {article?.heading}
                               </h3>
                             </div>
@@ -589,6 +629,12 @@ const PageContent = () => {
             )}
           </div>
         </section>
+
+
+    
+         <Books />
+        
+         {/* <BookCarousel /> */}
         {/** Astrology Component */}
         <ZodiacSign />
       </div>

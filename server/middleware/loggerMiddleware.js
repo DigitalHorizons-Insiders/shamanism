@@ -1,86 +1,86 @@
-import winston from "winston";
-import { createLogger, format } from "winston";
-import DailyRotateFile from "winston-daily-rotate-file";
+// import winston from "winston";
+// import { createLogger, format } from "winston";
+// import DailyRotateFile from "winston-daily-rotate-file";
 
-// Create Winston Logger
-export const logger = createLogger({
-  level: "info",
-  format: format.combine(
-    format.timestamp({ format: "YYYY-MM-DD HH:mm:ss" }),
-    format.printf(
-      ({ timestamp, level, message }) =>
-        `${timestamp} [${level.toUpperCase()}]: ${message}`
-    )
-  ),
-  transports: [
-    new DailyRotateFile({
-      filename: "logs/access-%DATE%.log",
-      datePattern: "YYYY-ww",
-      maxSize: "20m",
-      maxFiles: "4w",
-    }),
-    new winston.transports.Console({
-      format: winston.format.combine(
-        winston.format.colorize(),
-        winston.format.simple()
-      ),
-    }),
-  ],
-});
+// // Create Winston Logger
+// export const logger = createLogger({
+//   level: "info",
+//   format: format.combine(
+//     format.timestamp({ format: "YYYY-MM-DD HH:mm:ss" }),
+//     format.printf(
+//       ({ timestamp, level, message }) =>
+//         `${timestamp} [${level.toUpperCase()}]: ${message}`
+//     )
+//   ),
+//   transports: [
+//     new DailyRotateFile({
+//       filename: "logs/access-%DATE%.log",
+//       datePattern: "YYYY-ww",
+//       maxSize: "20m",
+//       maxFiles: "4w",
+//     }),
+//     new winston.transports.Console({
+//       format: winston.format.combine(
+//         winston.format.colorize(),
+//         winston.format.simple()
+//       ),
+//     }),
+//   ],
+// });
 
-// Middleware to log incoming requests and responses
-export const loggerMiddleware = (req, res, next) => {
-  const start = Date.now();
-  logger.info(`Incoming ${req.method} request to: ${req.url} from ${req.ip}`);
+// // Middleware to log incoming requests and responses
+// export const loggerMiddleware = (req, res, next) => {
+//   const start = Date.now();
+//   logger.info(`Incoming ${req.method} request to: ${req.url} from ${req.ip}`);
 
-  // Log application lifecycle events
-  res.on("finish", () => {
-    const duration = Date.now() - start;
-    const statusCode = res.statusCode;
-    logger.info(
-      `Completed ${req.method} request to ${req.url} with status ${statusCode} in ${duration}ms`
-    );
+//   // Log application lifecycle events
+//   res.on("finish", () => {
+//     const duration = Date.now() - start;
+//     const statusCode = res.statusCode;
+//     logger.info(
+//       `Completed ${req.method} request to ${req.url} with status ${statusCode} in ${duration}ms`
+//     );
 
-    // Log responses
-    if (statusCode >= 400) {
-      logger.warn(
-        `Warning: ${req.method} request to ${req.url} resulted in error with status ${statusCode}`
-      );
-    } else if (statusCode >= 500) {
-      logger.error(
-        `Error: ${req.method} request to ${req.url} resulted in internal server error with status ${statusCode}`
-      );
-    } else {
-      logger.info(`Response status for ${req.url}: ${statusCode}`);
-    }
-  });
+//     // Log responses
+//     if (statusCode >= 400) {
+//       logger.warn(
+//         `Warning: ${req.method} request to ${req.url} resulted in error with status ${statusCode}`
+//       );
+//     } else if (statusCode >= 500) {
+//       logger.error(
+//         `Error: ${req.method} request to ${req.url} resulted in internal server error with status ${statusCode}`
+//       );
+//     } else {
+//       logger.info(`Response status for ${req.url}: ${statusCode}`);
+//     }
+//   });
 
-  next();
-};
+//   next();
+// };
 
-// Middleware for logging database activity
-export const dbLogger = (action, details) => {
-  logger.info(`Database Action: ${action} - ${details}`);
-};
+// // Middleware for logging database activity
+// export const dbLogger = (action, details) => {
+//   logger.info(`Database Action: ${action} - ${details}`);
+// };
 
-// Middleware for authentication and authorization logs
-export const authLogger = (action, user, details) => {
-  logger.info(
-    `Authentication/Authorization: ${action} by user ${user} - ${details}`
-  );
-};
+// // Middleware for authentication and authorization logs
+// export const authLogger = (action, user, details) => {
+//   logger.info(
+//     `Authentication/Authorization: ${action} by user ${user} - ${details}`
+//   );
+// };
 
-// Middleware for error logging (including auth-related errors)
-export const errorLoggerMiddleware = (err, req, res, next) => {
-  logger.error(
-    `Error in ${req.method} request to ${req.url}: ${err.message}\nStack Trace: ${err.stack}`
-  );
-  res.status(500).send("An unexpected error occurred.");
-};
+// // Middleware for error logging (including auth-related errors)
+// export const errorLoggerMiddleware = (err, req, res, next) => {
+//   logger.error(
+//     `Error in ${req.method} request to ${req.url}: ${err.message}\nStack Trace: ${err.stack}`
+//   );
+//   res.status(500).send("An unexpected error occurred.");
+// };
 
-// Logging application lifecycle events (server start, shutdown, etc.)
-export const appLifecycleLogger = (event) => {
-  logger.info(`Application Lifecycle Event: ${event}`);
-};
+// // Logging application lifecycle events (server start, shutdown, etc.)
+// export const appLifecycleLogger = (event) => {
+//   logger.info(`Application Lifecycle Event: ${event}`);
+// };
 
-export default loggerMiddleware;
+// export default loggerMiddleware;

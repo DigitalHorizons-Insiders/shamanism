@@ -3,16 +3,19 @@ import {
   getArticleByIdService,
   updateArticlesService,
   deleteArticleService,
+  searchArticles,
 } from "../services/articleService.js";
 import { createArticle } from "../repositories/articleRepository.js";
 
 export const getAllArticlesController = async (req, res) => {
   try {
-    const { page = 1, limit = 15, status, category } = req.query;
-
+    const { page = 1, limit = 10, status, category, month, year } = req.query;
     const filters = {};
+
     if (status) filters.status = status;
     if (category) filters.category = category;
+    if (month) filters.month = parseInt(month);
+    if (year) filters.year = parseInt(year);
 
     const articlesData = await getAllArticlesService({
       page: parseInt(page),
@@ -28,6 +31,31 @@ export const getAllArticlesController = async (req, res) => {
     });
   } catch (error) {
     return res.status(500).json({ message: error.message });
+  }
+};
+
+export const handleSearch = async (req, res) => {
+  try {
+    const { query } = req.query;
+
+    if (!query) {
+      return res.status(400).json({
+        success: false,
+        error: "Search query is required",
+      });
+    }
+
+    const searchResults = await searchArticles(query);
+
+    return res.status(200).json({
+      success: true,
+      ...searchResults,
+    });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      error: error.message,
+    });
   }
 };
 

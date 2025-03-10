@@ -9,7 +9,7 @@ function ZodiacSign() {
     <div className="min-h-screen bg-[#f9f9f7] py-20">
       <div className="max-w-[90rem] xl:w-[70rem] 2xl:w-[90rem] mx-auto px-4">
         <header className="text-center mb-16">
-          <h1 className="font-polysans text-xl md:text-5xl xl:text-4xl 2xl:text-5xl font-medium mb-3 tracking-tight">
+          <h1 className="font-primary text-xl md:text-5xl xl:text-4xl 2xl:text-5xl font-medium mb-3 tracking-tight">
             What's your zodiac sign?
           </h1>
           <p className="md:text-xl xl:text-base 2xl:text-xl text-gray-500 font-light  tracking-tight xl-traking-[-0.3rem] 2xl-tracking-tight mt-6">

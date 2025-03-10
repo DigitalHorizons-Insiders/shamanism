@@ -50,3 +50,10 @@ Content-Type: application/json
 
 ###
 POST https://api.theshamanicpath.co.uk/api/email/send-bulk-emails
+
+###
+GET http://localhost:8000/api/posts/getallposts
+
+
+###
+GET http://localhost:3000/api/auth/providers

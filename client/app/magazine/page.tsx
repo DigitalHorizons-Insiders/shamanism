@@ -1,36 +1,60 @@
 "use client";
 
-function page() {
-  return (
-    <>
-      <div
-        style={{
-          position: "relative",
-          paddingTop: "max(60%, 300px)",
-          width: "100%",
-          height: "800px",
-        }}
-      >
-        <iframe
+import { useSearchParams } from "next/navigation";
+import React, { Suspense } from "react";
+import { FaSpinner } from "react-icons/fa";
+
+function FlipBookViewMagazine() {
+  const searchParams = useSearchParams();
+  const flipBookRoute = searchParams.get("route");
+  const decodedFlipBookRoute = atob(flipBookRoute as string);
+
+  if (decodedFlipBookRoute) {
+    return (
+      <>
+        <div
           style={{
-            position: "absolute",
-            border: "none",
+            position: "relative",
+            paddingTop: "max(60%, 300px)",
             width: "100%",
-            height: "100%",
-            left: 0,
-            top: 0,
+            height: "800px",
           }}
-          src="https://online.fliphtml5.com/eynvi/abix"
-          seamless="seamless"
-          scrolling="no"
-          frameBorder="0"
-          allowTransparency="true"
-          allowFullScreen={true}
-          title="Flipbook Viewer"
-        ></iframe>
-      </div>
-    </>
-  );
+        >
+          <iframe
+            style={{
+              position: "absolute",
+              border: "none",
+              width: "100%",
+              height: "100%",
+              left: 0,
+              top: 0,
+            }}
+            src={`${decodedFlipBookRoute}`}
+            seamless="seamless"
+            scrolling="no"
+            frameBorder="0"
+            allowTransparency="true"
+            allowFullScreen={true}
+            title="Flipbook Viewer"
+          ></iframe>
+        </div>
+      </>
+    );
+  }
 }
 
-export default page;
+export default function Page() {
+  return (
+    <Suspense
+      fallback={
+        <div className="w-screen h-screen grid justify-center items-center">
+          <div>
+            <FaSpinner />
+          </div>
+        </div>
+      }
+    >
+      <FlipBookViewMagazine />
+    </Suspense>
+  );
+}

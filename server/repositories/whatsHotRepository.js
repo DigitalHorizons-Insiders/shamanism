@@ -1,4 +1,4 @@
-import Post from '../models/whatsHotModels.js';
+import Post from "../models/whatsHotModels.js";
 
 export const createPost = async (post) => {
   const newPost = new Post(post);
@@ -6,11 +6,17 @@ export const createPost = async (post) => {
 };
 
 export const findAllPosts = async (month, year) => {
-  return await Post.find({month : month, year: year}).sort({ createdAt: -1 });
+  return await Post.find({ month: month, year: year }).sort({ createdAt: -1 });
+};
+
+export const findAllPost = async () => {
+  return await Post.find().sort({ _id: -1 });
 };
 
 export const findPosts = async (month, year) => {
-  return await Post.find({month : month, year: year}).select('month year title description body coverImage').sort({ createdAt: -1 });
+  return await Post.find({ month: month, year: year })
+    .select("month year title description body coverImage")
+    .sort({ createdAt: -1 });
 };
 export const findPostById = async (id) => {
   return await Post.findById(id);
