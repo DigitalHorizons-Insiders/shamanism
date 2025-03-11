@@ -114,7 +114,7 @@ const ArticlesManagement: React.FC = () => {
     const [loading, setLoading] = useState<boolean>(false);
     const [selectedArticle, setSelectedArticle] = useState<Article | null>(null);
     const [showUpdateDialog, setShowUpdateDialog] = useState<boolean>(false);
-    const [formData, setFormData] = useState<FormData>({
+    const [formData, setFormData] = useState({
         heading: '',
         subHeading: '',
         author: '',
