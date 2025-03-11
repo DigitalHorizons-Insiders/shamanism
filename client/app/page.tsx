@@ -9,6 +9,9 @@ import { GoBook } from "react-icons/go";
 import { CiBookmarkCheck } from "react-icons/ci";
 import { AiOutlineSound } from "react-icons/ai";
 import ZodiacSign from "@/components/astrology/zodiacSign";
+
+import Books from "@/components/book/Books";
+
 import { Button } from "@/components/ui/button";
 import { format } from "date-fns";
 import { enUS } from "date-fns/locale";
@@ -163,6 +166,11 @@ const PageContent = () => {
         }}
       />
       {/** Hero image */}
+
+
+
+
+
       <section className="relative w-full min-h-screen flex justify-center">
         <Image
           src="/images/homepage/shamanism.jpg"
@@ -190,12 +198,10 @@ const PageContent = () => {
 
           {/* Right content */}
           <div className="flex flex-col max-lg:justify-start lg:justify-center 2xl:items-end max-xl:items-center items-end gap-3 lg:gap-8 lg:mr-12 xl:mr-6 2xl:mr-12 cursor-pointer w-full  max-sm:mt-8">
-            <div
-              onClick={handleClick}
-              className="max-sm:w-full max-sm:flex max-sm:flex-col max-sm:items-center  max-sm:space-y-4"
-            >
+            <div className="max-sm:w-full max-sm:flex max-sm:flex-col max-sm:items-center  max-sm:space-y-4">
               <div className="relative max-sm:flex max-sm:justify-center max-sm:w-[80%]">
                 <Image
+                  onClick={handleClick}
                   alt="Latest Shamanic Magazine"
                   height={400}
                   width={400}
@@ -203,29 +209,42 @@ const PageContent = () => {
                     (latestMagazine && latestMagazine.coverImage) ||
                     "/images/homepage/magazine.jpg"
                   }
-                  className="w-full xl:w-[250px] 2xl:w-[350px] rounded-lg overflow-hidden shadow-xl object-contain"
+                  className="w-full xl:w-[250px] 2xl:w-[350px] rounded-lg overflow-hidden shadow-xl object-contain border-2"
                 />
                 <div className="absolute transform scale-75 sm:scale-100 max-sm:left-[-15%] max-sm:top-[-6rem] sm:right-[70%] sm:top-[-6rem] z-[-1]">
                   <StickerBadge />
                 </div>
               </div>
               <Button
-                className="bg-[#F2842D] font-mono uppercase 2xl:text-md 2xl:rounded-xl hover:bg-[#F2842D]/80 xl:text-xs 2xl:text-lg xl:py-4 xl:w-[250px] 2xl:w-[360px] xl:rounded-lg mt-4 max-sm:w-[80%] flex 2xl:py-6 items-center justify-center"
+                className="bg-[#F2842D] font-mono uppercase 2xl:text-md 2xl:rounded-xl hover:bg-[#F2842D]/80 xl:text-xs 2xl:text-lg xl:py-4 xl:w-[250px] 2xl:w-[360px] xl:rounded-lg mt-4 max-sm:w-[80%] flex 2xl:py-6 items-center justify-center w-full"
                 onClick={handleClick}
               >
                 Read this month&apos;s issue
               </Button>
-              <div className="w-full flex justify-end">
-                <Button className="bg-transparent shadow-none underline hover:bg-transparent hover:text-gray-300 " onClick={() => router.push('/magazines')}>
-                  View More
-                </Button>
 
-              </div>
-
+              <Button
+                className="shadow-none underline bg-transparent border-0 font-mono uppercase 2xl:text-md hover:bg-transparent xl:text-xs 2xl:text-lg xl:py-4 xl:w-[250px] 2xl:w-[360px] xl:rounded-lg mt-1 max-sm:w-[80%] flex 2xl:py-6 items-center justify-center w-full"
+                onClick={() => router.push("/magazines")}
+              >
+                View all
+              </Button>
             </div>
           </div>
         </div>
       </section>
+
+
+
+
+
+
+
+
+
+
+
+
+      
 
       <div>
         {/** Shamanism */}
@@ -351,6 +370,21 @@ const PageContent = () => {
         {/** Articles Content */}
         <section className="w-full px-4 lg:px-0 py-0 sm:py-0 md:py-0 lg:py-[0.1rem]">
           <div className="w-[90%] 2xl:w-[80%] xl:w-[88%] mx-auto my-8 lg:my-[5rem] xl:my-[5rem] 2xl:my-[10rem]">
+
+
+
+             {/* Just the View All link aligned to the right */}
+    <div className="flex justify-end mb-6">
+      <Link 
+        href="/articles/all" 
+        className="flex items-center text-[#0D477A] hover:text-[#0D477A]/80 font-medium"
+      >
+        View All
+        <FaLongArrowAltRight className="ml-2" />
+      </Link>
+    </div>
+    
+    
             {articles && articles.length >= 0 && (
               <>
                 {/* Mobile View (Less than lg breakpoint) */}
@@ -496,7 +530,7 @@ const PageContent = () => {
                             />
                           </div>
                           <div className="mt-4 sm:mt-0 sm:ml-4 flex-1">
-                            <h3 className="text-xl lg:text-2xl font-primary font-medium mb-4 transition-colors">
+                            <h3 className="text-xl lg:text-xl font-primary font-medium mb-4 transition-colors">
                               {article?.heading}
                             </h3>
                             <p className="flex items-center text-xs text-gray-500 font-primary mb-4">
@@ -548,7 +582,7 @@ const PageContent = () => {
                       >
                         <div className="w-full">
                           <div className="flex items-start">
-                            <div className="flex-shrink-0 w-[100px] h-[80px] overflow-hidden rounded-md">
+                            <div className="flex-shrink-0 w-[100px] h-[70px] overflow-hidden rounded-md">
                               <Image
                                 width={100}
                                 height={80}
@@ -565,20 +599,19 @@ const PageContent = () => {
                                     <span className="block pr-2">
                                       {article?.author}
                                     </span>
-                                    {/* Hide the dot and date on mobile to XL screens */}
-                                    <span className="hidden 2xl:inline ">
-                                      <FaCircle size={4} />
-                                    </span>
-                                    <span className="hidden 2xl:inline">
-                                      {format(
-                                        new Date(article?.createdAt),
-                                        "MMMM do, EEEE",
-                                        {
-                                          locale: enUS,
-                                        }
-                                      )}
-                                    </span>
                                   </>
+                                )}
+                                {/* Hide the dot and date on mobile to XL screens */}
+                                {!article.author && (
+                                  <span className="hidden 2xl:inline">
+                                    {format(
+                                      new Date(article?.createdAt),
+                                      "MMMM do, EEEE",
+                                      {
+                                        locale: enUS,
+                                      }
+                                    )}
+                                  </span>
                                 )}
                               </p>
                               <h3 className="text-base lg:text-lg font-primary font-medium mt-1 text-gray-700 tracking-tight">
@@ -596,6 +629,12 @@ const PageContent = () => {
             )}
           </div>
         </section>
+
+
+    
+         <Books />
+        
+         {/* <BookCarousel /> */}
         {/** Astrology Component */}
         <ZodiacSign />
       </div>

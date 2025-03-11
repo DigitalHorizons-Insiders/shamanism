@@ -79,7 +79,6 @@ export const getArticleByIdController = async (req, res) => {
   }
 };
 
-
 export const deleteArticleController = async (req, res) => {
   const articleId = req.params.articleId;
 
@@ -93,16 +92,20 @@ export const deleteArticleController = async (req, res) => {
     if (result.success) {
       return res.status(200).json({ message: "Article deleted successfully" });
     } else {
-      return res.status(404).json({ message: result.message || "Article not found" });
+      return res
+        .status(404)
+        .json({ message: result.message || "Article not found" });
     }
   } catch (error) {
-    return res.status(500).json({ message: error.message || "Error deleting article" });
+    return res
+      .status(500)
+      .json({ message: error.message || "Error deleting article" });
   }
 };
 
 export const updateArticleController = async (req, res) => {
   const articleId = req.params.articleId;
-  const articleBody = req.body;  
+  const articleBody = req.body;
 
   if (!articleId) {
     return res.status(400).json({ message: "Article ID is required" });
@@ -117,12 +120,18 @@ export const updateArticleController = async (req, res) => {
     if (result.success) {
       return res.status(200).json({ message: "Article updated successfully" });
     } else {
-      return res.status(500).json({ message: result.message || "Error updating article" });
+      return res
+        .status(500)
+        .json({ message: result.message || "Error updating article" });
     }
   } catch (error) {
-    return res.status(500).json({ message: error.message || "Error updating article" });
+    return res
+      .status(500)
+      .json({ message: error.message || "Error updating article" });
   }
 };
+
+
 
 export const createArticleController = async (req, res) => {
   try {

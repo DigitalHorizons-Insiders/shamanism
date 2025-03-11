@@ -6,6 +6,40 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import { Retreat } from "./types/Retreat";
 
+// Custom arrow components to ensure visibility
+const PrevArrow = (props: any) => {
+  const { className, style, onClick } = props;
+  return (
+    <div
+      className={`${className} custom-prev-arrow`}
+      style={{ 
+        ...style, 
+        display: "block",
+        zIndex: 20,
+        left: "-25px"
+      }}
+      onClick={onClick}
+    />
+  );
+};
+
+const NextArrow = (props: any) => {
+  const { className, style, onClick } = props;
+  return (
+    <div
+      className={`${className} custom-next-arrow`}
+      style={{ 
+        ...style, 
+        display: "block",
+        zIndex: 20,
+        right: "-25px"
+      }}
+      onClick={onClick}
+    />
+  );
+};
+
+// Improved slick settings with better responsive breakpoints and custom arrows
 const slickSettings = {
   dots: false,
   infinite: true,
@@ -13,9 +47,23 @@ const slickSettings = {
   slidesToShow: 3,
   slidesToScroll: 1,
   autoplay: false,
+  prevArrow: <PrevArrow />,
+  nextArrow: <NextArrow />,
   responsive: [
     {
+      breakpoint: 1440,
+      settings: {
+        slidesToShow: 3,
+      },
+    },
+    {
       breakpoint: 1024,
+      settings: {
+        slidesToShow: 2,
+      },
+    },
+    {
+      breakpoint: 768,
       settings: {
         slidesToShow: 2,
       },
@@ -128,7 +176,7 @@ const Retreats = () => {
       </section>
 
       {/** Retreats section */}
-      <section className="pt-[1rem] md:pt-[3rem]  pb-[6rem]">
+      <section className="pt-[1rem] md:pt-[3rem] pb-[6rem]">
         <div className="pt-[2rem] flex justify-center">
           <img
             src="/images/retreats/retreats_dancing_icon.png"
@@ -164,8 +212,9 @@ const Retreats = () => {
               <div className=" mx-auto  mt-4">
                 <Slider {...slickSettings}>
                   {retreats.map((retreat, index) => (
-                    <div key={index} className="px-4 group">
-                      <div className="relative h-[450px] overflow-hidden">
+                    <div key={index} className="px-2 md:px-3 lg:px-4 group">
+                      <div className="relative h-[400px] sm:h-[420px] md:h-[450px] overflow-hidden">
+                        {/* Background image with zoom effect */}
                         <div
                           className="absolute inset-0 w-full h-full bg-cover bg-center transform transition-transform duration-700 group-hover:scale-110"
                           style={{
@@ -175,26 +224,30 @@ const Retreats = () => {
                           <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
                         </div>
 
-                        <div className="relative h-full flex flex-col justify-between p-8 text-white">
+                        <div className="relative h-full flex flex-col justify-between p-4 sm:p-6 md:p-8 text-white">
+                          {/* Title with animation */}
                           <div className="space-y-4">
                             <div className="">
-                              <h3 className="font-primary h-[30px] overflow-hidden text-3xl transform translate-y-[18rem] group-hover:h-full group-hover:translate-y-0 transition-transform duration-500">
+                              <h3 className="font-primary h-[30px] overflow-hidden text-2xl sm:text-3xl transform translate-y-[18rem] group-hover:h-full group-hover:translate-y-0 transition-transform duration-500">
                                 {retreat.inn}
                               </h3>
                             </div>
+                            {/* Location text with animation */}
                             <div className="overflow-hidden">
-                              <p className="font-primary-slim text-xl text-gray-200 transform translate-y-full group-hover:translate-y-0 transition-transform duration-500">
+                              <p className="font-primary-slim text-lg text-gray-200 transform translate-y-full group-hover:translate-y-0 transition-transform duration-500">
                                 {retreat.location}
                               </p>
                             </div>
                           </div>
 
+                          {/* Description text with animation */}
                           <div className="max-w-md">
                             <p className="font-primary-slim text-sm leading-relaxed opacity-0 transform translate-y-8 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500">
                               {retreat.topPara[0]}
                             </p>
                           </div>
 
+                          {/* Bottom section with divider line animation */}
                           <div className="space-y-4">
                             <div className="h-[1px] w-0 bg-white group-hover:w-full transition-all duration-700"></div>
                             <div className="flex items-center justify-between">
@@ -219,7 +272,6 @@ const Retreats = () => {
               </div>
             ) : (
               <div className="h-[450px] w-full flex items-center justify-center">
-                {/* Centered text container */}
                 <div className="relative h-full w-full flex items-center justify-center">
                   <p className="text-center text-gray-600 font-primary text-xl md:text-2xl lg:text-3xl px-4">
                     Our next series of transformative shamanic retreats is
@@ -231,6 +283,76 @@ const Retreats = () => {
           </div>
         </section>
       </section>
+
+      {/* Custom CSS for slick carousel arrows */}
+      <style jsx global>{`
+        .retreat-slider .slick-prev,
+        .retreat-slider .slick-next {
+          width: 40px;
+          height: 40px;
+          z-index: 10;
+        }
+        
+        .retreat-slider .slick-prev {
+          left: -50px;
+        }
+        
+        .retreat-slider .slick-next {
+          right: -50px;
+        }
+        
+        .retreat-slider .slick-prev:before,
+        .retreat-slider .slick-next:before {
+          font-size: 40px;
+          color: #b91c1c; /* Red color for arrows */
+          opacity: 1;
+        }
+        
+        .retreat-slider .slick-prev:hover:before,
+        .retreat-slider .slick-next:hover:before {
+          color: #991b1b; /* Darker red on hover */
+        }
+        
+        @media (max-width: 1280px) {
+          .retreat-slider .slick-prev {
+            left: -35px;
+          }
+          
+          .retreat-slider .slick-next {
+            right: -35px;
+          }
+        }
+        
+        @media (max-width: 768px) {
+          .retreat-slider .slick-prev {
+            left: -25px;
+          }
+          
+          .retreat-slider .slick-next {
+            right: -25px;
+          }
+          
+          .retreat-slider .slick-prev:before,
+          .retreat-slider .slick-next:before {
+            font-size: 30px;
+          }
+        }
+        
+        @media (max-width: 640px) {
+          .retreat-slider .slick-prev {
+            left: -20px;
+          }
+          
+          .retreat-slider .slick-next {
+            right: -20px;
+          }
+          
+          .retreat-slider .slick-prev:before,
+          .retreat-slider .slick-next:before {
+            font-size: 25px;
+          }
+        }
+      `}</style>
     </div>
   );
 };

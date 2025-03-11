@@ -13,6 +13,8 @@ import { usePathname } from "next/navigation";
 import HeaderTextHorizontal from "@/components/HeaderTextHorizontal";
 import Footer from "@/components/Footer";
 
+
+
 export default function RootLayout({
   children,
 }: {

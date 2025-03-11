@@ -18,32 +18,26 @@ const WhatsHot: React.FC = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-
-
-
   const fetchHotItems = async () => {
     try {
       setIsLoading(true);
       setError(null);
 
-      const response = await fetch(
-        `${process.env.BACKEND_BASE_URL}/posts/getallposts`,
-        {
-          headers: {
-            Authorization: `Bearer ${session?.user?.token || ""}`,
-          }
-        }
-      );
+      const response = await fetch(`${process.env.BACKEND_BASE_URL}/posts`, {
+        headers: {
+          Authorization: `Bearer ${session?.user?.token || ""}`,
+        },
+      });
 
       if (!response.ok) {
-        throw new Error('Failed to fetch hot items');
+        throw new Error("Failed to fetch hot items");
       }
 
       const data = await response.json();
 
       setHotItems(data);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'An error occurred');
+      setError(err instanceof Error ? err.message : "An error occurred");
     } finally {
       setIsLoading(false);
     }
@@ -112,7 +106,9 @@ const WhatsHot: React.FC = () => {
 
       <div className="space-y-16 max-w-5xl mx-auto px-4 py-16">
         {hotItems.length === 0 ? (
-          <p className="text-center text-gray-600">No hot items found for this period.</p>
+          <p className="text-center text-gray-600">
+            No hot items found for this period.
+          </p>
         ) : (
           hotItems.map((item: HotItem, index) => (
             <div
@@ -137,12 +133,15 @@ const WhatsHot: React.FC = () => {
     </div>
   );
 };
-const currentMonth = new Date().toLocaleString('en-US', { month: 'long' });
+const currentMonth = new Date().toLocaleString("en-US", { month: "long" });
 const ItemContent: React.FC<{ item: HotItem }> = ({ item }) => (
   <div className="flex-1 space-y-2 sm:space-y-3 order-2 lg:order-1 px-2 sm:px-0 ">
     <div
-      className={`font-mono text-xs tracking-wider ${item.month === currentMonth ? 'inline-block px-4 py-2 rounded-2xl bg-[#fbf9f4] border text-[#f07930] border-[#f07930] font-bold' : 'text-gray-600'
-        }`}
+      className={`font-mono text-xs tracking-wider ${
+        item.month === currentMonth
+          ? "inline-block px-4 py-2 rounded-2xl bg-[#fbf9f4] border text-[#f07930] border-[#f07930] font-bold"
+          : "text-gray-600"
+      }`}
     >
       WHAT&apos;S HOT {item.month} {item.year}
     </div>

@@ -131,191 +131,187 @@ const AllArticles = () => {
 
   return (
     <div className="container mt-20 md:mt-[10rem] mx-auto px-4 md:p-10">
-    {/* Filters */}
-    <div className="flex flex-col gap-4 mb-6">
-      <div className="flex justify-between items-center">
-        <h1 className="text-xl md:text-2xl font-bold">Articles</h1>
-        <div className="flex gap-2">
-          <button
-            className={`p-2 rounded transition-colors ${
-              isGridView
+      {/* Filters */}
+      <div className="flex flex-col gap-4 mb-6">
+        <div className="flex justify-between items-center">
+          <h1 className="text-xl md:text-2xl font-bold">Articles</h1>
+          <div className="flex gap-2">
+            <button
+              className={`p-2 rounded transition-colors ${isGridView
                 ? "bg-orange-500 text-white"
                 : "bg-gray-200 hover:bg-gray-300"
-            }`}
-            onClick={() => setIsGridView(true)}
-            aria-label="Grid View"
-          >
-            <LayoutGrid className="w-4 h-4 md:w-5 md:h-5" />
-          </button>
-          <button
-            className={`p-2 rounded transition-colors ${
-              !isGridView
-                ? "bg-orange-500 text-white"
-                : "bg-gray-200 hover:bg-gray-300"
-            }`}
-            onClick={() => setIsGridView(false)}
-            aria-label="List View"
-          >
-            <List className="w-4 h-4 md:w-5 md:h-5" />
-          </button>
-        </div>
-      </div>
-      
-      <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
-        <div className="flex gap-2 w-full sm:w-auto">
-          <Select value={month} onValueChange={(value) => setMonth(value)}>
-            <SelectTrigger className="w-full sm:w-[140px] md:w-[180px]">
-              <SelectValue placeholder="Select month">
-                {monthNames[month as keyof typeof monthNames]}
-              </SelectValue>
-            </SelectTrigger>
-            <SelectContent>
-              {Object.entries(monthNames).map(([value, name]) => (
-                <SelectItem key={value} value={value}>
-                  {name}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-          <Select value={year} onValueChange={(value) => setYear(value)}>
-            <SelectTrigger className="w-full sm:w-[100px] md:w-[120px]">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {Array.from({ length: 5 }, (_, i) => currentDate.getFullYear() - i).map((year) => (
-                <SelectItem key={year} value={year.toString()}>
-                  {year}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
-        <span className="text-sm md:text-base text-gray-600 whitespace-nowrap">
-          Showing {articles.length} Articles
-        </span>
-      </div>
-    </div>
-
-    {/* Article display area */}
-    {loading ? (
-      <div className="flex h-[50vh] justify-center items-center">
-        <PuffLoader color="rgb(249 115 22)" />
-      </div>
-    ) : (
-      <div
-        className={
-          isGridView
-            ? "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6"
-            : "flex flex-col gap-4"
-        }
-      >
-        {articles.map((article) => (
-          <div
-            key={article._id}
-            className={`p-4 md:p-5 overflow-hidden transition-all hover:shadow-lg shadow-md cursor-pointer hover:scale-[1.02]
-              ${isGridView ? "" : "flex flex-col sm:flex-row"}`}
-            onClick={() => handleReadArticle(article._id)}
-          >
-            <div
-              className={`relative ${
-                !isGridView ? "sm:w-64 md:w-72 sm:h-64 md:h-96 flex-shrink-0" : ""
-              }`}
+                }`}
+              onClick={() => setIsGridView(true)}
+              aria-label="Grid View"
             >
-              <Image
-                width={800}
-                height={800}
-                src={article.backgroundImageUrl}
-                alt={`Article cover`}
-                className={`object-cover ${
-                  isGridView
+              <LayoutGrid className="w-4 h-4 md:w-5 md:h-5" />
+            </button>
+            <button
+              className={`p-2 rounded transition-colors ${!isGridView
+                ? "bg-orange-500 text-white"
+                : "bg-gray-200 hover:bg-gray-300"
+                }`}
+              onClick={() => setIsGridView(false)}
+              aria-label="List View"
+            >
+              <List className="w-4 h-4 md:w-5 md:h-5" />
+            </button>
+          </div>
+        </div>
+
+        <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
+          <div className="flex gap-2 w-full sm:w-auto">
+            <Select value={month} onValueChange={(value) => setMonth(value)}>
+              <SelectTrigger className="w-full sm:w-[140px] md:w-[180px]">
+                <SelectValue placeholder="Select month">
+                  {monthNames[month as keyof typeof monthNames]}
+                </SelectValue>
+              </SelectTrigger>
+              <SelectContent>
+                {Object.entries(monthNames).map(([value, name]) => (
+                  <SelectItem key={value} value={value}>
+                    {name}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <Select value={year} onValueChange={(value) => setYear(value)}>
+              <SelectTrigger className="w-full sm:w-[100px] md:w-[120px]">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {Array.from({ length: 5 }, (_, i) => currentDate.getFullYear() - i).map((year) => (
+                  <SelectItem key={year} value={year.toString()}>
+                    {year}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+          <span className="text-sm md:text-base text-gray-600 whitespace-nowrap">
+            Showing {articles.length} Articles
+          </span>
+        </div>
+      </div>
+
+      {/* Article display area */}
+      {loading ? (
+        <div className="flex h-[50vh] justify-center items-center">
+          <PuffLoader color="rgb(249 115 22)" />
+        </div>
+      ) : (
+        <div
+          className={
+            isGridView
+              ? "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6"
+              : "flex flex-col gap-4"
+          }
+        >
+          {articles.map((article) => (
+            <div
+              key={article._id}
+              className={`p-4 md:p-5 overflow-hidden transition-all hover:shadow-lg shadow-md cursor-pointer hover:scale-[1.02]
+              ${isGridView ? "" : "flex flex-col sm:flex-row"}`}
+              onClick={() => handleReadArticle(article._id)}
+            >
+              <div
+                className={`relative ${!isGridView ? "sm:w-64 md:w-72 sm:h-64 md:h-96 flex-shrink-0" : ""
+                  }`}
+              >
+                <Image
+                  width={800}
+                  height={800}
+                  src={article.backgroundImageUrl}
+                  alt={`Article cover`}
+                  className={`object-cover ${isGridView
                     ? "w-full h-[150px] sm:h-[200px]"
                     : "w-full h-[200px] sm:h-full sm:w-64 md:w-72"
-                }`}
-              />
-            </div>
-            
-            {/* Article metadata for grid view */}
-            {isGridView && (
-              <div className="flex flex-wrap items-center mt-3 gap-2 text-gray-600">
-                <div className="flex items-center gap-1">
-                  <User className="w-3 h-3 md:w-4 md:h-4" />
-                  <span className="text-xs md:text-sm">By {article.author}</span>
-                </div>
-                <span className="text-xs md:text-sm">•</span>
-                <div className="flex items-center gap-1">
-                  <Calendar className="w-3 h-3 md:w-4 md:h-4" />
-                  <span className="text-xs md:text-sm">
-                    {new Date(article.createdAt).toLocaleDateString()}
-                  </span>
-                </div>
+                    }`}
+                />
               </div>
-            )}
 
-            {/* Article details */}
-            <div className="p-2 sm:p-4 flex flex-col justify-between">
-              <div className="flex flex-col gap-2">
-                <span className="text-xs md:text-sm text-orange-500 font-semibold">
-                  {article.category}
-                </span>
-                <h2 className="font-semibold text-base md:text-lg mb-1 md:mb-2 hover:text-orange-500 text-gray-800">
-                  {article.heading}
-                </h2>
-                <h3 className="text-sm md:text-lg text-gray-600">
-                  {article.subHeading}
-                </h3>
-                
-                {/* Article metadata for list view */}
-                {!isGridView && (
-                  <div className="flex flex-wrap items-center gap-2 text-gray-600 mt-2">
-                    <div className="flex items-center gap-1">
-                      <User className="w-3 h-3 md:w-4 md:h-4" />
-                      <span className="text-xs md:text-sm">{article.author}</span>
-                    </div>
-                    <span className="text-xs md:text-sm">•</span>
-                    <div className="flex items-center gap-1">
-                      <Calendar className="w-3 h-3 md:w-4 md:h-4" />
-                      <span className="text-xs md:text-sm">
-                        {new Date(article.createdAt).toLocaleDateString()}
-                      </span>
-                    </div>
+              {/* Article metadata for grid view */}
+              {isGridView && (
+                <div className="flex flex-wrap items-center mt-3 gap-2 text-gray-600">
+                  <div className="flex items-center gap-1">
+                    <User className="w-3 h-3 md:w-4 md:h-4" />
+                    <span className="text-xs md:text-sm">By {article.author}</span>
                   </div>
-                )}
-                
-                {/* Content preview */}
-                <div className="text-sm md:text-base text-gray-700 mt-2">
-                  {article.content && renderParagraphs(article.content)}
+                  <span className="text-xs md:text-sm">•</span>
+                  <div className="flex items-center gap-1">
+                    <Calendar className="w-3 h-3 md:w-4 md:h-4" />
+                    <span className="text-xs md:text-sm">
+                      {new Date(article.createdAt).toLocaleDateString()}
+                    </span>
+                  </div>
+                </div>
+              )}
+
+              {/* Article details */}
+              <div className="p-2 sm:p-4 flex flex-col justify-between">
+                <div className="flex flex-col gap-2">
+                  <span className="text-xs md:text-sm text-orange-500 font-semibold">
+                    {article.category}
+                  </span>
+                  <h2 className="font-semibold text-base md:text-lg mb-1 md:mb-2 hover:text-orange-500 text-gray-800">
+                    {article.heading}
+                  </h2>
+                  <h3 className="text-sm md:text-lg text-gray-600">
+                    {article.subHeading}
+                  </h3>
+
+                  {/* Article metadata for list view */}
+                  {!isGridView && (
+                    <div className="flex flex-wrap items-center gap-2 text-gray-600 mt-2">
+                      <div className="flex items-center gap-1">
+                        <User className="w-3 h-3 md:w-4 md:h-4" />
+                        <span className="text-xs md:text-sm">{article.author}</span>
+                      </div>
+                      <span className="text-xs md:text-sm">•</span>
+                      <div className="flex items-center gap-1">
+                        <Calendar className="w-3 h-3 md:w-4 md:h-4" />
+                        <span className="text-xs md:text-sm">
+                          {new Date(article.createdAt).toLocaleDateString()}
+                        </span>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Content preview */}
+                  <div className="text-sm md:text-base text-gray-700 mt-2">
+                    {article.content && renderParagraphs(article.content)}
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
+      )}
+
+
+      {/* Pagination */}
+      <div className="flex justify-center mt-6 md:mt-8">
+        <Pagination>
+          <PaginationContent>
+            <PaginationItem>
+              <PaginationPrevious
+                onClick={() => setPage((prev) => Math.max(prev - 1, 1))}
+                className={`${page === 1 ? "pointer-events-none opacity-50" : "cursor-pointer"} text-sm md:text-base`}
+              />
+            </PaginationItem>
+            <PaginationItem>
+              <PaginationLink className="text-sm md:text-base">{page}</PaginationLink>
+            </PaginationItem>
+            <PaginationItem>
+              <PaginationNext
+                onClick={() => setPage((prev) => Math.min(prev + 1, totalPages))}
+                className={`${page === totalPages ? "pointer-events-none opacity-50" : "cursor-pointer"} text-sm md:text-base`}
+              />
+            </PaginationItem>
+          </PaginationContent>
+        </Pagination>
       </div>
-    )}
-
-
-    {/* Pagination */}
-    <div className="flex justify-center mt-6 md:mt-8">
-      <Pagination>
-        <PaginationContent>
-          <PaginationItem>
-            <PaginationPrevious 
-              onClick={() => setPage((prev) => Math.max(prev - 1, 1))}
-              className={`${page === 1 ? "pointer-events-none opacity-50" : "cursor-pointer"} text-sm md:text-base`}
-            />
-          </PaginationItem>
-          <PaginationItem>
-            <PaginationLink className="text-sm md:text-base">{page}</PaginationLink>
-          </PaginationItem>
-          <PaginationItem>
-            <PaginationNext
-              onClick={() => setPage((prev) => Math.min(prev + 1, totalPages))}
-              className={`${page === totalPages ? "pointer-events-none opacity-50" : "cursor-pointer"} text-sm md:text-base`}
-            />
-          </PaginationItem>
-        </PaginationContent>
-      </Pagination>
     </div>
-  </div>
   );
 };
 

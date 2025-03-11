@@ -40,6 +40,7 @@ app.use(loggerMiddleware);
 app.use(errorLoggerMiddleware);
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 app.use(express.json());
+app.use(express.text({ type: "text/html" }));
 app.use(bodyParser.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(morgan("dev"));
@@ -73,7 +74,7 @@ app.use("/api/retreats", retreatRoutes);
 
 app.get("/", async (req, res) => {
   res.json({ message: "Welcome to the Shamanism." });
-});
+}); 
 
 // Start server
 const PORT = process.env.PORT || 3000;

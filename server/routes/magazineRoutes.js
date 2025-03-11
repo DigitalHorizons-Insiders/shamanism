@@ -5,7 +5,7 @@ import {
   sortMagazines,
   getMagazinesById,
   getAllMagazinesController,
-  updateEmailContent
+  updateEmailContent,
 } from "../controllers/magazineController.js";
 import { getLatestMagazine } from "../services/magazineService.js";
 import { authenticateToken } from "../middleware/authMiddleware.js";

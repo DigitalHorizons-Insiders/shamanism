@@ -83,7 +83,7 @@ const SectionWithImage: React.FC<{ section: Section }> = ({ section }) => (
         dangerouslySetInnerHTML={{ __html: section.available }}
       />
     </div>
-    <div className="md:col-span-6">
+    <div className="md:col-span-5 flex justify-center">
       <img
         src={section.image}
         alt={section.title}
@@ -120,13 +120,13 @@ const ItemDetail: React.FC = () => {
         );
 
         if (!response.ok) {
-          throw new Error('Failed to fetch item details');
+          throw new Error("Failed to fetch item details");
         }
 
         const data = await response.json();
         setItem(data);
       } catch (err) {
-        setError(err instanceof Error ? err.message : 'An error occurred');
+        setError(err instanceof Error ? err.message : "An error occurred");
       } finally {
         setIsLoading(false);
       }
@@ -171,13 +171,9 @@ const ItemDetail: React.FC = () => {
 
   return (
     <div className="w-full">
-      <Header
-        month={item.month}
-        year={item.year}
-        body={item.body}
-      />
+      <Header month={item.month} year={item.year} body={item.body} />
 
-      <article className="max-w-7xl mx-auto px-4 sm:px-6">
+      <article className="max-w-8xl mx-auto px-4 sm:px-6">
         {item.sections?.map((section, index) => (
           <React.Fragment key={section._id}>
             <SectionWithImage section={section} />
