@@ -238,7 +238,7 @@ const BookCarousel = () => {
         .carousel-wrapper {
           background: white;
           margin: 0;
-          padding: 2rem 0;
+          padding: 3rem 0;
           width: 100vw;
           position: relative;
           left: 50%;
