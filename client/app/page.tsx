@@ -13,24 +13,22 @@ import ZodiacSign from "@/components/astrology/zodiacSign";
 import Books from "@/components/book/Books";
 
 import { Button } from "@/components/ui/button";
-import { format } from "date-fns";
-import { enUS } from "date-fns/locale";
 import { useRouter } from "next/navigation";
-// import { Link } from "lucide-react";
 import Link from "next/link";
 import StickerBadge from "./StickerBadge";
+
 interface Magazine {
   _id: string;
-  category: string; // Category of the magazine
-  coverImage: string; // URL of the cover image
-  createdAt: string; // ISO string of when the magazine was created
-  description: string; // Description of the magazine
-  filePath: string; // URL of the magazine PDF file
-  isActive: boolean; // Indicates if the magazine is currently active
-  price: number; // Price of the magazine
-  publishDate: string; // ISO string of when the magazine was published
-  title: string; // Title of the magazine issue
-  updatedAt: string; // ISO string of when the magazine was last updated
+  category: string;
+  coverImage: string;
+  createdAt: string;
+  description: string;
+  filePath: string;
+  isActive: boolean;
+  price: number;
+  publishDate: string;
+  title: string;
+  updatedAt: string;
 }
 
 interface Article {
@@ -42,12 +40,38 @@ interface Article {
   authorInfo?: string;
   authorBookImgUrl?: string;
   htmlContent?: string;
-  content?: string; // This is a string in your backend
+  content?: string;
   category?: string;
+  month?: number;
+  year?: number;
   createdAt: string;
   updatedAt: string;
   views: number;
 }
+
+// Helper function to convert numeric month to name
+const getMonthName = (monthNumber) => {
+  if (!monthNumber || monthNumber < 1 || monthNumber > 12) return "Unknown";
+  
+  const months = [
+    "January", "February", "March", "April", 
+    "May", "June", "July", "August", 
+    "September", "October", "November", "December"
+  ];
+  
+  return months[monthNumber - 1];
+};
+
+// Get issue month display text - NO YEAR
+const getIssueDisplay = (article) => {
+  // Only use month field if available
+  if (article.month) {
+    return `${getMonthName(article.month)} Issue`;
+  } else {
+    // Generic fallback
+    return "Latest Issue";
+  }
+};
 
 const PageContent = () => {
   const router = useRouter();
@@ -167,10 +191,6 @@ const PageContent = () => {
       />
       {/** Hero image */}
 
-
-
-
-
       <section className="relative w-full min-h-screen flex justify-center">
         <Image
           src="/images/homepage/shamanism.jpg"
@@ -232,19 +252,6 @@ const PageContent = () => {
           </div>
         </div>
       </section>
-
-
-
-
-
-
-
-
-
-
-
-
-      
 
       <div>
         {/** Shamanism */}
@@ -366,267 +373,242 @@ const PageContent = () => {
           </div>
         </section>
 
-        {/** Articles Content */}
-
-
-
-{/** Articles Content */}
-<section className="w-full px-4 lg:px-0 py-0 sm:py-0 md:py-0 lg:py-[0.1rem]">
-  <div className="w-[90%] 2xl:w-[80%] xl:w-[88%] mx-auto my-8 lg:my-[5rem] xl:my-[5rem] 2xl:my-[10rem]">
-
-    {/* Just the View All link aligned to the right */}
-    <div className="flex justify-end mb-6">
-      <Link 
-        href="/articles/all" 
-        className="flex items-center text-[#0D477A] hover:text-[#0D477A]/80 font-medium"
-      >
-        View All
-        <FaLongArrowAltRight className="ml-2" />
-      </Link>
-    </div>
-    
-    {articles && articles.length >= 0 && (
-      <>
-        {/* Mobile View (Less than lg breakpoint) */}
-        <div className="lg:hidden space-y-8">
-          {/* Featured Articles */}
-          {articles.slice(0, 2).map((article, index) => (
-            <Link
-              href={`/articles/${article._id}`}
-              key={index}
-              className="block mb-8 w-full"
-            >
-              <div className="flex flex-col sm:flex-row items-start">
-                <div className="w-full sm:w-[200px] h-[250px] sm:h-[200px] mb-4 sm:mb-0 sm:mr-4 overflow-hidden rounded-md">
-                  <Image
-                    width={400}
-                    height={300}
-                    src={
-                      article?.backgroundImageUrl ||
-                      "/placeholder-image.jpg"
-                    }
-                    alt={article?.heading}
-                    className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
-                    sizes="(max-width: 640px) 100vw, 200px"
-                  />
-                </div>
-                <div className="flex-1">
-                  <h3 className="text-xl font-primary font-medium mb-3 line-clamp-2">
-                    {article?.heading}
-                  </h3>
-                  <p className="flex items-center text-xs text-gray-500 font-primary mb-3">
-                    {article.author && (
-                      <>
-                        <span className="block pr-2">
-                          {article.author}
-                        </span>
-                        <span className="block pr-2">
-                          <FaCircle size={4} />
-                        </span>
-                      </>
-                    )}
-                    <span className="block">
-                      {format(new Date(article.createdAt), "MMMM", { locale: enUS })} Issue
-                    </span>
-                  </p>
-                  <p className="text-sm font-secondary text-gray-600 line-clamp-3">
-                    {article?.content && (
-                      <>
-                        {typeof article.content === "string"
-                          ? article.content.slice(0, 250)
-                          : String(article.content).slice(0, 320)}
-                        <span className="text-[#F2842D] hover:text-[#F2842D]/80 hover:underline font-medium ml-1">
-                          Read more
-                        </span>
-                      </>
-                    )}
-                  </p>
-                </div>
-              </div>
-            </Link>
-          ))}
-
-          {/* Secondary Articles */}
-          <div className="space-y-4">
-            {articles.slice(2, 6).map((article, index) => (
-              <Link
-                href={`/articles/${article._id}`}
-                key={index}
-                className="block w-full transition-transform duration-300 hover:scale-[1.01]"
+        {/** Articles Content - Updated to use month only (NO YEAR) */}
+        <section className="w-full px-4 lg:px-0 py-0 sm:py-0 md:py-0 lg:py-[0.1rem]">
+          <div className="w-[90%] 2xl:w-[80%] xl:w-[88%] mx-auto my-8 lg:my-[5rem] xl:my-[5rem] 2xl:my-[10rem]">
+            {/* Just the View All link aligned to the right */}
+            <div className="flex justify-end mb-6">
+              <Link 
+                href="/articles/all" 
+                className="flex items-center text-[#0D477A] hover:text-[#0D477A]/80 font-medium"
               >
-                <div className="w-full">
-                  <div className="flex items-start">
-                    <div className="flex-shrink-0 w-[120px] h-[90px] overflow-hidden rounded-md mr-4">
-                      <Image
-                        width={120}
-                        height={90}
-                        src={
-                          article?.backgroundImageUrl ||
-                          "/placeholder-image.jpg"
-                        }
-                        alt={article?.heading}
-                        className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
-                        sizes="(max-width: 640px) 120px"
-                      />
-                    </div>
-                    <div className="flex-1">
-                      <p className="flex items-center text-xs text-gray-500 font-primary mb-1">
-                        {article.author && (
-                          <>
-                            <span className="block pr-2">
-                              {article.author}
-                            </span>
-                            <span className="hidden pr-2 2xl:inline">
-                              <FaCircle size={4} />
-                            </span>
-                            <span className="hidden 2xl:inline">
-                              {format(new Date(article.createdAt), "MMMM", { locale: enUS })} Issue
-                            </span>
-                          </>
-                        )}
-                      </p>
-                      <h3 className="text-base font-primary font-medium mt-1 text-gray-700 tracking-tight line-clamp-2">
-                        {article?.heading}
-                      </h3>
-                    </div>
-                  </div>
-                  <hr className="h-[1px] bg-gray-200 w-full my-4" />
-                </div>
+                View All
+                <FaLongArrowAltRight className="ml-2" />
               </Link>
-            ))}
-          </div>
-        </div>
+            </div>
+            
+            {articles && articles.length >= 0 && (
+              <>
+                {/* Mobile View (Less than lg breakpoint) */}
+                <div className="lg:hidden space-y-8">
+                  {/* Featured Articles */}
+                  {articles.slice(0, 2).map((article, index) => (
+                    <Link
+                      href={`/articles/${article._id}`}
+                      key={index}
+                      className="block mb-8 w-full"
+                    >
+                      <div className="flex flex-col sm:flex-row items-start">
+                        <div className="w-full sm:w-[200px] h-[250px] sm:h-[200px] mb-4 sm:mb-0 sm:mr-4 overflow-hidden rounded-md">
+                          <Image
+                            width={400}
+                            height={300}
+                            src={
+                              article?.backgroundImageUrl ||
+                              "/placeholder-image.jpg"
+                            }
+                            alt={article?.heading}
+                            className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
+                            sizes="(max-width: 640px) 100vw, 200px"
+                          />
+                        </div>
+                        <div className="flex-1">
+                          <h3 className="text-xl font-primary font-medium mb-3 line-clamp-2">
+                            {article?.heading}
+                          </h3>
+                          <p className="flex items-center text-xs text-gray-500 font-primary mb-3">
+                            {article.author && (
+                              <>
+                                <span className="block pr-2">
+                                  {article.author}
+                                </span>
+                                <span className="block pr-2">
+                                  <FaCircle size={4} />
+                                </span>
+                              </>
+                            )}
+                            <span className="block">
+                              {getIssueDisplay(article)}
+                            </span>
+                          </p>
+                          <p className="text-sm font-secondary text-gray-600 line-clamp-3">
+                            {article?.content && (
+                              <>
+                                {typeof article.content === "string"
+                                  ? article.content.slice(0, 250)
+                                  : String(article.content).slice(0, 320)}
+                                <span className="text-[#F2842D] hover:text-[#F2842D]/80 hover:underline font-medium ml-1">
+                                  Read more
+                                </span>
+                              </>
+                            )}
+                          </p>
+                        </div>
+                      </div>
+                    </Link>
+                  ))}
 
-        {/* Desktop View (lg and above breakpoint) */}
-        <div className="hidden lg:grid lg:grid-cols-[70%_30%] gap-8  xl:grid-cols-[62.5%_37%] 2xl:grid-cols-[70%_30%]">
-          {/* Left Column */}
-          <div className="flex flex-col lg:pr-2rem] 2xl:pr-[8rem]">
-            {articles.slice(0, 2).map((article, index) => (
-              <Link
-                href={`/articles/${article._id}`}
-                key={index}
-                className="block mb-8"
-              >
-                <div className="flex flex-col sm:flex-row items-start">
-                  <div className="flex-shrink-0 w-[200px] h-[200px] overflow-hidden rounded-md">
-                    <Image
-                      width={200}
-                      height={200}
-                      src={article.backgroundImageUrl}
-                      alt={article?.heading}
-                      className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
-                    />
-                  </div>
-                  <div className="mt-4 sm:mt-0 sm:ml-4 flex-1">
-                    <h3 className="text-xl lg:text-xl font-primary font-medium mb-4 transition-colors">
-                      {article?.heading}
-                    </h3>
-                    <p className="flex items-center text-xs text-gray-500 font-primary mb-4">
-                      {article.author && (
-                        <>
-                          <span className="block pr-2">
-                            {article?.author}
-                          </span>
-                          <span className="block pr-2">
-                            <FaCircle size={4} />
-                          </span>
-                        </>
-                      )}
-                      <span className="block">
-                        {format(new Date(article?.createdAt), "MMMM", { locale: enUS })} Issue
-                      </span>
-                    </p>
-                    <p className="text-sm lg:text-base font-secondary text-gray-600">
-                      {article?.content && (
-                        <>
-                          {typeof article.content === "string"
-                            ? article.content.slice(0, 320)
-                            : String(article.content).slice(0, 320)}
-                          <span className="text-[#F2842D] hover:text-[#F2842D]/80 hover:underline font-medium ml-1">
-                            Read more
-                          </span>
-                        </>
-                      )}
-                    </p>
+                  {/* Secondary Articles */}
+                  <div className="space-y-4">
+                    {articles.slice(2, 6).map((article, index) => (
+                      <Link
+                        href={`/articles/${article._id}`}
+                        key={index}
+                        className="block w-full transition-transform duration-300 hover:scale-[1.01]"
+                      >
+                        <div className="w-full">
+                          <div className="flex items-start">
+                            <div className="flex-shrink-0 w-[120px] h-[90px] overflow-hidden rounded-md mr-4">
+                              <Image
+                                width={120}
+                                height={90}
+                                src={
+                                  article?.backgroundImageUrl ||
+                                  "/placeholder-image.jpg"
+                                }
+                                alt={article?.heading}
+                                className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
+                                sizes="(max-width: 640px) 120px"
+                              />
+                            </div>
+                            <div className="flex-1">
+                              <p className="flex items-center text-xs text-gray-500 font-primary mb-1">
+                                {article.author && (
+                                  <>
+                                    <span className="block pr-2">
+                                      {article.author}
+                                    </span>
+                                    <span className="hidden pr-2 2xl:inline">
+                                      <FaCircle size={4} />
+                                    </span>
+                                    <span className="hidden 2xl:inline">
+                                      {getIssueDisplay(article)}
+                                    </span>
+                                  </>
+                                )}
+                              </p>
+                              <h3 className="text-base font-primary font-medium mt-1 text-gray-700 tracking-tight line-clamp-2">
+                                {article?.heading}
+                              </h3>
+                            </div>
+                          </div>
+                          <hr className="h-[1px] bg-gray-200 w-full my-4" />
+                        </div>
+                      </Link>
+                    ))}
                   </div>
                 </div>
-              </Link>
-            ))}
-          </div>
 
-          {/* Right Column */}
-          <div className="flex flex-col justify-start items-center">
-            {articles.slice(2, 6).map((article, index) => (
-              <Link
-                href={`/articles/${article._id}`}
-                key={index}
-                className="block w-full transition-transform duration-300 hover:scale-[1.01]"
-              >
-                <div className="w-full">
-                  <div className="flex items-start">
-                    <div className="flex-shrink-0 w-[100px] h-[70px] overflow-hidden rounded-md">
-                      <Image
-                        width={100}
-                        height={80}
-                        src={article?.backgroundImageUrl}
-                        alt={article?.heading}
-                        className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
-                      />
-                    </div>
-                    <div className="ml-4 flex-1">
-                      <p className="flex items-center text-xs text-gray-500 font-primary mb-1">
-                        {article.author && (
-                          <>
-                            <span className="block pr-2">
-                              {article?.author}
-                            </span>
-                            <span className="hidden pr-2 2xl:inline">
-                              <FaCircle size={4} />
-                            </span>
-                          </>
-                        )}
-                        <span className={article.author ? "hidden 2xl:inline" : "block"}>
-                          {format(new Date(article?.createdAt), "MMMM", { locale: enUS })} Issue
-                        </span>
-                      </p>
-                      <h3 className="text-base lg:text-lg font-primary font-medium mt-1 text-gray-700 tracking-tight">
-                        {article?.heading}
-                      </h3>
-                    </div>
+                {/* Desktop View (lg and above breakpoint) */}
+                <div className="hidden lg:grid lg:grid-cols-[70%_30%] gap-8 xl:grid-cols-[62.5%_37%] 2xl:grid-cols-[70%_30%]">
+                  {/* Left Column */}
+                  <div className="flex flex-col lg:pr-2rem] 2xl:pr-[8rem]">
+                    {articles.slice(0, 2).map((article, index) => (
+                      <Link
+                        href={`/articles/${article._id}`}
+                        key={index}
+                        className="block mb-8"
+                      >
+                        <div className="flex flex-col sm:flex-row items-start">
+                          <div className="flex-shrink-0 w-[200px] h-[200px] overflow-hidden rounded-md">
+                            <Image
+                              width={200}
+                              height={200}
+                              src={article.backgroundImageUrl}
+                              alt={article?.heading}
+                              className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
+                            />
+                          </div>
+                          <div className="mt-4 sm:mt-0 sm:ml-4 flex-1">
+                            <h3 className="text-xl lg:text-xl font-primary font-medium mb-4 transition-colors">
+                              {article?.heading}
+                            </h3>
+                            <p className="flex items-center text-xs text-gray-500 font-primary mb-4">
+                              {article.author && (
+                                <>
+                                  <span className="block pr-2">
+                                    {article?.author}
+                                  </span>
+                                  <span className="block pr-2">
+                                    <FaCircle size={4} />
+                                  </span>
+                                </>
+                              )}
+                              <span className="block">
+                                {getIssueDisplay(article)}
+                              </span>
+                            </p>
+                            <p className="text-sm lg:text-base font-secondary text-gray-600">
+                              {article?.content && (
+                                <>
+                                  {typeof article.content === "string"
+                                    ? article.content.slice(0, 320)
+                                    : String(article.content).slice(0, 320)}
+                                  <span className="text-[#F2842D] hover:text-[#F2842D]/80 hover:underline font-medium ml-1">
+                                    Read more
+                                  </span>
+                                </>
+                              )}
+                            </p>
+                          </div>
+                        </div>
+                      </Link>
+                    ))}
                   </div>
-                  <hr className="h-[1px] bg-gray-200 w-full my-[1.5rem]" />
+
+                  {/* Right Column */}
+                  <div className="flex flex-col justify-start items-center">
+                    {articles.slice(2, 6).map((article, index) => (
+                      <Link
+                        href={`/articles/${article._id}`}
+                        key={index}
+                        className="block w-full transition-transform duration-300 hover:scale-[1.01]"
+                      >
+                        <div className="w-full">
+                          <div className="flex items-start">
+                            <div className="flex-shrink-0 w-[100px] h-[70px] overflow-hidden rounded-md">
+                              <Image
+                                width={100}
+                                height={80}
+                                src={article?.backgroundImageUrl}
+                                alt={article?.heading}
+                                className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
+                              />
+                            </div>
+                            <div className="ml-4 flex-1">
+                              <p className="flex items-center text-xs text-gray-500 font-primary mb-1">
+                                {article.author && (
+                                  <>
+                                    <span className="block pr-2">
+                                      {article?.author}
+                                    </span>
+                                    <span className="hidden pr-2 2xl:inline">
+                                      <FaCircle size={4} />
+                                    </span>
+                                  </>
+                                )}
+                                <span className={article.author ? "hidden 2xl:inline" : "block"}>
+                                  {getIssueDisplay(article)}
+                                </span>
+                              </p>
+                              <h3 className="text-base lg:text-lg font-primary font-medium mt-1 text-gray-700 tracking-tight">
+                                {article?.heading}
+                              </h3>
+                            </div>
+                          </div>
+                          <hr className="h-[1px] bg-gray-200 w-full my-[1.5rem]" />
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
                 </div>
-              </Link>
-            ))}
+              </>
+            )}
           </div>
-        </div>
-      </>
-    )}
-  </div>
-</section>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    
-         <Books />
+        </section>
+         
+        <Books />
         
-         {/* <BookCarousel /> */}
         {/** Astrology Component */}
         <ZodiacSign />
       </div>

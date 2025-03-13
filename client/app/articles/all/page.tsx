@@ -24,6 +24,27 @@ import {
   PaginationPrevious,
 } from "@/components/ui/pagination";
 
+// Helper function to convert numeric month to name
+const getMonthName = (monthNumber) => {
+  if (!monthNumber || monthNumber < 1 || monthNumber > 12) return "Unknown";
+  
+  const months = [
+    "January", "February", "March", "April", 
+    "May", "June", "July", "August", 
+    "September", "October", "November", "December"
+  ];
+  
+  return months[monthNumber - 1];
+};
+
+// Get issue month display text - NO YEAR
+const getIssueDisplay = (month) => {
+  if (month) {
+    return `${getMonthName(parseInt(month))} Issue`;
+  }
+  return "Latest Issue";
+};
+
 interface ContentBlock {
   visibleFields?: {
     paragraph?: boolean;
@@ -40,6 +61,8 @@ interface Article {
   heading: string;
   subHeading: string;
   content: string | ContentBlock[];
+  month?: number;
+  year?: number;
 }
 
 const AllArticles = () => {
@@ -240,8 +263,9 @@ const AllArticles = () => {
                   <span className="text-xs md:text-sm">•</span>
                   <div className="flex items-center gap-1">
                     <Calendar className="w-3 h-3 md:w-4 md:h-4" />
+                    {/* Use getIssueDisplay instead of date formatting */}
                     <span className="text-xs md:text-sm">
-                      {new Date(article.createdAt).toLocaleDateString()}
+                      {getIssueDisplay(article.month?.toString() || month)}
                     </span>
                   </div>
                 </div>
@@ -270,8 +294,9 @@ const AllArticles = () => {
                       <span className="text-xs md:text-sm">•</span>
                       <div className="flex items-center gap-1">
                         <Calendar className="w-3 h-3 md:w-4 md:h-4" />
+                        {/* Use getIssueDisplay instead of date formatting */}
                         <span className="text-xs md:text-sm">
-                          {new Date(article.createdAt).toLocaleDateString()}
+                          {getIssueDisplay(article.month?.toString() || month)}
                         </span>
                       </div>
                     </div>

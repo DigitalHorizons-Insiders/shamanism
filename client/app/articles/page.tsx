@@ -5,7 +5,7 @@ import { FaCircle } from "react-icons/fa";
 import Masonry from "react-responsive-masonry";
 import Image from "next/image";
 import axios from "axios";
-import { format, isThisMonth, parseISO } from "date-fns";
+import { format } from "date-fns";
 import { enUS } from "date-fns/locale";
 import Link from "next/link";
 import { Book, FileText, Mic, Video, CircleChevronRight } from "lucide-react";
@@ -46,6 +46,19 @@ const bgColors = [
   "#118592",
 ];
 
+// Helper function to convert numeric month to name
+const getMonthName = (monthNumber) => {
+  if (!monthNumber || monthNumber < 1 || monthNumber > 12) return "Unknown";
+  
+  const months = [
+    "January", "February", "March", "April", 
+    "May", "June", "July", "August", 
+    "September", "October", "November", "December"
+  ];
+  
+  return months[monthNumber - 1];
+};
+
 // Interface definitions
 export interface Article {
   _id: string;
@@ -59,6 +72,8 @@ export interface Article {
   authorInfo: string;
   authorBookImgUrl: string;
   htmlContent: string;
+  month?: number;
+  year?: number;
 }
 
 interface Book {
@@ -154,8 +169,6 @@ const dummyBooks = [
     link: "https://www.amazon.com/Awakening-Spirit-World-Shamanic-Revelation/dp/1591797500",
     author: "Sandra Ingerman and Hank Wesselman"
 }
-
-
 ];
 
 const Articles = () => {
@@ -163,6 +176,17 @@ const Articles = () => {
   const [filteredArticles, setFilteredArticles] = useState<Article[]>([]);
   const [activeItem, setActiveItem] = useState("Articles");
   const [isLoading, setIsLoading] = useState(true);
+
+  // Get issue month display text - NO YEAR
+  const getIssueDisplay = (article) => {
+    // Only use month field if available
+    if (article.month) {
+      return `${getMonthName(article.month)} Issue`;
+    } else {
+      // Generic fallback
+      return "Latest Issue";
+    }
+  };
 
   const fetchArticles = async () => {
     setIsLoading(true);
@@ -239,9 +263,8 @@ const Articles = () => {
                   <FaCircle size={4} />
                 </span>
                 <span className="block">
-                  {format(new Date(createdAt), "MMMM do, EEEE", {
-                    locale: enUS,
-                  })}
+                  {/* Replace date formatting with getIssueDisplay function */}
+                  {getIssueDisplay(article)}
                 </span>
               </p>
             )}
@@ -345,8 +368,6 @@ const Articles = () => {
           className="absolute inset-0 w-full min-h-screen"
           style={{
             backgroundImage: "url('/images/articles/article_bg.jpg')",
-
-            
             backgroundSize: "cover",
           }}
         >
