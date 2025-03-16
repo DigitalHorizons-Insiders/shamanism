@@ -31,13 +31,13 @@
 // // Middleware to log incoming requests and responses
 // export const loggerMiddleware = (req, res, next) => {
 //   const start = Date.now();
-//   logger.info(`Incoming ${req.method} request to: ${req.url} from ${req.ip}`);
+//   console.log(`Incoming ${req.method} request to: ${req.url} from ${req.ip}`);
 
 //   // Log application lifecycle events
 //   res.on("finish", () => {
 //     const duration = Date.now() - start;
 //     const statusCode = res.statusCode;
-//     logger.info(
+//     console.log(
 //       `Completed ${req.method} request to ${req.url} with status ${statusCode} in ${duration}ms`
 //     );
 
@@ -47,11 +47,11 @@
 //         `Warning: ${req.method} request to ${req.url} resulted in error with status ${statusCode}`
 //       );
 //     } else if (statusCode >= 500) {
-//       logger.error(
+//       console.error(
 //         `Error: ${req.method} request to ${req.url} resulted in internal server error with status ${statusCode}`
 //       );
 //     } else {
-//       logger.info(`Response status for ${req.url}: ${statusCode}`);
+//       console.log(`Response status for ${req.url}: ${statusCode}`);
 //     }
 //   });
 
@@ -60,19 +60,19 @@
 
 // // Middleware for logging database activity
 // export const dbLogger = (action, details) => {
-//   logger.info(`Database Action: ${action} - ${details}`);
+//   console.log(`Database Action: ${action} - ${details}`);
 // };
 
 // // Middleware for authentication and authorization logs
 // export const authLogger = (action, user, details) => {
-//   logger.info(
+//   console.log(
 //     `Authentication/Authorization: ${action} by user ${user} - ${details}`
 //   );
 // };
 
 // // Middleware for error logging (including auth-related errors)
 // export const errorLoggerMiddleware = (err, req, res, next) => {
-//   logger.error(
+//   console.error(
 //     `Error in ${req.method} request to ${req.url}: ${err.message}\nStack Trace: ${err.stack}`
 //   );
 //   res.status(500).send("An unexpected error occurred.");
@@ -80,7 +80,7 @@
 
 // // Logging application lifecycle events (server start, shutdown, etc.)
 // export const appLifecycleLogger = (event) => {
-//   logger.info(`Application Lifecycle Event: ${event}`);
+//   console.log(`Application Lifecycle Event: ${event}`);
 // };
 
 // export default loggerMiddleware;
