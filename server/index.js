@@ -30,9 +30,6 @@ app.use(
 
 app.use(express.json());
 app.use(express.text({ type: "text/html" }));
-app.use(bodyParser.json());
-app.use(express.urlencoded({ extended: true }));
-app.use(morgan("dev"));
 
 // Initialize database connection outside the handler
 let dbInitialized = false;
@@ -69,7 +66,7 @@ app.use("/api/retreats", retreatRoutes);
 
 app.get("/", async (req, res) => {
   res.json({ message: "Welcome to the Shamanism." });
-}); 
+});
 
 const PORT = process.env.PORT || 8000;
 app.listen(PORT, () => {
