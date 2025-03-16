@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/select";
 import { toast } from "sonner";
 import YearMonthSelector from "@/components/ui/YearMonthSelector";
+import { useSession } from "next-auth/react";
 
 // Types
 interface AskShaman {
@@ -113,6 +114,7 @@ export default function Page() {
   const [isLoading, setIsLoading] = useState(false);
   const [submittingId, setSubmittingId] = useState<string | null>(null);
   const [filters, setFilters] = useState<QnaSearchFilter>(initialFilters);
+  const { data: session } = useSession();
 
   const fetchQuestions = async () => {
     try {
@@ -141,8 +143,14 @@ export default function Page() {
         {
           answer: newAnswer,
           isAnswered: true,
+        },
+        {
+          headers: {
+            Authorization: `Bearer ${session?.user?.token || ""}`,
+          },
         }
       );
+
 
       if (response.status === 200 && response.data.success) {
         await fetchQuestions();

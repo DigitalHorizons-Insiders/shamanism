@@ -430,19 +430,19 @@ function Page() {
                   <div className="relative h-full flex flex-col justify-between p-8 text-white">
                     <div className="space-y-4">
                       <div className="overflow-hidden">
-                        <h3 className="font-primary-median text-3xl">
+                        <h3 className="font-polysans-median text-3xl">
                           {retreat.inn}
                         </h3>
                       </div>
                       <div className="overflow-hidden">
-                        <p className="font-primary-slim text-xl text-gray-200">
+                        <p className="font-polysans-slim text-xl text-gray-200">
                           {retreat.location}
                         </p>
                       </div>
                     </div>
 
                     <div className="max-w-md">
-                      <p className="font-primary-slim text-sm leading-relaxed h-[182px] overflow-hidden">
+                      <p className="font-polysans-slim text-sm leading-relaxed h-[182px] overflow-hidden">
                         {retreat.topPara[0]}
                       </p>
                     </div>

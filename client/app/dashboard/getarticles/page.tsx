@@ -58,14 +58,14 @@ const FullScreenHtmlEditor = ({
     };
   }, [debouncedFullUpdate]);
 
-  const handleContentChange = (e) => {
+  const handleContentChange = (e: { target: { value: any } }) => {
     const newContent = e.target.value;
     onChange(newContent); // Update immediately for smooth typing
     debouncedFullUpdate(newContent); // Trigger the full update after debounce
   };
 
   useEffect(() => {
-    const handleKeyPress = (e) => {
+    const handleKeyPress = (e: { key: string }) => {
       if (e.key === "ArrowLeft") {
         onClose();
       }
@@ -250,7 +250,12 @@ const ArticlesManagement = () => {
 
   const handleDelete = async (id) => {
     try {
-      await axios.delete(`${process.env.BACKEND_BASE_URL}/articles/${id}`);
+      await axios.delete(`${process.env.BACKEND_BASE_URL}/articles/${id}`, {
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${session?.user?.token || ""}`,
+        },
+      });
       fetchArticles(currentPage);
     } catch (error) {
       console.error("Error deleting article:", error);
@@ -283,7 +288,13 @@ const ArticlesManagement = () => {
       };
       await axios.put(
         `${process.env.BACKEND_BASE_URL}/articles/${selectedArticle?._id}`,
-        updatedData
+        updatedData,
+        {
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${session?.user?.token || ""}`,
+          },
+        }
       );
 
       if (!isFullScreen) {

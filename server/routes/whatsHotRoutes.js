@@ -17,7 +17,9 @@ router.post("/", async (req, res) => {
 
 router.get("/", async (req, res) => {
   try {
-    const posts = await postService.getAllPost();
+    const month = req.query.month;
+    const year = req.query.year;
+    const posts = await postService.getPaginatedPost(month, year);
     res.json(posts);
   } catch (error) {
     console.error("Get all posts error:", error);
@@ -76,6 +78,7 @@ router.put("/:id", async (req, res) => {
   }
 });
 
+<<<<<<< HEAD
 router.get("/fetchPostOnly", async (req, res) => {
   try {
     const month = req.query.month;
@@ -91,3 +94,7 @@ router.get("/fetchPostOnly", async (req, res) => {
 });
 
 export default router;
+=======
+
+export default router;
+>>>>>>> origin/april-ujjwal

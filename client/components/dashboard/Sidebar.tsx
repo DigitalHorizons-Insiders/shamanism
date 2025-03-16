@@ -86,6 +86,16 @@ export function Sidebar() {
               </Link>
             </Button>
             <Button
+                variant="ghost"
+                className="w-full hover:bg-white hover:bg-opacity-10 hover:text-white mt-2 justify-start"
+                asChild
+              >
+                <Link href="/dashboard/viewRelease">
+                  <BookOpen className="mr-2 h-4 w-4" />
+                  View Release
+                </Link>
+              </Button>
+            <Button
               variant="ghost"
               className="w-full hover:bg-white hover:bg-opacity-10 hover:text-white  justify-start"
               asChild
@@ -96,36 +106,38 @@ export function Sidebar() {
               </Link>
             </Button>
             <div>
-  <Button
-    variant="ghost"
-    className="w-full hover:bg-white hover:bg-opacity-10 hover:text-white justify-start"
-    asChild
-    onClick={toggleVisibility}
+              <Button
+                variant="ghost"
+                className="w-full hover:bg-white hover:bg-opacity-10 hover:text-white justify-start"
+                asChild
+                onClick={toggleVisibility}
 
-  >
-    <a>
-      <Star className="mr-2 h-4 w-4" />
-      Retreats
-      </a>
-  </Button>
+              >
+                <a>
+                  <Star className="mr-2 h-4 w-4" />
+                  Retreats
+                </a>
+              </Button>
 
-{isExpanded && <div className="w-full flex flex-col p-2">
-    <Link
-      href="/dashboard/addRetreat"
-      className="block w-full pl-10 pr-4 py-2 text-sm text-gray-400 hover:text-white hover:bg-gray-700 rounded-md"
-    >
-      Create Retreat
-    </Link>
-    <Link
-      href="/dashboard/updateRetreat"
-      className="block w-full pl-10 pr-4 py-2 mt-2 text-sm text-gray-400 hover:text-white hover:bg-gray-700 rounded-md"
-    >
-      Manage Retreats
-    </Link>
+            
 
-  </div>  }
-  
-</div>
+              {isExpanded && <div className="w-full flex flex-col p-2">
+                <Link
+                  href="/dashboard/addRetreat"
+                  className="block w-full pl-10 pr-4 py-2 text-sm text-gray-400 hover:text-white hover:bg-gray-700 rounded-md"
+                >
+                  Create Retreat
+                </Link>
+                <Link
+                  href="/dashboard/updateRetreat"
+                  className="block w-full pl-10 pr-4 py-2 mt-2 text-sm text-gray-400 hover:text-white hover:bg-gray-700 rounded-md"
+                >
+                  Manage Retreats
+                </Link>
+
+              </div>}
+
+            </div>
 
 
             {/* <Button variant="ghost" className="w-full hover:bg-white hover:bg-opacity-10 hover:text-white  justify-start" asChild>

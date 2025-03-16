@@ -16,9 +16,9 @@ export const getAllPosts = async (month, year) => {
   }
 };
 
-export const getAllPost = async () => {
+export const getPaginatedPost = async (month, year) => {
   try {
-    return await postRepository.findAllPost();
+    return await postRepository.findPaginatedPost(month, year);
   } catch (error) {
     throw new Error(`Error fetching posts: ${error.message}`);
   }
