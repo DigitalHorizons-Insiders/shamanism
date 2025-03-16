@@ -2,9 +2,8 @@ import {
   createQna_Repo,
   findQna_Repo,
   updateQna_Repo,
-  deleteQna_Repo
+  deleteQna_Repo,
 } from "../repositories/qnaRepository.js";
-import { logger } from "../middleware/loggerMiddleware.js";
 
 /**
  * Service function to create a new QnA
@@ -12,7 +11,7 @@ import { logger } from "../middleware/loggerMiddleware.js";
  * @returns {Promise<Object>} - Created QnA ID
  */
 export async function createQna_S(qnaData) {
-  logger.info("Service: Creating QnA with data", { data: qnaData });
+  console.log("Service: Creating QnA with data", { data: qnaData });
   const newQna = await createQna_Repo(qnaData);
   return newQna._id;
 }
@@ -24,7 +23,13 @@ export async function createQna_S(qnaData) {
  */
 export async function getQnas_S(searchParams) {
   const { isAnswered, month, year, page = 1, limit = 10 } = searchParams;
-  logger.info("Service: Getting QnAs with params", { isAnswered, month, year, page, limit });
+  console.log("Service: Getting QnAs with params", {
+    isAnswered,
+    month,
+    year,
+    page,
+    limit,
+  });
   return await findQna_Repo(isAnswered, month, year, page, limit);
 }
 
@@ -35,10 +40,10 @@ export async function getQnas_S(searchParams) {
  * @returns {Promise<Object>} - Updated QnA
  */
 export async function updateQna_S(id, answer) {
-  logger.info("Service: Updating QnA with id", { id });
-  return await updateQna_Repo(id, { 
+  console.log("Service: Updating QnA with id", { id });
+  return await updateQna_Repo(id, {
     answer,
-    isAnswered: true 
+    isAnswered: true,
   });
 }
 
@@ -48,6 +53,6 @@ export async function updateQna_S(id, answer) {
  * @returns {Promise<Object>} - Deletion result
  */
 export async function deleteQna_S(id) {
-  logger.info("Service: Deleting QnA with id", { id });
+  console.log("Service: Deleting QnA with id", { id });
   return await deleteQna_Repo(id);
 }
