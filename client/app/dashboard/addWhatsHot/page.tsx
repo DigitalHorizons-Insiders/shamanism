@@ -148,7 +148,7 @@ export default function PostForm() {
                 <Card className="shadow-none ">
                     <CardHeader>
                         <CardTitle className="text-3xl font-semibold text-gray-900 ">
-                            Edit Retreat
+                            Edit WhatsHot
                         </CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-6 ">

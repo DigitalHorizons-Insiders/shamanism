@@ -1,70 +1,58 @@
 import {
-  findUserByEmail,
-  createUserInDB,
-} from "../repositories/userRepository.js";
-
-import {
   createQna_Repo,
   findQna_Repo,
   updateQna_Repo,
   deleteQna_Repo,
 } from "../repositories/qnaRepository.js";
 
+/**
+ * Service function to create a new QnA
+ * @param {Object} qnaData - Data for creating a new QnA
+ * @returns {Promise<Object>} - Created QnA ID
+ */
 export async function createQna_S(qnaData) {
-  if (!qnaData.question) {
-    throw new Error(
-      "Invalid request format. Should contain at least question field"
-    );
-  }
-
-  if (qnaData.email) {
-    const user = await findUserByEmail(qnaData.email);
-    if (!user) {
-      await createUserInDB({ email: qnaData.email });
-    }
-  }
-
-  // Month, Year, and question is must
-  const qnaFields = {
-    ...(qnaData.firstname && { firstname: qnaData.firstname }),
-    ...(qnaData.lastname && { lastname: qnaData.lastname }),
-    question: qnaData.question,
-    ...(qnaData.country && { country: qnaData.country }),
-    ...(qnaData.city && { city: qnaData.city }),
-    ...(qnaData.email && { email: qnaData.email }),
-  };
-  const qna = await createQna_Repo(qnaFields);
-  return qna._id;
+  console.log("Service: Creating QnA with data", { data: qnaData });
+  const newQna = await createQna_Repo(qnaData);
+  return newQna._id;
 }
 
-export async function getQnas_S(requestBody) {
-  const { isAnswered, month, year } = requestBody;
-  return await findQna_Repo(isAnswered, month, year);
+/**
+ * Service function to get QnAs with pagination
+ * @param {Object} searchParams - Search parameters including isAnswered, month, year, page, limit
+ * @returns {Promise<Object>} - QnA data with pagination
+ */
+export async function getQnas_S(searchParams) {
+  const { isAnswered, month, year, page = 1, limit = 10 } = searchParams;
+  console.log("Service: Getting QnAs with params", {
+    isAnswered,
+    month,
+    year,
+    page,
+    limit,
+  });
+  return await findQna_Repo(isAnswered, month, year, page, limit);
 }
 
+/**
+ * Service function to update a QnA with an answer
+ * @param {string} id - QnA ID to update
+ * @param {string} answer - Answer text to add
+ * @returns {Promise<Object>} - Updated QnA
+ */
 export async function updateQna_S(id, answer) {
-  if (!answer || typeof answer !== "string") {
-    throw new ValidationError("Answer is required and must be a string");
-  }
-
-  const updatedQna = await updateQna_Repo(id, {
+  console.log("Service: Updating QnA with id", { id });
+  return await updateQna_Repo(id, {
     answer,
     isAnswered: true,
   });
-
-  if (!updatedQna) {
-    throw new NotFoundError("QnA not found");
-  }
-
-  return updatedQna;
 }
 
+/**
+ * Service function to delete a QnA
+ * @param {string} id - QnA ID to delete
+ * @returns {Promise<Object>} - Deletion result
+ */
 export async function deleteQna_S(id) {
-  const deletedQna = await deleteQna_Repo(id);
-
-  if (!deletedQna) {
-    throw new NotFoundError("QnA not found");
-  }
-
-  return deletedQna;
+  console.log("Service: Deleting QnA with id", { id });
+  return await deleteQna_Repo(id);
 }

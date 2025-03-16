@@ -1,85 +1,19 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
+import { motion, AnimatePresence } from "framer-motion";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Retreat } from "./types/Retreat";
-
-// Custom arrow components to ensure visibility
-const PrevArrow = (props) => {
-  const { className, style, onClick } = props;
-  return (
-    <div
-      className={`${className} custom-prev-arrow`}
-      style={{ 
-        ...style, 
-        display: "block",
-        zIndex: 20,
-        left: "-25px"
-      }}
-      onClick={onClick}
-    />
-  );
-};
-
-const NextArrow = (props) => {
-  const { className, style, onClick } = props;
-  return (
-    <div
-      className={`${className} custom-next-arrow`}
-      style={{ 
-        ...style, 
-        display: "block",
-        zIndex: 20,
-        right: "-25px"
-      }}
-      onClick={onClick}
-    />
-  );
-};
-
-// Improved slick settings with better responsive breakpoints and custom arrows
-const slickSettings = {
-  dots: false,
-  infinite: true,
-  speed: 500,
-  slidesToShow: 3,
-  slidesToScroll: 1,
-  autoplay: false,
-  prevArrow: <PrevArrow />,
-  nextArrow: <NextArrow />,
-  responsive: [
-    {
-      breakpoint: 1440,
-      settings: {
-        slidesToShow: 3,
-      },
-    },
-    {
-      breakpoint: 1024,
-      settings: {
-        slidesToShow: 2,
-      },
-    },
-    {
-      breakpoint: 768,
-      settings: {
-        slidesToShow: 2,
-      },
-    },
-    {
-      breakpoint: 640,
-      settings: {
-        slidesToShow: 1,
-      },
-    },
-  ],
-};
 
 const Retreats = () => {
   const [retreats, setRetreats] = useState<Retreat[]>([]);
   const [error, setError] = useState<string | null>(null);
+  const [isHovered, setIsHovered] = useState(false);
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const sliderRef = useRef(null);
 
   const months = [
     "January",
@@ -102,6 +36,55 @@ const Retreats = () => {
   const years = Array.from({ length: 5 }, (_, i) =>
     (currentDate.getFullYear() - i).toString()
   );
+
+  // Settings for the carousel
+  const slickSettings = {
+    dots: false,
+    infinite: true,
+    speed: 1000, // Increased from 500 to match first example
+    slidesToShow: 3,
+    slidesToScroll: 1,
+    autoplay: true, // Changed to true to match first example
+    autoplaySpeed: 3000, // Added to match first example
+    pauseOnHover: true, // Added to match first example
+    beforeChange: (_, next) => setCurrentSlide(next), // Added to track current slide
+    arrows: false, // Removed default arrows as we'll use custom ones on hover
+    responsive: [
+      {
+        breakpoint: 1440,
+        settings: {
+          slidesToShow: 3,
+        },
+      },
+      {
+        breakpoint: 1024,
+        settings: {
+          slidesToShow: 2,
+        },
+      },
+      {
+        breakpoint: 768,
+        settings: {
+          slidesToShow: 2,
+        },
+      },
+      {
+        breakpoint: 640,
+        settings: {
+          slidesToShow: 1,
+        },
+      },
+    ],
+  };
+
+  // Navigation handlers
+  const handlePrev = () => {
+    sliderRef.current?.slickPrev();
+  };
+
+  const handleNext = () => {
+    sliderRef.current?.slickNext();
+  };
 
   useEffect(() => {
     const fetchRetreats = async () => {
@@ -149,7 +132,12 @@ const Retreats = () => {
         {/* Content */}
         <div className="z-10 md:mx-auto px-4">
           <div className="absolute left-[50%] translate-x-[-50%] w-[95%] 2xl:bottom-[15%] max-2xl:bottom-[15%] sm:w-[90%] lg:w-[70%]">
-            <h2 className="text-white text-center uppercase mx-8 md:text-5xl lg:text-6xl mb-8">
+            <motion.h2
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
+              className="text-white text-center uppercase mx-8 md:text-5xl lg:text-6xl mb-8"
+            >
               <span className="font-primary text-4xl md:text-7xl xl:text-5xl 2xl:text-7xl">
                 Shamanic
               </span>
@@ -157,8 +145,13 @@ const Retreats = () => {
               <span className="font-primary text-5xl font-extrabold md:text-8xl xl:text-6xl 2xl:text-8xl">
                 Retreats
               </span>
-            </h2>
-            <p className="font-primary-slim text-gray-200 text-lg  md:mx-auto lg:leading-relaxed text-center w-full font-secondary">
+            </motion.h2>
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+              className="font-primary-slim text-gray-200 text-lg md:mx-auto lg:leading-relaxed text-center w-full font-secondary"
+            >
               In the heart of the modern Americas lies a world of unspoilt
               ancient wisdom, waiting to be rediscovered. While the bustling
               cities and fast-paced lifestyle often steal the spotlight, there
@@ -168,25 +161,43 @@ const Retreats = () => {
               only a chance to unwind but a unique opportunity to reconnect with
               your spirit, nature, and a timeless wisdom passed down through
               generations.
-            </p>
+            </motion.p>
           </div>
         </div>
       </section>
 
       {/** Retreats section */}
       <section className="pt-[1rem] md:pt-[3rem] pb-[6rem]">
-        <div className="pt-[2rem] flex justify-center">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="pt-[2rem] flex justify-center"
+        >
           <img
             src="/images/retreats/retreats_dancing_icon.png"
             alt="Shamanic Retreats"
             className="w-[200px] md:w-[200px]"
           />
-        </div>
+        </motion.div>
         <div className="w-[95%] md:w-[70%] mx-auto">
-          <p className="font-satisfy font-light text-5xl md:text-6xl text-center mt-[2rem] text-gray-700">
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="font-satisfy font-light text-5xl md:text-6xl text-center mt-[2rem] text-gray-700"
+          >
             Want to try <span className="text-red-800">something new?</span>
-          </p>
-          <p className="mt-[1rem] text-center font-secondary text-lg text-gray-700">
+          </motion.p>
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="mt-[1rem] text-center font-secondary text-lg text-gray-700"
+          >
             Try a Shamanic Retreat, Resort or just a hideaway for peaceful
             relaxation, rejuvenating and wellness. Here are a few we recommend.
             These Native American resorts that offer visitors a chance to
@@ -194,20 +205,59 @@ const Retreats = () => {
             communities in the United States. These resorts combine stunning
             natural settings with a rich history, providing immersive cultural
             experiences while also offering modern amenities
-          </p>
+          </motion.p>
         </div>
 
         {/** Retreats carousel section */}
         <section className="py-24 -mb-[6rem] mt-4 relative">
           <div className="container mx-auto px-12 lg:px-16 xl:px-20">
             {retreats && retreats.length > 0 ? (
-              <div className="mx-auto">
-                <Slider 
+              <div
+                className="mx-auto relative"
+                onMouseEnter={() => setIsHovered(true)}
+                onMouseLeave={() => setIsHovered(false)}
+              >
+                {/* Hover-triggered navigation arrows */}
+                <AnimatePresence>
+                  {isHovered && (
+                    <>
+                      <motion.button
+                        initial={{ opacity: 0, x: 20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={{ opacity: 0, x: 20 }}
+                        onClick={handlePrev}
+                        className="absolute left-0 top-1/2 -translate-y-1/2 z-20 bg-white p-3 rounded-full shadow-lg hover:bg-gray-100 transition-all duration-300 border border-gray-200"
+                        style={{ left: "-20px" }}
+                      >
+                        <ChevronLeft className="w-6 h-6 text-red-800" />
+                      </motion.button>
+                      <motion.button
+                        initial={{ opacity: 0, x: -20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={{ opacity: 0, x: -20 }}
+                        onClick={handleNext}
+                        className="absolute right-0 top-1/2 -translate-y-1/2 z-20 bg-white p-3 rounded-full shadow-lg hover:bg-gray-100 transition-all duration-300 border border-gray-200"
+                        style={{ right: "-20px" }}
+                      >
+                        <ChevronRight className="w-6 h-6 text-red-800" />
+                      </motion.button>
+                    </>
+                  )}
+                </AnimatePresence>
+
+                <Slider
                   {...slickSettings}
+                  ref={sliderRef}
                   className="retreat-slider"
                 >
                   {retreats.map((retreat, index) => (
-                    <div key={index} className="px-2 md:px-3 lg:px-4 group">
+                    <motion.div
+                      key={index}
+                      className="px-2 md:px-3 lg:px-4 group"
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.5, delay: index * 0.1 }}
+                    >
                       <div className="relative h-[400px] sm:h-[420px] md:h-[450px] overflow-hidden">
                         {/* Background image with zoom effect */}
                         <div
@@ -261,7 +311,7 @@ const Retreats = () => {
                           </div>
                         </div>
                       </div>
-                    </div>
+                    </motion.div>
                   ))}
                 </Slider>
               </div>
@@ -279,73 +329,20 @@ const Retreats = () => {
         </section>
       </section>
 
-      {/* Custom CSS for slick carousel arrows */}
+      {/* Custom CSS for slick carousel */}
       <style jsx global>{`
-        .retreat-slider .slick-prev,
-        .retreat-slider .slick-next {
-          width: 40px;
-          height: 40px;
-          z-index: 10;
+        .retreat-slider .slick-track {
+          display: flex !important;
+          align-items: stretch;
+          gap: 1rem;
         }
-        
-        .retreat-slider .slick-prev {
-          left: -50px;
+
+        .retreat-slider .slick-slide {
+          height: inherit;
         }
-        
-        .retreat-slider .slick-next {
-          right: -50px;
-        }
-        
-        .retreat-slider .slick-prev:before,
-        .retreat-slider .slick-next:before {
-          font-size: 40px;
-          color: #b91c1c; /* Red color for arrows */
-          opacity: 1;
-        }
-        
-        .retreat-slider .slick-prev:hover:before,
-        .retreat-slider .slick-next:hover:before {
-          color: #991b1b; /* Darker red on hover */
-        }
-        
-        @media (max-width: 1280px) {
-          .retreat-slider .slick-prev {
-            left: -35px;
-          }
-          
-          .retreat-slider .slick-next {
-            right: -35px;
-          }
-        }
-        
-        @media (max-width: 768px) {
-          .retreat-slider .slick-prev {
-            left: -25px;
-          }
-          
-          .retreat-slider .slick-next {
-            right: -25px;
-          }
-          
-          .retreat-slider .slick-prev:before,
-          .retreat-slider .slick-next:before {
-            font-size: 30px;
-          }
-        }
-        
-        @media (max-width: 640px) {
-          .retreat-slider .slick-prev {
-            left: -20px;
-          }
-          
-          .retreat-slider .slick-next {
-            right: -20px;
-          }
-          
-          .retreat-slider .slick-prev:before,
-          .retreat-slider .slick-next:before {
-            font-size: 25px;
-          }
+
+        .retreat-slider .slick-slide > div {
+          height: 100%;
         }
       `}</style>
     </div>

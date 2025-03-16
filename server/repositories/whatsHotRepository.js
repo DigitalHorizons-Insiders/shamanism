@@ -9,8 +9,8 @@ export const findAllPosts = async (month, year) => {
   return await Post.find({ month: month, year: year }).sort({ createdAt: -1 });
 };
 
-export const findAllPost = async () => {
-  return await Post.find().sort({ _id: -1 });
+export const findPaginatedPost = async (month, year) => {
+  return await Post.find({month:month, year: year}).sort({ _id: -1 });
 };
 
 export const findPosts = async (month, year) => {

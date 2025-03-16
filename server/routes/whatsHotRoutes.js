@@ -17,7 +17,9 @@ router.post("/", async (req, res) => {
 
 router.get("/", async (req, res) => {
   try {
-    const posts = await postService.getAllPost();
+    const month = req.query.month;
+    const year = req.query.year;
+    const posts = await postService.getPaginatedPost(month, year);
     res.json(posts);
   } catch (error) {
     console.error("Get all posts error:", error);
@@ -73,20 +75,6 @@ router.put("/:id", async (req, res) => {
         .status(500)
         .json({ error: "Failed to update post", details: error.message });
     }
-  }
-});
-
-router.get("/fetchPostOnly", async (req, res) => {
-  try {
-    const month = req.query.month;
-    const year = req.query.year;
-    const posts = await postService.getPosts(month, year);
-    res.json(posts);
-  } catch (error) {
-    console.error("Get all posts error:", error);
-    res
-      .status(500)
-      .json({ error: "Failed to fetch posts", details: error.message });
   }
 });
 

@@ -16,6 +16,7 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import axios from "axios";
 import { ClipLoader } from "react-spinners";
 import { useSession } from "next-auth/react";
+import { MinusCircle } from "lucide-react";
 import {
   Select,
   SelectContent,
@@ -23,7 +24,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { MinusCircle } from "lucide-react";
 
 interface ArticleFormData {
   backgroundImageUrl: string;

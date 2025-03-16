@@ -13,24 +13,22 @@ import ZodiacSign from "@/components/astrology/zodiacSign";
 import Books from "@/components/book/Books";
 
 import { Button } from "@/components/ui/button";
-import { format } from "date-fns";
-import { enUS } from "date-fns/locale";
 import { useRouter } from "next/navigation";
-// import { Link } from "lucide-react";
 import Link from "next/link";
 import StickerBadge from "./StickerBadge";
+
 interface Magazine {
   _id: string;
-  category: string; // Category of the magazine
-  coverImage: string; // URL of the cover image
-  createdAt: string; // ISO string of when the magazine was created
-  description: string; // Description of the magazine
-  filePath: string; // URL of the magazine PDF file
-  isActive: boolean; // Indicates if the magazine is currently active
-  price: number; // Price of the magazine
-  publishDate: string; // ISO string of when the magazine was published
-  title: string; // Title of the magazine issue
-  updatedAt: string; // ISO string of when the magazine was last updated
+  category: string;
+  coverImage: string;
+  createdAt: string;
+  description: string;
+  filePath: string;
+  isActive: boolean;
+  price: number;
+  publishDate: string;
+  title: string;
+  updatedAt: string;
 }
 
 interface Article {
@@ -42,12 +40,47 @@ interface Article {
   authorInfo?: string;
   authorBookImgUrl?: string;
   htmlContent?: string;
-  content?: string; // This is a string in your backend
+  content?: string;
   category?: string;
+  month?: number;
+  year?: number;
   createdAt: string;
   updatedAt: string;
   views: number;
 }
+
+// Helper function to convert numeric month to name
+const getMonthName = (monthNumber) => {
+  if (!monthNumber || monthNumber < 1 || monthNumber > 12) return "Unknown";
+
+  const months = [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
+  ];
+
+  return months[monthNumber - 1];
+};
+
+// Get issue month display text - NO YEAR
+const getIssueDisplay = (article) => {
+  // Only use month field if available
+  if (article.month) {
+    return `${getMonthName(article.month)} Issue`;
+  } else {
+    // Generic fallback
+    return "Latest Issue";
+  }
+};
 
 const PageContent = () => {
   const router = useRouter();
@@ -167,10 +200,6 @@ const PageContent = () => {
       />
       {/** Hero image */}
 
-
-
-
-
       <section className="relative w-full min-h-screen flex justify-center">
         <Image
           src="/images/homepage/shamanism.jpg"
@@ -232,19 +261,6 @@ const PageContent = () => {
           </div>
         </div>
       </section>
-
-
-
-
-
-
-
-
-
-
-
-
-      
 
       <div>
         {/** Shamanism */}
@@ -366,25 +382,20 @@ const PageContent = () => {
           </div>
         </section>
 
-        {/** Articles Content */}
-        {/** Articles Content */}
+        {/** Articles Content - Updated to use month only (NO YEAR) */}
         <section className="w-full px-4 lg:px-0 py-0 sm:py-0 md:py-0 lg:py-[0.1rem]">
           <div className="w-[90%] 2xl:w-[80%] xl:w-[88%] mx-auto my-8 lg:my-[5rem] xl:my-[5rem] 2xl:my-[10rem]">
+            {/* Just the View All link aligned to the right */}
+            <div className="flex justify-end mb-6">
+              <Link
+                href="/articles/all"
+                className="flex items-center text-[#0D477A] hover:text-[#0D477A]/80 font-medium"
+              >
+                View All
+                <FaLongArrowAltRight className="ml-2" />
+              </Link>
+            </div>
 
-
-
-             {/* Just the View All link aligned to the right */}
-    <div className="flex justify-end mb-6">
-      <Link 
-        href="/articles/all" 
-        className="flex items-center text-[#0D477A] hover:text-[#0D477A]/80 font-medium"
-      >
-        View All
-        <FaLongArrowAltRight className="ml-2" />
-      </Link>
-    </div>
-    
-    
             {articles && articles.length >= 0 && (
               <>
                 {/* Mobile View (Less than lg breakpoint) */}
@@ -426,13 +437,7 @@ const PageContent = () => {
                               </>
                             )}
                             <span className="block">
-                              {format(
-                                new Date(article.createdAt),
-                                "MMMM do, EEEE",
-                                {
-                                  locale: enUS,
-                                }
-                              )}
+                              {getIssueDisplay(article)}
                             </span>
                           </p>
                           <p className="text-sm font-secondary text-gray-600 line-clamp-3">
@@ -482,17 +487,11 @@ const PageContent = () => {
                                     <span className="block pr-2">
                                       {article.author}
                                     </span>
-                                    <span className="hidden pr-2 2xl:inline  ">
+                                    <span className="hidden pr-2 2xl:inline">
                                       <FaCircle size={4} />
                                     </span>
-                                    <span className="hidden 2xl:inline ">
-                                      {format(
-                                        new Date(article.createdAt),
-                                        "MMMM do, EEEE",
-                                        {
-                                          locale: enUS,
-                                        }
-                                      )}
+                                    <span className="hidden 2xl:inline">
+                                      {getIssueDisplay(article)}
                                     </span>
                                   </>
                                 )}
@@ -510,7 +509,7 @@ const PageContent = () => {
                 </div>
 
                 {/* Desktop View (lg and above breakpoint) */}
-                <div className="hidden lg:grid lg:grid-cols-[70%_30%] gap-8  xl:grid-cols-[62.5%_37%] 2xl:grid-cols-[70%_30%]">
+                <div className="hidden lg:grid lg:grid-cols-[70%_30%] gap-8 xl:grid-cols-[62.5%_37%] 2xl:grid-cols-[70%_30%]">
                   {/* Left Column */}
                   <div className="flex flex-col lg:pr-2rem] 2xl:pr-[8rem]">
                     {articles.slice(0, 2).map((article, index) => (
@@ -545,13 +544,7 @@ const PageContent = () => {
                                 </>
                               )}
                               <span className="block">
-                                {format(
-                                  new Date(article?.createdAt),
-                                  "MMMM do, EEEE",
-                                  {
-                                    locale: enUS,
-                                  }
-                                )}
+                                {getIssueDisplay(article)}
                               </span>
                             </p>
                             <p className="text-sm lg:text-base font-secondary text-gray-600">
@@ -592,27 +585,26 @@ const PageContent = () => {
                               />
                             </div>
                             <div className="ml-4 flex-1">
-                              {/* Updated Code */}
                               <p className="flex items-center text-xs text-gray-500 font-primary mb-1">
                                 {article.author && (
                                   <>
                                     <span className="block pr-2">
                                       {article?.author}
                                     </span>
+                                    <span className="hidden pr-2 2xl:inline">
+                                      <FaCircle size={4} />
+                                    </span>
                                   </>
                                 )}
-                                {/* Hide the dot and date on mobile to XL screens */}
-                                {!article.author && (
-                                  <span className="hidden 2xl:inline">
-                                    {format(
-                                      new Date(article?.createdAt),
-                                      "MMMM do, EEEE",
-                                      {
-                                        locale: enUS,
-                                      }
-                                    )}
-                                  </span>
-                                )}
+                                <span
+                                  className={
+                                    article.author
+                                      ? "hidden 2xl:inline"
+                                      : "block"
+                                  }
+                                >
+                                  {getIssueDisplay(article)}
+                                </span>
                               </p>
                               <h3 className="text-base lg:text-lg font-primary font-medium mt-1 text-gray-700 tracking-tight">
                                 {article?.heading}
@@ -630,11 +622,8 @@ const PageContent = () => {
           </div>
         </section>
 
+        <Books />
 
-    
-         <Books />
-        
-         {/* <BookCarousel /> */}
         {/** Astrology Component */}
         <ZodiacSign />
       </div>

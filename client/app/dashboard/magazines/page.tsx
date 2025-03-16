@@ -49,7 +49,7 @@ export default function MagazinesPage() {
   const pdfRef = useRef<HTMLInputElement>(null);
 
   const handlePublish = async () => {
-    if (!title || !description || !coverImageFile || !pdfFile) {
+    if (!title || !description || !coverImageFile ) {
       toast.error("Please fill in all required fields and upload the files.");
       return;
     }
@@ -59,7 +59,6 @@ export default function MagazinesPage() {
       category,
       description,
       price: 123,
-      magazineS3Url: magazinePdfFileUrl,
       coverImageS3Url: coverImageUrl,
     };
 
@@ -326,7 +325,6 @@ export default function MagazinesPage() {
                   !title ||
                   !description ||
                   !coverImageFile ||
-                  !pdfFile ||
                   magazineFileUploadStatus.upload
                 }
               >

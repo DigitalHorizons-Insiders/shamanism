@@ -129,6 +129,8 @@ export const updateArticleController = async (req, res) => {
   }
 };
 
+
+
 export const createArticleController = async (req, res) => {
   try {
     const { heading } = req.body;

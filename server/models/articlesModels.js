@@ -37,6 +37,14 @@ const articleSchema = new mongoose.Schema({
     type: String,
     required: false,
   },
+  month: {
+    type: Number,
+    required: false,
+  },
+  year: {
+    type: Number,
+    required: false,
+  },
   createdAt: {
     type: Date,
     default: Date.now,
