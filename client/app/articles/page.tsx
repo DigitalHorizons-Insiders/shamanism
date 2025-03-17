@@ -191,15 +191,22 @@ const Articles = () => {
   const [activeItem, setActiveItem] = useState("Articles");
   const [isLoading, setIsLoading] = useState(true);
 
-  // Get issue month display text - NO YEAR
+  // Updated to display "Month Issue, Year" format
   const getIssueDisplay = (article) => {
-    // Only use month field if available
+    // Default fallback
+    let displayText = "Latest Issue";
+    
+    // Check if month is available
     if (article.month) {
-      return `${getMonthName(article.month)} Issue`;
-    } else {
-      // Generic fallback
-      return "Latest Issue";
+      displayText = `${getMonthName(article.month)} Issue`;
+      
+      // Add year if available with comma separator
+      if (article.year) {
+        displayText += `, ${article.year}`;
+      }
     }
+    
+    return displayText;
   };
 
   const fetchArticles = async () => {
@@ -279,7 +286,7 @@ const Articles = () => {
                   <FaCircle size={4} />
                 </span>
                 <span className="block">
-                  {/* Replace date formatting with getIssueDisplay function */}
+                  {/* Month and year display */}
                   {getIssueDisplay(article)}
                 </span>
               </p>

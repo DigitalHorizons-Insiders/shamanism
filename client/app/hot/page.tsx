@@ -17,25 +17,43 @@ const WhatsHot: React.FC = () => {
   const [hotItems, setHotItems] = useState<HotItem[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  
+  // Get current year for API request
+  const currentYear = new Date().getFullYear().toString();
+  // Define the months we want to fetch data for (in reverse chronological order)
+  const months = ["March", "February", "January"];
 
   const fetchHotItems = async () => {
     try {
       setIsLoading(true);
       setError(null);
 
-      const response = await fetch(`${process.env.BACKEND_BASE_URL}/posts`, {
-        headers: {
-          Authorization: `Bearer ${session?.user?.token || ""}`,
-        },
-      });
+      // Create an array to hold all items from different months
+      let allItems = [];
 
-      if (!response.ok) {
-        throw new Error("Failed to fetch hot items");
+      // Fetch data for each month in sequence
+      for (const month of months) {
+        const response = await fetch(
+          `${process.env.BACKEND_BASE_URL}/posts?month=${month}&year=${currentYear}`, 
+          {
+            headers: {
+              Authorization: `Bearer ${session?.user?.token || ""}`,
+            },
+          }
+        );
+
+        if (!response.ok) {
+          console.warn(`Failed to fetch items for ${month}`);
+          continue; // Skip to the next month if this one fails
+        }
+
+        const data = await response.json();
+        // Add items from this month to our collection
+        allItems = [...allItems, ...data];
       }
-
-      const data = await response.json();
-
-      setHotItems(data);
+      
+      // No need to sort as months are already in desired order and items are added in that sequence
+      setHotItems(allItems);
     } catch (err) {
       setError(err instanceof Error ? err.message : "An error occurred");
     } finally {
@@ -43,9 +61,17 @@ const WhatsHot: React.FC = () => {
     }
   };
 
+  // Memoize the fetchHotItems function to avoid re-creating it on every render
+  const memoizedFetchHotItems = React.useCallback(() => {
+    if (session) {
+      fetchHotItems();
+    }
+  }, [session, currentYear]);
+
+  // Use the memoized function in useEffect with only the function as a dependency
   useEffect(() => {
-    fetchHotItems();
-  }, [session]);
+    memoizedFetchHotItems();
+  }, [memoizedFetchHotItems]);
 
   if (isLoading) {
     return (
@@ -133,34 +159,46 @@ const WhatsHot: React.FC = () => {
     </div>
   );
 };
-const currentMonth = new Date().toLocaleString("en-US", { month: "long" });
-const ItemContent: React.FC<{ item: HotItem }> = ({ item }) => (
-  <div className="flex-1 space-y-2 sm:space-y-3 order-2 lg:order-1 px-2 sm:px-0 ">
-    <div
-      className={`font-mono text-xs tracking-wider ${
-        item.month === currentMonth
-          ? "inline-block px-4 py-2 rounded-2xl bg-[#fbf9f4] border text-[#f07930] border-[#f07930] font-bold"
-          : "text-gray-600"
-      }`}
-    >
-      WHAT&apos;S HOT {item.month} {item.year}
+
+const ItemContent: React.FC<{ item: HotItem }> = ({ item }) => {
+  // Get the current month for comparison
+  const currentMonth = new Date().toLocaleString("en-US", { month: "long" });
+  
+  // Normalize the month from the database for consistent formatting
+  const displayMonth = item.month || "";
+  const displayYear = item.year || "";
+  
+  // Check if this is the current month item
+  const isCurrentMonth = displayMonth === currentMonth;
+  
+  return (
+    <div className="flex-1 space-y-2 sm:space-y-3 order-2 lg:order-1 px-2 sm:px-0 ">
+      <div
+        className={`font-mono text-xs tracking-wider ${
+          isCurrentMonth
+            ? "inline-block px-4 py-2 rounded-2xl bg-[#fbf9f4] border text-[#f07930] border-[#f07930] font-bold"
+            : "text-gray-600"
+        }`}
+      >
+        WHAT&apos;S HOT {displayMonth} ISSUE, {displayYear}
+      </div>
+
+      <h2 className="text-lg sm:text-xl lg:text-2xl font-medium tracking-tight text-gray-900 font-primary ">
+        {item.title}
+      </h2>
+
+      <p className="font-secondary text-sm sm:text-base text-gray-600 leading-relaxed">
+        {item.description}
+      </p>
+
+      <Link href={`/hot/${item._id}`}>
+        <button className="text-base mt-6 lg:mt-4 lg:text-base tracking-wider font-mono hover:text-white transition-colors bg-gray-800 text-white px-6 py-2 rounded-full hover:bg-gray-800">
+          READ MORE →
+        </button>
+      </Link>
     </div>
-
-    <h2 className="text-lg sm:text-xl lg:text-2xl font-medium tracking-tight text-gray-900 font-primary ">
-      {item.title}
-    </h2>
-
-    <p className="font-secondary text-sm sm:text-base text-gray-600 leading-relaxed">
-      {item.description}
-    </p>
-
-    <Link href={`/hot/${item._id}`}>
-      <button className="text-base mt-6 lg:mt-4 lg:text-base tracking-wider font-mono hover:text-white transition-colors bg-gray-800 text-white px-6 py-2 rounded-full hover:bg-gray-800">
-        READ MORE →
-      </button>
-    </Link>
-  </div>
-);
+  );
+};
 
 const ItemImage: React.FC<{ item: HotItem; index: number }> = ({ item }) => (
   <div className="w-full lg:w-64 h-[25vh] sm:h-[20vh] lg:h-[30vh] bg-gray-100 flex-shrink-0 order-1 lg:order-2 relative">

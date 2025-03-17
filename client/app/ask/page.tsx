@@ -108,6 +108,8 @@ const AskShaman = () => {
               backgroundImage: "url('/images/ask/ask_shaman_bg.jpg')",
               backgroundSize: "cover",
               backgroundPosition: "center",
+
+              
               backgroundAttachment: "fixed",
             }}
           >

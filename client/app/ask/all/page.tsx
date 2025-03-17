@@ -7,7 +7,9 @@ import { PuffLoader } from "react-spinners";
 import Image from "next/image";
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
+import YearMonthSelector from "@/components/ui/YearMonthSelector"; // Import the YearMonthSelector
 
+// Updated interface to include month field
 interface QnA {
   _id: string;
   question: string;
@@ -16,6 +18,7 @@ interface QnA {
   createdAt: string;
   answer?: string;
   isAnswered: boolean;
+  month?: string; // Month field from backend
 }
 
 interface Pagination {
@@ -24,6 +27,22 @@ interface Pagination {
   limit: number;
   pages: number;
 }
+
+// Month names array
+export const validMonths = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
 
 const AllQnA = () => {
   const [isGridView, setIsGridView] = useState<boolean>(false);
@@ -36,6 +55,15 @@ const AllQnA = () => {
     pages: 0
   });
 
+  // Add filters state for year and month
+  const [filters, setFilters] = useState({
+    year: String(new Date().getFullYear()),
+    month: validMonths[new Date().getMonth()],
+    page: 1,
+    limit: 10,
+    isAnswered: "true" // Keep this as is, since we're only showing answered questions
+  });
+
   const fetchQnas = async (page = 1) => {
     try {
       setLoading(true);
@@ -46,9 +74,8 @@ const AllQnA = () => {
       }>(
         `${process.env.BACKEND_BASE_URL}/qna/search`,
         { 
-          isAnswered: true,
-          page: page,
-          limit: 10 // You can adjust this as needed
+          ...filters,
+          page: page
         }
       );
 
@@ -57,8 +84,8 @@ const AllQnA = () => {
         setPagination(response.data.pagination || {
           total: response.data.data.length,
           page: page,
-          limit: 10,
-          pages: Math.ceil(response.data.data.length / 10)
+          limit: filters.limit,
+          pages: Math.ceil(response.data.data.length / filters.limit)
         });
       }
     } catch (error) {
@@ -69,18 +96,22 @@ const AllQnA = () => {
   };
 
   useEffect(() => {
-    fetchQnas(1);
-  }, []);
+    fetchQnas(filters.page);
+  }, [filters]); // Re-fetch when filters change
 
-  // Format date to show month name followed by "issue"
-  const formatDate = (dateString: string): string => {
+  // Get month issue text - uses month from backend or falls back to createdAt
+  const getMonthIssue = (qna: QnA): string => {
+    // If backend provides month directly, use it
+    if (qna.month) {
+      return `${qna.month} issue`;
+    }
+    
+    // Fallback to extracting from createdAt if month isn't provided
     try {
-      const date = new Date(dateString);
-      // Check if date is valid
+      const date = new Date(qna.createdAt);
       if (isNaN(date.getTime())) {
         return "Unknown issue";
       }
-      // Return month name + "issue"
       return `${date.toLocaleString("en-US", { month: "long" })} issue`;
     } catch (error) {
       console.error("Error formatting date:", error);
@@ -90,21 +121,43 @@ const AllQnA = () => {
 
   const handlePageChange = (newPage: number) => {
     if (newPage >= 1 && newPage <= pagination.pages) {
-      fetchQnas(newPage);
+      setFilters(prev => ({
+        ...prev,
+        page: newPage
+      }));
     }
   };
 
   return (
     <main className="w-full min-h-screen bg-gray-50/50">
       <div className="container mx-auto px-4 pt-28 pb-16 max-w-6xl">
-        <div className="flex justify-between items-center mb-8 sticky top-20 z-10 bg-gray-50/95 py-4 backdrop-blur-sm border-b">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 sticky top-20 z-10 bg-gray-50/95 py-4 backdrop-blur-sm border-b gap-4">
           <div>
             <span className="text-sm font-medium text-gray-600">
               {pagination.total} Questions
             </span>
           </div>
-          <div className="flex items-center gap-4">
-            <div className="inline-flex bg-white rounded-lg shadow-sm border">
+
+          {/* Add Year and Month filters */}
+          <div className="flex flex-wrap items-center gap-4">
+            {/* Year and Month selector */}
+            <YearMonthSelector
+              onSelection={({ year, month }) => {
+                setFilters(prev => ({
+                  ...prev,
+                  year,
+                  month,
+                  page: 1 // Reset to first page when filter changes
+                }));
+              }}
+              currentYear={filters.year}
+              currentMonth={filters.month}
+              disabled={false}
+              showReset={true}
+            />
+
+            {/* View toggle */}
+            <div className="inline-flex bg-white rounded-lg shadow-sm border ml-auto">
               <button
                 className={cn(
                   "px-3 py-2 rounded-l-lg transition-all duration-200",
@@ -137,6 +190,13 @@ const AllQnA = () => {
           <div className="flex justify-center items-center h-[60vh]">
             <PuffLoader color="rgb(249 115 22)" size={60} />
           </div>
+        ) : qnas.length === 0 ? (
+          <div className="flex justify-center items-center h-[60vh]">
+            <div className="text-center">
+              <p className="text-lg font-medium text-gray-500">No questions found</p>
+              <p className="text-sm text-gray-400 mt-2">Try adjusting your filters</p>
+            </div>
+          </div>
         ) : (
           <>
             <div
@@ -166,7 +226,7 @@ const AllQnA = () => {
                     )}
                   >
                     <Image
-                      src="/images/ask/ask.jpg"
+                      src="/images/ask/yogi-maharaj-ask.jpeg"
                       alt="Q&A illustration"
                       fill
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
@@ -183,7 +243,7 @@ const AllQnA = () => {
                       </div>
                       <div className="flex items-center gap-1.5">
                         <Calendar className="w-3.5 h-3.5" />
-                        <span>{formatDate(qna.createdAt)}</span>
+                        <span>{getMonthIssue(qna)}</span>
                       </div>
                     </div>
 

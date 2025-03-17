@@ -71,15 +71,34 @@ const getMonthName = (monthNumber) => {
   return months[monthNumber - 1];
 };
 
-// Get issue month display text - NO YEAR
+// Updated to display "Month Issue, Year" format
 const getIssueDisplay = (article) => {
-  // Only use month field if available
+  // Default fallback
+  let displayText = "Latest Issue";
+  
+  // Check if month is available
   if (article.month) {
-    return `${getMonthName(article.month)} Issue`;
-  } else {
-    // Generic fallback
-    return "Latest Issue";
+    displayText = `${getMonthName(article.month)} Issue`;
+    
+    // Add year if available with comma separator
+    if (article.year) {
+      displayText += `, ${article.year}`;
+    }
+  } 
+  // Fallback to extracting from createdAt if it exists
+  else if (article.createdAt) {
+    try {
+      const date = new Date(article.createdAt);
+      const month = date.getMonth() + 1; // JavaScript months are 0-indexed
+      const year = date.getFullYear();
+      
+      return `${getMonthName(month)} Issue, ${year}`;
+    } catch (error) {
+      console.error("Error parsing createdAt date:", error);
+    }
   }
+  
+  return displayText;
 };
 
 const PageContent = () => {
@@ -166,6 +185,14 @@ const PageContent = () => {
 
         // Check if data has the articles property
         if (data && data.articles) {
+          // Log first article to verify month and year data
+          if (data.articles.length > 0) {
+            console.log("First article sample:", {
+              month: data.articles[0].month,
+              year: data.articles[0].year,
+              createdAt: data.articles[0].createdAt
+            });
+          }
           setArticles(data.articles);
         } else {
           console.error("Invalid data format:", data);
@@ -382,7 +409,7 @@ const PageContent = () => {
           </div>
         </section>
 
-        {/** Articles Content - Updated to use month only (NO YEAR) */}
+        {/** Articles Content - Updated to use month and year */}
         <section className="w-full px-4 lg:px-0 py-0 sm:py-0 md:py-0 lg:py-[0.1rem]">
           <div className="w-[90%] 2xl:w-[80%] xl:w-[88%] mx-auto my-8 lg:my-[5rem] xl:my-[5rem] 2xl:my-[10rem]">
             {/* Just the View All link aligned to the right */}
