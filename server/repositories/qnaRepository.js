@@ -8,7 +8,7 @@ import Qna from "../models/qnaModels.js";
 export async function createQna_Repo(qnaData) {
   const qna = new Qna(qnaData);
   const newQna = await qna.save();
-  logger.info("Repository: Created QnA with data", { id: newQna._id });
+  console.log("Repository: Created QnA with data", { id: newQna._id });
   return newQna;
 }
 
@@ -61,7 +61,7 @@ export async function findQna_Repo(
       },
     };
 
-    logger.info("Repository: Found QnAs", {
+    console.log("Repository: Found QnAs", {
       count: data.length,
       total,
       page: pageNum,
@@ -70,7 +70,7 @@ export async function findQna_Repo(
 
     return result;
   } catch (error) {
-    logger.error("Repository: Error finding QnAs", { error: error.message });
+    console.error("Repository: Error finding QnAs", { error: error.message });
     throw error;
   }
 }
@@ -89,13 +89,13 @@ export async function updateQna_Repo(id, updateFields) {
   );
 
   if (!updated) {
-    logger.error("Repository: QnA not found for update", { id });
+    console.error("Repository: QnA not found for update", { id });
     const error = new Error("QnA not found");
     error.name = "NotFoundError";
     throw error;
   }
 
-  logger.info("Repository: Updated QnA", { id });
+  console.log("Repository: Updated QnA", { id });
   return updated;
 }
 
@@ -108,12 +108,12 @@ export async function deleteQna_Repo(id) {
   const result = await Qna.deleteOne({ _id: id });
 
   if (result.deletedCount === 0) {
-    logger.error("Repository: QnA not found for deletion", { id });
+    console.error("Repository: QnA not found for deletion", { id });
     const error = new Error("QnA not found");
     error.name = "NotFoundError";
     throw error;
   }
 
-  logger.info("Repository: Deleted QnA", { id, result });
+  console.log("Repository: Deleted QnA", { id, result });
   return result;
 }

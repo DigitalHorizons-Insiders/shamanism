@@ -48,6 +48,6 @@ export const uploadFileToS3 = async (file, filename, onProgress) => {
 };
 
 export const getS3FileUrl = (filename) => {
-  logger.info(process.env.AWS_CLOUDFRONT_URL);
+  console.log(process.env.AWS_CLOUDFRONT_URL);
   return `${process.env.AWS_CLOUDFRONT_URL}/${filename}`;
 };

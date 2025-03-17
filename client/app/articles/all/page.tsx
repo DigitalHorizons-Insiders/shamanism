@@ -53,10 +53,10 @@ const getMonthName = (monthNumber) => {
   return months[monthNumber - 1];
 };
 
-// Get issue month display text - NO YEAR
-const getIssueDisplay = (month) => {
-  if (month) {
-    return `${getMonthName(parseInt(month))} Issue`;
+// Get issue month display text in "Month Issue, Year" format
+const getIssueDisplay = (month, year) => {
+  if (month && year) {
+    return `${getMonthName(parseInt(month))} Issue, ${year}`;
   }
   return "Latest Issue";
 };
@@ -111,7 +111,20 @@ const AllArticles = () => {
             },
           }
         );
-        setArticles(response.data.articles);
+
+        // Ensure we're using the month and year directly from the backend response
+        const articlesWithMonthYear = response.data.articles.map((article) => {
+          // If the backend doesn't provide month/year, we'll ensure we have those properties
+          // This is just a safeguard - ideally the backend should always return these values
+          return {
+            ...article,
+            month:
+              article.month !== undefined ? article.month : parseInt(month),
+            year: article.year !== undefined ? article.year : parseInt(year),
+          };
+        });
+
+        setArticles(articlesWithMonthYear);
         setTotalPages(response.data.totalPages);
       } catch (error) {
         console.error("Error fetching articles:", error);
@@ -294,9 +307,12 @@ const AllArticles = () => {
                   <span className="text-xs md:text-sm">•</span>
                   <div className="flex items-center gap-1">
                     <Calendar className="w-3 h-3 md:w-4 md:h-4" />
-                    {/* Use getIssueDisplay instead of date formatting */}
+                    {/* Format: Month Issue, Year */}
                     <span className="text-xs md:text-sm">
-                      {getIssueDisplay(article.month?.toString() || month)}
+                      {getIssueDisplay(
+                        article.month?.toString(),
+                        article.year?.toString()
+                      )}
                     </span>
                   </div>
                 </div>
@@ -327,9 +343,12 @@ const AllArticles = () => {
                       <span className="text-xs md:text-sm">•</span>
                       <div className="flex items-center gap-1">
                         <Calendar className="w-3 h-3 md:w-4 md:h-4" />
-                        {/* Use getIssueDisplay instead of date formatting */}
+                        {/* Format: Month Issue, Year */}
                         <span className="text-xs md:text-sm">
-                          {getIssueDisplay(article.month?.toString() || month)}
+                          {getIssueDisplay(
+                            article.month?.toString(),
+                            article.year?.toString()
+                          )}
                         </span>
                       </div>
                     </div>
