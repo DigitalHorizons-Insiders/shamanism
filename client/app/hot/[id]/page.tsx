@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { useSession } from "next-auth/react";
+import Image from "next/image"; // Using Next.js Image for better optimization
 
 interface Section {
   _id: string;
@@ -29,72 +30,90 @@ const Header: React.FC<{
   year: string;
   body: string;
 }> = ({ month, year, body }) => (
-  <div className="relative min-h-[40vh] md:h-[40vh] mb-12 md:mb-24 flex justify-center snap-start">
+  <div className="relative min-h-[50vh] w-full flex justify-center items-center mb-8 md:mb-16 lg:mb-24">
     <div
       className="absolute inset-0 w-full"
       style={{
         backgroundImage: "url('/images/hot/background.jpg')",
         backgroundSize: "cover",
+        backgroundPosition: "center",
         backgroundAttachment: "fixed",
-        backgroundPositionX: "0% 100%",
       }}
     >
       <div className="absolute inset-0 bg-gradient-to-b from-gray-900/50 to-black"></div>
     </div>
 
-    <div className="z-10 mx-auto px-4 w-full ">
-      <div className="absolute left-[50%] translate-x-[-50%] w-[95%] sm:w-[80%] md:w-[70%] bottom-[20%] md:bottom-[30%]  xl:bottom-[10%] 2xl:bottom-[30%] ">
-        <p className="text-gray-800 bg-white w-fit mx-auto px-2 py-1 rounded-lg font-mono text-base md:text-lg xl:text-xs 2xl:text-lg tracking-wider text-center mt-4 uppercase">
-          {month} {year}
-        </p>
-        <h2 className="text-gray-200 text-3xl sm:text-4xl md:text-5xl lg:text-6xl mb-4 md:mb-6 xl:mb-1 2xl:mb-6 uppercase text-center mt-2 md:mt-0 ">
-          <span className="font-primary text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-6xl 2xl:text-8xl">
-            What&apos;s{" "}
-          </span>
-          <span className="font-primary font-extrabold text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-6xl 2xl:text-8xl">
-            Hot
-          </span>
-        </h2>
-        <p className="text-center font-secondary text-base md:text-lg xl:text-lg 2xl:text-lg text-gray-200 w-[90%] sm:w-[80%] md:w-[60%] xl:w-[85%] 2xl:w-[60%] mx-auto mt-2 md:mt-4  xl:mt-4 2xl:mt-4 ">
-          {body}
-        </p>
-      </div>
+    <div className="z-10 container mx-auto px-4 sm:px-6 flex flex-col items-center justify-center text-center">
+      <p className="text-gray-800 bg-white w-fit mx-auto px-2 py-1 rounded-lg font-mono text-xs sm:text-sm md:text-base tracking-wider uppercase">
+        {month} ISSUE, {year}
+      </p>
+      <h2 className="text-gray-200 text-3xl sm:text-4xl md:text-5xl lg:text-6xl mt-3 mb-4 uppercase">
+        <span className="font-primary">What&apos;s </span>
+        <span className="font-primary font-extrabold">Hot</span>
+      </h2>
+      <p className="text-gray-200 font-secondary text-sm sm:text-base md:text-lg max-w-xs sm:max-w-md md:max-w-lg lg:max-w-2xl mx-auto">
+        {body}
+      </p>
     </div>
   </div>
 );
 
 const SectionWithImage: React.FC<{ section: Section }> = ({ section }) => (
-  <div className="grid grid-cols-1 md:grid-cols-12 gap-0 mb-24 md:w-2/3 xl:w-3/4 lg:w-3/4 justify-center mx-auto">
-    <div className="md:col-span-6 h-[400px] relative lg:mb-0 mb-12 flex-col items-end">
-      <h2 className="text-2xl sm:text-3xl font-primary uppercase font-bold mb-2 text-gray-800">
+  <div className="flex flex-col md:flex-row w-full max-w-4xl mx-auto gap-8 md:gap-12 mb-12 md:mb-16 lg:mb-24 px-4 sm:px-6">
+    <div className="flex-1 flex flex-col">
+      <h2 className="text-xl sm:text-2xl md:text-3xl font-primary uppercase font-bold mb-2 text-gray-800">
         {section.title}
       </h2>
-      <p className="font-mono uppercase text-gray-700 text-xs md:text-sm mb-4 md:mb-6">
+      <p className="font-mono uppercase text-gray-700 text-xs md:text-sm mb-4">
         {section.author ? section.author : ""}
       </p>
-      <p className="text-base md:text-lg text-gray-800 leading-relaxed">
+      <p className="text-sm sm:text-base md:text-lg text-gray-800 leading-relaxed">
         {section.content}
       </p>
-      <p className="mt-6 md:mt-8 text-base md:text-lg font-secondary font-medium">
+      <p className="mt-6 text-base md:text-lg font-secondary font-medium">
         {section.price}
       </p>
       <p
-        className="text-base md:text-lg text-gray-800 leading-relaxed mt-1"
+        className="text-sm sm:text-base md:text-lg text-gray-800 leading-relaxed mt-1"
         dangerouslySetInnerHTML={{ __html: section.available }}
       />
     </div>
-    <div className="md:col-span-5 flex justify-center">
-      <img
-        src={section.image}
-        alt={section.title}
-        className="w-[200px] sm:w-[250px] md:w-[300px] object-contain opacity-90 transition-opacity duration-300"
-      />
+    <div className="flex-shrink-0 flex justify-center items-center w-full md:w-1/3 mt-6 md:mt-0">
+      <div className="relative w-full max-w-[200px] sm:max-w-[250px] h-[200px] sm:h-[250px] md:h-[300px]">
+        {section.image && (
+          <img
+            src={section.image}
+            alt={section.title}
+            className="w-full h-full object-contain opacity-90 transition-opacity duration-300 hover:opacity-100"
+          />
+        )}
+      </div>
     </div>
   </div>
 );
 
 const Divider = () => (
-  <hr className="w-[90%] md:w-full mx-auto border-t border-gray-200 my-12 md:my-24" />
+  <hr className="w-[90%] max-w-4xl mx-auto border-t border-gray-200 my-8 md:my-12 lg:my-16" />
+);
+
+const LoadingSpinner = () => (
+  <div className="flex justify-center items-center min-h-[50vh]">
+    <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-gray-900"></div>
+  </div>
+);
+
+const ErrorMessage = ({ error, onRetry }: { error: string, onRetry: () => void }) => (
+  <div className="flex justify-center items-center min-h-[50vh]">
+    <div className="text-center space-y-4 px-4">
+      <p className="text-red-600">{error}</p>
+      <button
+        onClick={onRetry}
+        className="px-4 py-2 bg-gray-800 text-white rounded-full hover:bg-gray-700 transition-colors"
+      >
+        Try Again
+      </button>
+    </div>
+  </div>
 );
 
 const ItemDetail: React.FC = () => {
@@ -104,76 +123,60 @@ const ItemDetail: React.FC = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    const fetchItem = async () => {
-      try {
-        setIsLoading(true);
-        setError(null);
+  const fetchItem = async () => {
+    try {
+      setIsLoading(true);
+      setError(null);
 
-        const response = await fetch(
-          `${process.env.BACKEND_BASE_URL}/posts/${params.id}`,
-          {
-            headers: {
-              Authorization: `Bearer ${session?.user?.token || ""}`,
-            },
-          }
-        );
-
-        if (!response.ok) {
-          throw new Error("Failed to fetch item details");
+      const response = await fetch(
+        `${process.env.BACKEND_BASE_URL}/posts/${params.id}`,
+        {
+          headers: {
+            Authorization: `Bearer ${session?.user?.token || ""}`,
+          },
         }
+      );
 
-        const data = await response.json();
-        setItem(data);
-      } catch (err) {
-        setError(err instanceof Error ? err.message : "An error occurred");
-      } finally {
-        setIsLoading(false);
+      if (!response.ok) {
+        throw new Error("Failed to fetch item details");
       }
-    };
 
+      const data = await response.json();
+      setItem(data);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "An error occurred");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  useEffect(() => {
     if (params.id) {
       fetchItem();
     }
   }, [params.id, session]);
 
   if (isLoading) {
-    return (
-      <div className="flex justify-center items-center min-h-screen">
-        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-gray-900"></div>
-      </div>
-    );
+    return <LoadingSpinner />;
   }
 
   if (error) {
-    return (
-      <div className="flex justify-center items-center min-h-screen">
-        <div className="text-center space-y-4">
-          <p className="text-red-600">{error}</p>
-          <button
-            onClick={() => window.location.reload()}
-            className="px-4 py-2 bg-gray-800 text-white rounded-full hover:bg-gray-700 transition-colors"
-          >
-            Try Again
-          </button>
-        </div>
-      </div>
-    );
+    return <ErrorMessage error={error} onRetry={() => window.location.reload()} />;
   }
 
   if (!item) {
     return (
-      <div className="flex justify-center items-center min-h-screen">
-        <p className="text-gray-600">Item not found</p>
+      <div className="flex justify-center items-center min-h-[50vh]">
+        <p className="text-gray-600 px-4 text-center">Item not found</p>
       </div>
     );
   }
 
   return (
-    <div className="w-full">
+    <div className="w-full overflow-x-hidden">
       <Header month={item.month} year={item.year} body={item.body} />
 
-      <article className="max-w-8xl mx-auto px-4 sm:px-6">
+      <article className="container mx-auto">
         {item.sections?.map((section, index) => (
           <React.Fragment key={section._id}>
             <SectionWithImage section={section} />

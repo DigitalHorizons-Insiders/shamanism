@@ -181,11 +181,14 @@ const BookCarousel = () => {
   return (
     <div className="w-full bg-white">
       <MovingBanner direction="right" speed={20}>
-        <h2 className="text-2xl font-semibold text-white">
-          What's Trending in Books? 🔥 New & Noteworthy Reads 📚 Discover
-          Amazing Stories
-        </h2>
-      </MovingBanner>
+  <h2 className="text-2xl font-semibold text-white flex items-center">
+    <span>What's Trending in Books?</span>
+    <span className="mx-3">🔥</span>
+    <span>New & Noteworthy Reads</span>
+    <span className="mx-3">📚</span>
+    <span>Discover Amazing Stories</span>
+  </h2>
+</MovingBanner>
 
       <div
         ref={carouselRef}
@@ -235,11 +238,14 @@ const BookCarousel = () => {
       </div>
 
       <MovingBanner direction="left" speed={20}>
-        <h2 className="text-2xl font-semibold text-white">
-          Subscribe to Stay Updated 🔥 Follow the path to Shamanism ✨ Join Our
-          Community Today
-        </h2>
-      </MovingBanner>
+  <h2 className="text-2xl font-semibold text-white flex items-center">
+    <span>Subscribe to Stay Updated</span>
+    <span className="mx-3">🔥</span>
+    <span>Follow the path to Shamanism</span>
+    <span className="mx-3">✨</span>
+    <span>Join Our Community Today</span>
+  </h2>
+</MovingBanner>
 
       <style jsx>{`
         .carousel-wrapper {
