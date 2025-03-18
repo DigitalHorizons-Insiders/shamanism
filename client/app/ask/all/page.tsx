@@ -7,7 +7,7 @@ import { PuffLoader } from "react-spinners";
 import Image from "next/image";
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
-import YearMonthSelector from "@/components/ui/YearMonthSelector"; // Import the YearMonthSelector
+import YearMonthSelector from "@/components/ui/YearMonthSelector";
 
 // Updated interface to include month field
 interface QnA {
@@ -18,7 +18,7 @@ interface QnA {
   createdAt: string;
   answer?: string;
   isAnswered: boolean;
-  month?: string; // Month field from backend
+  month?: string;
 }
 
 interface Pagination {
@@ -30,18 +30,8 @@ interface Pagination {
 
 // Month names array
 export const validMonths = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
+  "January", "February", "March", "April", "May", "June", 
+  "July", "August", "September", "October", "November", "December",
 ];
 
 const AllQnA = () => {
@@ -61,7 +51,7 @@ const AllQnA = () => {
     month: validMonths[new Date().getMonth()],
     page: 1,
     limit: 10,
-    isAnswered: "true" // Keep this as is, since we're only showing answered questions
+    isAnswered: "true"
   });
 
   const fetchQnas = async (page = 1) => {
@@ -97,16 +87,14 @@ const AllQnA = () => {
 
   useEffect(() => {
     fetchQnas(filters.page);
-  }, [filters]); // Re-fetch when filters change
+  }, [filters]);
 
   // Get month issue text - uses month from backend or falls back to createdAt
   const getMonthIssue = (qna: QnA): string => {
-    // If backend provides month directly, use it
     if (qna.month) {
       return `${qna.month} issue`;
     }
     
-    // Fallback to extracting from createdAt if month isn't provided
     try {
       const date = new Date(qna.createdAt);
       if (isNaN(date.getTime())) {
@@ -125,39 +113,48 @@ const AllQnA = () => {
         ...prev,
         page: newPage
       }));
+      
+      // Scroll to top of results
+      window.scrollTo({
+        top: document.getElementById('results-container')?.offsetTop || 0,
+        behavior: 'smooth'
+      });
     }
+  };
+
+  // Generate pagination buttons efficiently
+  const getPaginationButtons = () => {
+    const maxButtons = window.innerWidth < 640 ? 3 : 5;
+    const allPages = Array.from({ length: pagination.pages }, (_, i) => i + 1);
+    
+    if (pagination.pages <= maxButtons) {
+      return allPages;
+    }
+    
+    // Always include first, last and current page
+    let pages = [1, pagination.page, pagination.pages];
+    
+    // Add adjacent pages
+    if (pagination.page > 1) pages.push(pagination.page - 1);
+    if (pagination.page < pagination.pages) pages.push(pagination.page + 1);
+    
+    // Deduplicate and sort
+    return [...new Set(pages)].sort((a, b) => a - b);
   };
 
   return (
     <main className="w-full min-h-screen bg-gray-50/50">
-      <div className="container mx-auto px-4 pt-28 pb-16 max-w-6xl">
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 sticky top-20 z-10 bg-gray-50/95 py-4 backdrop-blur-sm border-b gap-4">
-          <div>
+      <div className="container mx-auto px-2 sm:px-4 pt-20 sm:pt-28 pb-16 max-w-6xl">
+        {/* Header section - Improved responsiveness */}
+        <div className="flex flex-col gap-4 mb-8 sticky top-16 sm:top-20 z-10 bg-gray-50/95 py-4 backdrop-blur-sm border-b">
+          {/* Question count */}
+          <div className="flex justify-between items-center">
             <span className="text-sm font-medium text-gray-600">
               {pagination.total} Questions
             </span>
-          </div>
-
-          {/* Add Year and Month filters */}
-          <div className="flex flex-wrap items-center gap-4">
-            {/* Year and Month selector */}
-            <YearMonthSelector
-              onSelection={({ year, month }) => {
-                setFilters(prev => ({
-                  ...prev,
-                  year,
-                  month,
-                  page: 1 // Reset to first page when filter changes
-                }));
-              }}
-              currentYear={filters.year}
-              currentMonth={filters.month}
-              disabled={false}
-              showReset={true}
-            />
-
-            {/* View toggle */}
-            <div className="inline-flex bg-white rounded-lg shadow-sm border ml-auto">
+            
+            {/* View toggle moved here for better mobile layout */}
+            <div className="inline-flex bg-white rounded-lg shadow-sm border">
               <button
                 className={cn(
                   "px-3 py-2 rounded-l-lg transition-all duration-200",
@@ -184,132 +181,159 @@ const AllQnA = () => {
               </button>
             </div>
           </div>
+
+          {/* Year and Month selector - full width on mobile */}
+          <div className="w-full">
+            <YearMonthSelector
+              onSelection={({ year, month }) => {
+                setFilters(prev => ({
+                  ...prev,
+                  year,
+                  month,
+                  page: 1
+                }));
+              }}
+              currentYear={filters.year}
+              currentMonth={filters.month}
+              disabled={false}
+              showReset={true}
+            />
+          </div>
         </div>
 
-        {loading ? (
-          <div className="flex justify-center items-center h-[60vh]">
-            <PuffLoader color="rgb(249 115 22)" size={60} />
-          </div>
-        ) : qnas.length === 0 ? (
-          <div className="flex justify-center items-center h-[60vh]">
-            <div className="text-center">
-              <p className="text-lg font-medium text-gray-500">No questions found</p>
-              <p className="text-sm text-gray-400 mt-2">Try adjusting your filters</p>
+        {/* Results section */}
+        <div id="results-container">
+          {loading ? (
+            <div className="flex justify-center items-center h-[60vh]">
+              <PuffLoader color="rgb(249 115 22)" size={60} />
             </div>
-          </div>
-        ) : (
-          <>
-            <div
-              className={cn(
-                "gap-6",
-                isGridView
-                  ? "grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3"
-                  : "flex flex-col gap-8"
-              )}
-            >
-              {qnas.map((qna) => (
-                <Card
-                  key={qna._id}
-                  className={cn(
-                    "overflow-hidden transition-all duration-300 hover:shadow-lg bg-white border-gray-100 cursor-pointer",
-                    isGridView
-                      ? "flex flex-col max-w-sm mx-auto w-full"
-                      : "flex flex-col md:flex-row max-w-4xl mx-auto w-full"
-                  )}
-                >
-                  <div
+          ) : qnas.length === 0 ? (
+            <div className="flex justify-center items-center h-[60vh]">
+              <div className="text-center">
+                <p className="text-lg font-medium text-gray-500">No questions found</p>
+                <p className="text-sm text-gray-400 mt-2">Try adjusting your filters</p>
+              </div>
+            </div>
+          ) : (
+            <>
+              <div
+                className={cn(
+                  "gap-4 sm:gap-6",
+                  isGridView
+                    ? "grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3"
+                    : "flex flex-col"
+                )}
+              >
+                {qnas.map((qna) => (
+                  <Card
+                    key={qna._id}
                     className={cn(
-                      "relative",
-                      !isGridView
-                        ? "md:w-52 flex-shrink-0 h-40 md:h-auto"
-                        : "w-full aspect-[16/9]"
+                      "overflow-hidden transition-all duration-300 hover:shadow-lg bg-white border-gray-100 cursor-pointer",
+                      isGridView
+                        ? "flex flex-col w-full"
+                        : "flex flex-col sm:flex-row w-full"
                     )}
                   >
-                    <Image
-                      src="/images/ask/yogi-maharaj-ask.jpeg"
-                      alt="Q&A illustration"
-                      fill
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      className="object-cover hover:scale-105 transition-transform duration-300"
-                      priority
-                    />
-                  </div>
-
-                  <CardContent className="flex-1 p-6">
-                    <div className="flex items-center gap-4 text-sm text-gray-500 mb-4">
-                      <div className="flex items-center gap-1.5">
-                        <User className="w-3.5 h-3.5" />
-                        <span>{qna.firstname} {qna.lastname || ""}</span>
-                      </div>
-                      <div className="flex items-center gap-1.5">
-                        <Calendar className="w-3.5 h-3.5" />
-                        <span>{getMonthIssue(qna)}</span>
-                      </div>
-                    </div>
-
-                    <h2 className="text-base font-semibold text-gray-900 mb-3 leading-relaxed">
-                      {qna.question}
-                    </h2>
-
-                    {qna.isAnswered && qna.answer && (
-                      <p className="text-sm text-gray-600 leading-relaxed line-clamp-3 hover:line-clamp-none transition-all duration-300">
-                        {qna.answer}
-                      </p>
-                    )}
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-
-            {/* Pagination Controls */}
-            {pagination.pages > 1 && (
-              <div className="flex justify-center mt-8">
-                <div className="flex items-center gap-2">
-                  <button
-                    onClick={() => handlePageChange(pagination.page - 1)}
-                    disabled={pagination.page === 1}
-                    className={cn(
-                      "p-2 rounded-md border",
-                      pagination.page === 1
-                        ? "text-gray-400 border-gray-200 cursor-not-allowed"
-                        : "text-gray-700 border-gray-300 hover:bg-gray-50"
-                    )}
-                  >
-                    <ChevronLeft className="w-4 h-4" />
-                  </button>
-                  
-                  {Array.from({ length: pagination.pages }, (_, i) => i + 1).map((page) => (
-                    <button
-                      key={page}
-                      onClick={() => handlePageChange(page)}
+                    <div
                       className={cn(
-                        "w-8 h-8 flex items-center justify-center rounded-md text-sm",
-                        pagination.page === page
-                          ? "bg-orange-500 text-white"
-                          : "text-gray-700 hover:bg-gray-100"
+                        "relative",
+                        !isGridView
+                          ? "sm:w-52 flex-shrink-0 h-40 sm:h-auto"
+                          : "w-full aspect-[16/9]"
                       )}
                     >
-                      {page}
-                    </button>
-                  ))}
-                  
-                  <button
-                    onClick={() => handlePageChange(pagination.page + 1)}
-                    disabled={pagination.page === pagination.pages}
-                    className={cn(
-                      "p-2 rounded-md border",
-                      pagination.page === pagination.pages
-                        ? "text-gray-400 border-gray-200 cursor-not-allowed"
-                        : "text-gray-700 border-gray-300 hover:bg-gray-50"
-                    )}
-                  >
-                    <ChevronRight className="w-4 h-4" />
-                  </button>
-                </div>
+                      <Image
+                        src="/images/ask/yogi-maharaj-ask.jpeg"
+                        alt="Q&A illustration"
+                        fill
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        className="object-cover hover:scale-105 transition-transform duration-300"
+                        priority
+                      />
+                    </div>
+
+                    <CardContent className="flex-1 p-4 sm:p-6">
+                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs sm:text-sm text-gray-500 mb-3">
+                        <div className="flex items-center gap-1.5">
+                          <User className="w-3.5 h-3.5 flex-shrink-0" />
+                          <span className="truncate">{qna.firstname} {qna.lastname || ""}</span>
+                        </div>
+                        <div className="flex items-center gap-1.5">
+                          <Calendar className="w-3.5 h-3.5 flex-shrink-0" />
+                          <span>{getMonthIssue(qna)}</span>
+                        </div>
+                      </div>
+
+                      <h2 className="text-sm sm:text-base font-semibold text-gray-900 mb-2 sm:mb-3 leading-relaxed">
+                        {qna.question}
+                      </h2>
+
+                      {qna.isAnswered && qna.answer && (
+                        <p className="text-xs sm:text-sm text-gray-600 leading-relaxed line-clamp-3 hover:line-clamp-none transition-all duration-300">
+                          {qna.answer}
+                        </p>
+                      )}
+                    </CardContent>
+                  </Card>
+                ))}
               </div>
-            )}
-          </>
-        )}
+
+              {/* Improved Pagination Controls */}
+              {pagination.pages > 1 && (
+                <div className="flex justify-center mt-8 overflow-x-auto py-2">
+                  <div className="flex items-center gap-1 sm:gap-2">
+                    <button
+                      onClick={() => handlePageChange(pagination.page - 1)}
+                      disabled={pagination.page === 1}
+                      className={cn(
+                        "p-1.5 sm:p-2 rounded-md border",
+                        pagination.page === 1
+                          ? "text-gray-400 border-gray-200 cursor-not-allowed"
+                          : "text-gray-700 border-gray-300 hover:bg-gray-50"
+                      )}
+                      aria-label="Previous page"
+                    >
+                      <ChevronLeft className="w-4 h-4" />
+                    </button>
+                    
+                    {getPaginationButtons().map((page, i, arr) => (
+                      <React.Fragment key={page}>
+                        {i > 0 && arr[i - 1] !== page - 1 && (
+                          <span className="text-gray-400">...</span>
+                        )}
+                        <button
+                          onClick={() => handlePageChange(page)}
+                          className={cn(
+                            "w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center rounded-md text-xs sm:text-sm",
+                            pagination.page === page
+                              ? "bg-orange-500 text-white"
+                              : "text-gray-700 hover:bg-gray-100"
+                          )}
+                        >
+                          {page}
+                        </button>
+                      </React.Fragment>
+                    ))}
+                    
+                    <button
+                      onClick={() => handlePageChange(pagination.page + 1)}
+                      disabled={pagination.page === pagination.pages}
+                      className={cn(
+                        "p-1.5 sm:p-2 rounded-md border",
+                        pagination.page === pagination.pages
+                          ? "text-gray-400 border-gray-200 cursor-not-allowed"
+                          : "text-gray-700 border-gray-300 hover:bg-gray-50"
+                      )}
+                      aria-label="Next page"
+                    >
+                      <ChevronRight className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+              )}
+            </>
+          )}
+        </div>
       </div>
     </main>
   );
