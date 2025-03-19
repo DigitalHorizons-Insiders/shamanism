@@ -159,7 +159,6 @@ const AllArticles = () => {
             },
           }
         );
-<<<<<<< HEAD
 
         // Ensure we're using the month and year directly from the backend response
         const articlesWithMonthYear = response.data.articles.map((article) => {
@@ -174,10 +173,7 @@ const AllArticles = () => {
         });
 
         setArticles(articlesWithMonthYear);
-=======
-        setArticles(response.data.articles);
         setFilteredArticles(response.data.articles);
->>>>>>> c770ff0b0e2f5c84da8fcdeb7cb621d8e85236cb
         setTotalPages(response.data.totalPages);
       } catch (error) {
         console.error("Error fetching articles:", error);
@@ -287,7 +283,7 @@ const AllArticles = () => {
               </div>
             )}
           </div>
-          
+
           <div className="flex gap-2 w-full sm:w-auto">
             <Select value={month} onValueChange={(value) => setMonth(value)}>
               <SelectTrigger className="w-full sm:w-[140px] md:w-[180px]">
