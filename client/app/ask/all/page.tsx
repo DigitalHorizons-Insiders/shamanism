@@ -2,7 +2,14 @@
 
 import React, { useState, useEffect } from "react";
 import axios from "axios";
-import { List, LayoutGrid, User, Calendar, ChevronLeft, ChevronRight } from "lucide-react";
+import {
+  List,
+  LayoutGrid,
+  User,
+  Calendar,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
 import { PuffLoader } from "react-spinners";
 import Image from "next/image";
 import { Card, CardContent } from "@/components/ui/card";
@@ -42,7 +49,7 @@ const AllQnA = () => {
     total: 0,
     page: 1,
     limit: 10,
-    pages: 0
+    pages: 0,
   });
 
   // Add filters state for year and month
@@ -51,32 +58,31 @@ const AllQnA = () => {
     month: validMonths[new Date().getMonth()],
     page: 1,
     limit: 10,
-    isAnswered: "true"
+    isAnswered: "true", // Keep this as is, since we're only showing answered questions
   });
 
   const fetchQnas = async (page = 1) => {
     try {
       setLoading(true);
-      const response = await axios.post<{ 
-        success: boolean; 
+      const response = await axios.post<{
+        success: boolean;
         data: QnA[];
         pagination: Pagination;
-      }>(
-        `${process.env.BACKEND_BASE_URL}/qna/search`,
-        { 
-          ...filters,
-          page: page
-        }
-      );
+      }>(`${process.env.BACKEND_BASE_URL}/qna/search`, {
+        ...filters,
+        page: page,
+      });
 
       if (response.data.success) {
         setQnas(response.data.data);
-        setPagination(response.data.pagination || {
-          total: response.data.data.length,
-          page: page,
-          limit: filters.limit,
-          pages: Math.ceil(response.data.data.length / filters.limit)
-        });
+        setPagination(
+          response.data.pagination || {
+            total: response.data.data.length,
+            page: page,
+            limit: filters.limit,
+            pages: Math.ceil(response.data.data.length / filters.limit),
+          }
+        );
       }
     } catch (error) {
       console.error("Error fetching QnAs:", error);
@@ -109,9 +115,9 @@ const AllQnA = () => {
 
   const handlePageChange = (newPage: number) => {
     if (newPage >= 1 && newPage <= pagination.pages) {
-      setFilters(prev => ({
+      setFilters((prev) => ({
         ...prev,
-        page: newPage
+        page: newPage,
       }));
       
       // Scroll to top of results

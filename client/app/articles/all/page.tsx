@@ -55,10 +55,10 @@ const getMonthName = (monthNumber) => {
   return months[monthNumber - 1];
 };
 
-// Get issue month display text - NO YEAR
-const getIssueDisplay = (month) => {
-  if (month) {
-    return `${getMonthName(parseInt(month))} Issue`;
+// Get issue month and year display text
+const getIssueDisplay = (month, year) => {
+  if (month && year) {
+    return `${getMonthName(parseInt(month))} ${year} Issue`;
   }
   return "Latest Issue";
 };
@@ -360,9 +360,11 @@ const AllArticles = () => {
                   <span className="text-xs md:text-sm">•</span>
                   <div className="flex items-center gap-1">
                     <Calendar className="w-3 h-3 md:w-4 md:h-4" />
-                    {/* Use getIssueDisplay instead of date formatting */}
                     <span className="text-xs md:text-sm">
-                      {getIssueDisplay(article.month?.toString() || month)}
+                      {getIssueDisplay(
+                        article.month?.toString() || month,
+                        article.year?.toString() || year
+                      )}
                     </span>
                   </div>
                 </div>
@@ -393,9 +395,11 @@ const AllArticles = () => {
                       <span className="text-xs md:text-sm">•</span>
                       <div className="flex items-center gap-1">
                         <Calendar className="w-3 h-3 md:w-4 md:h-4" />
-                        {/* Use getIssueDisplay instead of date formatting */}
                         <span className="text-xs md:text-sm">
-                          {getIssueDisplay(article.month?.toString() || month)}
+                          {getIssueDisplay(
+                            article.month?.toString() || month,
+                            article.year?.toString() || year
+                          )}
                         </span>
                       </div>
                     </div>
