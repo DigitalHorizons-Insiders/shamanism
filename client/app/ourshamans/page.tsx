@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Head from "next/head";
 import ClientWrapper from "@/components/ClientWrapper";
@@ -12,6 +12,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import GifLoader from "@/components/ui/loader"; // Import the GifLoader component
 
 interface ShamanProfile {
   name: string;
@@ -22,10 +23,37 @@ interface ShamanProfile {
 }
 
 const OurShamans: React.FC = () => {
-  const [selectedShaman, setSelectedShaman] = useState<ShamanProfile | null>(null);
+  const [selectedShaman, setSelectedShaman] = useState<ShamanProfile | null>(
+    null
+  );
+  const [isContentReady, setIsContentReady] = useState(false);
+  const [isModalLoading, setIsModalLoading] = useState(false);
+
+  // Function to handle initial page loading
+  useEffect(() => {
+    // Disable scrolling during initial load
+    document.body.style.overflow = "hidden";
+
+    // Simulate loading time for images and content
+    const timer = setTimeout(() => {
+      setIsContentReady(true);
+      // Re-enable scrolling once content is loaded
+      document.body.style.overflow = "auto";
+    }, 1500); // Adjust the time as needed for your content to load
+
+    return () => {
+      clearTimeout(timer);
+      document.body.style.overflow = "auto";
+    };
+  }, []);
 
   const openModal = (profile: ShamanProfile) => {
+    setIsModalLoading(true);
     setSelectedShaman(profile);
+    // Simulate loading time for modal content
+    setTimeout(() => {
+      setIsModalLoading(false);
+    }, 800);
   };
 
   const closeModal = () => {
@@ -36,34 +64,52 @@ const OurShamans: React.FC = () => {
   const schemaMarkup = {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
-    "name": "The Shamanic Path - Wisdom Keepers",
-    "description": "Traditional healers and spiritual guides offering ancient wisdom and healing practices.",
-    "provider": shamansProfile.map(shaman => ({
+    name: "The Shamanic Path - Wisdom Keepers",
+    description:
+      "Traditional healers and spiritual guides offering ancient wisdom and healing practices.",
+    provider: shamansProfile.map((shaman) => ({
       "@type": "Person",
-      "name": shaman.name,
-      "description": shaman.tagline,
-      "image": `/images/ourshamans/profiles/${shaman.profileImage}`,
-    }))
+      name: shaman.name,
+      description: shaman.tagline,
+      image: `/images/ourshamans/profiles/${shaman.profileImage}`,
+    })),
   };
 
   return (
     <>
       <Head>
-        <title>Our Shamans | The Shamanic Path - Wisdom Keepers & Spiritual Guides</title>
-        <meta name="description" content="Meet our renowned shamans and wisdom keepers. Discover ancient healing traditions, spiritual practices, and sacred ceremonies from experienced guides around the world." />
-        <meta name="keywords" content="shamans, spiritual guides, wisdom keepers, healing traditions, sacred ceremonies, spiritual practices, shamanic wisdom" />
-        
+        <title>
+          Our Shamans | The Shamanic Path - Wisdom Keepers & Spiritual Guides
+        </title>
+        <meta
+          name="description"
+          content="Meet our renowned shamans and wisdom keepers. Discover ancient healing traditions, spiritual practices, and sacred ceremonies from experienced guides around the world."
+        />
+        <meta
+          name="keywords"
+          content="shamans, spiritual guides, wisdom keepers, healing traditions, sacred ceremonies, spiritual practices, shamanic wisdom"
+        />
+
         {/* Open Graph tags */}
         <meta property="og:title" content="Our Shamans | The Shamanic Path" />
-        <meta property="og:description" content="Experience ancient wisdom through our spiritual guides and healing practitioners." />
+        <meta
+          property="og:description"
+          content="Experience ancient wisdom through our spiritual guides and healing practitioners."
+        />
         <meta property="og:image" content="/images/ourshamans/background.png" />
         <meta property="og:type" content="website" />
-        
+
         {/* Twitter Card tags */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Our Shamans | The Shamanic Path" />
-        <meta name="twitter:description" content="Connect with authentic shamanic healers and wisdom keepers." />
-        <meta name="twitter:image" content="/images/ourshamans/background.png" />
+        <meta
+          name="twitter:description"
+          content="Connect with authentic shamanic healers and wisdom keepers."
+        />
+        <meta
+          name="twitter:image"
+          content="/images/ourshamans/background.png"
+        />
 
         {/* Schema.org markup */}
         <script
@@ -72,9 +118,24 @@ const OurShamans: React.FC = () => {
         />
       </Head>
 
-      <main id="main-content" role="main">
+      {/* Full-page loader that shows until content is ready */}
+      {!isContentReady && (
+        <div className="fixed inset-0 flex items-center justify-center bg-white z-50">
+          <GifLoader
+            width={300}
+            height={300}
+            text="Connecting with wisdom keepers..."
+          />
+        </div>
+      )}
+
+      <main
+        id="main-content"
+        role="main"
+        className={!isContentReady ? "hidden" : ""}
+      >
         <ClientWrapper>
-          <section 
+          <section
             className="relative h-[40vh] w-full flex justify-center snap-start"
             aria-labelledby="main-heading"
           >
@@ -96,7 +157,7 @@ const OurShamans: React.FC = () => {
               <p className="text-gray-100 text-base xl:text-xs 2xl:text-lg font-mono uppercase text-center">
                 Wisdom Keepers: Shamans of the Sacred Path
               </p>
-              <h1 
+              <h1
                 id="main-heading"
                 className="text-white md:text-5xl lg:text-6xl mb-[4rem] uppercase text-center"
               >
@@ -111,7 +172,7 @@ const OurShamans: React.FC = () => {
           </section>
         </ClientWrapper>
 
-        <section 
+        <section
           className="my-36 mb-28 max-w-7xl mx-auto"
           aria-label="Introduction"
         >
@@ -135,18 +196,21 @@ const OurShamans: React.FC = () => {
                 Shamans of the Sacred Path
               </h2>
               <p className="font-secondary text-base xl:text-xs 2xl:text-base text-gray-600 mt-8 xl:mt-6 2xl:mt-8">
-                The following profiles highlight the profound wisdom and healing traditions of some of the
-                most revered shamans from around the world. Each of these spiritual leaders embodies a
-                unique connection to the Earth, the sacred, and the ancient practices that have been
-                passed down through generations. Whether from the high Andes of Peru, the Amazon
-                rainforest, or the broader spiritual landscapes, their teachings and ceremonies offer
-                profound insight into the deep relationship between humans and the natural world.
+                The following profiles highlight the profound wisdom and healing
+                traditions of some of the most revered shamans from around the
+                world. Each of these spiritual leaders embodies a unique
+                connection to the Earth, the sacred, and the ancient practices
+                that have been passed down through generations. Whether from the
+                high Andes of Peru, the Amazon rainforest, or the broader
+                spiritual landscapes, their teachings and ceremonies offer
+                profound insight into the deep relationship between humans and
+                the natural world.
               </p>
             </section>
           </div>
         </section>
 
-        <section 
+        <section
           aria-label="Shaman Profiles"
           className="w-full md:w-[90%] lg:w-[80%] mx-auto mb-28"
         >
@@ -183,47 +247,59 @@ const OurShamans: React.FC = () => {
           </ul>
         </section>
 
-       
-      <Dialog open={selectedShaman !== null} onOpenChange={closeModal}>
-        <DialogContent className="max-w-6xl w-[90vw] sm:w-[85vw] p-0 max-h-[90vh] overflow-hidden rounded-3xl z-[200]">
-          {selectedShaman && (
-            <div className="flex flex-col lg:flex-row h-full max-h-[90vh]">
-              <div className="lg:w-1/2 relative h-[60vh] sm:h-[60vh] lg:h-[90vh]">
-                <Image
-                  src={`/images/ourshamans/profiles/${selectedShaman.profileImage}`}
-                  alt={selectedShaman.name}
-                  className="object-cover object-center"
-                  fill
-                  priority
+        <Dialog open={selectedShaman !== null} onOpenChange={closeModal}>
+          <DialogContent className="max-w-6xl w-[90vw] sm:w-[85vw] p-0 max-h-[90vh] overflow-hidden rounded-3xl z-[200]">
+            {isModalLoading ? (
+              <div className="flex items-center justify-center h-[50vh] w-full bg-white">
+                <GifLoader
+                  width={200}
+                  height={200}
+                  text="Loading shaman profile..."
                 />
-                <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/60 lg:bg-gradient-to-r"></div>
               </div>
+            ) : (
+              selectedShaman && (
+                <div className="flex flex-col lg:flex-row h-full max-h-[90vh]">
+                  <div className="lg:w-1/2 relative h-[60vh] sm:h-[60vh] lg:h-[90vh]">
+                    <Image
+                      src={`/images/ourshamans/profiles/${selectedShaman.profileImage}`}
+                      alt={selectedShaman.name}
+                      className="object-cover object-center"
+                      fill
+                      priority
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/60 lg:bg-gradient-to-r"></div>
+                  </div>
 
-              <div className="lg:w-1/2 p-4 sm:p-6 lg:p-8 overflow-y-auto">
-                <DialogHeader className="mb-4">
-                  <DialogTitle className="text-2xl sm:text-3xl lg:text-4xl font-bold">
-                    {selectedShaman.name}
-                  </DialogTitle>
-                  <p className="text-gray-600 font-medium text-sm sm:text-base">
-                    {selectedShaman.tagline}
-                  </p>
-                </DialogHeader>
+                  <div className="lg:w-1/2 p-4 sm:p-6 lg:p-8 overflow-y-auto">
+                    <DialogHeader className="mb-4">
+                      <DialogTitle className="text-2xl sm:text-3xl lg:text-4xl font-bold">
+                        {selectedShaman.name}
+                      </DialogTitle>
+                      <p className="text-gray-600 font-medium text-sm sm:text-base">
+                        {selectedShaman.tagline}
+                      </p>
+                    </DialogHeader>
 
-                <div className="space-y-4">
-                  {selectedShaman.content.map((paragraph, index) => (
-                    <p key={index} className="text-sm sm:text-base text-gray-600 leading-relaxed">
-                      {paragraph}
-                    </p>
-                  ))}
-                  <blockquote className="mt-6 italic text-[#d99d6e] font-satisfy text-xl sm:text-2xl lg:text-3xl">
-                    {selectedShaman.quote}
-                  </blockquote>
+                    <div className="space-y-4">
+                      {selectedShaman.content.map((paragraph, index) => (
+                        <p
+                          key={index}
+                          className="text-sm sm:text-base text-gray-600 leading-relaxed"
+                        >
+                          {paragraph}
+                        </p>
+                      ))}
+                      <blockquote className="mt-6 italic text-[#d99d6e] font-satisfy text-xl sm:text-2xl lg:text-3xl">
+                        {selectedShaman.quote}
+                      </blockquote>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </div>
-          )}
-        </DialogContent>
-      </Dialog>
+              )
+            )}
+          </DialogContent>
+        </Dialog>
       </main>
     </>
   );
