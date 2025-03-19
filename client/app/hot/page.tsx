@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useSession } from "next-auth/react";
-
+import GifLoader from "@/components/ui/loader";
 export interface HotItem {
   _id: string;
   title: string;
@@ -17,7 +17,7 @@ const WhatsHot: React.FC = () => {
   const [hotItems, setHotItems] = useState<HotItem[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  
+
   // Get current year for API request
   const currentYear = new Date().getFullYear().toString();
   // Define the months we want to fetch data for (in reverse chronological order)
@@ -34,7 +34,7 @@ const WhatsHot: React.FC = () => {
       // Fetch data for each month in sequence
       for (const month of months) {
         const response = await fetch(
-          `${process.env.BACKEND_BASE_URL}/posts?month=${month}&year=${currentYear}`, 
+          `${process.env.BACKEND_BASE_URL}/posts?month=${month}&year=${currentYear}`,
           {
             headers: {
               Authorization: `Bearer ${session?.user?.token || ""}`,
@@ -51,7 +51,7 @@ const WhatsHot: React.FC = () => {
         // Add items from this month to our collection
         allItems = [...allItems, ...data];
       }
-      
+
       // No need to sort as months are already in desired order and items are added in that sequence
       setHotItems(allItems);
     } catch (err) {
@@ -76,7 +76,7 @@ const WhatsHot: React.FC = () => {
   if (isLoading) {
     return (
       <div className="flex justify-center items-center min-h-[60vh]">
-        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-gray-900"></div>
+        <GifLoader />
       </div>
     );
   }
@@ -163,14 +163,14 @@ const WhatsHot: React.FC = () => {
 const ItemContent: React.FC<{ item: HotItem }> = ({ item }) => {
   // Get the current month for comparison
   const currentMonth = new Date().toLocaleString("en-US", { month: "long" });
-  
+
   // Normalize the month from the database for consistent formatting
   const displayMonth = item.month || "";
   const displayYear = item.year || "";
-  
+
   // Check if this is the current month item
   const isCurrentMonth = displayMonth === currentMonth;
-  
+
   return (
     <div className="flex-1 space-y-2 sm:space-y-3 order-2 lg:order-1 px-2 sm:px-0 ">
       <div

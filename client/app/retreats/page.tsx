@@ -7,12 +7,14 @@ import "slick-carousel/slick/slick-theme.css";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Retreat } from "./types/Retreat";
+import GifLoader from "@/components/ui/loader"; // Import the GifLoader component
 
 const Retreats = () => {
   const [retreats, setRetreats] = useState<Retreat[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [isHovered, setIsHovered] = useState(false);
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [isLoading, setIsLoading] = useState(true); // Add loading state
   const sliderRef = useRef(null);
 
   const months = [
@@ -41,14 +43,14 @@ const Retreats = () => {
   const slickSettings = {
     dots: false,
     infinite: true,
-    speed: 1000, // Increased from 500 to match first example
+    speed: 1000,
     slidesToShow: 3,
     slidesToScroll: 1,
-    autoplay: true, // Changed to true to match first example
-    autoplaySpeed: 3000, // Added to match first example
-    pauseOnHover: true, // Added to match first example
-    beforeChange: (_, next) => setCurrentSlide(next), // Added to track current slide
-    arrows: false, // Removed default arrows as we'll use custom ones on hover
+    autoplay: true,
+    autoplaySpeed: 3000,
+    pauseOnHover: true,
+    beforeChange: (_, next) => setCurrentSlide(next),
+    arrows: false,
     responsive: [
       {
         breakpoint: 1440,
@@ -88,6 +90,7 @@ const Retreats = () => {
 
   useEffect(() => {
     const fetchRetreats = async () => {
+      setIsLoading(true); // Start loading
       try {
         const response = await fetch(
           `${process.env.BACKEND_BASE_URL}/retreats/byMonthandYear?year=${filterYear}&month=${filterMonth}`
@@ -107,11 +110,29 @@ const Retreats = () => {
         }
       } catch (err: any) {
         setError(err.message || "Failed to fetch retreats.");
+      } finally {
+        // Add a small delay to ensure smooth transition
+        setTimeout(() => {
+          setIsLoading(false); // End loading
+        }, 800);
       }
     };
 
     fetchRetreats();
   }, [filterYear, filterMonth]);
+
+  // If loading, show the full-page loader
+  if (isLoading) {
+    return (
+      <div className="fixed inset-0 flex items-center justify-center bg-white z-50">
+        <GifLoader
+          width={300}
+          height={300}
+          text="Loading shamanic retreats..."
+        />
+      </div>
+    );
+  }
 
   return (
     <div className="shamanic-retreats-container w-full">
