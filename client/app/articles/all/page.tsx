@@ -1,5 +1,5 @@
 "use client";
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import {
   LayoutGrid,
   List,
@@ -7,11 +7,13 @@ import {
   Calendar,
   ChevronLeft,
   ChevronRight,
+  Search,
 } from "lucide-react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import axios from "axios";
 import { PuffLoader } from "react-spinners";
+import debounce from "lodash/debounce";
 
 import {
   Select,
@@ -86,7 +88,10 @@ const AllArticles = () => {
   const currentDate = new Date();
   const [isGridView, setIsGridView] = useState(true);
   const [articles, setArticles] = useState<Article[]>([]);
+  const [filteredArticles, setFilteredArticles] = useState<Article[]>([]);
   const [loading, setLoading] = useState(true);
+  const [searchLoading, setSearchLoading] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
   const [month, setMonth] = useState<string>(
     (currentDate.getMonth() + 1).toString()
   );
@@ -95,6 +100,49 @@ const AllArticles = () => {
   );
   const [page, setPage] = useState<number>(1);
   const [totalPages, setTotalPages] = useState<number>(1);
+
+  // Debounced search function
+  const debouncedSearch = useCallback(
+    debounce(async (query: string) => {
+      if (!query.trim()) {
+        setFilteredArticles(articles);
+        return;
+      }
+
+      try {
+        setSearchLoading(true);
+        const response = await axios.get(
+          `${
+            process.env.BACKEND_BASE_URL
+          }/articles/search/articles?query=${encodeURIComponent(query)}`
+        );
+        if (response.data.success) {
+          setFilteredArticles(response.data.results);
+          setPage(1); // Reset to first page when search results change
+        }
+      } catch (error) {
+        console.error("Search error:", error);
+        // Fallback to original articles if search fails
+        setFilteredArticles(articles);
+      } finally {
+        setSearchLoading(false);
+      }
+    }, 300),
+    [articles]
+  );
+
+  // Handle search input
+  const handleSearchInput = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const query = e.target.value;
+    setSearchQuery(query);
+
+    if (!query.trim()) {
+      setFilteredArticles(articles);
+      return;
+    }
+
+    debouncedSearch(query);
+  };
 
   useEffect(() => {
     const fetchArticles = async () => {
@@ -111,6 +159,7 @@ const AllArticles = () => {
             },
           }
         );
+<<<<<<< HEAD
 
         // Ensure we're using the month and year directly from the backend response
         const articlesWithMonthYear = response.data.articles.map((article) => {
@@ -125,6 +174,10 @@ const AllArticles = () => {
         });
 
         setArticles(articlesWithMonthYear);
+=======
+        setArticles(response.data.articles);
+        setFilteredArticles(response.data.articles);
+>>>>>>> c770ff0b0e2f5c84da8fcdeb7cb621d8e85236cb
         setTotalPages(response.data.totalPages);
       } catch (error) {
         console.error("Error fetching articles:", error);
@@ -218,6 +271,23 @@ const AllArticles = () => {
         </div>
 
         <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
+          {/* Search Input */}
+          <div className="relative w-full sm:w-80">
+            <input
+              type="text"
+              placeholder="Search articles..."
+              value={searchQuery}
+              onChange={handleSearchInput}
+              className="w-full p-2 pl-10 border rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500"
+            />
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
+            {searchLoading && (
+              <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
+                <PuffLoader color="rgb(249 115 22)" size={20} />
+              </div>
+            )}
+          </div>
+          
           <div className="flex gap-2 w-full sm:w-auto">
             <Select value={month} onValueChange={(value) => setMonth(value)}>
               <SelectTrigger className="w-full sm:w-[140px] md:w-[180px]">
@@ -250,7 +320,7 @@ const AllArticles = () => {
             </Select>
           </div>
           <span className="text-sm md:text-base text-gray-600 whitespace-nowrap">
-            Showing {articles.length} Articles
+            Showing {filteredArticles.length} Articles
           </span>
         </div>
       </div>
@@ -268,7 +338,7 @@ const AllArticles = () => {
               : "flex flex-col gap-4"
           }
         >
-          {articles.map((article) => (
+          {filteredArticles.map((article) => (
             <div
               key={article._id}
               className={`p-4 md:p-5 overflow-hidden transition-all hover:shadow-lg shadow-md cursor-pointer hover:scale-[1.02]
