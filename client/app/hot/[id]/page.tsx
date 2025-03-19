@@ -3,6 +3,7 @@ import React, { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { useSession } from "next-auth/react";
 import Image from "next/image"; // Using Next.js Image for better optimization
+import GifLoader from "@/components/ui/loader";
 
 interface Section {
   _id: string;
@@ -96,13 +97,13 @@ const Divider = () => (
   <hr className="w-[90%] max-w-4xl mx-auto border-t border-gray-200 my-8 md:my-12 lg:my-16" />
 );
 
-const LoadingSpinner = () => (
-  <div className="flex justify-center items-center min-h-[50vh]">
-    <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-gray-900"></div>
-  </div>
-);
-
-const ErrorMessage = ({ error, onRetry }: { error: string, onRetry: () => void }) => (
+const ErrorMessage = ({
+  error,
+  onRetry,
+}: {
+  error: string;
+  onRetry: () => void;
+}) => (
   <div className="flex justify-center items-center min-h-[50vh]">
     <div className="text-center space-y-4 px-4">
       <p className="text-red-600">{error}</p>
@@ -122,6 +123,14 @@ const ItemDetail: React.FC = () => {
   const [item, setItem] = useState<HotItem | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
+  // Function to hide the global loader
+  const hideGlobalLoader = () => {
+    const globalLoader = document.getElementById("global-loader");
+    if (globalLoader) {
+      globalLoader.style.display = "none";
+    }
+  };
 
   const fetchItem = async () => {
     try {
@@ -147,6 +156,8 @@ const ItemDetail: React.FC = () => {
       setError(err instanceof Error ? err.message : "An error occurred");
     } finally {
       setIsLoading(false);
+      // Hide the global loader after data is loaded or when there's an error
+      hideGlobalLoader();
     }
   };
 
@@ -154,14 +165,23 @@ const ItemDetail: React.FC = () => {
     if (params.id) {
       fetchItem();
     }
+
+    // Component cleanup - hide the loader when component unmounts
+    return () => {
+      hideGlobalLoader();
+    };
   }, [params.id, session]);
 
   if (isLoading) {
-    return <LoadingSpinner />;
+    return (
+      <div className="flex justify-center items-center min-h-[50vh]">
+        <GifLoader width={200} height={200} text="Loading content..." />
+      </div>
+    );
   }
 
   if (error) {
-    return <ErrorMessage error={error} onRetry={() => window.location.reload()} />;
+    return <ErrorMessage error={error} onRetry={fetchItem} />;
   }
 
   if (!item) {
