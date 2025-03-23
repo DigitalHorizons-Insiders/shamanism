@@ -58,11 +58,8 @@ const AllQnA = () => {
     month: validMonths[new Date().getMonth()],
     page: 1,
     limit: 10,
-<<<<<<< HEAD
     isAnswered: "true", // Keep this as is, since we're only showing answered questions
-=======
     isAnswered: "true"
->>>>>>> c770ff0b0e2f5c84da8fcdeb7cb621d8e85236cb
   });
 
   const fetchQnas = async (page = 1) => {
@@ -104,12 +101,9 @@ const AllQnA = () => {
     if (qna.month) {
       return `${qna.month} issue`;
     }
-<<<<<<< HEAD
 
     // Fallback to extracting from createdAt if month isn't provided
-=======
     
->>>>>>> c770ff0b0e2f5c84da8fcdeb7cb621d8e85236cb
     try {
       const date = new Date(qna.createdAt);
       if (isNaN(date.getTime())) {
@@ -167,7 +161,6 @@ const AllQnA = () => {
             <span className="text-sm font-medium text-gray-600">
               {pagination.total} Questions
             </span>
-<<<<<<< HEAD
           </div>
 
           {/* Add Year and Month filters */}
@@ -190,11 +183,6 @@ const AllQnA = () => {
 
             {/* View toggle */}
             <div className="inline-flex bg-white rounded-lg shadow-sm border ml-auto">
-=======
-            
-            {/* View toggle moved here for better mobile layout */}
-            <div className="inline-flex bg-white rounded-lg shadow-sm border">
->>>>>>> c770ff0b0e2f5c84da8fcdeb7cb621d8e85236cb
               <button
                 className={cn(
                   "px-3 py-2 rounded-l-lg transition-all duration-200",
@@ -241,27 +229,11 @@ const AllQnA = () => {
           </div>
         </div>
 
-<<<<<<< HEAD
-        {loading ? (
-          <div className="flex justify-center items-center h-[60vh]">
-            <PuffLoader color="rgb(249 115 22)" size={60} />
-          </div>
-        ) : qnas.length === 0 ? (
-          <div className="flex justify-center items-center h-[60vh]">
-            <div className="text-center">
-              <p className="text-lg font-medium text-gray-500">
-                No questions found
-              </p>
-              <p className="text-sm text-gray-400 mt-2">
-                Try adjusting your filters
-              </p>
-=======
         {/* Results section */}
         <div id="results-container">
           {loading ? (
             <div className="flex justify-center items-center h-[60vh]">
               <PuffLoader color="rgb(249 115 22)" size={60} />
->>>>>>> c770ff0b0e2f5c84da8fcdeb7cb621d8e85236cb
             </div>
           ) : qnas.length === 0 ? (
             <div className="flex justify-center items-center h-[60vh]">
@@ -290,72 +262,7 @@ const AllQnA = () => {
                         : "flex flex-col sm:flex-row w-full"
                     )}
                   >
-<<<<<<< HEAD
-                    <Image
-                      src="/images/ask/yogi-maharaj-ask.jpeg"
-                      alt="Q&A illustration"
-                      fill
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      className="object-cover hover:scale-105 transition-transform duration-300"
-                      priority
-                    />
-                  </div>
-
-                  <CardContent className="flex-1 p-6">
-                    <div className="flex items-center gap-4 text-sm text-gray-500 mb-4">
-                      <div className="flex items-center gap-1.5">
-                        <User className="w-3.5 h-3.5" />
-                        <span>
-                          {qna.firstname} {qna.lastname || ""}
-                        </span>
-                      </div>
-                      <div className="flex items-center gap-1.5">
-                        <Calendar className="w-3.5 h-3.5" />
-                        <span>{getMonthIssue(qna)}</span>
-                      </div>
-                    </div>
-
-                    <h2 className="text-base font-semibold text-gray-900 mb-3 leading-relaxed">
-                      {qna.question}
-                    </h2>
-
-                    {qna.isAnswered && qna.answer && (
-                      <p className="text-sm text-gray-600 leading-relaxed line-clamp-3 hover:line-clamp-none transition-all duration-300">
-                        {qna.answer}
-                      </p>
-                    )}
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-
-            {/* Pagination Controls */}
-            {pagination.pages > 1 && (
-              <div className="flex justify-center mt-8">
-                <div className="flex items-center gap-2">
-                  <button
-                    onClick={() => handlePageChange(pagination.page - 1)}
-                    disabled={pagination.page === 1}
-                    className={cn(
-                      "p-2 rounded-md border",
-                      pagination.page === 1
-                        ? "text-gray-400 border-gray-200 cursor-not-allowed"
-                        : "text-gray-700 border-gray-300 hover:bg-gray-50"
-                    )}
-                  >
-                    <ChevronLeft className="w-4 h-4" />
-                  </button>
-
-                  {Array.from(
-                    { length: pagination.pages },
-                    (_, i) => i + 1
-                  ).map((page) => (
-                    <button
-                      key={page}
-                      onClick={() => handlePageChange(page)}
-=======
                     <div
->>>>>>> c770ff0b0e2f5c84da8fcdeb7cb621d8e85236cb
                       className={cn(
                         "relative",
                         !isGridView
@@ -363,25 +270,6 @@ const AllQnA = () => {
                           : "w-full aspect-[16/9]"
                       )}
                     >
-<<<<<<< HEAD
-                      {page}
-                    </button>
-                  ))}
-
-                  <button
-                    onClick={() => handlePageChange(pagination.page + 1)}
-                    disabled={pagination.page === pagination.pages}
-                    className={cn(
-                      "p-2 rounded-md border",
-                      pagination.page === pagination.pages
-                        ? "text-gray-400 border-gray-200 cursor-not-allowed"
-                        : "text-gray-700 border-gray-300 hover:bg-gray-50"
-                    )}
-                  >
-                    <ChevronRight className="w-4 h-4" />
-                  </button>
-                </div>
-=======
                       <Image
                         src="/images/ask/yogi-maharaj-ask.jpeg"
                         alt="Q&A illustration"
@@ -416,7 +304,6 @@ const AllQnA = () => {
                     </CardContent>
                   </Card>
                 ))}
->>>>>>> c770ff0b0e2f5c84da8fcdeb7cb621d8e85236cb
               </div>
 
               {/* Improved Pagination Controls */}
