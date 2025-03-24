@@ -74,7 +74,7 @@ export default function RootLayout({
             }}
           >
             <HashLoader color="#f97316" size={100} />
-            <p
+            {/* <p
               style={{
                 marginTop: "20px",
                 color: "#f97316",
@@ -83,7 +83,7 @@ export default function RootLayout({
               }}
             >
               Loading...
-            </p>
+            </p> */}
           </div>
 
           {/* Header */}
