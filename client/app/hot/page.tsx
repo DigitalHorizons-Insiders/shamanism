@@ -61,17 +61,9 @@ const WhatsHot: React.FC = () => {
     }
   };
 
-  // Memoize the fetchHotItems function to avoid re-creating it on every render
-  const memoizedFetchHotItems = React.useCallback(() => {
-    if (session) {
-      fetchHotItems();
-    }
-  }, [session, currentYear]);
-
-  // Use the memoized function in useEffect with only the function as a dependency
   useEffect(() => {
-    memoizedFetchHotItems();
-  }, [memoizedFetchHotItems]);
+    fetchHotItems();
+  }, []);
 
   if (isLoading) {
     return (
