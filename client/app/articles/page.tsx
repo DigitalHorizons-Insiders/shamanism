@@ -9,7 +9,7 @@ import { format } from "date-fns";
 import { enUS } from "date-fns/locale";
 import Link from "next/link";
 import { Book, FileText, Mic, Video, CircleChevronRight } from "lucide-react";
-
+import GifLoader from "@/components/ui/loader";
 // Constants for heights
 const heights = {
   odd: {
@@ -428,7 +428,9 @@ const Articles = () => {
           </div>
 
           {isLoading ? (
-            <div className="text-gray-300 text-center">Loading...</div>
+            <div className="flex justify-center items-center py-16">
+              <GifLoader />
+            </div>
           ) : (
             <>
               {activeItem === "Articles" && (
