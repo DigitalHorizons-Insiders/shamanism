@@ -6,7 +6,7 @@ function ZodiacSign() {
   const [selectedSign, setSelectedSign] = React.useState("Leo");
 
   return (
-    <div className="min-h-screen bg-[#f9f9f7] py-20">
+    <div className="min-h-screen bg-[#f9f9f7] py-20 pt-20 md:pt-[10rem] mx-auto px-4 md:p-10">
       <div className="max-w-[90rem] xl:w-[70rem] 2xl:w-[90rem] mx-auto px-4">
         <header className="text-center mb-16">
           <h1 className="font-primary text-xl md:text-5xl xl:text-4xl 2xl:text-5xl font-medium mb-3 tracking-tight">
@@ -32,7 +32,6 @@ function ZodiacSign() {
             style={{
               backgroundImage: "url('/images/astrology/astrology-bg.png')",
               opacity: 0.3,
-
             }}
           ></div>
 
