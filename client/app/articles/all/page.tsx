@@ -222,7 +222,7 @@ const AllArticles = () => {
   };
 
   return (
-    <div className="container ">
+    <div className="container mt-20 md:mt-[10rem] mx-auto px-4 md:p-10">
       {/* Filters */}
       <div className="flex flex-col gap-4 mb-6">
         <div className="flex justify-between items-center">
@@ -270,7 +270,7 @@ const AllArticles = () => {
               </div>
             )}
           </div>
-
+          
           <div className="flex gap-2 w-full sm:w-auto">
             <Select value={month} onValueChange={(value) => setMonth(value)}>
               <SelectTrigger className="w-full sm:w-[140px] md:w-[180px]">
