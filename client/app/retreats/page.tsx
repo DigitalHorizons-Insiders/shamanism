@@ -8,7 +8,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Retreat } from "./types/Retreat";
 import GifLoader from "@/components/ui/loader"; // Import the GifLoader component
-
+import { getRetreats } from "@/app/services/retreats/getRetreats";
 const Retreats = () => {
   const [retreats, setRetreats] = useState<Retreat[]>([]);
   const [error, setError] = useState<string | null>(null);
@@ -89,36 +89,23 @@ const Retreats = () => {
   };
 
   useEffect(() => {
-    const fetchRetreats = async () => {
+    const fetchRetreatsData = async () => {
       setIsLoading(true); // Start loading
-      try {
-        const response = await fetch(
-          `${process.env.BACKEND_BASE_URL}/retreats/byMonthandYear?year=${filterYear}&month=${filterMonth}`
-        );
 
-        if (!response.ok) {
-          throw new Error(`Error: ${response.status}`);
-        }
+      // Use the imported getRetreats function
+      const { retreats: fetchedRetreats, error: fetchError } =
+        await getRetreats(filterYear, filterMonth);
 
-        const { success, data } = await response.json();
+      setRetreats(fetchedRetreats);
+      setError(fetchError);
 
-        if (success) {
-          setRetreats(data);
-          console.log(data);
-        } else {
-          setError("Failed to fetch retreats data.");
-        }
-      } catch (err: any) {
-        setError(err.message || "Failed to fetch retreats.");
-      } finally {
-        // Add a small delay to ensure smooth transition
-        setTimeout(() => {
-          setIsLoading(false); // End loading
-        }, 800);
-      }
+      // Add a small delay to ensure smooth transition
+      setTimeout(() => {
+        setIsLoading(false); // End loading
+      }, 800);
     };
 
-    fetchRetreats();
+    fetchRetreatsData();
   }, [filterYear, filterMonth]);
 
   // If loading, show the full-page loader
@@ -126,8 +113,8 @@ const Retreats = () => {
     return (
       <div className="fixed inset-0 flex items-center justify-center bg-white z-50">
         <GifLoader
-          width={300}
-          height={300}
+          width={600}
+          height={600}
           text="Loading shamanic retreats..."
         />
       </div>

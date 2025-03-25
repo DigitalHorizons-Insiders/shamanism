@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import axios from "axios";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import {
@@ -11,29 +10,10 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { toast } from "sonner";
 import YearMonthSelector from "@/components/ui/YearMonthSelector";
 import { useSession } from "next-auth/react";
-
-// Types
-interface AskShaman {
-  _id?: string;
-  firstname?: string;
-  lastname?: string;
-  country?: string;
-  city?: string;
-  email?: string;
-  question: string;
-  answer?: string;
-  createdAt?: string;
-  isAnswered: boolean;
-}
-
-interface QnaSearchFilter {
-  isAnswered: string;
-  month: string;
-  year: string;
-}
+import { searchQuestions, updateAnswer, deleteQuestion } from "@/ask/getAsk";
+import { AskShaman, initialFilters, QnaSearchFilter } from "@/ask/types";
 
 // InlineEditableAnswer Component
 function InlineEditableAnswer({
@@ -87,28 +67,6 @@ function InlineEditableAnswer({
   );
 }
 
-export const validMonths = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
-
-const initialFilters = {
-  isAnswered: "false",
-  month: validMonths[new Date().getMonth()],
-  year: String(new Date().getFullYear()),
-};
-
-// Main Page Component
 export default function Page() {
   const [questions, setQuestions] = useState<AskShaman[]>([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -117,74 +75,40 @@ export default function Page() {
   const { data: session } = useSession();
 
   const fetchQuestions = async () => {
-    try {
-      setIsLoading(true);
-      const response = await axios.post(
-        `${process.env.BACKEND_BASE_URL}/qna/search`,
-        filters
-      );
-
-      if (response.status === 200 && response.data.success) {
-        setQuestions(response.data.data);
-      }
-    } catch (error) {
-      toast.error("Failed to fetch questions");
-      console.error("Fetch error:", error);
-    } finally {
-      setIsLoading(false);
-    }
+    setIsLoading(true);
+    const data = await searchQuestions(filters);
+    setQuestions(data);
+    setIsLoading(false);
   };
 
-  const submitAnswer = async (questionId: string, newAnswer: string) => {
-    try {
-      setSubmittingId(questionId);
-      const response = await axios.put(
-        `${process.env.BACKEND_BASE_URL}/qna/updateqna/${questionId}`,
-        {
-          answer: newAnswer,
-          isAnswered: true,
-        },
-        {
-          headers: {
-            Authorization: `Bearer ${session?.user?.token || ""}`,
-          },
-        }
-      );
+  const handleSubmitAnswer = async (questionId: string, newAnswer: string) => {
+    setSubmittingId(questionId);
+    const success = await updateAnswer(
+      questionId,
+      newAnswer,
+      session?.user?.token || ""
+    );
 
-
-      if (response.status === 200 && response.data.success) {
-        await fetchQuestions();
-        toast.success("Answer updated successfully");
-      }
-    } catch (error) {
-      toast.error("Failed to update answer");
-      console.error("Submit error:", error);
-    } finally {
-      setSubmittingId(null);
+    if (success) {
+      await fetchQuestions();
     }
+
+    setSubmittingId(null);
   };
 
-  const deleteQuestion = async (questionId: string) => {
+  const handleDeleteQuestion = async (questionId: string) => {
     if (!window.confirm("Are you sure you want to delete this question?")) {
       return;
     }
 
-    try {
-      setIsLoading(true);
-      const response = await axios.delete(
-        `${process.env.BACKEND_BASE_URL}/qna/deleteqna/${questionId}`
-      );
+    setIsLoading(true);
+    const success = await deleteQuestion(questionId);
 
-      if (response.status === 200 && response.data.success) {
-        await fetchQuestions();
-        toast.success("Question deleted successfully");
-      }
-    } catch (error) {
-      toast.error("Failed to delete question");
-      console.error("Delete error:", error);
-    } finally {
-      setIsLoading(false);
+    if (success) {
+      await fetchQuestions();
     }
+
+    setIsLoading(false);
   };
 
   useEffect(() => {
@@ -257,7 +181,9 @@ export default function Page() {
                   <Button
                     variant="destructive"
                     size="sm"
-                    onClick={() => question._id && deleteQuestion(question._id)}
+                    onClick={() =>
+                      question._id && handleDeleteQuestion(question._id)
+                    }
                   >
                     Delete
                   </Button>
@@ -273,7 +199,8 @@ export default function Page() {
                   <InlineEditableAnswer
                     initialValue={question.answer || ""}
                     onSave={(newAnswer) =>
-                      question._id && submitAnswer(question._id, newAnswer)
+                      question._id &&
+                      handleSubmitAnswer(question._id, newAnswer)
                     }
                     isSubmitting={submittingId === question._id}
                   />
