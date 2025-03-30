@@ -1,27 +1,15 @@
-
 "use client";
 
 import React, { useEffect, useState } from "react";
 import { Card } from "@/components/ui/card";
 import Link from "next/link";
-import axios from "axios";
 import { toast } from "sonner";
 import { CircleChevronRight } from "lucide-react";
-import GifLoader from "@/components/ui/loader"; // Make sure this path is correct
+import GifLoader from "@/components/ui/loader";
+import { AskShaman as AskShamanType } from "@/app/services/ask/types";
+import { askShamanService } from "@/app/services/ask/getAsk";
 
-interface AskShaman {
-  _id?: string;
-  firstname?: string;
-  lastname?: string;
-  country?: string;
-  city?: string;
-  email?: string;
-  question: string;
-  answer?: string;
-  createdAt?: "";
-}
-
-const initalData: AskShaman = {
+const initialData: AskShamanType = {
   firstname: "",
   lastname: "",
   country: "",
@@ -33,9 +21,9 @@ const initalData: AskShaman = {
 const AskShaman = () => {
   // Initial loading state is true by default
   const [isContentReady, setIsContentReady] = useState(false);
-  const [formData, setFormData] = useState<AskShaman>(initalData);
+  const [formData, setFormData] = useState<AskShamanType>(initialData);
   const [isLoading, setIsLoading] = useState(false);
-  const [qnas, setQnas] = useState([]);
+  const [qnas, setQnas] = useState<AskShamanType[]>([]);
   const [isExpanded, setIsExpanded] = useState({
     id: "",
     expanded: false,
@@ -54,10 +42,7 @@ const AskShaman = () => {
     toast.loading("Submitting your question...");
 
     try {
-      const response = await axios.post<AskShaman>(
-        `${process.env.BACKEND_BASE_URL}/qna/`,
-        formData
-      );
+      const response = await askShamanService.submitQuestion(formData);
 
       if (response.status === 201) {
         await fetchQnas();
@@ -73,7 +58,7 @@ const AskShaman = () => {
       console.error("Error submitting question:", error);
     } finally {
       setIsLoading(false);
-      setFormData(initalData);
+      setFormData(initialData);
     }
   };
 
@@ -84,14 +69,12 @@ const AskShaman = () => {
       });
       const currentYear = new Date().getFullYear();
 
-      const response = await axios.post(
-        `${process.env.BACKEND_BASE_URL}/qna/search`,
-        {
-          month: currentMonth.toString(),
-          year: currentYear.toString(),
-          isAnswered: true,
-        }
-      );
+      const response = await askShamanService.searchQnas({
+        month: currentMonth.toString(),
+        year: currentYear.toString(),
+        isAnswered: true,
+      });
+      
       if (response.status === 200) {
         setQnas(response.data.data);
       }
@@ -297,7 +280,7 @@ const AskShaman = () => {
             {/* QNA Cards */}
             <div className="mb-8">
               {qnas.length > 0 ? (
-                qnas.map((qna: AskShaman, index) => (
+                qnas.map((qna: AskShamanType, index) => (
                   <Card
                     key={index}
                     className="container px-4 sm:px-[2rem] py-4 sm:py-[2rem] mb-4 sm:mb-[2rem] shadow-sm hover:shadow-md transition-transform duration-300 ease-in-out cursor-pointer"

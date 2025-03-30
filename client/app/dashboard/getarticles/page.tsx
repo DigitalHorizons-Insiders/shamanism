@@ -29,14 +29,23 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { ClipLoader } from "react-spinners";
-import axios from "axios";
 import { useSession } from "next-auth/react";
 import { FaTrashAlt, FaEdit } from "react-icons/fa";
 import { Maximize2, Minimize2 } from "lucide-react";
 import debounce from "lodash/debounce";
+import { Article, ArticleFormData } from "@/app/services/dashboard/getarticles/types";
+import { articlesApi, setAuthToken, uploadFile } from "@/app/services/dashboard/getarticles/api";
 
 // Enhanced FullScreen Editor Component with Auto-Save
-const FullScreenHtmlEditor = ({
+interface FullScreenHtmlEditorProps {
+  value: string;
+  onChange: (value: string) => void;
+  onClose: () => void;
+  onUpdate: () => Promise<void>;
+  isLoading: boolean;
+}
+
+const FullScreenHtmlEditor: React.FC<FullScreenHtmlEditorProps> = ({
   value,
   onChange,
   onClose,
@@ -45,7 +54,7 @@ const FullScreenHtmlEditor = ({
 }) => {
   // Create a debounced version of the complete update function
   const debouncedFullUpdate = useCallback(
-    debounce(async (newContent) => {
+    debounce(async (newContent: string) => {
       onChange(newContent); // Update parent state
       await onUpdate(); // This triggers handleUpdateSubmit which updates backend and frontend
     }, 1000),
@@ -58,14 +67,14 @@ const FullScreenHtmlEditor = ({
     };
   }, [debouncedFullUpdate]);
 
-  const handleContentChange = (e: { target: { value: any } }) => {
+  const handleContentChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     const newContent = e.target.value;
     onChange(newContent); // Update immediately for smooth typing
     debouncedFullUpdate(newContent); // Trigger the full update after debounce
   };
 
   useEffect(() => {
-    const handleKeyPress = (e: { key: string }) => {
+    const handleKeyPress = (e: KeyboardEvent) => {
       if (e.key === "ArrowLeft") {
         onClose();
       }
@@ -124,7 +133,13 @@ const FullScreenHtmlEditor = ({
 };
 
 // Article Card Component
-const ArticleCard = ({ article, onUpdate, onDelete }) => (
+interface ArticleCardProps {
+  article: Article;
+  onUpdate: (article: Article) => void;
+  onDelete: (id: string) => void;
+}
+
+const ArticleCard: React.FC<ArticleCardProps> = ({ article, onUpdate, onDelete }) => (
   <Card className="h-full flex flex-col">
     <CardHeader className="space-y-2">
       <div className="h-40 relative rounded-t-lg overflow-hidden">
@@ -192,15 +207,15 @@ const ArticleCard = ({ article, onUpdate, onDelete }) => (
 );
 
 // Main ArticlesManagement Component
-const ArticlesManagement = () => {
-  const [articles, setArticles] = useState([]);
+const ArticlesManagement: React.FC = () => {
+  const [articles, setArticles] = useState<Article[]>([]);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [loading, setLoading] = useState(false);
-  const [selectedArticle, setSelectedArticle] = useState(null);
+  const [selectedArticle, setSelectedArticle] = useState<Article | null>(null);
   const [showUpdateDialog, setShowUpdateDialog] = useState(false);
   const [isFullScreen, setIsFullScreen] = useState(false);
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState<ArticleFormData>({
     heading: "",
     subHeading: "",
     author: "",
@@ -213,8 +228,13 @@ const ArticlesManagement = () => {
   const [htmlContent, setHtmlContent] = useState("");
   const { data: session } = useSession();
 
+  // Set auth token whenever session changes
   useEffect(() => {
-    const handleKeyPress = (e) => {
+    setAuthToken(session?.user?.token);
+  }, [session]);
+
+  useEffect(() => {
+    const handleKeyPress = (e: KeyboardEvent) => {
       if (e.key === "ArrowRight" && showUpdateDialog && !isFullScreen) {
         handleEnterFullScreen();
       }
@@ -229,14 +249,12 @@ const ArticlesManagement = () => {
     };
   }, [showUpdateDialog, isFullScreen]);
 
-  const fetchArticles = async (page) => {
+  const fetchArticles = async (page: number) => {
     setLoading(true);
     try {
-      const response = await axios.get(
-        `${process.env.BACKEND_BASE_URL}/articles/?page=${page}&limit=6`
-      );
-      setArticles(response.data.articles);
-      setTotalPages(response.data.totalPages);
+      const response = await articlesApi.getArticles(page, 6);
+      setArticles(response.articles);
+      setTotalPages(response.totalPages);
       setCurrentPage(page);
     } catch (error) {
       console.error("Error fetching articles:", error);
@@ -244,25 +262,34 @@ const ArticlesManagement = () => {
     setLoading(false);
   };
 
+  // Fetch a single article by ID
+  const fetchArticleById = async (id: string) => {
+    setLoading(true);
+    try {
+      const article = await articlesApi.getArticleById(id);
+      return article;
+    } catch (error) {
+      console.error(`Error fetching article with ID ${id}:`, error);
+      return null;
+    } finally {
+      setLoading(false);
+    }
+  };
+
   useEffect(() => {
     fetchArticles(1);
   }, []);
 
-  const handleDelete = async (id) => {
+  const handleDelete = async (id: string) => {
     try {
-      await axios.delete(`${process.env.BACKEND_BASE_URL}/articles/${id}`, {
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${session?.user?.token || ""}`,
-        },
-      });
+      await articlesApi.deleteArticle(id);
       fetchArticles(currentPage);
     } catch (error) {
       console.error("Error deleting article:", error);
     }
   };
 
-  const handleUpdate = (article) => {
+  const handleUpdate = (article: Article) => {
     setSelectedArticle(article);
     setFormData({
       heading: article.heading,
@@ -278,24 +305,18 @@ const ArticlesManagement = () => {
     setShowUpdateDialog(true);
   };
 
-  const handleUpdateSubmit = async (e = null) => {
+  const handleUpdateSubmit = async (e: React.FormEvent | null = null) => {
     if (e) e.preventDefault();
+    if (!selectedArticle) return;
+    
     setLoading(true);
     try {
-      const updatedData = {
+      const updatedData: ArticleFormData = {
         ...formData,
         htmlContent: htmlContent,
       };
-      await axios.put(
-        `${process.env.BACKEND_BASE_URL}/articles/${selectedArticle?._id}`,
-        updatedData,
-        {
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${session?.user?.token || ""}`,
-          },
-        }
-      );
+      
+      await articlesApi.updateArticle(selectedArticle._id, updatedData);
 
       if (!isFullScreen) {
         setShowUpdateDialog(false);
@@ -308,57 +329,19 @@ const ArticlesManagement = () => {
     setLoading(false);
   };
 
-  const handleFileChange = async (e, field) => {
+  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>, field: keyof ArticleFormData) => {
     const file = e.target.files?.[0];
-    if (file) {
-      const formData = new FormData();
-      formData.append("file", file);
-      formData.append("type", "article");
-
+    if (file && session?.user?.token) {
       try {
-        const response = await fetch(
-          `${process.env.BACKEND_BASE_URL}/file/upload`,
-          {
-            method: "POST",
-            body: formData,
-            headers: {
-              Accept: "text/event-stream",
-              Authorization: `Bearer ${session?.user?.token || ""}`,
-            },
-          }
-        );
-
-        if (!response.ok) throw new Error("Network response was not ok");
-
-        const reader = response.body?.getReader();
-        const decoder = new TextDecoder("utf-8");
-
-        while (true) {
-          const { done, value } = await reader.read();
-          if (done) break;
-
-          const chunk = decoder.decode(value, { stream: true });
-          const lines = chunk.split("\n\n");
-
-          for (const line of lines) {
-            if (line.startsWith("data: ")) {
-              const data = JSON.parse(line.slice(6));
-              if (data.status === "complete") {
-                setFormData((prev) => ({ ...prev, [field]: data.url }));
-                break;
-              } else if (data.status === "error") {
-                console.error(data.message);
-              }
-            }
-          }
-        }
+        const fileUrl = await uploadFile(file, "article", session.user.token);
+        setFormData((prev) => ({ ...prev, [field]: fileUrl }));
       } catch (error) {
         console.error(`Upload failed: ${error.message}`);
       }
     }
   };
 
-  const handleInputChange = (field, value) => {
+  const handleInputChange = (field: keyof ArticleFormData, value: string) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
   };
 

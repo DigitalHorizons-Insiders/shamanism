@@ -1,18 +1,13 @@
+"use client";
+
 import React, { useState, ChangeEvent, FormEvent, useEffect } from "react";
-import axios from "axios";
 import { usePathname } from "next/navigation";
 import { toast, Toaster } from "sonner";
 import { MdOutlineCancel } from "react-icons/md";
 
-export interface SubscriptionStatus {
-  message: string;
-  type: "success" | "error" | "";
-}
-
-const initialStatus: SubscriptionStatus = {
-  message: "",
-  type: "",
-};
+// Import types and API functions from separate files
+import { SubscriptionStatus, initialStatus } from "@/app/services/components/NewsletterSubscriptionSticky/types";
+import { subscribeToNewsletter } from "@/app/services/components/NewsletterSubscriptionSticky/api";
 
 const NewsletterSubscriptionSticky: React.FC = () => {
   const pathname = usePathname();
@@ -44,19 +39,8 @@ const NewsletterSubscriptionSticky: React.FC = () => {
     toast.loading("Subscribing...");
 
     try {
-      const response = await axios.post<{ message: string }>(
-        `${process.env.BACKEND_BASE_URL}/subscribers/add_subscriber`,
-        { email },
-        {
-          headers: {
-            "Content-Type": "application/json",
-          },
-        }
-      );
+      await subscribeToNewsletter(email);
 
-      if (response.status !== 200) {
-        toast.error("Subscription failed. Error: " + response?.data?.message);
-      }
       setStatus({
         message:
           "The spirits have acknowledged your presence. Thank you for subscribing!",
@@ -66,7 +50,7 @@ const NewsletterSubscriptionSticky: React.FC = () => {
       toast.success(
         "The spirits have acknowledged your presence. Thank you for subscribing!"
       );
-    } catch (error) {
+    } catch (error: any) {
       setStatus({
         message:
           error?.response?.data?.message ||
@@ -89,10 +73,12 @@ const NewsletterSubscriptionSticky: React.FC = () => {
   };
 
   useEffect(() => {
-    if (status) {
-      setTimeout(() => {
+    if (status.message) {
+      const timer = setTimeout(() => {
         setStatus(initialStatus);
       }, 2000);
+
+      return () => clearTimeout(timer);
     }
   }, [status]);
 
@@ -116,8 +102,9 @@ const NewsletterSubscriptionSticky: React.FC = () => {
         <MdOutlineCancel className="text-white w-6 h-6" size={16} />
       </button>
       <div
-        className={`max-w-4xl ${status.type === "success" ? "hidden" : "block"
-          } mx-auto relative`}
+        className={`max-w-4xl ${
+          status.type === "success" ? "hidden" : "block"
+        } mx-auto relative`}
       >
         <form
           onSubmit={handleSubmit}

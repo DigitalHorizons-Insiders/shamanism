@@ -12,19 +12,27 @@ import {
 } from "@/components/ui/select";
 import YearMonthSelector from "@/components/ui/YearMonthSelector";
 import { useSession } from "next-auth/react";
-import { searchQuestions, updateAnswer, deleteQuestion } from "@/ask/getAsk";
-import { AskShaman, initialFilters, QnaSearchFilter } from "@/ask/types";
+
+// Import from our separated files
+import {
+  AskShaman,
+  initialFilters,
+  QnaSearchFilter,
+  InlineEditableAnswerProps,
+  YearMonthSelection
+} from "@/app/services/dashboard/ask/types";
+import {
+  searchQuestions,
+  updateAnswer,
+  deleteQuestion,
+} from "@/app/services/dashboard/ask/askApi";
 
 // InlineEditableAnswer Component
 function InlineEditableAnswer({
   initialValue,
   onSave,
   isSubmitting,
-}: {
-  initialValue: string;
-  onSave: (value: string) => void;
-  isSubmitting: boolean;
-}) {
+}: InlineEditableAnswerProps) {
   const [value, setValue] = useState(initialValue);
   const [hasChanged, setHasChanged] = useState(false);
 
@@ -67,7 +75,7 @@ function InlineEditableAnswer({
   );
 }
 
-export default function Page() {
+export default function AskShamanPage() {
   const [questions, setQuestions] = useState<AskShaman[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [submittingId, setSubmittingId] = useState<string | null>(null);
@@ -115,6 +123,14 @@ export default function Page() {
     fetchQuestions();
   }, [filters]);
 
+  const handleYearMonthSelection = (selection: YearMonthSelection) => {
+    setFilters((prev) => ({
+      ...prev,
+      year: selection.year,
+      month: selection.month,
+    }));
+  };
+
   return (
     <div className="px-6 pb-6 max-w-7xl mx-auto mt-14">
       <div className="mb-6 flex flex-wrap gap-4 items-center">
@@ -138,13 +154,7 @@ export default function Page() {
           </Select>
         </div>
         <YearMonthSelector
-          onSelection={({ year, month }) => {
-            setFilters((prev) => ({
-              ...prev,
-              year,
-              month,
-            }));
-          }}
+          onSelection={handleYearMonthSelection}
           currentYear={filters.year}
           currentMonth={filters.month}
           disabled={false}

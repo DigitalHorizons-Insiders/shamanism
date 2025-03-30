@@ -1,14 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import axios from "axios";
 import { LuSend } from "react-icons/lu";
 import { toast, Toaster } from "sonner";
-import { SubscriptionStatus } from "./NewsletterSubscriptionSticky";
 
-const NewsletterSubscription = () => {
-  const [email, setEmail] = useState("");
-  const [isButtonDisabled, setIsButtonDisabled] = useState(false);
+// Import from separate type and API files
+import { SubscriptionStatus, NewsletterSubscriptionProps } from "@/app/services/components/NewsletterSubscription/types";
+import { subscribeToNewsletter } from "@/app/services/components/NewsletterSubscription/api";
+
+const NewsletterSubscription: React.FC<NewsletterSubscriptionProps> = () => {
+  const [email, setEmail] = useState<string>("");
+  const [isButtonDisabled, setIsButtonDisabled] = useState<boolean>(false);
   const [status, setStatus] = useState<SubscriptionStatus>({
     message: "",
     type: "",
@@ -26,21 +28,9 @@ const NewsletterSubscription = () => {
     toast.loading("Subscribing...");
 
     try {
-      const response = await axios.post<{ message: string }>(
-        `${process.env.BACKEND_BASE_URL}/subscribers/add_subscriber`,
-        { email },
-        {
-          headers: {
-            "Content-Type": "application/json",
-          },
-        }
-      );
+      const response = await subscribeToNewsletter(email);
       setEmail("");
-
-      if (response.status !== 200) {
-        toast.dismiss();
-        toast.error("Subscription failed. Error: " + response?.data?.message);
-      }
+      
       toast.dismiss();
       toast.success(
         "The spirits have acknowledged your presence. Thank you for subscribing!"
@@ -50,8 +40,18 @@ const NewsletterSubscription = () => {
           "The spirits have acknowledged your presence. Thank you for subscribing!",
         type: "success",
       });
-    } catch (error) {
+    } catch (error: any) {
       toast.dismiss();
+      
+      // Check for specific error about already subscribed
+      if (
+        error?.response?.data?.message &&
+        error?.response?.data?.message === "Subscriber already exists"
+      ) {
+        toast.error("You are already subscribed to our newsletter.");
+        return;
+      }
+      
       toast.error("Subscription failed. Please try again.");
     } finally {
       setIsButtonDisabled(false);

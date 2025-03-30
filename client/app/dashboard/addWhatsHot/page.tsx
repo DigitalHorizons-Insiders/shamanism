@@ -1,17 +1,18 @@
 "use client"
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Loader2, X, ImagePlus } from 'lucide-react';
 import { useSession } from 'next-auth/react';
-import { Item, Post } from '../editWhatshot/interface';
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Separator } from "@/components/ui/separator";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
-
+// Import from our separated files
+import { Post, Item, LoadingState, UploadResponse } from '@/app/services/dashboard/addWhatsHot/types';
+import { createPost, uploadFile } from '@/app/services/dashboard/addWhatsHot/apiWhatsHot';
 
 export default function PostForm() {
     const [post, setPost] = useState<Post>({
@@ -24,73 +25,38 @@ export default function PostForm() {
         sections: [],
     });
     const [items, setItems] = useState<Item[]>([]);
-    const [loading, setLoading] = useState<{ [key: string]: boolean }>({});
+    const [loading, setLoading] = useState<LoadingState>({});
     const { data: session } = useSession();
 
     const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>, itemIndex?: number) => {
         const file = e.target.files?.[0];
-        if (file) {
-            const loadingKey = itemIndex !== undefined ? `item-${itemIndex}` : 'main';
-            setLoading(prev => ({ ...prev, [loadingKey]: true }));
+        if (!file) return;
 
-            const formData = new FormData();
-            formData.append('file', file);
-            formData.append("type", "retreats");
+        const loadingKey = itemIndex !== undefined ? `item-${itemIndex}` : 'main';
+        setLoading(prev => ({ ...prev, [loadingKey]: true }));
 
-            let uploadedUrl: string | undefined;
-
-            try {
-                const response = await fetch(`${process.env.BACKEND_BASE_URL}/file/upload`, {
-                    method: "POST",
-                    body: formData,
-                    headers: {
-                        Accept: "text/event-stream",
-                        Authorization: `Bearer ${session?.user?.token || ""}`,
-                    },
-                });
-
-                if (!response.ok) {
-                    throw new Error("Upload failed");
+        try {
+            const imageUrl = await uploadFile(
+                file,
+                session?.user?.token,
+                "retreats",
+                (data: UploadResponse) => {
+                    // You could use the progress data here if needed
+                    console.log(data);
                 }
+            );
 
-                const reader = response.body?.getReader();
-                const decoder = new TextDecoder("utf-8");
-
-                while (true) {
-                    const { done, value } = await reader!.read();
-                    if (done) break;
-
-                    const chunk = decoder.decode(value, { stream: true });
-                    const lines = chunk.split("\n\n");
-
-                    lines.forEach((line) => {
-                        if (line.startsWith("data: ")) {
-                            const data = JSON.parse(line.slice(6));
-                            if (data.status === "complete") {
-                                uploadedUrl = data.url;
-
-                                setLoading(prev => ({ ...prev, [loadingKey]: false }));
-
-                                if (itemIndex !== undefined) {
-                                    const newItems = [...items];
-                                    newItems[itemIndex].image = uploadedUrl;
-                                    setItems(newItems);
-                                } else {
-                                    setPost({ ...post, coverImage: uploadedUrl });
-                                }
-                            } else if (data.status === "error") {
-                                setLoading(prev => ({ ...prev, [loadingKey]: false }));
-                                console.log(data.message);
-                            }
-                        }
-                    });
-                }
-            } catch (error) {
-                setLoading(prev => ({ ...prev, [loadingKey]: false }));
-                console.log(error instanceof Error ? error.message : "Upload failed");
-            } finally {
-                setLoading(prev => ({ ...prev, [loadingKey]: false }));
+            if (itemIndex !== undefined) {
+                const newItems = [...items];
+                newItems[itemIndex].image = imageUrl;
+                setItems(newItems);
+            } else {
+                setPost({ ...post, coverImage: imageUrl });
             }
+        } catch (error) {
+            console.log(error instanceof Error ? error.message : "Upload failed");
+        } finally {
+            setLoading(prev => ({ ...prev, [loadingKey]: false }));
         }
     };
 
@@ -109,24 +75,12 @@ export default function PostForm() {
         setItems(items.filter((_, i) => i !== index));
     };
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        submit({ ...post, sections: items });
-    };
-
-    const submit = async (post: Post) => {
         try {
-            const response = await fetch(`${process.env.BACKEND_BASE_URL}/posts`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    Authorization: `Bearer ${session?.user?.token || ""}`,
-                },
-                body: JSON.stringify(post),
-            });
-
-            if (!response.ok) throw new Error('Failed to post post');
+            await createPost({ ...post, sections: items }, session?.user?.token);
             console.log('Post created successfully');
+            // Reset form after successful submission
             setPost({
                 month: "",
                 year: "",
@@ -135,7 +89,7 @@ export default function PostForm() {
                 body: "",
                 coverImage: "",
                 sections: [],
-            })
+            });
             setItems([]);
         } catch (error) {
             console.error('Error:', error);
@@ -165,10 +119,10 @@ export default function PostForm() {
 
                         </div>
                         <div className="space-y-2">
-                            <Label htmlFor="releaseMonth">Release Year</Label>
+                            <Label htmlFor="releaseYear">Release Year</Label>
                             <Input
                                 type="text"
-                                id="releaseMonth"
+                                id="releaseYear"
                                 value={post.year}
                                 onChange={(e) => setPost({ ...post, year: e.target.value })}
                                 className="focus:ring-1 focus:ring-gray-200 "
@@ -201,9 +155,9 @@ export default function PostForm() {
                         </div>
 
                         <div className="space-y-2">
-                            <Label htmlFor="description">Body</Label>
+                            <Label htmlFor="body">Body</Label>
                             <Textarea
-                                id="description"
+                                id="body"
                                 value={post.body}
                                 onChange={(e) => setPost({ ...post, body: e.target.value })}
                                 className="min-h-[80px] focus:ring-1 focus:ring-gray-200"
@@ -414,9 +368,8 @@ export default function PostForm() {
             <Separator />
 
             <div className="flex justify-end space-x-4 pt-4">
-
                 <Button type="submit" className="bg-black hover:bg-gray-800">
-                    Create Retreat
+                    Create Post
                 </Button>
             </div>
         </form>

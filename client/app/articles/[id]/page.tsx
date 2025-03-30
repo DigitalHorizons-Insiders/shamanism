@@ -2,35 +2,12 @@
 
 import React, { useEffect, useState, useRef } from "react";
 import { useRouter } from "next/navigation";
-import axios from "axios";
 import Image from "next/image";
 import parse from "html-react-parser";
 import ArticleNavigation from "./articlenavigation";
 import GifLoader from "@/components/ui/loader";
-
-interface Article {
-  _id: string;
-  heading: string;
-  subHeading?: string;
-  backgroundImageUrl: string;
-  category?: string;
-  author?: string;
-  authorInfo?: string;
-  authorBookImgUrl?: string;
-  htmlContent?: string;
-  adjacentArticles?: {
-    next: {
-      _id: string;
-      heading: string;
-      backgroundImageUrl: string;
-    } | null;
-    previous: {
-      _id: string;
-      heading: string;
-      backgroundImageUrl: string;
-    } | null;
-  };
-}
+import { Article } from "@/app/services/articles/typesById";
+import { articleApi } from "@/app/services/articles/articlesByIdApi";
 
 export default function Page({ params }: { params: Promise<{ id: string }> }) {
   const [articleId, setArticleId] = useState<string | null>(null);
@@ -70,11 +47,9 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
     const fetchArticle = async () => {
       setIsLoading(true);
       try {
-        const response = await axios.get(
-          `${process.env.BACKEND_BASE_URL}/articles/${articleId}`
-        );
-        if (response.status === 200) {
-          setArticleInfo(response.data);
+        if (articleId) {
+          const article = await articleApi.getArticleById(articleId);
+          setArticleInfo(article);
         }
       } catch (error) {
         console.error("Error fetching article:", error);
@@ -190,8 +165,7 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
     return (
       <div className="article-container">
         <section className="max-w-[90%] xl:max-w-[70%] mx-auto">
-          
-           
+          {/* Header section content was here */}
         </section>
 
         <hr className="mt-[4rem]" />
@@ -211,7 +185,7 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
             <hr className="mt-8" />
             <section className="flex flex-col sm:flex-row gap-6 sm:gap-10 my-8 sm:my-[4rem] w-[90%] xl:w-[85%] mx-auto">
               {authorBookImgUrl && (
-                <div className="shadow-xl  rounded-sm overflow-hidden w-full sm:w-[400px] h-[200px] sm:h-[250px] rotate-[-5deg] sm:rotate-[-10deg] hover:scale-105 sm:hover:scale-110 transition-transform duration-500 ease-in-out">
+                <div className="shadow-xl rounded-sm overflow-hidden w-full sm:w-[400px] h-[200px] sm:h-[250px] rotate-[-5deg] sm:rotate-[-10deg] hover:scale-105 sm:hover:scale-110 transition-transform duration-500 ease-in-out">
                   <img
                     loading="lazy"
                     src={authorBookImgUrl}

@@ -16,12 +16,14 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useState, useRef } from "react";
 import { Plus, Upload, FileImage, FileText, Check, Loader2 } from "lucide-react";
-import axios from "axios";
 import { Progress } from "@/components/ui/progress";
 import { useSession } from "next-auth/react";
 import { Toaster, toast } from "sonner";
+import { FileUploadStatus } from "@/app/services/dashboard/magazines/types";
+import { createMagazine, uploadFile } from "@/app/services/dashboard/magazines/api";
 
-const initialMagazineFileUploadStatus = {
+// Initial state for file upload status
+const initialMagazineFileUploadStatus: FileUploadStatus = {
   upload: false,
   progress: 0,
 };
@@ -29,10 +31,13 @@ const initialMagazineFileUploadStatus = {
 export default function MagazinesPage() {
   const [isLoading, setIsLoading] = useState(false);
 
+  // Form state
   const [title, setTitle] = useState("");
   const [category, setCategory] = useState("");
   const [description, setDescription] = useState("");
   const [price, setPrice] = useState("");
+  
+  // File upload state
   const [coverImageUrl, setCoverImageUrl] = useState("");
   const [isCoverImageUploaded, setIsCoverImageUploaded] = useState(false);
   const [magazinePdfFileUrl, setMagazinePdfFileUrl] = useState("");
@@ -40,50 +45,46 @@ export default function MagazinesPage() {
     initialMagazineFileUploadStatus
   );
   const [isCoverImageUploading, setIsCoverImageUploading] = useState(false);
-  const { data: session } = useSession();
-
+  
+  // File references
   const [coverImageFile, setCoverImageFile] = useState<File | null>(null);
   const [pdfFile, setPdfFile] = useState<File | null>(null);
-
   const coverImageRef = useRef<HTMLInputElement>(null);
   const pdfRef = useRef<HTMLInputElement>(null);
+  
+  const { data: session } = useSession();
 
   const handlePublish = async () => {
-    if (!title || !description || !coverImageFile ) {
+    if (!title || !description || !coverImageFile) {
       toast.error("Please fill in all required fields and upload the files.");
       return;
     }
 
-    const formData = {
-      title,
-      category,
-      description,
-      price: 123,
-      coverImageS3Url: coverImageUrl,
-    };
+    setIsLoading(true);
 
     try {
-      const response = await axios.post(
-        `${process.env.BACKEND_BASE_URL}/magazine/create`,
-        formData,
+      const result = await createMagazine(
         {
-          headers: {
-            Authorization: `Bearer ${session?.user?.token || ""}`,
-          },
-        }
+          title,
+          category,
+          description,
+          price: Number(price) || 0,
+          coverImageS3Url: coverImageUrl,
+        },
+        session?.user?.token || ""
       );
 
-      if (response.status === 200) {
-        toast.success(
-          response.data.message || "Magazine uploaded successfully!"
-        );
+      if (result.status === 200) {
+        toast.success(result.message || "Magazine uploaded successfully!");
         resetForm();
       } else {
-        toast.error(response.data.error || "Failed to upload magazine.");
+        toast.error(result.error || "Failed to upload magazine.");
       }
     } catch (error) {
       console.error("Error uploading magazine:", error);
       toast.error("An unexpected error occurred. Please try again.");
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -93,6 +94,10 @@ export default function MagazinesPage() {
     setDescription("");
     setPrice("");
     setCoverImageFile(null);
+    setPdfFile(null);
+    setCoverImageUrl("");
+    setMagazinePdfFileUrl("");
+    setIsCoverImageUploaded(false);
     if (coverImageRef.current) coverImageRef.current.value = "";
     if (pdfRef.current) pdfRef.current.value = "";
   };
@@ -105,15 +110,23 @@ export default function MagazinesPage() {
       setCoverImageFile(file);
       setIsCoverImageUploaded(false);
       setIsCoverImageUploading(true);
+      
       try {
-        const url = await uploadFile(file, false);
+        const url = await uploadFile(
+          file, 
+          "magazine", 
+          session?.user?.token || ""
+        );
+        
         if (url) {
           setCoverImageUrl(url);
-          setIsCoverImageUploading(false);
           setIsCoverImageUploaded(true);
         }
       } catch (error) {
         console.error("Error uploading file:", error);
+        toast.error("Failed to upload cover image.");
+      } finally {
+        setIsCoverImageUploading(false);
       }
     }
   };
@@ -124,95 +137,34 @@ export default function MagazinesPage() {
     const file = e.target.files?.[0];
     if (file) {
       setPdfFile(file);
+      setMagazineFileUploadStatus({
+        upload: true,
+        progress: 0,
+      });
+      
       try {
-        const url = await uploadFile(file, true);
+        const url = await uploadFile(
+          file, 
+          "magazine", 
+          session?.user?.token || "",
+          (progress) => {
+            setMagazineFileUploadStatus({
+              upload: true,
+              progress,
+            });
+          }
+        );
+        
         if (url) {
           setMagazinePdfFileUrl(url);
+          setMagazineFileUploadStatus(initialMagazineFileUploadStatus);
         }
       } catch (error) {
         console.error("Error uploading file:", error);
-      }
-    }
-  };
-
-  const uploadFile = async (file: File, isPdf: boolean) => {
-    // Progress bar only for magazine pdf file
-    if (isPdf) {
-      setMagazineFileUploadStatus({
-        ...magazineFileUploadStatus,
-        upload: true,
-      });
-    }
-    const formData = new FormData();
-    formData.append("file", file);
-    formData.append("type", "magazine");
-
-    let uploadedUrl: string | undefined;
-
-    try {
-      const response = await fetch(
-        `${process.env.BACKEND_BASE_URL}/file/upload`,
-        {
-          method: "POST",
-          body: formData,
-          headers: {
-            Accept: "text/event-stream",
-            Authorization: `Bearer ${session?.user?.token || ""}`,
-          },
-        }
-      );
-
-      if (!response.ok) {
-        throw new Error("Network response was not ok");
-      }
-
-      const reader = response.body?.getReader();
-      const decoder = new TextDecoder("utf-8");
-
-      while (true) {
-        const { done, value } = await reader!.read();
-        if (done) break;
-
-        const chunk = decoder.decode(value, { stream: true });
-        const lines = chunk.split("\n\n");
-        lines.forEach((line) => {
-          if (line.startsWith("data: ")) {
-            const data = JSON.parse(line.slice(6));
-            if (data.status === "complete") {
-              uploadedUrl = data.url;
-
-              if (isPdf) {
-                setMagazineFileUploadStatus(initialMagazineFileUploadStatus);
-              }
-            } else if (data.status === "error") {
-              if (isPdf) {
-                setMagazineFileUploadStatus(initialMagazineFileUploadStatus);
-              }
-              console.error(data.message);
-            } else {
-              if (isPdf) {
-                setMagazineFileUploadStatus({
-                  upload: true,
-                  progress: Number(data.progress),
-                });
-              }
-            }
-          }
-        });
-      }
-    } catch (error) {
-      if (isPdf) {
+        toast.error("Failed to upload PDF file.");
         setMagazineFileUploadStatus(initialMagazineFileUploadStatus);
       }
-      setIsLoading(false);
-      if (error instanceof Error) {
-        console.error(`Upload failed: ${error.message}`);
-      } else {
-        console.error(`Upload failed: ${error}`);
-      }
     }
-
-    return uploadedUrl;
   };
 
   return (
@@ -292,11 +244,12 @@ export default function MagazinesPage() {
                 />
               </div>
 
-              {/** Cover Image */}
+              {/* Cover Image */}
               <div className="grid w-full max-w-full items-center gap-1.5">
                 <Label>Upload your Cover Image</Label>
                 <div className="flex items-center justify-between gap-2">
                   <Input
+                    ref={coverImageRef}
                     type="file"
                     accept="image/*"
                     onChange={handleCoverImageChange}
@@ -314,7 +267,34 @@ export default function MagazinesPage() {
                 </div>
               </div>
 
-
+              {/* PDF File Upload (optional) */}
+              <div className="grid w-full max-w-full items-center gap-1.5">
+                <Label>Upload PDF (Optional)</Label>
+                <div className="flex items-center justify-between gap-2">
+                  <Input
+                    ref={pdfRef}
+                    type="file"
+                    accept=".pdf"
+                    onChange={handleMagazinePdfFileUrlChange}
+                    className="cursor-pointer"
+                    disabled={magazineFileUploadStatus.upload}
+                  />
+                  <div className="w-5">
+                    {magazineFileUploadStatus.upload && (
+                      <Loader2 className="h-5 w-5 animate-spin text-primary" />
+                    )}
+                    {!magazineFileUploadStatus.upload && magazinePdfFileUrl && (
+                      <Check className="h-5 w-5 text-green-500" />
+                    )}
+                  </div>
+                </div>
+                {magazineFileUploadStatus.upload && (
+                  <Progress
+                    value={magazineFileUploadStatus.progress}
+                    className="w-full h-2"
+                  />
+                )}
+              </div>
             </div>
 
             <DialogFooter className="mt-6">
@@ -322,13 +302,20 @@ export default function MagazinesPage() {
                 onClick={handlePublish}
                 className="w-full flex items-center justify-center"
                 disabled={
+                  isLoading ||
                   !title ||
                   !description ||
                   !coverImageFile ||
-                  magazineFileUploadStatus.upload
+                  magazineFileUploadStatus.upload ||
+                  isCoverImageUploading
                 }
               >
-                <Upload className="mr-2 h-5 w-5" /> Publish Magazine
+                {isLoading ? (
+                  <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+                ) : (
+                  <Upload className="mr-2 h-5 w-5" />
+                )}
+                Publish Magazine
               </Button>
             </DialogFooter>
           </DialogContent>

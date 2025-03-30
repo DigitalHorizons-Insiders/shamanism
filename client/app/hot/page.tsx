@@ -3,14 +3,8 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useSession } from "next-auth/react";
 import GifLoader from "@/components/ui/loader";
-export interface HotItem {
-  _id: string;
-  title: string;
-  description: string;
-  month: string;
-  year: string;
-  coverImage: string;
-}
+import { HotItem } from "@/app/services/whats'hot/types";
+import { fetchHotItems } from "@/app/services/whats'hot/whatshotApi";
 
 const WhatsHot: React.FC = () => {
   const { data: session } = useSession();
@@ -23,36 +17,12 @@ const WhatsHot: React.FC = () => {
   // Define the months we want to fetch data for (in reverse chronological order)
   const months = ["March", "February", "January"];
 
-  const fetchHotItems = async () => {
+  const loadHotItems = async () => {
     try {
       setIsLoading(true);
       setError(null);
-
-      // Create an array to hold all items from different months
-      let allItems = [];
-
-      // Fetch data for each month in sequence
-      for (const month of months) {
-        const response = await fetch(
-          `${process.env.BACKEND_BASE_URL}/posts?month=${month}&year=${currentYear}`,
-          {
-            headers: {
-              Authorization: `Bearer ${session?.user?.token || ""}`,
-            },
-          }
-        );
-
-        if (!response.ok) {
-          console.warn(`Failed to fetch items for ${month}`);
-          continue; // Skip to the next month if this one fails
-        }
-
-        const data = await response.json();
-        // Add items from this month to our collection
-        allItems = [...allItems, ...data];
-      }
-
-      // No need to sort as months are already in desired order and items are added in that sequence
+      
+      const allItems = await fetchHotItems(session, months, currentYear);
       setHotItems(allItems);
     } catch (err) {
       setError(err instanceof Error ? err.message : "An error occurred");
@@ -61,17 +31,17 @@ const WhatsHot: React.FC = () => {
     }
   };
 
-  // Memoize the fetchHotItems function to avoid re-creating it on every render
-  const memoizedFetchHotItems = React.useCallback(() => {
+  // Memoize the loadHotItems function to avoid re-creating it on every render
+  const memoizedLoadHotItems = React.useCallback(() => {
     if (session) {
-      fetchHotItems();
+      loadHotItems();
     }
   }, [session, currentYear]);
 
   // Use the memoized function in useEffect with only the function as a dependency
   useEffect(() => {
-    memoizedFetchHotItems();
-  }, [memoizedFetchHotItems]);
+    memoizedLoadHotItems();
+  }, [memoizedLoadHotItems]);
 
   if (isLoading) {
     return (
@@ -87,7 +57,7 @@ const WhatsHot: React.FC = () => {
         <div className="text-center space-y-4">
           <p className="text-red-600">{error}</p>
           <button
-            onClick={fetchHotItems}
+            onClick={loadHotItems}
             className="px-4 py-2 bg-gray-800 text-white rounded-full hover:bg-gray-700 transition-colors"
           >
             Try Again

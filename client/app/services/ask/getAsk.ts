@@ -1,70 +1,48 @@
-// ask/getAsk.ts
-
+// api-service.ts
 import axios from "axios";
-import { toast } from "sonner";
-import { AskShaman, QnaSearchFilter } from "./types";
+import { AskShaman, SearchQnaParams } from "./types";
 
 const API_BASE_URL = process.env.BACKEND_BASE_URL;
 
-export const searchQuestions = async (filters: QnaSearchFilter): Promise<AskShaman[]> => {
-  try {
+/**
+ * API service for Ask Shaman functionality
+ */
+export const askShamanService = {
+  /**
+   * Submit a new question to the shaman
+   * @param formData Question data
+   * @returns Promise with the response
+   */
+  submitQuestion: async (formData: AskShaman) => {
+    const response = await axios.post<AskShaman>(
+      `${API_BASE_URL}/qna/`,
+      formData
+    );
+    return response;
+  },
+
+  /**
+   * Search for answered questions
+   * @param params Search parameters
+   * @returns Promise with the search results
+   */
+  searchQnas: async (params: SearchQnaParams) => {
     const response = await axios.post(
       `${API_BASE_URL}/qna/search`,
-      filters
+      params
     );
+    return response;
+  },
 
-    if (response.status === 200 && response.data.success) {
-      return response.data.data;
-    }
-    return [];
-  } catch (error) {
-    toast.error("Failed to fetch questions");
-    console.error("Fetch error:", error);
-    return [];
-  }
-};
-
-export const updateAnswer = async (questionId: string, newAnswer: string, token: string): Promise<boolean> => {
-  try {
-    const response = await axios.put(
-      `${API_BASE_URL}/qna/updateqna/${questionId}`,
-      {
-        answer: newAnswer,
-        isAnswered: true,
-      },
-      {
-        headers: {
-          Authorization: `Bearer ${token || ""}`,
-        },
-      }
+  /**
+   * Get a specific question by ID
+   * @param id Question ID
+   * @returns Promise with the question data
+   */
+  getQnaById: async (id: string) => {
+    const response = await axios.get<AskShaman>(
+      `${API_BASE_URL}/qna/${id}`
     );
-
-    if (response.status === 200 && response.data.success) {
-      toast.success("Answer updated successfully");
-      return true;
-    }
-    return false;
-  } catch (error) {
-    toast.error("Failed to update answer");
-    console.error("Submit error:", error);
-    return false;
-  }
-};
-
-export const deleteQuestion = async (questionId: string): Promise<boolean> => {
-  try {
-    const response = await axios.delete(
-      `${API_BASE_URL}/qna/deleteqna/${questionId}`
-    );
-
-    if (response.status === 200 && response.data.success) {
-      toast.success("Question deleted successfully");
-      return true;
-    }
-    return false;
-  } catch (error) {
-    toast.error("Failed to delete question");
-    console.error("Delete error:", error);
-    return false;
+    return response;
   }
 };

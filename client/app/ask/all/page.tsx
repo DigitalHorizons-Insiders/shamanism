@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import axios from "axios";
 import {
   List,
   LayoutGrid,
@@ -15,31 +14,8 @@ import Image from "next/image";
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import YearMonthSelector from "@/components/ui/YearMonthSelector";
-
-// Updated interface to include month field
-interface QnA {
-  _id: string;
-  question: string;
-  firstname: string;
-  lastname?: string;
-  createdAt: string;
-  answer?: string;
-  isAnswered: boolean;
-  month?: string;
-}
-
-interface Pagination {
-  total: number;
-  page: number;
-  limit: number;
-  pages: number;
-}
-
-// Month names array
-export const validMonths = [
-  "January", "February", "March", "April", "May", "June", 
-  "July", "August", "September", "October", "November", "December",
-];
+import { QnA, Pagination, validMonths } from "@/app/services/ask/typesAskByAll";
+import { searchQnAs } from "@/app/services/ask/getAskByAll";
 
 const AllQnA = () => {
   const [isGridView, setIsGridView] = useState<boolean>(false);
@@ -64,23 +40,21 @@ const AllQnA = () => {
   const fetchQnas = async (page = 1) => {
     try {
       setLoading(true);
-      const response = await axios.post<{
-        success: boolean;
-        data: QnA[];
-        pagination: Pagination;
-      }>(`${process.env.BACKEND_BASE_URL}/qna/search`, {
+      const updatedFilters = {
         ...filters,
         page: page,
-      });
+      };
 
-      if (response.data.success) {
-        setQnas(response.data.data);
+      const response = await searchQnAs(updatedFilters);
+
+      if (response.success) {
+        setQnas(response.data);
         setPagination(
-          response.data.pagination || {
-            total: response.data.data.length,
+          response.pagination || {
+            total: response.data.length,
             page: page,
             limit: filters.limit,
-            pages: Math.ceil(response.data.data.length / filters.limit),
+            pages: Math.ceil(response.data.length / filters.limit),
           }
         );
       }
@@ -100,7 +74,7 @@ const AllQnA = () => {
     if (qna.month) {
       return `${qna.month} issue`;
     }
-    
+
     try {
       const date = new Date(qna.createdAt);
       if (isNaN(date.getTime())) {
@@ -119,11 +93,11 @@ const AllQnA = () => {
         ...prev,
         page: newPage,
       }));
-      
+
       // Scroll to top of results
       window.scrollTo({
-        top: document.getElementById('results-container')?.offsetTop || 0,
-        behavior: 'smooth'
+        top: document.getElementById("results-container")?.offsetTop || 0,
+        behavior: "smooth",
       });
     }
   };
@@ -132,18 +106,18 @@ const AllQnA = () => {
   const getPaginationButtons = () => {
     const maxButtons = window.innerWidth < 640 ? 3 : 5;
     const allPages = Array.from({ length: pagination.pages }, (_, i) => i + 1);
-    
+
     if (pagination.pages <= maxButtons) {
       return allPages;
     }
-    
+
     // Always include first, last and current page
     let pages = [1, pagination.page, pagination.pages];
-    
+
     // Add adjacent pages
     if (pagination.page > 1) pages.push(pagination.page - 1);
     if (pagination.page < pagination.pages) pages.push(pagination.page + 1);
-    
+
     // Deduplicate and sort
     return [...new Set(pages)].sort((a, b) => a - b);
   };
@@ -158,7 +132,7 @@ const AllQnA = () => {
             <span className="text-sm font-medium text-gray-600">
               {pagination.total} Questions
             </span>
-            
+
             {/* View toggle moved here for better mobile layout */}
             <div className="inline-flex bg-white rounded-lg shadow-sm border">
               <button
@@ -192,11 +166,11 @@ const AllQnA = () => {
           <div className="w-full">
             <YearMonthSelector
               onSelection={({ year, month }) => {
-                setFilters(prev => ({
+                setFilters((prev) => ({
                   ...prev,
                   year,
                   month,
-                  page: 1
+                  page: 1,
                 }));
               }}
               currentYear={filters.year}
@@ -216,8 +190,12 @@ const AllQnA = () => {
           ) : qnas.length === 0 ? (
             <div className="flex justify-center items-center h-[60vh]">
               <div className="text-center">
-                <p className="text-lg font-medium text-gray-500">No questions found</p>
-                <p className="text-sm text-gray-400 mt-2">Try adjusting your filters</p>
+                <p className="text-lg font-medium text-gray-500">
+                  No questions found
+                </p>
+                <p className="text-sm text-gray-400 mt-2">
+                  Try adjusting your filters
+                </p>
               </div>
             </div>
           ) : (
@@ -262,7 +240,9 @@ const AllQnA = () => {
                       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs sm:text-sm text-gray-500 mb-3">
                         <div className="flex items-center gap-1.5">
                           <User className="w-3.5 h-3.5 flex-shrink-0" />
-                          <span className="truncate">{qna.firstname} {qna.lastname || ""}</span>
+                          <span className="truncate">
+                            {qna.firstname} {qna.lastname || ""}
+                          </span>
                         </div>
                         <div className="flex items-center gap-1.5">
                           <Calendar className="w-3.5 h-3.5 flex-shrink-0" />
@@ -301,7 +281,7 @@ const AllQnA = () => {
                     >
                       <ChevronLeft className="w-4 h-4" />
                     </button>
-                    
+
                     {getPaginationButtons().map((page, i, arr) => (
                       <React.Fragment key={page}>
                         {i > 0 && arr[i - 1] !== page - 1 && (
@@ -320,7 +300,7 @@ const AllQnA = () => {
                         </button>
                       </React.Fragment>
                     ))}
-                    
+
                     <button
                       onClick={() => handlePageChange(pagination.page + 1)}
                       disabled={pagination.page === pagination.pages}

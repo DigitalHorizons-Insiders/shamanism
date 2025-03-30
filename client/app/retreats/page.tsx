@@ -8,7 +8,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Retreat } from "./types/Retreat";
 import GifLoader from "@/components/ui/loader"; // Import the GifLoader component
-import { getRetreats } from "@/app/services/retreats/getRetreats";
+import { getRetreats } from "@/app/services/retreats/retreatsApi";
 const Retreats = () => {
   const [retreats, setRetreats] = useState<Retreat[]>([]);
   const [error, setError] = useState<string | null>(null);

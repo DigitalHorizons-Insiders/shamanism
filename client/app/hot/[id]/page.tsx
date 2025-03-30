@@ -2,30 +2,13 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { useSession } from "next-auth/react";
-import Image from "next/image"; // Using Next.js Image for better optimization
 import GifLoader from "@/components/ui/loader";
 
-interface Section {
-  _id: string;
-  title: string;
-  author: string;
-  content: string;
-  price: number;
-  available: string;
-  image: string;
-}
+// Import types and API functions
+import { HotItem, Section } from "@/app/services/whats'hot/typesWhatsHotByID";
+import { getHotItemById } from "@/app/services/whats'hot/whatshotByIdApi";
 
-interface HotItem {
-  _id: string;
-  month: string;
-  year: string;
-  title: string;
-  description: string;
-  body: string;
-  coverImage: string;
-  sections: Section[];
-}
-
+// Header Component
 const Header: React.FC<{
   month: string;
   year: string;
@@ -59,6 +42,7 @@ const Header: React.FC<{
   </div>
 );
 
+// Section Component
 const SectionWithImage: React.FC<{ section: Section }> = ({ section }) => (
   <div className="flex flex-col md:flex-row w-full max-w-4xl mx-auto gap-8 md:gap-12 mb-12 md:mb-16 lg:mb-24 px-4 sm:px-6">
     <div className="flex-1 flex flex-col">
@@ -93,10 +77,12 @@ const SectionWithImage: React.FC<{ section: Section }> = ({ section }) => (
   </div>
 );
 
+// Divider Component
 const Divider = () => (
   <hr className="w-[90%] max-w-4xl mx-auto border-t border-gray-200 my-8 md:my-12 lg:my-16" />
 );
 
+// Error Message Component
 const ErrorMessage = ({
   error,
   onRetry,
@@ -117,6 +103,7 @@ const ErrorMessage = ({
   </div>
 );
 
+// Main Component
 const ItemDetail: React.FC = () => {
   const params = useParams();
   const { data: session } = useSession();
@@ -137,20 +124,9 @@ const ItemDetail: React.FC = () => {
       setIsLoading(true);
       setError(null);
 
-      const response = await fetch(
-        `${process.env.BACKEND_BASE_URL}/posts/${params.id}`,
-        {
-          headers: {
-            Authorization: `Bearer ${session?.user?.token || ""}`,
-          },
-        }
-      );
-
-      if (!response.ok) {
-        throw new Error("Failed to fetch item details");
-      }
-
-      const data = await response.json();
+      const id = params.id as string;
+      // Use the API function from the api.ts file
+      const data = await getHotItemById(id, session?.user?.token as string);
       setItem(data);
     } catch (err) {
       setError(err instanceof Error ? err.message : "An error occurred");

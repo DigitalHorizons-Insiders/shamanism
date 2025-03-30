@@ -290,137 +290,128 @@ const PageContent = () => {
       </section>
 
       <div>
-
-
-
-
-
-
-
         {/** Shamanism */}
-       
-               {/** Shamanism */}
-<section className="w-full flex items-center max-sm:min-h-[60vh] min-h-screen bg-gray-50 py-16 sm:py-20 md:py-24 lg:py-[2rem] xl:py-[3rem] 2xl:py-[4rem] 3xl:py-[5rem] 4xl:py-[6rem]">
-  <div className="flex flex-col lg:flex-row justify-between items-stretch h-auto w-[95%] sm:w-[90%] xl:w-[88%] 2xl:w-[85%] 3xl:w-[80%] 4xl:w-[75%] mx-auto gap-3 lg:gap-0">
-    {/* Left Content Column */}
-    <div className="flex flex-col items-start justify-between flex-1 w-full px-3 sm:px-0 xl:pr-[5.5rem] 2xl:pr-[6rem] 3xl:pr-[7rem] 4xl:pr-[8rem]">
-      {/* Heading */}
-      <h2 className="text-2xl sm:text-3xl lg:text-2xl xl:text-[1.95rem] 2xl:text-[2.5rem] 3xl:text-[3rem] 4xl:text-[3.5rem] font-primary mb-2 sm:mb-4 xl:mb-1 2xl:mb-4 3xl:mb-6 4xl:mb-8 text-gray-800 leading-tight sm:leading-normal xl:leading-[4rem] 2xl:leading-[3rem] 3xl:leading-[3.5rem] 4xl:leading-[4rem]">
-        <span className="font-light">
-          We are proud to present{" "}
-          <span className="font-medium">The Shamanic Path</span>
-        </span>
-      </h2>
+        <section className="w-full flex items-center max-sm:min-h-[60vh] min-h-screen bg-gray-50  sm:py-20 md:py-24 lg:py-[2rem] xl:py-[3rem] 2xl:py-[4rem] py-20 pt-20 md:pt-[10rem] mx-auto px-4 md:p-10">
+          <div className="flex flex-col lg:flex-row justify-between items-stretch h-auto w-[95%] sm:w-[90%] xl:w-[88%] 2xl:w-[85%] 3xl:w-[80%] 4xl:w-[75%] mx-auto gap-3 lg:gap-0">
+            {/* Left Content Column */}
+            <div className="flex flex-col items-start flex-1 w-full px-3 sm:px-0 xl:pr-[4rem] 2xl:pr-[6rem] 3xl:pr-[7rem] 4xl:pr-[8rem]">
+              {/* Heading */}
+              <h2 className="text-2xl sm:text-3xl lg:text-2xl xl:text-[1.75rem] 2xl:text-[2.5rem] 3xl:text-[3rem] 4xl:text-[3.5rem] font-primary mb-2 sm:mb-4 xl:mb-1 2xl:mb-4 3xl:mb-6 4xl:mb-8 text-gray-800 leading-tight sm:leading-normal xl:leading-[3rem] 2xl:leading-[3rem] 3xl:leading-[3.5rem] 4xl:leading-[4rem]">
+                <span className="font-light">
+                  We are proud to present{" "}
+                  <span className="font-medium">The Shamanic Path</span>
+                </span>
+              </h2>
 
-      {/* Features */}
-      <div className="flex flex-col gap-2 sm:flex-row items-start w-full xl:mb-[0.3rem] 2xl:mb-[1rem] 3xl:mb-[1.5rem] 4xl:mb-[2rem] xl:mt-[0.5rem] 2xl:mt-[1rem] 3xl:mt-[1.5rem] 4xl:mt-[2rem] xl:gap-3 2xl:gap-5 3xl:gap-8 4xl:gap-10 sm:gap-8 my-3 sm:my-6">
-        <span className="flex items-center font-medium text-sm sm:text-base lg:text-base xl:text-sm 2xl:text-base 3xl:text-lg 4xl:text-xl lg:tracking-[-0.15px] xl:tracking-[-0.2px] 2xl:tracking-[-0.25px]">
-          <GoBook className="w-[18px] h-[18px] 2xl:w-[20px] 2xl:h-[20px] 3xl:w-[24px] 3xl:h-[24px] 4xl:w-[28px] 4xl:h-[28px]" />
-          <span className="font-secondary pl-2 3xl:pl-3 4xl:pl-4">Monthly Magazine</span>
-        </span>
-        <span className="flex items-center font-medium text-sm sm:text-base lg:text-base xl:text-sm 2xl:text-base 3xl:text-lg 4xl:text-xl lg:tracking-[-0.15px] xl:tracking-[-0.2px] 2xl:tracking-[-0.25px]">
-          <CiBookmarkCheck className="w-[18px] h-[18px] 2xl:w-[20px] 2xl:h-[20px] 3xl:w-[24px] 3xl:h-[24px] 4xl:w-[28px] 4xl:h-[28px]" />
-          <span className="font-secondary pl-2 3xl:pl-3 4xl:pl-4">Always Accessible</span>
-        </span>
-        <span className="flex items-center font-medium text-sm sm:text-base lg:text-base xl:text-sm 2xl:text-base 3xl:text-lg 4xl:text-xl lg:tracking-[-0.15px] xl:tracking-[-0.2px] 2xl:tracking-[-0.25px]">
-          <AiOutlineSound className="w-[18px] h-[18px] 2xl:w-[20px] 2xl:h-[20px] 3xl:w-[24px] 3xl:h-[24px] 4xl:w-[28px] 4xl:h-[28px]" />
-          <span className="font-secondary pl-2 3xl:pl-3 4xl:pl-4">
-            Completely{" "}
-            <span className="bg-gray-900 text-gray-200 font-mono px-2 py-1 3xl:px-3 3xl:py-1.5 4xl:px-4 4xl:py-2 rounded-xl">
-              FREE!
-            </span>
-          </span>
-        </span>
-      </div>
+              {/* Features */}
+              <div className="flex flex-col gap-2 sm:flex-row items-start w-full xl:mb-[0.3rem] 2xl:mb-[1rem] 3xl:mb-[1.5rem] 4xl:mb-[2rem] xl:mt-[0.5rem] 2xl:mt-[1rem] 3xl:mt-[1.5rem] 4xl:mt-[2rem] xl:gap-3 2xl:gap-5 3xl:gap-8 4xl:gap-10 sm:gap-6 lg:gap-4 xl:gap-4 my-3 sm:my-6">
+                <span className="flex items-center font-medium text-sm sm:text-base lg:text-sm xl:text-sm 2xl:text-base 3xl:text-lg 4xl:text-xl lg:tracking-[-0.15px] xl:tracking-[-0.2px] 2xl:tracking-[-0.25px]">
+                  <GoBook className="w-[16px] h-[16px] xl:w-[16px] xl:h-[16px] 2xl:w-[20px] 2xl:h-[20px] 3xl:w-[24px] 3xl:h-[24px] 4xl:w-[28px] 4xl:h-[28px]" />
+                  <span className="font-secondary pl-2 3xl:pl-3 4xl:pl-4">
+                    Monthly Magazine
+                  </span>
+                </span>
+                <span className="flex items-center font-medium text-sm sm:text-base lg:text-sm xl:text-sm 2xl:text-base 3xl:text-lg 4xl:text-xl lg:tracking-[-0.15px] xl:tracking-[-0.2px] 2xl:tracking-[-0.25px]">
+                  <CiBookmarkCheck className="w-[16px] h-[16px] xl:w-[16px] xl:h-[16px] 2xl:w-[20px] 2xl:h-[20px] 3xl:w-[24px] 3xl:h-[24px] 4xl:w-[28px] 4xl:h-[28px]" />
+                  <span className="font-secondary pl-2 3xl:pl-3 4xl:pl-4">
+                    Always Accessible
+                  </span>
+                </span>
+                <span className="flex items-center font-medium text-sm sm:text-base lg:text-sm xl:text-sm 2xl:text-base 3xl:text-lg 4xl:text-xl lg:tracking-[-0.15px] xl:tracking-[-0.2px] 2xl:tracking-[-0.25px]">
+                  <AiOutlineSound className="w-[16px] h-[16px] xl:w-[16px] xl:h-[16px] 2xl:w-[20px] 2xl:h-[20px] 3xl:w-[24px] 3xl:h-[24px] 4xl:w-[28px] 4xl:h-[28px]" />
+                  <span className="font-secondary pl-2 3xl:pl-3 4xl:pl-4">
+                    Completely{" "}
+                    <span className="bg-gray-900 text-gray-200 font-mono px-2 py-1 xl:px-2 xl:py-0.5 3xl:px-3 3xl:py-1.5 4xl:px-4 4xl:py-2 rounded-xl">
+                      FREE!
+                    </span>
+                  </span>
+                </span>
+              </div>
 
-      {/* First Paragraph */}
-      <p className="text-sm sm:text-base lg:text-lg xl:text-base 2xl:text-base 3xl:text-lg 4xl:text-xl my-2 sm:my-[1rem] xl:my-[0.5rem] 2xl:my-[1rem] 3xl:my-[1.5rem] 4xl:my-[2rem] font-secondary tracking-[-0.25px] text-gray-500">
-        This is founded by renowned yogi and spiritual teacher,{" "}
-        <span className="font-satisfy text-xl sm:text-2xl 2xl:text-2xl 3xl:text-3xl 4xl:text-4xl">
-          Yogi Maharaj & Shaman{" "}
-        </span>
-        who also serves as the Editor. Our publication is dedicated to
-        exploring the transformative and sacred practices of shamanism
-        from around the world. Each month, we offer a deep dive into the
-        mystical realms of healing, self-discovery, and spiritual
-        awakening.
-      </p>
+              {/* First Paragraph */}
+              <p className="text-sm sm:text-base lg:text-base xl:text-base 2xl:text-lg 3xl:text-lg 4xl:text-xl my-2 sm:my-[1rem] xl:my-[0.5rem] 2xl:my-[1rem] 3xl:my-[1.5rem] 4xl:my-[2rem] font-secondary tracking-[-0.25px] text-gray-500">
+                This is founded by renowned yogi and spiritual teacher,{" "}
+                <span className="font-satisfy text-xl sm:text-2xl xl:text-xl 2xl:text-2xl 3xl:text-3xl 4xl:text-4xl">
+                  Yogi Maharaj & Shaman{" "}
+                </span>
+                who also serves as the Editor. Our publication is dedicated to
+                exploring the transformative and sacred practices of shamanism
+                from around the world. Each month, we offer a deep dive into the
+                mystical realms of healing, self-discovery, and spiritual
+                awakening.
+              </p>
 
-      {/* Second Paragraph */}
-      <p className="text-sm sm:text-base lg:text-lg xl:text-base 2xl:text-base 3xl:text-lg 4xl:text-xl my-2 sm:my-[1rem] xl:my-[0.5rem] 2xl:my-[1rem] 3xl:my-[1.5rem] 4xl:my-[2rem] text-gray-500 tracking-[-0.25px]">
-        At{" "}
-        <span className="font-satisfy font-light text-xl sm:text-2xl 2xl:text-2xl 3xl:text-3xl 4xl:text-4xl">
-          The Shamanic Path
-        </span>
-        , we aim to bridge the gap between ancient traditions and modern
-        seekers. Through insightful articles, expert interviews, and
-        inspiring personal stories, we bring you knowledge and practices
-        that reconnect us with nature, spirit, and our own true selves.
-        Whether you're an experienced practitioner or just beginning
-        your journey into shamanism, our content is designed to guide,
-        inspire, and awaken.
-      </p>
+              {/* Second Paragraph */}
+              <p className="text-sm sm:text-base lg:text-base xl:text-base 2xl:text-lg 3xl:text-lg 4xl:text-xl my-2 sm:my-[1rem] xl:my-[0.5rem] 2xl:my-[1rem] 3xl:my-[1.5rem] 4xl:my-[2rem] text-gray-500 tracking-[-0.25px]">
+                At{" "}
+                <span className="font-satisfy font-light text-xl sm:text-2xl xl:text-xl 2xl:text-2xl 3xl:text-3xl 4xl:text-4xl">
+                  The Shamanic Path
+                </span>
+                , we aim to bridge the gap between ancient traditions and modern
+                seekers. Through insightful articles, expert interviews, and
+                inspiring personal stories, we bring you knowledge and practices
+                that reconnect us with nature, spirit, and our own true selves.
+                Whether you're an experienced practitioner or just beginning
+                your journey into shamanism, our content is designed to guide,
+                inspire, and awaken.
+              </p>
 
-      {/* CTA Section */}
-      <div className="mb-4 sm:mb-6 w-full 2xl:mb-6 3xl:mb-8 4xl:mb-10 2xl:mt-4 3xl:mt-6 4xl:mt-8">
-        <p className="text-sm sm:text-base lg:text-lg xl:text-base 2xl:text-base 3xl:text-lg 4xl:text-xl my-2 sm:my-[1rem] xl:my-[0.5rem] 2xl:my-[1rem] 3xl:my-[1.5rem] 4xl:my-[2rem] text-gray-500 tracking-[-0.25px]">
-          <span className="font-light font-satisfy text-xl sm:text-2xl 2xl:text-2xl 3xl:text-3xl 4xl:text-4xl">
-            Don't miss a single issue!
-          </span>{" "}
-          Subscribe now and be the first to receive The Shamanic Path in
-          your inbox each month. Stay connected with a community that
-          celebrates the spirit of the earth and the magic within.
-        </p>
-        <Button
-          className="w-full sm:w-auto font-mono uppercase lg:rounded-md xl:rounded-md xl:py-[0.15rem] xl:px-3 2xl:rounded-lg lg:text-base xl:text-sm 2xl:text-base 3xl:text-lg 4xl:text-xl xl-mt-1 2xl:mt-3 3xl:mt-4 4xl:mt-6 bg-[#F2842D] hover:bg-[#F2842D] 2xl:py-2 2xl:px-5 3xl:py-3 3xl:px-6 4xl:py-4 4xl:px-8 3xl:rounded-xl 4xl:rounded-2xl"
-          onClick={() => {
-            const newsletterSection = document.getElementById(
-              "newsletter-subscription"
-            );
-            if (newsletterSection) {
-              newsletterSection.scrollIntoView({
-                behavior: "smooth",
-                block: "center",
-              });
-              const inputField =
-                newsletterSection.querySelector("input");
-              if (inputField) {
-                inputField.focus();
-              }
-            }
-          }}
-        >
-          Free Subscription
-        </Button>
-      </div>
-    </div>
+              {/* CTA Section */}
+              <div className="mb-4 sm:mb-6 w-full 2xl:mb-6 3xl:mb-8 4xl:mb-10 2xl:mt-4 3xl:mt-6 4xl:mt-8">
+                <p className="text-sm sm:text-base lg:text-base xl:text-base 2xl:text-lg 3xl:text-lg 4xl:text-xl my-2 sm:my-[1rem] xl:my-[0.5rem] 2xl:my-[1rem] 3xl:my-[1.5rem] 4xl:my-[2rem] text-gray-500 tracking-[-0.25px]">
+                  <span className="font-light font-satisfy text-xl sm:text-2xl xl:text-xl 2xl:text-2xl 3xl:text-3xl 4xl:text-4xl">
+                    Don't miss a single issue!
+                  </span>{" "}
+                  Subscribe now and be the first to receive The Shamanic Path in
+                  your inbox each month. Stay connected with a community that
+                  celebrates the spirit of the earth and the magic within.
+                </p>
+                <Button
+                  className="w-full sm:w-auto font-mono uppercase lg:rounded-md xl:rounded-md xl:py-[0.5rem] xl:px-4 2xl:rounded-lg lg:text-sm xl:text-sm 2xl:text-base 3xl:text-lg 4xl:text-xl xl-mt-1 2xl:mt-3 3xl:mt-4 4xl:mt-6 bg-[#F2842D] hover:bg-[#F2842D] 2xl:py-2 2xl:px-5 3xl:py-3 3xl:px-6 4xl:py-4 4xl:px-8 3xl:rounded-xl 4xl:rounded-2xl"
+                  onClick={() => {
+                    const newsletterSection = document.getElementById(
+                      "newsletter-subscription"
+                    );
+                    if (newsletterSection) {
+                      newsletterSection.scrollIntoView({
+                        behavior: "smooth",
+                        block: "center",
+                      });
+                      const inputField =
+                        newsletterSection.querySelector("input");
+                      if (inputField) {
+                        inputField.focus();
+                      }
+                    }
+                  }}
+                >
+                  Free Subscription
+                </Button>
+              </div>
+            </div>
 
-    {/* Right Image Column - Hidden on mobile, visible from sm breakpoint */}
-    <div className="hidden sm:flex justify-end w-full lg:w-[45%] xl:w-[30vw] 2xl:w-[28vw] 3xl:w-[25vw] 4xl:w-[22vw] h-[40vh] sm:h-[45vh] md:h-[50vh] lg:h-[65vh] xl:h-[80vh] 2xl:h-[80vh] 3xl:h-[85vh] 4xl:h-[90vh] relative bg-red-300 rounded-lg overflow-hidden mt-4 lg:mt-0">
-      <Image
-        fill
-        src="/images/homepage/homepage_ancient_wisdom.jpg"
-        alt="Shamanic Wisdom"
-        className="object-cover"
-        priority
-      />
-      <div className="absolute bg-gradient-to-b from-gray-100/0 to-gray-900/100 w-full h-full"></div>
-      <div className="absolute bottom-3 sm:bottom-5 left-3 sm:left-5 2xl:bottom-6 2xl:left-6 3xl:bottom-8 3xl:left-8 4xl:bottom-10 4xl:left-10 text-gray-50">
-        <p className="font-secondary text-base sm:text-xl lg:text-2xl 2xl:text-2xl 3xl:text-3xl 4xl:text-4xl font-bold text-gray-200">
-          Sacred Earth
-        </p>
-        <p className="font-secondary text-xs sm:text-sm 2xl:text-sm 3xl:text-base 4xl:text-lg text-gray-200">
-          Connecting with nature's rhythms and celebrating Earth's
-          awakening
-        </p>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-
-
+            {/* Right Image Column - Hidden on mobile, visible from sm breakpoint */}
+            <div className="hidden sm:flex justify-end w-full lg:w-[45%] xl:w-[30vw] 2xl:w-[28vw] 3xl:w-[25vw] 4xl:w-[22vw] h-[40vh] sm:h-[45vh] md:h-[50vh] lg:h-[65vh] xl:h-[40rem] 2xl:h-[40rem] 3xl:h-[85vh] 4xl:h-[90vh] relative bg-red-300 rounded-lg overflow-hidden mt-4 lg:mt-0">
+              <Image
+                fill
+                src="/images/homepage/homepage_ancient_wisdom.jpg"
+                alt="Shamanic Wisdom"
+                className="object-cover"
+                priority
+              />
+              <div className="absolute bg-gradient-to-b from-gray-100/0 to-gray-900/100 w-full h-full"></div>
+              <div className="absolute bottom-3 sm:bottom-5 left-3 sm:left-5 2xl:bottom-6 2xl:left-6 3xl:bottom-8 3xl:left-8 4xl:bottom-10 4xl:left-10 text-gray-50">
+                <p className="font-secondary text-base sm:text-xl lg:text-2xl 2xl:text-2xl 3xl:text-3xl 4xl:text-4xl font-bold text-gray-200">
+                  Sacred Earth
+                </p>
+                <p className="font-secondary text-xs sm:text-sm 2xl:text-sm 3xl:text-base 4xl:text-lg text-gray-200">
+                  Connecting with nature's rhythms and celebrating Earth's
+                  awakening
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
 
         {/** Articles Content - Updated to use month and year */}
         <section className="w-full px-4 lg:px-0 py-0 sm:py-0 md:py-0 lg:py-[0.1rem]">

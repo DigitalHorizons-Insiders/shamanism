@@ -13,7 +13,6 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { X, AlertCircle, ExternalLink } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import axios from "axios";
 import { ClipLoader } from "react-spinners";
 import { useSession } from "next-auth/react";
 import { MinusCircle } from "lucide-react";
@@ -25,36 +24,20 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
-interface ArticleFormData {
-  backgroundImageUrl: string;
-  heading: string;
-  subHeading: string;
-  category: string;
-  author: string;
-  authorInfo: string;
-  authorBookImgUrl?: string;
-  htmlContent?: string;
-  content: string;
-  month: number;
-  year: number;
-}
-
-const initialData: ArticleFormData = {
-  backgroundImageUrl: "",
-  heading: "",
-  subHeading: "",
-  category: "",
-  author: "",
-  authorInfo: "",
-  authorBookImgUrl: "",
-  htmlContent: "",
-  content: "",
-  month: 0,
-  year: new Date().getFullYear(),
-};
+// Import from separate files
+import {
+  ArticleFormData,
+  initialArticleData,
+  months,
+} from "@/app/services/dashboard/editor/types";
+import {
+  uploadFile,
+  createArticle,
+  formatHTML,
+} from "@/app/services/dashboard/editor/apiEditor";
 
 const ArticleForm: React.FC = () => {
-  const [formData, setFormData] = useState<ArticleFormData>(initialData);
+  const [formData, setFormData] = useState<ArticleFormData>(initialArticleData);
   const [isLoading, setIsLoading] = useState(false);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [editorContent, setEditorContent] = useState("");
@@ -73,41 +56,6 @@ const ArticleForm: React.FC = () => {
     }
   };
 
-  const formatHTML = (html: string): string => {
-    let formatted = html;
-    let indent = 0;
-    const tab = "  ";
-
-    formatted = formatted.replace(/<\/?[^>]+>/g, (tag) => {
-      let newline = "\n";
-      const isClosingTag = tag.startsWith("</");
-      const isSelfClosingTag = tag.endsWith("/>");
-
-      if (isClosingTag) indent--;
-      const indentation = tab.repeat(indent);
-      if (!isClosingTag && !isSelfClosingTag) indent++;
-
-      return newline + indentation + tag;
-    });
-
-    return formatted.trim();
-  };
-
-  const months = [
-    { value: 1, label: "January" },
-    { value: 2, label: "February" },
-    { value: 3, label: "March" },
-    { value: 4, label: "April" },
-    { value: 5, label: "May" },
-    { value: 6, label: "June" },
-    { value: 7, label: "July" },
-    { value: 8, label: "August" },
-    { value: 9, label: "September" },
-    { value: 10, label: "October" },
-    { value: 11, label: "November" },
-    { value: 12, label: "December" },
-  ];
-
   const currentYear = new Date().getFullYear();
   const years = Array.from({ length: 3 }, (_, i) => currentYear + i);
 
@@ -123,72 +71,20 @@ const ArticleForm: React.FC = () => {
     }
   }, [editorContent]);
 
-  const uploadFile = async (file: File) => {
-    setIsLoading(true);
-    const formData = new FormData();
-    formData.append("file", file);
-    formData.append("type", "article");
-
-    let uploadedUrl: string | undefined;
-
-    try {
-      const response = await fetch(
-        `${process.env.BACKEND_BASE_URL}/file/upload`,
-        {
-          method: "POST",
-          body: formData,
-          headers: {
-            Accept: "text/event-stream",
-            Authorization: `Bearer ${session?.user?.token || ""}`,
-          },
-        }
-      );
-
-      if (!response.ok) {
-        throw new Error("Upload failed");
-      }
-
-      const reader = response.body?.getReader();
-      const decoder = new TextDecoder("utf-8");
-
-      while (true) {
-        const { done, value } = await reader!.read();
-        if (done) break;
-
-        const chunk = decoder.decode(value, { stream: true });
-        const lines = chunk.split("\n\n");
-        lines.forEach((line) => {
-          if (line.startsWith("data: ")) {
-            const data = JSON.parse(line.slice(6));
-            if (data.status === "complete") {
-              uploadedUrl = data.url;
-              setIsLoading(false);
-            } else if (data.status === "error") {
-              setIsLoading(false);
-              setError(data.message);
-            }
-          }
-        });
-      }
-    } catch (error) {
-      setIsLoading(false);
-      setError(error instanceof Error ? error.message : "Upload failed");
-    }
-
-    return uploadedUrl;
-  };
-
   const handleArticleImageUploadChange = async (
     e: React.ChangeEvent<HTMLInputElement>
   ) => {
     const file = e.target.files?.[0];
     if (file) {
       try {
-        const url = await uploadFile(file);
+        setIsLoading(true);
+        const url = await uploadFile(file, session?.user?.token);
         if (url) {
           setArticleImageUrl(url);
         }
+        setIsLoading(false);
       } catch (error) {
+        setIsLoading(false);
         setError("Error uploading article image");
       }
     }
@@ -201,14 +97,17 @@ const ArticleForm: React.FC = () => {
     if (file) {
       setAuthorBookFile(file);
       try {
-        const url = await uploadFile(file);
+        setIsLoading(true);
+        const url = await uploadFile(file, session?.user?.token);
         if (url) {
           setFormData((prev) => ({
             ...prev,
             authorBookImgUrl: url,
           }));
         }
+        setIsLoading(false);
       } catch (error) {
+        setIsLoading(false);
         setError("Error uploading author book image");
       }
     }
@@ -220,23 +119,10 @@ const ArticleForm: React.FC = () => {
     setError(null);
 
     try {
-      const response = await axios.post(
-        `${process.env.BACKEND_BASE_URL}/articles/create`,
-        formData,
-        {
-          headers: {
-            Authorization: `Bearer ${session?.user?.token || ""}`,
-          },
-        }
-      );
-
-      if (response.status === 200) {
-        setFormData(initialData);
-        setEditorContent("");
-        setIsSidebarOpen(false);
-      } else {
-        setError("Failed to create article");
-      }
+      await createArticle(formData, session?.user?.token);
+      setFormData(initialArticleData);
+      setEditorContent("");
+      setIsSidebarOpen(false);
     } catch (error) {
       setError(
         error instanceof Error ? error.message : "Error creating article"
@@ -253,14 +139,17 @@ const ArticleForm: React.FC = () => {
     if (file) {
       setBackgroundFile(file);
       try {
-        const url = await uploadFile(file);
+        setIsLoading(true);
+        const url = await uploadFile(file, session?.user?.token || "");
         if (url) {
           setFormData((prev) => ({
             ...prev,
             backgroundImageUrl: url,
           }));
         }
+        setIsLoading(false);
       } catch (error) {
+        setIsLoading(false);
         setError("Error uploading background image");
       }
     }

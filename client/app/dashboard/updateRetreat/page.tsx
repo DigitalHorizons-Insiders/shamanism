@@ -2,7 +2,6 @@
 import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import * as z from "zod";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import {
@@ -30,52 +29,23 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { useSession } from "next-auth/react";
-
-const months = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-] as const;
-
-const formSchema = z.object({
-  imgUrl: z.string().url("Please enter a valid URL"),
-  topPara: z
-    .array(z.string().min(1, "Paragraph is required"))
-    .min(1, "At least one paragraph is required"),
-  inn: z.string().min(1, "Inn name is required"),
-  location: z.string().min(1, "Location is required"),
-  website: z.string().url("Please enter a valid URL"),
-  number: z.string().min(1, "Phone number is required"),
-  bottomPara: z
-    .array(z.string().min(1, "Paragraph is required"))
-    .min(1, "At least one paragraph is required"),
-  createdForMonth: z.string().min(1, "Month is required"),
-  createdForYear: z.number().min(2024, "Year must be 2024 or later"),
-});
-
-type FormValues = z.infer<typeof formSchema>;
-
-type Retreat = FormValues & {
-  _id: string;
-};
-
-interface DynamicParagraphsFieldProps {
-  name: "topPara" | "bottomPara";
-  control: any;
-  label: string;
-  defaultParagraphs?: string[];
-}
-
 import { useFieldArray } from "react-hook-form";
+
+// Import types and API functions
+import { 
+  months, 
+  formSchema, 
+  FormValues, 
+  Retreat, 
+  DynamicParagraphsFieldProps 
+} from '@/app/services/dashboard/updateRetreat/types';
+import { 
+  fetchRetreatsByMonthAndYear, 
+  updateRetreat, 
+  deleteRetreat,
+  uploadFile,
+  getRetreatById
+} from '@/app/services/dashboard/updateRetreat/api';
 
 const DynamicParagraphsField: React.FC<DynamicParagraphsFieldProps> = ({
   name,
@@ -176,22 +146,11 @@ function Page() {
   });
 
   const fetchRetreats = async () => {
-    const loadingToast = toast.loading("Fetching retreats...");
     try {
-      const response = await fetch(
-        `${process.env.BACKEND_BASE_URL}/retreats/byMonthandYear?year=${filterYear}&month=${filterMonth}`
-      );
-      const data = await response.json();
-      if (data.success) {
-        setRetreats(data.data);
-        toast.success("Retreats loaded successfully", {
-          id: loadingToast,
-        });
-      }
+      const data = await fetchRetreatsByMonthAndYear(filterMonth, filterYear);
+      setRetreats(data);
     } catch (error) {
-      toast.error("Failed to fetch retreats", {
-        id: loadingToast,
-      });
+      console.error('Error fetching retreats:', error);
     }
   };
 
@@ -199,47 +158,48 @@ function Page() {
     fetchRetreats();
   }, [filterMonth, filterYear]);
 
-  const handleEdit = (retreat: Retreat) => {
+  const handleEdit = async (retreat: Retreat) => {
     setSelectedRetreat(retreat);
-    form.reset({
-      imgUrl: retreat.imgUrl,
-      topPara: retreat.topPara,
-      inn: retreat.inn,
-      location: retreat.location,
-      website: retreat.website,
-      number: retreat.number,
-      bottomPara: retreat.bottomPara,
-      createdForMonth: retreat.createdForMonth,
-      createdForYear: retreat.createdForYear,
-    });
+    
+    // If you need to get the latest data for the retreat
+    try {
+      const latestRetreat = await getRetreatById(retreat._id);
+      form.reset({
+        imgUrl: latestRetreat.imgUrl,
+        topPara: latestRetreat.topPara,
+        inn: latestRetreat.inn,
+        location: latestRetreat.location,
+        website: latestRetreat.website,
+        number: latestRetreat.number,
+        bottomPara: latestRetreat.bottomPara,
+        createdForMonth: latestRetreat.createdForMonth,
+        createdForYear: latestRetreat.createdForYear,
+      });
+    } catch (error) {
+      // Fallback to the data we already have
+      form.reset({
+        imgUrl: retreat.imgUrl,
+        topPara: retreat.topPara,
+        inn: retreat.inn,
+        location: retreat.location,
+        website: retreat.website,
+        number: retreat.number,
+        bottomPara: retreat.bottomPara,
+        createdForMonth: retreat.createdForMonth,
+        createdForYear: retreat.createdForYear,
+      });
+    }
+    
     setIsEditDialogOpen(true);
   };
 
   const handleDelete = async (id: string) => {
     if (window.confirm("Are you sure you want to delete this retreat?")) {
-      const loadingToast = toast.loading("Deleting retreat...");
       try {
-        const response = await fetch(
-          `${process.env.BACKEND_BASE_URL}/retreats/${id}`,
-          {
-            method: "DELETE",
-            headers: {
-              Authorization: `Bearer ${session?.user?.token || ""}`,
-            },
-          }
-        );
-        if (response.ok) {
-          toast.success("Retreat deleted successfully", {
-            id: loadingToast,
-          });
-          fetchRetreats();
-        } else {
-          throw new Error("Failed to delete retreat");
-        }
+        await deleteRetreat(id, session?.user?.token);
+        fetchRetreats();
       } catch (error) {
-        toast.error("Failed to delete retreat", {
-          id: loadingToast,
-        });
+        console.error('Error deleting retreat:', error);
       }
     }
   };
@@ -250,90 +210,15 @@ function Page() {
     const file = event.target.files?.[0];
     if (!file) return;
 
-    const loadingToast = toast.loading("Starting upload...");
     setIsUploading(true);
     setUploadProgress(0);
 
     try {
-      const formData = new FormData();
-      formData.append("file", file);
-      formData.append("type", "retreats");
-
-      const uploadResponse = await fetch(
-        `${process.env.BACKEND_BASE_URL}/file/upload`,
-        {
-          method: "POST",
-          headers: {
-            Authorization: `Bearer ${session?.user?.token || ""}`,
-          },
-          body: formData,
-        }
-      );
-
-      if (!uploadResponse.ok) {
-        throw new Error("Failed to initiate upload");
-      }
-
-      const reader = uploadResponse.body?.getReader();
-      if (!reader) {
-        throw new Error("Response body is not readable");
-      }
-
-      const decoder = new TextDecoder();
-
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-
-        const chunk = decoder.decode(value, { stream: true });
-        const messages = chunk
-          .split("\n")
-          .filter((line) => line.trim().startsWith("data: "));
-
-        for (const message of messages) {
-          try {
-            const jsonStr = message.replace("data: ", "");
-            const data = JSON.parse(jsonStr);
-
-            switch (data.status) {
-              case "uploading":
-                setUploadProgress(parseFloat(data.progress));
-                toast.loading(
-                  `Uploading: ${Math.round(parseFloat(data.progress))}%`,
-                  {
-                    id: loadingToast,
-                  }
-                );
-                break;
-
-              case "complete":
-                if (data.url) {
-                  setUploadProgress(100);
-                  form.setValue("imgUrl", data.url);
-                  toast.success(data.message || "Upload complete!", {
-                    id: loadingToast,
-                  });
-                  setIsUploading(false);
-                  return;
-                }
-                break;
-
-              case "error":
-                toast.error(`Upload failed: ${data.message}`, {
-                  id: loadingToast,
-                });
-                setIsUploading(false);
-                return;
-            }
-          } catch (e) {
-            console.error("Error parsing message:", e);
-          }
-        }
-      }
+      const result = await uploadFile(file, "retreats", session?.user?.token);
+      form.setValue("imgUrl", result.url);
+      setIsUploading(false);
     } catch (error) {
-      toast.error("Upload failed", {
-        id: loadingToast,
-      });
+      console.error('Error uploading file:', error);
       setIsUploading(false);
     }
   };
@@ -341,41 +226,13 @@ function Page() {
   const onSubmit = async (values: FormValues) => {
     if (!selectedRetreat) return;
 
-    const loadingToast = toast.loading("Updating retreat...");
     try {
       setIsLoading(true);
-
-      const cleanedValues = {
-        ...values,
-        topPara: values.topPara.filter((para) => para.trim() !== ""),
-        bottomPara: values.bottomPara.filter((para) => para.trim() !== ""),
-      };
-
-      const response = await fetch(
-        `${process.env.BACKEND_BASE_URL}/retreats/${selectedRetreat._id}`,
-        {
-          method: "PUT",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${session?.user?.token || ""}`,
-          },
-          body: JSON.stringify(cleanedValues),
-        }
-      );
-
-      if (!response.ok) {
-        throw new Error("Failed to update retreat");
-      }
-
-      toast.success("Retreat updated successfully", {
-        id: loadingToast,
-      });
+      await updateRetreat(selectedRetreat._id, values, session?.user?.token);
       setIsEditDialogOpen(false);
       fetchRetreats();
     } catch (error) {
-      toast.error("Failed to update retreat", {
-        id: loadingToast,
-      });
+      console.error('Error updating retreat:', error);
     } finally {
       setIsLoading(false);
     }
