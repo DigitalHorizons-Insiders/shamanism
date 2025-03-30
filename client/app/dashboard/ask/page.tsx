@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useCallback } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import {
@@ -18,8 +18,8 @@ import {
   AskShaman,
   initialFilters,
   QnaSearchFilter,
+  YearMonthSelection,
   InlineEditableAnswerProps,
-  YearMonthSelection
 } from "@/app/services/dashboard/ask/types";
 import {
   searchQuestions,
@@ -36,6 +36,12 @@ function InlineEditableAnswer({
   const [value, setValue] = useState(initialValue);
   const [hasChanged, setHasChanged] = useState(false);
 
+  // Update when initialValue changes
+  useEffect(() => {
+    setValue(initialValue);
+    setHasChanged(false);
+  }, [initialValue]);
+
   const handleChange = (e: React.ChangeEvent<HTMLDivElement>) => {
     const newValue = e.target.innerText;
     setValue(newValue);
@@ -45,7 +51,16 @@ function InlineEditableAnswer({
   const handleSave = () => {
     if (value.trim() !== initialValue.trim()) {
       onSave(value);
-      setHasChanged(false);
+    }
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    // Allow submitting with Ctrl+Enter or Cmd+Enter
+    if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+      e.preventDefault();
+      if (hasChanged && !isSubmitting) {
+        handleSave();
+      }
     }
   };
 
@@ -54,6 +69,7 @@ function InlineEditableAnswer({
       <div
         contentEditable
         onInput={handleChange}
+        onKeyDown={handleKeyDown}
         className="outline-none rounded p-2 min-h-[100px] bg-white empty:before:content-[attr(data-placeholder)] empty:before:text-slate-400 empty:before:italic"
         suppressContentEditableWarning
         data-placeholder="Click to add an answer..."
@@ -82,26 +98,35 @@ export default function AskShamanPage() {
   const [filters, setFilters] = useState<QnaSearchFilter>(initialFilters);
   const { data: session } = useSession();
 
-  const fetchQuestions = async () => {
-    setIsLoading(true);
-    const data = await searchQuestions(filters);
-    setQuestions(data);
-    setIsLoading(false);
-  };
+  const fetchQuestions = useCallback(async () => {
+    try {
+      setIsLoading(true);
+      const data = await searchQuestions(filters);
+      setQuestions(data);
+    } catch (error) {
+      console.error("Error fetching questions:", error);
+    } finally {
+      setIsLoading(false);
+    }
+  }, [filters]);
 
   const handleSubmitAnswer = async (questionId: string, newAnswer: string) => {
     setSubmittingId(questionId);
-    const success = await updateAnswer(
-      questionId,
-      newAnswer,
-      session?.user?.token || ""
-    );
+    try {
+      const success = await updateAnswer(
+        questionId,
+        newAnswer,
+        session?.user?.token || ""
+      );
 
-    if (success) {
-      await fetchQuestions();
+      if (success) {
+        await fetchQuestions();
+      }
+    } catch (error) {
+      console.error("Error submitting answer:", error);
+    } finally {
+      setSubmittingId(null);
     }
-
-    setSubmittingId(null);
   };
 
   const handleDeleteQuestion = async (questionId: string) => {
@@ -110,18 +135,22 @@ export default function AskShamanPage() {
     }
 
     setIsLoading(true);
-    const success = await deleteQuestion(questionId);
+    try {
+      const success = await deleteQuestion(questionId);
 
-    if (success) {
-      await fetchQuestions();
+      if (success) {
+        await fetchQuestions();
+      }
+    } catch (error) {
+      console.error("Error deleting question:", error);
+    } finally {
+      setIsLoading(false);
     }
-
-    setIsLoading(false);
   };
 
   useEffect(() => {
     fetchQuestions();
-  }, [filters]);
+  }, [fetchQuestions]);
 
   const handleYearMonthSelection = (selection: YearMonthSelection) => {
     setFilters((prev) => ({

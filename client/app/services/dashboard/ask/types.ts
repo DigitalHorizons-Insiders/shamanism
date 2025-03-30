@@ -1,45 +1,58 @@
-// types.ts
-
 export interface AskShaman {
-    _id?: string;
-    firstname: string;
-    lastname: string;
-    email: string;
-    city: string;
-    country: string;
-    question: string;
-    answer?: string;
-    createdAt?: string;
-    updatedAt?: string;
-  }
-  
-  export interface QnaSearchFilter {
-    isAnswered: string;
-    year: number;
-    month: number;
-  }
-  
-  export const initialFilters: QnaSearchFilter = {
-    isAnswered: "false",
-    year: new Date().getFullYear(),
-    month: new Date().getMonth() + 1,
-  };
-  
-  export interface YearMonthSelection {
-    year: number;
-    month: number;
-  }
-  
-  export interface YearMonthSelectorProps {
-    onSelection: (selection: YearMonthSelection) => void;
-    currentYear: number;
-    currentMonth: number;
-    disabled: boolean;
-    showReset: boolean;
-  }
-  
-  export interface InlineEditableAnswerProps {
-    initialValue: string;
-    onSave: (value: string) => void;
-    isSubmitting: boolean;
-  }
+  _id?: string;
+  firstname?: string;
+  lastname?: string;
+  country?: string;
+  city?: string;
+  email?: string;
+  question: string;
+  answer?: string;
+  createdAt?: string;
+  isAnswered: boolean;
+}
+
+export interface QnaSearchFilter {
+  isAnswered: string;
+  month: string;
+  year: string;
+}
+
+export const validMonths = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+
+export const initialFilters: QnaSearchFilter = {
+  isAnswered: "false",
+  month: validMonths[new Date().getMonth()],
+  year: String(new Date().getFullYear()),
+};
+
+export interface YearMonthSelection {
+  year: string;
+  month: string;
+}
+
+export interface YearMonthSelectorProps {
+  onSelection: (selection: YearMonthSelection) => void;
+  currentYear: string;
+  currentMonth: string;
+  disabled: boolean;
+  showReset: boolean;
+}
+
+export interface InlineEditableAnswerProps {
+  initialValue: string;
+  onSave: (value: string) => void;
+  isSubmitting: boolean;
+}
