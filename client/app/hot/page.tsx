@@ -108,7 +108,7 @@ const WhatsHot: React.FC = () => {
         <div className="text-center space-y-4">
           <p className="text-red-600">{error}</p>
           <button
-            onClick={memoizedFetchHotItems}
+            onClick={fetchHotItems}
             className="px-4 py-2 bg-gray-800 text-white rounded-full hover:bg-gray-700 transition-colors"
           >
             Try Again
