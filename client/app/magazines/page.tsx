@@ -1,6 +1,6 @@
 "use client";
 import React, { useState, useEffect } from "react";
-import { LayoutGrid, List, ShoppingCart, BookOpen } from "lucide-react";
+import { LayoutGrid, List, BookOpen, ShoppingCart } from "lucide-react";
 import Image from "next/image";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
@@ -20,7 +20,7 @@ interface Magazine {
 const MagazineView = () => {
   const router = useRouter();
 
-  const [isGridView, setIsGridView] = useState(true);
+  const [isGridView, setIsGridView] = useState(false);
   const [magazines, setMagazines] = useState<Magazine[]>([]);
   const [hoveredMagazine, setHoveredMagazine] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -59,7 +59,7 @@ const MagazineView = () => {
       {/* View toggle buttons Grid/List */}
 
       <div className="flex flex-col md:flex-row justify-between items-center mb-6 gap-4">
-        <h1 className="text-2xl font-bold">Magazine</h1>
+        <h1 className="text-2xl font-bold">All Magazines</h1>
         <div className="flex items-center gap-4">
           <span className="text-gray-600">
             Showing {magazines.length} Magazines
@@ -154,11 +154,11 @@ const MagazineView = () => {
                   <h2 className="font-semibold text-lg mb-2  hover:text-orange-500 cursor-pointer  text-gray-800 ">
                     {magazine.title}
                   </h2>
-                  {/* <span className="text-3xl font-semibold text-black">
-                    £{magazine.price}
-                  </span> */}
                   <span className="text-gray-700">
                     {!isGridView ? magazine.description : ""}
+                  </span>
+                  <span className="text-green-500 bg-green-100 px-2 py-1 rounded-full w-fit">
+                    Totally Free
                   </span>
                 </div>
 

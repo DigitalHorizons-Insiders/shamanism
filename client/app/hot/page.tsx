@@ -18,42 +18,70 @@ const WhatsHot: React.FC = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  // Get current year for API request
-  const currentYear = new Date().getFullYear().toString();
+  // Get current date information
+  const currentDate = new Date();
+  const currentYear = currentDate.getFullYear().toString();
+  const currentMonth = currentDate.toLocaleString("en-US", { month: "long" });
+
   // Define the months we want to fetch data for (in reverse chronological order)
-  const months = ["March", "February", "January"];
+  // This could be dynamically generated based on the current month
+  const getRecentMonths = (count = 4) => {
+    const months = [];
+    let date = new Date();
+
+    for (let i = 0; i < count; i++) {
+      months.push(date.toLocaleString("en-US", { month: "long" }));
+      date.setMonth(date.getMonth() - 1);
+    }
+
+    return months;
+  };
+
+  const months = getRecentMonths();
 
   const fetchHotItems = async () => {
     try {
       setIsLoading(true);
       setError(null);
 
-      // Create an array to hold all items from different months
-      let allItems = [];
+      // Create a Map to handle duplicates - items with the same ID
+      // We'll keep the first occurrence, which will be from the most recent month
+      const itemsMap = new Map();
 
       // Fetch data for each month in sequence
       for (const month of months) {
-        const response = await fetch(
-          `${process.env.BACKEND_BASE_URL}/posts?month=${month}&year=${currentYear}`,
-          {
-            headers: {
-              Authorization: `Bearer ${session?.user?.token || ""}`,
-            },
+        try {
+          const response = await fetch(
+            `${process.env.BACKEND_BASE_URL}/posts?month=${month}&year=${currentYear}`,
+            {
+              headers: {
+                Authorization: `Bearer ${session?.user?.token || ""}`,
+              },
+            }
+          );
+
+          if (!response.ok) {
+            console.warn(`Failed to fetch items for ${month}`);
+            continue; // Skip to the next month if this one fails
           }
-        );
 
-        if (!response.ok) {
-          console.warn(`Failed to fetch items for ${month}`);
-          continue; // Skip to the next month if this one fails
+          const data = await response.json();
+
+          // Add items to our map, only if they don't already exist
+          // This ensures we only keep the most recent version of each item
+          data.forEach((item) => {
+            if (!itemsMap.has(item._id)) {
+              itemsMap.set(item._id, item);
+            }
+          });
+        } catch (err) {
+          console.warn(`Error fetching data for ${month}:`, err);
+          // Continue with other months even if one fails
         }
-
-        const data = await response.json();
-        // Add items from this month to our collection
-        allItems = [...allItems, ...data];
       }
 
-      // No need to sort as months are already in desired order and items are added in that sequence
-      setHotItems(allItems);
+      // Convert the Map values back to an array
+      setHotItems(Array.from(itemsMap.values()));
     } catch (err) {
       setError(err instanceof Error ? err.message : "An error occurred");
     } finally {
@@ -61,6 +89,7 @@ const WhatsHot: React.FC = () => {
     }
   };
 
+  // Use the memoized function in useEffect
   useEffect(() => {
     fetchHotItems();
   }, []);
@@ -79,7 +108,7 @@ const WhatsHot: React.FC = () => {
         <div className="text-center space-y-4">
           <p className="text-red-600">{error}</p>
           <button
-            onClick={fetchHotItems}
+            onClick={memoizedFetchHotItems}
             className="px-4 py-2 bg-gray-800 text-white rounded-full hover:bg-gray-700 transition-colors"
           >
             Try Again
@@ -136,11 +165,11 @@ const WhatsHot: React.FC = () => {
               {index % 2 === 0 ? (
                 <>
                   <ItemImage item={item} index={index} />
-                  <ItemContent item={item} />
+                  <ItemContent item={item} currentMonth={currentMonth} />
                 </>
               ) : (
                 <>
-                  <ItemContent item={item} />
+                  <ItemContent item={item} currentMonth={currentMonth} />
                   <ItemImage item={item} index={index} />
                 </>
               )}
@@ -152,10 +181,10 @@ const WhatsHot: React.FC = () => {
   );
 };
 
-const ItemContent: React.FC<{ item: HotItem }> = ({ item }) => {
-  // Get the current month for comparison
-  const currentMonth = new Date().toLocaleString("en-US", { month: "long" });
-
+const ItemContent: React.FC<{ item: HotItem; currentMonth: string }> = ({
+  item,
+  currentMonth,
+}) => {
   // Normalize the month from the database for consistent formatting
   const displayMonth = item.month || "";
   const displayYear = item.year || "";
