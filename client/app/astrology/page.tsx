@@ -72,7 +72,7 @@ function Page() {
       {isLoading && <PageLoader />}
 
       <div>
-        <div className="relative h-[40vh] flex justify-center snap-start">
+        <div className="relative h-[40vh] flex justify-center snap-start  ">
           <div
             className="absolute inset-0 w-full"
             style={{
