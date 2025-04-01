@@ -173,7 +173,7 @@ const MagazineView = () => {
                       BUY
                     </button>
                     <button
-                      onClick={() => handleRead()}
+                      onClick={() => handleRead(magazine.filePath)}
                       className="px-3 py-1 font-bold bg-orange-600 flex gap-4 items-center rounded-full text-white hover:bg-orange-700 transition-colors"
                     >
                       <BookOpen className="w-5 h-5" />
