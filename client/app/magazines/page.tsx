@@ -154,9 +154,9 @@ const MagazineView = () => {
                   <h2 className="font-semibold text-lg mb-2  hover:text-orange-500 cursor-pointer  text-gray-800 ">
                     {magazine.title}
                   </h2>
-                  <span className="text-3xl font-semibold text-black">
+                  {/* <span className="text-3xl font-semibold text-black">
                     £{magazine.price}
-                  </span>
+                  </span> */}
                   <span className="text-gray-700">
                     {!isGridView ? magazine.description : ""}
                   </span>
