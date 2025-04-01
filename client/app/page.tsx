@@ -256,7 +256,7 @@ const PageContent = () => {
             <div className="max-sm:w-full max-sm:flex max-sm:flex-col max-sm:items-center  max-sm:space-y-4">
               <div className="relative max-sm:flex max-sm:justify-center max-sm:w-[80%]">
                 <Image
-                  onClick={handleRead(latestMagazine?.filePath)}
+                  onClick={() => handleRead(latestMagazine?.filePath)}
                   alt="Latest Shamanic Magazine"
                   height={400}
                   width={400}
@@ -272,7 +272,7 @@ const PageContent = () => {
               </div>
               <Button
                 className="bg-[#F2842D] font-mono uppercase 2xl:text-md 2xl:rounded-xl hover:bg-[#F2842D]/80 xl:text-xs 2xl:text-lg xl:py-4 xl:w-[250px] 2xl:w-[360px] xl:rounded-lg mt-4 max-sm:w-[80%] flex 2xl:py-6 items-center justify-center w-full"
-                onClick={handleClick}
+                onClick={() => handleRead(latestMagazine?.filePath)}
               >
                 Read this month&apos;s issue
               </Button>

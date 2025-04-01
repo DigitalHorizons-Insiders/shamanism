@@ -42,4 +42,4 @@ function FlipBookViewMagazine() {
   }
 }
 
-export default page;
+export default FlipBookViewMagazine;
