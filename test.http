@@ -60,7 +60,7 @@ GET http://localhost:3000/api/auth/providers
 
 
 ####
-POST http://localhost:8000/api/qna/search
+POST https://api.theshamanicpath.co.uk/api/qna/search
 Content-Type: application/json
 
 {

@@ -209,10 +209,9 @@ const PageContent = () => {
     fetchArticles();
   }, []);
 
-  const handleClick = () => {
-    if (latestMagazine) {
-      router.push(`/magazine`);
-    }
+  const handleRead = (magazineFilePath: string | undefined) => {
+    const flipBookRoute = btoa(magazineFilePath!);
+    router.push("/magazine?route=" + flipBookRoute);
   };
 
   return (
@@ -257,7 +256,7 @@ const PageContent = () => {
             <div className="max-sm:w-full max-sm:flex max-sm:flex-col max-sm:items-center  max-sm:space-y-4">
               <div className="relative max-sm:flex max-sm:justify-center max-sm:w-[80%]">
                 <Image
-                  onClick={handleClick}
+                  onClick={handleRead(latestMagazine?.filePath)}
                   alt="Latest Shamanic Magazine"
                   height={400}
                   width={400}
