@@ -1,36 +1,45 @@
 "use client";
 
-function page() {
-  return (
-    <>
-      <div
-        style={{
-          position: "relative",
-          paddingTop: "max(60%, 300px)",
-          width: "100%",
-          height: "800px",
-        }}
-      >
-        <iframe
+import { useRouter, useSearchParams } from "next/navigation";
+
+function FlipBookViewMagazine() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const flipBookRoute = searchParams.get("route");
+  const decodedFlipBookRoute = atob(flipBookRoute as string);
+
+  if (decodedFlipBookRoute) {
+    return (
+      <>
+        <div
           style={{
-            position: "absolute",
-            border: "none",
+            position: "relative",
+            paddingTop: "max(60%, 300px)",
             width: "100%",
-            height: "100%",
-            left: 0,
-            top: 0,
+            height: "800px",
           }}
-          src="https://online.fliphtml5.com/rajeshbasnet/dxqw/index.html"
-          seamless="seamless"
-          scrolling="no"
-          frameBorder="0"
-          allowTransparency="true"
-          allowFullScreen={true}
-          title="Flipbook Viewer"
-        ></iframe>
-      </div>
-    </>
-  );
+        >
+          <iframe
+            style={{
+              position: "absolute",
+              border: "none",
+              width: "100%",
+              height: "100%",
+              left: 0,
+              top: 0,
+            }}
+            src={`${decodedFlipBookRoute}`}
+            seamless="seamless"
+            scrolling="no"
+            frameBorder="0"
+            allowTransparency="true"
+            allowFullScreen={true}
+            title="Flipbook Viewer"
+          ></iframe>
+        </div>
+      </>
+    );
+  }
 }
 
 export default page;
