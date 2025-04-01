@@ -13,6 +13,7 @@ interface Magazine {
   coverImage: string;
   price: number;
   description: string;
+  filePath: string;
   publishDate: string;
 }
 
@@ -48,8 +49,9 @@ const MagazineView = () => {
     console.log("Buy magazine:", magazineId);
   };
 
-  const handleRead = () => {
-    router.push("/magazine");
+  const handleRead = (magazineFilePath: string | undefined) => {
+    const flipBookRoute = btoa(magazineFilePath!);
+    router.push("/magazine?route=" + flipBookRoute);
   };
 
   return (
@@ -137,7 +139,7 @@ const MagazineView = () => {
                       <ShoppingCart className="w-10 h-10" />
                     </button>
                     <button
-                      onClick={() => handleRead()}
+                      onClick={() => handleRead(magazine.filePath)}
                       className="p-3 bg-gray-800 text-white hover:bg-orange-600 transition-colors"
                     >
                       <BookOpen className="w-10 h-10" />
