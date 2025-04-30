@@ -4,6 +4,22 @@ import Image from "next/image";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useEffect, useState } from "react";
 import { Toaster, toast } from "sonner";
+import { Button } from "@/components/ui/button";
+import { Mail, Edit, Eye } from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  DialogFooter,
+} from "@/components/ui/dialog";
+import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import axios from "axios";
+import { useSession } from "next-auth/react";
 
 interface Magazine {
   _id: string;
@@ -15,12 +31,21 @@ interface Magazine {
   price: number;
   isActive: boolean;
   publishDate: string;
+  emailSubject: string; // Added email subject
+  emailHtmlContent: string; // Added email HTML content
   createdAt: string;
   updatedAt: string;
 }
 
 export function MagazineGrid() {
   const [magazines, setMagazines] = useState<Magazine[]>([]);
+  const [selectedMagazine, setSelectedMagazine] = useState<Magazine | null>(
+    null
+  );
+  const [emailSubject, setEmailSubject] = useState("");
+  const [emailHtmlContent, setEmailHtmlContent] = useState("");
+  const [saving, setSaving] = useState(false);
+  const { data: session } = useSession();
 
   useEffect(() => {
     const fetchMagazines = async () => {
@@ -40,6 +65,54 @@ export function MagazineGrid() {
     fetchMagazines(); // Call the async function inside useEffect
   }, []);
 
+  const handleEditEmail = (magazine: Magazine) => {
+    setSelectedMagazine(magazine);
+    setEmailSubject(magazine.emailSubject || "");
+    setEmailHtmlContent(magazine.emailHtmlContent || "");
+  };
+
+  const handleSaveEmail = async () => {
+    if (!selectedMagazine) return;
+
+    setSaving(true);
+    try {
+      const response = await axios.patch(
+        `${process.env.BACKEND_BASE_URL}/updatemagazine/${selectedMagazine._id}`,
+        {
+          emailSubject,
+          emailHtmlContent,
+        },
+        {
+          headers: {
+            Authorization: `Bearer ${session?.user?.token || ""}`,
+          },
+        }
+      );
+
+      if (response.data.success) {
+        toast.success("Email content updated successfully");
+
+        // Update the local magazines state
+        setMagazines(
+          magazines.map((mag) =>
+            mag._id === selectedMagazine._id
+              ? { ...mag, emailSubject, emailHtmlContent }
+              : mag
+          )
+        );
+
+        setSelectedMagazine(null);
+      } else {
+        toast.error("Failed to update email content");
+      }
+    } catch (error) {
+      console.error("Error updating email content:", error);
+      toast.error("An error occurred while updating email content");
+    } finally {
+      setSaving(false);
+    }
+  };
+
   return (
     <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
       <Toaster
@@ -50,6 +123,7 @@ export function MagazineGrid() {
           style: { height: "80px", width: "400px" },
         }}
       />
+
       {magazines.length > 0 &&
         magazines.map((magazine, index) => {
           return (
@@ -58,7 +132,7 @@ export function MagazineGrid() {
               <CardContent>
                 <div className="aspect-[3/4] relative overflow-hidden rounded-md">
                   <Image
-                    src={`${magazine.coverImage}`} // Fallback if no cover image is provided
+                    src={`${magazine.coverImage}`}
                     alt={magazine.title}
                     fill
                     className="object-cover"
@@ -67,16 +141,33 @@ export function MagazineGrid() {
                 <div className="mt-4 text-sm text-muted-foreground">
                   <p className="text-lg text-gray-900">{magazine.title}</p>
                   <p className="text-base mt-2">{magazine.description}</p>
+                  {magazine.emailSubject && (
+                    <div className="flex items-center mt-2">
+                      <Mail className="h-4 w-4 text-blue-500 mr-1" />
+                      <p className="text-sm text-blue-500">Email Ready</p>
+                    </div>
+                  )}
                 </div>
-                <div className="mt-4">
+                <div className="mt-4 flex flex-col space-y-2">
                   <a
-                    href={`${magazine.filePath}`} // Using the file URL to access the magazine file
+                    href={`${magazine.filePath}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-blue-500 hover:underline"
                   >
                     Download Magazine
                   </a>
+
+                  {/* Email Edit Button */}
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="mt-2 flex items-center"
+                    onClick={() => handleEditEmail(magazine)}
+                  >
+                    <Edit className="h-4 w-4 mr-1" />
+                    {magazine.emailSubject ? "Edit Email" : "Add Email"}
+                  </Button>
                 </div>
               </CardContent>
             </Card>

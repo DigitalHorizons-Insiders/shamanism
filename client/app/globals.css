@@ -276,8 +276,6 @@
   letter-spacing: -0.025em;
 }
 
-
-
 @layer base {
   * {
     @apply border-border outline-ring/50;
