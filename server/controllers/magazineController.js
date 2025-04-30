@@ -4,7 +4,7 @@ import {
   fetchMagazineById,
   saveMagazine,
   getAllMagazineServices,
-  updateMagazineEmailContent
+  updateMagazineEmailContent,
 } from "../services/magazineService.js";
 
 export const getAllMagazinesController = async (req, res) => {
@@ -39,12 +39,12 @@ export const updateEmailContent = async (req, res) => {
     return res.status(200).json({
       success: true,
       data: updatedMagazine,
-      message: 'Magazine email content updated successfully'
+      message: "Magazine email content updated successfully",
     });
   } catch (error) {
     return res.status(400).json({
       success: false,
-      error: error.message
+      error: error.message,
     });
   }
 };

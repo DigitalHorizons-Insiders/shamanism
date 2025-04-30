@@ -4,7 +4,7 @@ import {
   findMagazineByFilename,
   findMagazineById,
   saveNewMagazine,
-  updateEmailContent
+  updateEmailContent,
 } from "../repositories/magazineRepository.js";
 import Magazine from "../models/magazinesModels.js";
 
@@ -18,13 +18,17 @@ export const getAllMagazineServices = async () => {
   }
 };
 // service to update the email field
-export const updateMagazineEmailContent = async (magazineId, emailSubject, emailHtmlContent) => {
+export const updateMagazineEmailContent = async (
+  magazineId,
+  emailSubject,
+  emailHtmlContent
+) => {
   if (!magazineId) {
-    throw new Error('Magazine ID is required');
+    throw new Error("Magazine ID is required");
   }
 
   if (!emailSubject || !emailHtmlContent) {
-    throw new Error('Email subject and HTML content are required');
+    throw new Error("Email subject and HTML content are required");
   }
 
   try {
@@ -35,7 +39,7 @@ export const updateMagazineEmailContent = async (magazineId, emailSubject, email
     );
 
     if (!updatedMagazine) {
-      throw new Error('Magazine not found');
+      throw new Error("Magazine not found");
     }
 
     return updatedMagazine;
@@ -83,6 +87,8 @@ export const saveMagazine = async (req) => {
       filePath: req.body.magazineS3Url,
       coverImage: req.body.coverImageS3Url,
       publishDate: req.body.publishDate || new Date(),
+      emailSubject: req.body.emailSubject,
+      emailHtmlContent: req.body.emailHtmlContent
     };
 
     const newMagazine = await saveNewMagazine(magazineData);

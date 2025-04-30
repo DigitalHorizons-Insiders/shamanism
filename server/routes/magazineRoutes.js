@@ -18,10 +18,6 @@ router.get("/get_magazine/:filename", getMagazines);
 router.get("/get_magazine/:id", getMagazinesById);
 router.get("/latest", getLatestMagazine);
 router.get("/sort", sortMagazines);
-router.patch(
-  "/updatemagazine/:magazineId",
-  authenticateToken,
-  updateEmailContent
-);
+router.patch("/updatemagazine/:magazineId", updateEmailContent);
 
 export default router;

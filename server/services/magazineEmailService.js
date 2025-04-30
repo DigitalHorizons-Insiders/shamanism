@@ -23,6 +23,15 @@ export const processEmailBatches = async (mode, testEmails, magazineId) => {
   if (!magazine) {
     throw new Error("Magazine not found");
   }
+  if (!magazine.emailSubject || magazine.emailSubject.trim().length === 0) {
+    throw new Error("Email subject is missing or empty");
+  }
+  
+  // Check if email HTML content exists and has length > 0
+  if (!magazine.emailHtmlContent || magazine.emailHtmlContent.trim().length === 0) {
+    throw new Error("Email HTML content is missing or empty");
+  }
+
 
   const emailContent = {
     subject: magazine.emailSubject,
