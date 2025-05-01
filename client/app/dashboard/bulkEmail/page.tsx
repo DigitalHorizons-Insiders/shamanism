@@ -106,10 +106,7 @@ const BulkEmailTrigger = () => {
         setIsFetchingMagazines(true);
         console.log("Fetching magazines from:", `${API_BASE_URL}/magazine/all`);
 
-        const response = await axios.get(`${API_BASE_URL}/magazine/all`, {
-          headers: getAuthHeaders(),
-          timeout: 10000,
-        });
+        const response = await axios.get(`${API_BASE_URL}/magazine/all`);
 
         console.log("Magazine API response:", response.data);
 
