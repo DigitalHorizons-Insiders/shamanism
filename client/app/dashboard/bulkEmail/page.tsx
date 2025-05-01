@@ -60,7 +60,8 @@ const BulkEmailTrigger = () => {
 
   // Email API key - Replace with your actual key or preferably load from env variable
   // This should be the base64 encoded version of your EMAIL_API_KEY
-  const EMAIL_API_KEY = "ZW1haWwta2V5LTEyMw==";
+  // const EMAIL_API_KEY = "ZW1haWwta2V5LTEyMw==";
+  const EMAIL_API_KEY = "c2gtZTk1NC00NGYzLTgyYjYtYmE2NjlhYjU3ZDAz";
 
   const { data: session } = useSession();
   const [magazines, setMagazines] = useState<Magazine[]>([]);
