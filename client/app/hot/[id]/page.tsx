@@ -2,7 +2,6 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { useSession } from "next-auth/react";
-import Image from "next/image"; // Using Next.js Image for better optimization
 import GifLoader from "@/components/ui/loader";
 
 interface Section {

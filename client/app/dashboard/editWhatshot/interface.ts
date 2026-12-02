@@ -5,7 +5,7 @@ export interface Post {
     title: string;
     description: string;
     body: string;
-    coverImage: any;
+    coverImage: string;
     sections: Item[];
 }
 
@@ -16,5 +16,5 @@ export interface Item {
   content: string;
   available: string;
   price: string;
-  image: any;
+  image: string;
 }

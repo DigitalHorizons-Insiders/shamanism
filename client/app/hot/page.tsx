@@ -27,7 +27,7 @@ const WhatsHot: React.FC = () => {
   // This could be dynamically generated based on the current month
   const getRecentMonths = (count = 4) => {
     const months = [];
-    let date = new Date();
+    const date = new Date();
 
     for (let i = 0; i < count; i++) {
       months.push(date.toLocaleString("en-US", { month: "long" }));
@@ -69,7 +69,7 @@ const WhatsHot: React.FC = () => {
 
           // Add items to our map, only if they don't already exist
           // This ensures we only keep the most recent version of each item
-          data.forEach((item) => {
+          data.forEach((item: HotItem) => {
             if (!itemsMap.has(item._id)) {
               itemsMap.set(item._id, item);
             }

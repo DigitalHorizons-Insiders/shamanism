@@ -2,7 +2,6 @@
 "use client";
 
 import React from "react";
-import { ClipLoader } from "react-spinners";
 import { HashLoader } from "react-spinners";
 interface SpinnerLoaderProps {
   width?: number;

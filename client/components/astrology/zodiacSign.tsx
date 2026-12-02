@@ -10,7 +10,7 @@ function ZodiacSign() {
       <div className="max-w-[90rem] xl:w-[70rem] 2xl:w-[90rem] mx-auto px-4">
         <header className="text-center mb-16">
           <h1 className="font-primary text-xl md:text-5xl xl:text-4xl 2xl:text-5xl font-medium mb-3 tracking-tight">
-            What's your zodiac sign?
+            What&apos;s your zodiac sign?
           </h1>
           <p className="md:text-xl xl:text-base 2xl:text-xl text-gray-500 font-light  tracking-tight xl-traking-[-0.3rem] 2xl-tracking-tight mt-6">
             Shamanic astrology blends traditional astrological principles with
@@ -21,7 +21,7 @@ function ZodiacSign() {
             of aligning with natural rhythms, cycles, and archetypal energies,
             using them to deepen self-awareness, healing, and connection to the
             earth and the universe. Shamanic astrology is often used as a tool
-            for understanding one's purpose, spirit animal totems, and life
+            for understanding one&apos;s purpose, spirit animal totems, and life
             path.
           </p>
         </header>

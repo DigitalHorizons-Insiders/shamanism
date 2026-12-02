@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { signIn } from "next-auth/react";
 import { useSession } from "next-auth/react";
 
@@ -30,8 +30,8 @@ export default function SignIn() {
     try {
       const result = await signIn("credentials", {
         redirect: false,
-        email,
-        password,
+        email: email.trim(),
+        password: password.trim(),
       });
 
       if (result?.error) {

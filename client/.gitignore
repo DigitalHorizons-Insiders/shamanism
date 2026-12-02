@@ -2,4 +2,5 @@
 .DS_Store
 *lock.json  
 .next
-next.config.ts
+.env.local
+.env

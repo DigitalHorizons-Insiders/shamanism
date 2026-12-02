@@ -87,7 +87,7 @@ function InlineEditableAnswer({
   );
 }
 
-export const validMonths = [
+const validMonths = [
   "January",
   "February",
   "March",

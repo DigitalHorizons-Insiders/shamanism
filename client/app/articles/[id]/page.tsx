@@ -3,9 +3,10 @@
 import React, { useEffect, useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import axios from "axios";
-import Image from "next/image";
+import Link from "next/link";
 import parse from "html-react-parser";
 import ArticleNavigation from "./articlenavigation";
+import ArticleDetail from "./articledetail";
 import GifLoader from "@/components/ui/loader";
 
 interface Article {
@@ -18,6 +19,9 @@ interface Article {
   authorInfo?: string;
   authorBookImgUrl?: string;
   htmlContent?: string;
+  month?: number;
+  year?: number;
+  createdAt?: string;
   adjacentArticles?: {
     next: {
       _id: string;
@@ -31,6 +35,14 @@ interface Article {
     } | null;
   };
 }
+
+// Articles from the old uploader are complete designed pages with their own styles, hero
+// and title. Articles written in the admin panel's editor are plain rich text.
+const hasOwnDesign = (html: string) =>
+  /<(style|link|title|body|header|section|main|footer)[\s>]/i.test(html) ||
+  /class="[^"]*\b(content-para|image-container|content-cursive-h3)\b|<div style="/i.test(
+    html
+  );
 
 export default function Page({ params }: { params: Promise<{ id: string }> }) {
   const [articleId, setArticleId] = useState<string | null>(null);
@@ -176,10 +188,6 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
 
   if (articleInfo?._id) {
     const {
-      heading,
-      subHeading,
-      backgroundImageUrl,
-      category,
       author,
       authorInfo,
       authorBookImgUrl,
@@ -199,9 +207,11 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
         {/* Article Section */}
         <section className="max-lg:max-w-[100%] lg:max-w-[70%] xl:max-w-[65%] 2xl:max-w-[70%] mx-auto mb-[4rem] font-inter">
           <div>
-            {htmlContent &&
-              htmlContent.trim() !== "" &&
-              renderHTMLContent(htmlContent)}
+            {htmlContent && hasOwnDesign(htmlContent) ? (
+              renderHTMLContent(htmlContent)
+            ) : (
+              <ArticleDetail article={articleInfo} />
+            )}
           </div>
         </section>
 
@@ -240,5 +250,17 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
     );
   }
 
-  return null;
+  return (
+    <div className="min-h-[60vh] flex flex-col items-center justify-center gap-4 px-4 text-center">
+      <p className="font-primary text-xl text-gray-700">
+        We couldn&apos;t find this article.
+      </p>
+      <Link
+        href="/articles"
+        className="font-primary text-[#F2842D] hover:text-[#F2842D]/80 hover:underline"
+      >
+        Back to Shamanic Wisdom
+      </Link>
+    </div>
+  );
 }

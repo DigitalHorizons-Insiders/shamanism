@@ -7,6 +7,15 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { clsx } from "clsx";
 import { useSearchParams } from "next/navigation";
 
+// react-pageflip types its ref and events as `any`; these are the parts used here
+interface FlipBookHandle {
+  pageFlip: () => { flipNext: () => void; flipPrev: () => void };
+}
+
+interface FlipEvent {
+  data: number;
+}
+
 interface PageCounterProps {
   current: number;
   total: number;
@@ -20,7 +29,7 @@ const Magazine: React.FC = () => {
   const [pageNumber, setPageNumber] = useState<number>(1);
   const [loading, setLoading] = useState(false);
   const [dimensions, setDimensions] = useState({ width: 0, height: 0 });
-  const bookRef = useRef<any>(null);
+  const bookRef = useRef<FlipBookHandle>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
   const PDF_URL = path;
@@ -99,7 +108,7 @@ const Magazine: React.FC = () => {
     }
   };
 
-  const onFlip = (e: any) => {
+  const onFlip = (e: FlipEvent) => {
     setPageNumber(e.data + 1);
   };
 

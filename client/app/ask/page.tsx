@@ -519,7 +519,7 @@ const AskShaman = () => {
               <p className="font-secondary text-white text-base sm:text-lg mx-auto leading-relaxed text-center w-full">
                 Welcome to the New Year with Clarity, Healing, and Positive
                 Change. As the New Year rolls in, many of us find ourselves
-                filled with intentions for a fresh start whether it's to get
+                filled with intentions for a fresh start whether it&apos;s to get
                 healthier, let go of emotional clutter, or simply approach life
                 with a renewed sense of positivity. But how can we truly make
                 meaningful changes that last? In this special Q&A, we explore

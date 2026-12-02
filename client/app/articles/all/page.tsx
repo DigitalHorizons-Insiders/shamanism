@@ -5,8 +5,6 @@ import {
   List,
   User,
   Calendar,
-  ChevronLeft,
-  ChevronRight,
   Search,
 } from "lucide-react";
 import Image from "next/image";
@@ -26,7 +24,6 @@ import {
 import {
   Pagination,
   PaginationContent,
-  PaginationEllipsis,
   PaginationItem,
   PaginationLink,
   PaginationNext,
@@ -34,7 +31,7 @@ import {
 } from "@/components/ui/pagination";
 
 // Helper function to convert numeric month to name
-const getMonthName = (monthNumber) => {
+const getMonthName = (monthNumber: number) => {
   if (!monthNumber || monthNumber < 1 || monthNumber > 12) return "Unknown";
 
   const months = [
@@ -56,7 +53,7 @@ const getMonthName = (monthNumber) => {
 };
 
 // Get issue month and year display text
-const getIssueDisplay = (month, year) => {
+const getIssueDisplay = (month: string, year: string) => {
   if (month && year) {
     return `${getMonthName(parseInt(month))} ${year} Issue`;
   }

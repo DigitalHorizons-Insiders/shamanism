@@ -1,10 +1,9 @@
 "use client";
 
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 
 function FlipBookViewMagazine() {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const flipBookRoute = searchParams.get("route");
   const decodedFlipBookRoute = atob(flipBookRoute as string);
@@ -30,10 +29,10 @@ function FlipBookViewMagazine() {
               top: 0,
             }}
             src={`${decodedFlipBookRoute}`}
-            seamless="seamless"
+            seamless
             scrolling="no"
             frameBorder="0"
-            allowTransparency="true"
+            allowTransparency
             allowFullScreen={true}
             title="Flipbook Viewer"
           ></iframe>

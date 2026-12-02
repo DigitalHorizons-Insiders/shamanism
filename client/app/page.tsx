@@ -50,7 +50,7 @@ interface Article {
 }
 
 // Helper function to convert numeric month to name
-const getMonthName = (monthNumber) => {
+const getMonthName = (monthNumber: number) => {
   if (!monthNumber || monthNumber < 1 || monthNumber > 12) return "Unknown";
 
   const months = [
@@ -72,7 +72,7 @@ const getMonthName = (monthNumber) => {
 };
 
 // Updated to display "Month Issue, Year" format
-const getIssueDisplay = (article) => {
+const getIssueDisplay = (article: Article) => {
   // Default fallback
   let displayText = "Latest Issue";
 
@@ -101,13 +101,45 @@ const getIssueDisplay = (article) => {
   return displayText;
 };
 
+// Shared "Author • Month Issue, Year" line so every article card shows the same info
+const ArticleMeta = ({
+  article,
+  className = "",
+  showAuthor = true,
+}: {
+  article: Article;
+  className?: string;
+  showAuthor?: boolean;
+}) => {
+  const author = showAuthor ? article.author?.trim() : undefined;
+
+  return (
+    <p
+      className={`flex items-center min-w-0 text-xs text-gray-500 font-primary ${className}`}
+    >
+      {author && (
+        <>
+          <span className="truncate pr-2" title={author}>
+            {author}
+          </span>
+          <span className="flex-shrink-0 pr-2">
+            <FaCircle size={4} />
+          </span>
+        </>
+      )}
+      <span className="flex-shrink-0 whitespace-nowrap">
+        {getIssueDisplay(article)}
+      </span>
+    </p>
+  );
+};
+
 const PageContent = () => {
   const router = useRouter();
 
   const searchParams = useSearchParams();
   const [latestMagazine, setLatestMagazine] = useState<Magazine | null>(null);
   const [articles, setArticles] = useState<Article[]>([]);
-  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     const fetchLatestMagazine = async () => {
@@ -120,7 +152,6 @@ const PageContent = () => {
         setLatestMagazine(data);
       } catch (error) {
         if (error instanceof Error) {
-          setError(error.message);
           console.error("Error fetching latest magazine:", error);
         } else {
           toast.error("An unknown error occurred.");
@@ -352,7 +383,7 @@ const PageContent = () => {
                 seekers. Through insightful articles, expert interviews, and
                 inspiring personal stories, we bring you knowledge and practices
                 that reconnect us with nature, spirit, and our own true selves.
-                Whether you're an experienced practitioner or just beginning
+                Whether you&apos;re an experienced practitioner or just beginning
                 your journey into shamanism, our content is designed to guide,
                 inspire, and awaken.
               </p>
@@ -361,7 +392,7 @@ const PageContent = () => {
               <div className="mb-4 sm:mb-6 w-full 2xl:mb-6 3xl:mb-8 4xl:mb-10 2xl:mt-4 3xl:mt-6 4xl:mt-8">
                 <p className="text-sm sm:text-base lg:text-lg xl:text-base 2xl:text-base 3xl:text-lg 4xl:text-xl my-2 sm:my-[1rem] xl:my-[0.5rem] 2xl:my-[1rem] 3xl:my-[1.5rem] 4xl:my-[2rem] text-gray-500 tracking-[-0.25px]">
                   <span className="font-light font-satisfy text-xl sm:text-2xl 2xl:text-2xl 3xl:text-3xl 4xl:text-4xl">
-                    Don't miss a single issue!
+                    Don&apos;t miss a single issue!
                   </span>{" "}
                   Subscribe now and be the first to receive The Shamanic Path in
                   your inbox each month. Stay connected with a community that
@@ -406,7 +437,7 @@ const PageContent = () => {
                   Sacred Earth
                 </p>
                 <p className="font-secondary text-xs sm:text-sm 2xl:text-sm 3xl:text-base 4xl:text-lg text-gray-200">
-                  Connecting with nature's rhythms and celebrating Earth's
+                  Connecting with nature&apos;s rhythms and celebrating Earth&apos;s
                   awakening
                 </p>
               </div>
@@ -453,25 +484,11 @@ const PageContent = () => {
                             sizes="(max-width: 640px) 100vw, 200px"
                           />
                         </div>
-                        <div className="flex-1">
+                        <div className="flex-1 min-w-0">
                           <h3 className="text-xl font-primary font-medium mb-3 line-clamp-2">
                             {article?.heading}
                           </h3>
-                          <p className="flex items-center text-xs text-gray-500 font-primary mb-3">
-                            {article.author && (
-                              <>
-                                <span className="block pr-2">
-                                  {article.author}
-                                </span>
-                                <span className="block pr-2">
-                                  <FaCircle size={4} />
-                                </span>
-                              </>
-                            )}
-                            <span className="block">
-                              {getIssueDisplay(article)}
-                            </span>
-                          </p>
+                          <ArticleMeta article={article} className="mb-3" />
                           <p className="text-sm font-secondary text-gray-600 line-clamp-3">
                             {article?.content && (
                               <>
@@ -512,22 +529,8 @@ const PageContent = () => {
                                 sizes="(max-width: 640px) 120px"
                               />
                             </div>
-                            <div className="flex-1">
-                              <p className="flex items-center text-xs text-gray-500 font-primary mb-1">
-                                {article.author && (
-                                  <>
-                                    <span className="block pr-2">
-                                      {article.author}
-                                    </span>
-                                    <span className="hidden pr-2 2xl:inline">
-                                      <FaCircle size={4} />
-                                    </span>
-                                    <span className="hidden 2xl:inline">
-                                      {getIssueDisplay(article)}
-                                    </span>
-                                  </>
-                                )}
-                              </p>
+                            <div className="flex-1 min-w-0">
+                              <ArticleMeta article={article} className="mb-1" showAuthor={false} />
                               <h3 className="text-base font-primary font-medium mt-1 text-gray-700 tracking-tight line-clamp-2">
                                 {article?.heading}
                               </h3>
@@ -560,25 +563,11 @@ const PageContent = () => {
                               className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
                             />
                           </div>
-                          <div className="mt-4 sm:mt-0 sm:ml-4 flex-1">
+                          <div className="mt-4 sm:mt-0 sm:ml-4 flex-1 min-w-0">
                             <h3 className="text-xl lg:text-xl font-primary font-medium mb-4 transition-colors">
                               {article?.heading}
                             </h3>
-                            <p className="flex items-center text-xs text-gray-500 font-primary mb-4">
-                              {article.author && (
-                                <>
-                                  <span className="block pr-2">
-                                    {article?.author}
-                                  </span>
-                                  <span className="block pr-2">
-                                    <FaCircle size={4} />
-                                  </span>
-                                </>
-                              )}
-                              <span className="block">
-                                {getIssueDisplay(article)}
-                              </span>
-                            </p>
+                            <ArticleMeta article={article} className="mb-4" />
                             <p className="text-sm lg:text-base font-secondary text-gray-600">
                               {article?.content && (
                                 <>
@@ -616,28 +605,8 @@ const PageContent = () => {
                                 className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
                               />
                             </div>
-                            <div className="ml-4 flex-1">
-                              <p className="flex items-center text-xs text-gray-500 font-primary mb-1">
-                                {article.author && (
-                                  <>
-                                    <span className="block pr-2">
-                                      {article?.author}
-                                    </span>
-                                    <span className="hidden pr-2 2xl:inline">
-                                      <FaCircle size={4} />
-                                    </span>
-                                  </>
-                                )}
-                                <span
-                                  className={
-                                    article.author
-                                      ? "hidden 2xl:inline"
-                                      : "block"
-                                  }
-                                >
-                                  {getIssueDisplay(article)}
-                                </span>
-                              </p>
+                            <div className="ml-4 flex-1 min-w-0">
+                              <ArticleMeta article={article} className="mb-1" showAuthor={false} />
                               <h3 className="text-base lg:text-lg font-primary font-medium mt-1 text-gray-700 tracking-tight">
                                 {article?.heading}
                               </h3>

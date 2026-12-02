@@ -11,7 +11,7 @@ interface ZodiacWheelProps {
 }
 
 interface ZodiacSign {
-  ringColor: any;
+  ringColor: string;
   name: string;
   date: string;
   element: string;
@@ -21,7 +21,7 @@ interface ZodiacSign {
   description: string;
 }
 
-const zodiacSymbols: Record<string, any> = {
+const zodiacSymbols: Record<string, string> = {
   Aries: "/images/astrology/symbol/aries.png",
   Taurus: "/images/astrology/symbol/taurus.png",
   Gemini: "/images/astrology/symbol/gemini.png",
@@ -36,7 +36,7 @@ const zodiacSymbols: Record<string, any> = {
   Pisces: "/images/astrology/symbol/pisces.png",
 };
 
-let zodiacSign: Record<string, any> = {
+const zodiacSign: Record<string, string> = {
   Aries: "/images/astrology/sign/Aries.png",
   Taurus: "/images/astrology/sign/Taurus.png",
   Gemini: "/images/astrology/sign/Gemini.png",
@@ -62,12 +62,10 @@ export const ZodiacWheel: React.FC<ZodiacWheelProps> = ({
   const [radius, setRadius] = useState(300);
   const [isMobile, setIsMobile] = useState(false);
   const [zodiacSigns, setZodiacSigns] = useState<ZodiacSign[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
 
   // Separate data fetching from window resize logic
   useEffect(() => {
     const fetchZodiacData = async () => {
-      setIsLoading(true);
       try {
         const response = await fetchZodiacSigns();
         setZodiacSigns(response);
@@ -79,8 +77,6 @@ export const ZodiacWheel: React.FC<ZodiacWheelProps> = ({
         }
       } catch (error) {
         console.error("Error fetching zodiac signs:", error);
-      } finally {
-        setIsLoading(false);
       }
     };
 

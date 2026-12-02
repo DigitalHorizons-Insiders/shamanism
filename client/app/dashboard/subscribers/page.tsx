@@ -12,13 +12,13 @@ export default function SubscribersPage() {
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
   const [pageNumber, setPageNumber] = useState(1);
-  const [pageSize, setPageSize] = useState(10);
+  const pageSize = 10;
   const [sortOrder, setSortOrder] = useState("desc");
   const [type, setType] = useState("");
 
   const debouncedSearch = useDebounce(search, 500);
 
-  const { subscribers, loading, error } = useSubscribers(
+  const { subscribers } = useSubscribers(
     debouncedSearch,
     startDate,
     endDate,

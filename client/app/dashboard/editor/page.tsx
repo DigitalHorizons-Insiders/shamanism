@@ -61,8 +61,6 @@ const ArticleForm: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const { data: session } = useSession();
 
-  const [backgroundFile, setBackgroundFile] = useState<File | null>(null);
-  const [authorBookFile, setAuthorBookFile] = useState<File | null>(null);
   const [articleImageUrl, setArticleImageUrl] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -79,7 +77,7 @@ const ArticleForm: React.FC = () => {
     const tab = "  ";
 
     formatted = formatted.replace(/<\/?[^>]+>/g, (tag) => {
-      let newline = "\n";
+      const newline = "\n";
       const isClosingTag = tag.startsWith("</");
       const isSelfClosingTag = tag.endsWith("/>");
 
@@ -117,7 +115,7 @@ const ArticleForm: React.FC = () => {
         const formatted = formatHTML(editorContent);
         setFormData((prev) => ({ ...prev, htmlContent: formatted }));
         setError(null);
-      } catch (err) {
+      } catch {
         setError("Invalid HTML format");
       }
     }
@@ -188,7 +186,7 @@ const ArticleForm: React.FC = () => {
         if (url) {
           setArticleImageUrl(url);
         }
-      } catch (error) {
+      } catch {
         setError("Error uploading article image");
       }
     }
@@ -199,7 +197,6 @@ const ArticleForm: React.FC = () => {
   ) => {
     const file = e.target.files?.[0];
     if (file) {
-      setAuthorBookFile(file);
       try {
         const url = await uploadFile(file);
         if (url) {
@@ -208,7 +205,7 @@ const ArticleForm: React.FC = () => {
             authorBookImgUrl: url,
           }));
         }
-      } catch (error) {
+      } catch {
         setError("Error uploading author book image");
       }
     }
@@ -251,7 +248,6 @@ const ArticleForm: React.FC = () => {
   ) => {
     const file = e.target.files?.[0];
     if (file) {
-      setBackgroundFile(file);
       try {
         const url = await uploadFile(file);
         if (url) {
@@ -260,7 +256,7 @@ const ArticleForm: React.FC = () => {
             backgroundImageUrl: url,
           }));
         }
-      } catch (error) {
+      } catch {
         setError("Error uploading background image");
       }
     }

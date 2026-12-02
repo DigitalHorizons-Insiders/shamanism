@@ -1,17 +1,13 @@
 "use client";
 
-import { useSession } from "next-auth/react";
 import Link from "next/link";
 import React, { useState, useEffect, useRef } from "react";
-import { signOut } from "next-auth/react";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const HamburgerMenu = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
-  const { status } = useSession();
   const menuRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   // Store the initial scroll position
@@ -20,11 +16,6 @@ const HamburgerMenu = () => {
   useEffect(() => {
     const handleResize = () => {
       setIsMobile(window.innerWidth < 768);
-    };
-
-    const handleScroll = () => {
-      const scrollPosition = window.scrollY;
-      setIsScrolled(scrollPosition > 38 * 16);
     };
 
     const handleClickOutside = (event: MouseEvent) => {
@@ -39,15 +30,12 @@ const HamburgerMenu = () => {
     };
 
     handleResize();
-    handleScroll();
 
     window.addEventListener("resize", handleResize);
-    window.addEventListener("scroll", handleScroll);
     document.addEventListener("mousedown", handleClickOutside);
 
     return () => {
       window.removeEventListener("resize", handleResize);
-      window.removeEventListener("scroll", handleScroll);
       document.removeEventListener("mousedown", handleClickOutside);
     };
   }, []);

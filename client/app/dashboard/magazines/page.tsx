@@ -17,7 +17,6 @@ import { Textarea } from "@/components/ui/textarea";
 import { useState, useRef } from "react";
 import { Plus, Upload, Check, Loader2, Eye, Mail } from "lucide-react";
 import axios from "axios";
-import { Progress } from "@/components/ui/progress";
 import { useSession } from "next-auth/react";
 import { Toaster, toast } from "sonner";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -28,15 +27,12 @@ const initialMagazineFileUploadStatus = {
 };
 
 export default function MagazinesPage() {
-  const [isLoading, setIsLoading] = useState(false);
-
   const [title, setTitle] = useState("");
   const [category, setCategory] = useState("");
   const [description, setDescription] = useState("");
   const [price, setPrice] = useState("");
   const [coverImageUrl, setCoverImageUrl] = useState("");
   const [isCoverImageUploaded, setIsCoverImageUploaded] = useState(false);
-  const [magazinePdfFileUrl, setMagazinePdfFileUrl] = useState("");
   const [magazineFileUploadStatus, setMagazineFileUploadStatus] = useState(
     initialMagazineFileUploadStatus
   );
@@ -45,12 +41,10 @@ export default function MagazinesPage() {
   // Email-related state
   const [emailSubject, setEmailSubject] = useState("");
   const [emailHtmlContent, setEmailHtmlContent] = useState("");
-  const [emailPreviewTab, setEmailPreviewTab] = useState("edit");
 
   const { data: session } = useSession();
 
   const [coverImageFile, setCoverImageFile] = useState<File | null>(null);
-  const [pdfFile, setPdfFile] = useState<File | null>(null);
 
   const coverImageRef = useRef<HTMLInputElement>(null);
   const pdfRef = useRef<HTMLInputElement>(null);
@@ -129,23 +123,6 @@ export default function MagazinesPage() {
     }
   };
 
-  const handleMagazinePdfFileUrlChange = async (
-    e: React.ChangeEvent<HTMLInputElement>
-  ) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      setPdfFile(file);
-      try {
-        const url = await uploadFile(file, true);
-        if (url) {
-          setMagazinePdfFileUrl(url);
-        }
-      } catch (error) {
-        console.error("Error uploading file:", error);
-      }
-    }
-  };
-
   const uploadFile = async (file: File, isPdf: boolean) => {
     // Progress bar only for magazine pdf file
     if (isPdf) {
@@ -215,7 +192,6 @@ export default function MagazinesPage() {
       if (isPdf) {
         setMagazineFileUploadStatus(initialMagazineFileUploadStatus);
       }
-      setIsLoading(false);
       if (error instanceof Error) {
         console.error(`Upload failed: ${error.message}`);
       } else {
@@ -355,7 +331,7 @@ export default function MagazinesPage() {
                 </div>
 
                 <div className="space-y-1 sm:space-y-2">
-                  <Tabs defaultValue="edit" onValueChange={setEmailPreviewTab}>
+                  <Tabs defaultValue="edit">
                     <TabsList className="grid w-full grid-cols-2">
                       <TabsTrigger value="edit" className="text-xs sm:text-sm">
                         Edit HTML

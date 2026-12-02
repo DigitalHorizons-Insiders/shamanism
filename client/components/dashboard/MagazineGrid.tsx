@@ -1,23 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { useEffect, useState } from "react";
 import { Toaster, toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { Mail, Edit, Eye } from "lucide-react";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-  DialogFooter,
-} from "@/components/ui/dialog";
-import { Label } from "@/components/ui/label";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Mail, Edit } from "lucide-react";
 import axios from "axios";
 import { useSession } from "next-auth/react";
 
@@ -44,6 +32,9 @@ export function MagazineGrid() {
   );
   const [emailSubject, setEmailSubject] = useState("");
   const [emailHtmlContent, setEmailHtmlContent] = useState("");
+  // TODO: the edit-email dialog that reads `saving` and calls `handleSaveEmail`
+  // is not rendered yet, so the "Edit Email" button currently has no visible effect.
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [saving, setSaving] = useState(false);
   const { data: session } = useSession();
 
@@ -71,6 +62,7 @@ export function MagazineGrid() {
     setEmailHtmlContent(magazine.emailHtmlContent || "");
   };
 
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const handleSaveEmail = async () => {
     if (!selectedMagazine) return;
 

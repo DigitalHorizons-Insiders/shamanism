@@ -35,6 +35,29 @@ import { FaTrashAlt, FaEdit } from "react-icons/fa";
 import { Maximize2, Minimize2 } from "lucide-react";
 import debounce from "lodash/debounce";
 
+interface Article {
+  _id: string;
+  heading: string;
+  subHeading: string;
+  author: string;
+  authorInfo: string;
+  category: string;
+  backgroundImageUrl: string;
+  authorBookImgUrl: string;
+  content: string;
+  htmlContent: string;
+}
+
+type ArticleFormData = Omit<Article, "_id" | "htmlContent">;
+
+interface FullScreenHtmlEditorProps {
+  value: string;
+  onChange: (value: string) => void;
+  onClose: () => void;
+  onUpdate: () => Promise<void>;
+  isLoading: boolean;
+}
+
 // Enhanced FullScreen Editor Component with Auto-Save
 const FullScreenHtmlEditor = ({
   value,
@@ -42,10 +65,10 @@ const FullScreenHtmlEditor = ({
   onClose,
   onUpdate,
   isLoading,
-}) => {
+}: FullScreenHtmlEditorProps) => {
   // Create a debounced version of the complete update function
   const debouncedFullUpdate = useCallback(
-    debounce(async (newContent) => {
+    debounce(async (newContent: string) => {
       onChange(newContent); // Update parent state
       await onUpdate(); // This triggers handleUpdateSubmit which updates backend and frontend
     }, 1000),
@@ -58,7 +81,7 @@ const FullScreenHtmlEditor = ({
     };
   }, [debouncedFullUpdate]);
 
-  const handleContentChange = (e: { target: { value: any } }) => {
+  const handleContentChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     const newContent = e.target.value;
     onChange(newContent); // Update immediately for smooth typing
     debouncedFullUpdate(newContent); // Trigger the full update after debounce
@@ -123,8 +146,14 @@ const FullScreenHtmlEditor = ({
   );
 };
 
+interface ArticleCardProps {
+  article: Article;
+  onUpdate: (article: Article) => void;
+  onDelete: (id: string) => void;
+}
+
 // Article Card Component
-const ArticleCard = ({ article, onUpdate, onDelete }) => (
+const ArticleCard = ({ article, onUpdate, onDelete }: ArticleCardProps) => (
   <Card className="h-full flex flex-col">
     <CardHeader className="space-y-2">
       <div className="h-40 relative rounded-t-lg overflow-hidden">
@@ -175,7 +204,7 @@ const ArticleCard = ({ article, onUpdate, onDelete }) => (
           <AlertDialogHeader>
             <AlertDialogTitle>Delete Article</AlertDialogTitle>
             <AlertDialogDescription>
-              Are you sure you want to delete "{article.heading}"? This action
+              Are you sure you want to delete &quot;{article.heading}&quot;? This action
               cannot be undone.
             </AlertDialogDescription>
           </AlertDialogHeader>
@@ -193,14 +222,14 @@ const ArticleCard = ({ article, onUpdate, onDelete }) => (
 
 // Main ArticlesManagement Component
 const ArticlesManagement = () => {
-  const [articles, setArticles] = useState([]);
+  const [articles, setArticles] = useState<Article[]>([]);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [loading, setLoading] = useState(false);
-  const [selectedArticle, setSelectedArticle] = useState(null);
+  const [selectedArticle, setSelectedArticle] = useState<Article | null>(null);
   const [showUpdateDialog, setShowUpdateDialog] = useState(false);
   const [isFullScreen, setIsFullScreen] = useState(false);
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState<ArticleFormData>({
     heading: "",
     subHeading: "",
     author: "",
@@ -214,7 +243,7 @@ const ArticlesManagement = () => {
   const { data: session } = useSession();
 
   useEffect(() => {
-    const handleKeyPress = (e) => {
+    const handleKeyPress = (e: KeyboardEvent) => {
       if (e.key === "ArrowRight" && showUpdateDialog && !isFullScreen) {
         handleEnterFullScreen();
       }
@@ -229,7 +258,7 @@ const ArticlesManagement = () => {
     };
   }, [showUpdateDialog, isFullScreen]);
 
-  const fetchArticles = async (page) => {
+  const fetchArticles = async (page: number) => {
     setLoading(true);
     try {
       const response = await axios.get(
@@ -248,7 +277,7 @@ const ArticlesManagement = () => {
     fetchArticles(1);
   }, []);
 
-  const handleDelete = async (id) => {
+  const handleDelete = async (id: string) => {
     try {
       await axios.delete(`${process.env.BACKEND_BASE_URL}/articles/${id}`, {
         headers: {
@@ -262,7 +291,7 @@ const ArticlesManagement = () => {
     }
   };
 
-  const handleUpdate = (article) => {
+  const handleUpdate = (article: Article) => {
     setSelectedArticle(article);
     setFormData({
       heading: article.heading,
@@ -278,7 +307,7 @@ const ArticlesManagement = () => {
     setShowUpdateDialog(true);
   };
 
-  const handleUpdateSubmit = async (e = null) => {
+  const handleUpdateSubmit = async (e?: React.FormEvent<HTMLFormElement>) => {
     if (e) e.preventDefault();
     setLoading(true);
     try {
@@ -308,7 +337,10 @@ const ArticlesManagement = () => {
     setLoading(false);
   };
 
-  const handleFileChange = async (e, field) => {
+  const handleFileChange = async (
+    e: React.ChangeEvent<HTMLInputElement>,
+    field: keyof ArticleFormData
+  ) => {
     const file = e.target.files?.[0];
     if (file) {
       const formData = new FormData();
@@ -331,6 +363,9 @@ const ArticlesManagement = () => {
         if (!response.ok) throw new Error("Network response was not ok");
 
         const reader = response.body?.getReader();
+        if (!reader) {
+          throw new Error("Response body is not readable");
+        }
         const decoder = new TextDecoder("utf-8");
 
         while (true) {
@@ -353,12 +388,14 @@ const ArticlesManagement = () => {
           }
         }
       } catch (error) {
-        console.error(`Upload failed: ${error.message}`);
+        console.error(
+          `Upload failed: ${error instanceof Error ? error.message : error}`
+        );
       }
     }
   };
 
-  const handleInputChange = (field, value) => {
+  const handleInputChange = (field: keyof ArticleFormData, value: string) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
   };
 
