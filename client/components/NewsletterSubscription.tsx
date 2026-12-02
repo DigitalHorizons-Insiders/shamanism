@@ -4,15 +4,10 @@ import { useState } from "react";
 import axios from "axios";
 import { LuSend } from "react-icons/lu";
 import { toast, Toaster } from "sonner";
-import { SubscriptionStatus } from "./NewsletterSubscriptionSticky";
 
 const NewsletterSubscription = () => {
   const [email, setEmail] = useState("");
   const [isButtonDisabled, setIsButtonDisabled] = useState(false);
-  const [status, setStatus] = useState<SubscriptionStatus>({
-    message: "",
-    type: "",
-  });
 
   const handleSubmit = async (): Promise<void> => {
     // Email validation
@@ -45,12 +40,7 @@ const NewsletterSubscription = () => {
       toast.success(
         "The spirits have acknowledged your presence. Thank you for subscribing!"
       );
-      setStatus({
-        message:
-          "The spirits have acknowledged your presence. Thank you for subscribing!",
-        type: "success",
-      });
-    } catch (error) {
+    } catch {
       toast.dismiss();
       toast.error("Subscription failed. Please try again.");
     } finally {

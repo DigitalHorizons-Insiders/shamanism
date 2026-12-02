@@ -1,6 +1,5 @@
 import React, { useState, ChangeEvent, FormEvent, useEffect } from "react";
 import axios from "axios";
-import { usePathname } from "next/navigation";
 import { toast, Toaster } from "sonner";
 import { MdOutlineCancel } from "react-icons/md";
 
@@ -15,7 +14,6 @@ const initialStatus: SubscriptionStatus = {
 };
 
 const NewsletterSubscriptionSticky: React.FC = () => {
-  const pathname = usePathname();
   const [isVisible, setIsVisible] = useState<boolean>(true);
   const [email, setEmail] = useState<string>("");
   const [status, setStatus] = useState<SubscriptionStatus>(initialStatus);
@@ -67,17 +65,15 @@ const NewsletterSubscriptionSticky: React.FC = () => {
         "The spirits have acknowledged your presence. Thank you for subscribing!"
       );
     } catch (error) {
+      const message = axios.isAxiosError(error)
+        ? error.response?.data?.message
+        : undefined;
       setStatus({
-        message:
-          error?.response?.data?.message ||
-          "Subscription failed. Please try again.",
+        message: message || "Subscription failed. Please try again.",
         type: "error",
       });
       toast.dismiss();
-      if (
-        error?.response?.data?.message &&
-        error?.response?.data?.message === "Subscriber already exists"
-      ) {
+      if (message === "Subscriber already exists") {
         toast.error("You are already subscribed to our newsletter.");
         return;
       }

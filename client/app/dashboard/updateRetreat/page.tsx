@@ -70,9 +70,10 @@ type Retreat = FormValues & {
 
 interface DynamicParagraphsFieldProps {
   name: "topPara" | "bottomPara";
+  // useFieldArray's types only accept arrays of objects; these are string[]
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   control: any;
   label: string;
-  defaultParagraphs?: string[];
 }
 
 import { useFieldArray } from "react-hook-form";
@@ -81,7 +82,6 @@ const DynamicParagraphsField: React.FC<DynamicParagraphsFieldProps> = ({
   name,
   control,
   label,
-  defaultParagraphs = [""],
 }) => {
   const { fields, append, remove } = useFieldArray({
     control,
@@ -151,7 +151,7 @@ const DynamicParagraphsField: React.FC<DynamicParagraphsFieldProps> = ({
 
 function Page() {
   const [retreats, setRetreats] = useState<Retreat[]>([]);
-  const [filterMonth, setFilterMonth] = useState(months[0]);
+  const [filterMonth, setFilterMonth] = useState<string>(months[0]);
   const [filterYear, setFilterYear] = useState(new Date().getFullYear());
   const [isLoading, setIsLoading] = useState(false);
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
@@ -188,7 +188,7 @@ function Page() {
           id: loadingToast,
         });
       }
-    } catch (error) {
+    } catch {
       toast.error("Failed to fetch retreats", {
         id: loadingToast,
       });
@@ -236,7 +236,7 @@ function Page() {
         } else {
           throw new Error("Failed to delete retreat");
         }
-      } catch (error) {
+      } catch {
         toast.error("Failed to delete retreat", {
           id: loadingToast,
         });
@@ -330,7 +330,7 @@ function Page() {
           }
         }
       }
-    } catch (error) {
+    } catch {
       toast.error("Upload failed", {
         id: loadingToast,
       });
@@ -372,7 +372,7 @@ function Page() {
       });
       setIsEditDialogOpen(false);
       fetchRetreats();
-    } catch (error) {
+    } catch {
       toast.error("Failed to update retreat", {
         id: loadingToast,
       });

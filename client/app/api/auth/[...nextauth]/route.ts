@@ -26,32 +26,59 @@ const handler = NextAuth({
         password: { label: "Password", type: "password" },
       },
       async authorize(credentials) {
+        const email = credentials?.email?.trim();
+        const password = credentials?.password?.trim();
+
+        if (!email || !password) {
+          throw new Error("Please enter both email and password.");
+        }
+
+        if (!process.env.BACKEND_BASE_URL) {
+          throw new Error("Auth service is not configured.");
+        }
+
         try {
           const response = await axios.post(
             `${process.env.BACKEND_BASE_URL}/auth/admin`,
             {
-              email: credentials?.email,
-              password: credentials?.password,
+              email,
+              password,
             }
           );
 
-          if (response.status === 200) {
-            const { token } = response.data;
-            const { email, id, role } = jwtDecode<CustomJwtPayload>(token);
-            const user: User = { email, id, role, token };
-            return { ...user };
-          } else {
-            return null;
+          const { token } = response.data ?? {};
+          if (!token) {
+            throw new Error("Login failed: token missing from response.");
           }
+
+          const decoded = jwtDecode<CustomJwtPayload>(token);
+          return {
+            email: decoded.email,
+            id: decoded.id,
+            role: decoded.role,
+            token,
+          } as User;
         } catch (error) {
-          console.error("Error during authentication:", error);
-          return null; // Return null in case of an error
+          if (axios.isAxiosError(error)) {
+            const status = error.response?.status;
+            const message =
+              (error.response?.data as { message?: string } | undefined)
+                ?.message ?? "Invalid email or password.";
+
+            if (status === 400 || status === 401) {
+              throw new Error(message);
+            }
+
+            throw new Error(`Authentication service error (${status ?? "unknown"}).`);
+          }
+
+          throw new Error("Authentication failed. Please try again.");
         }
       },
     }),
   ],
   pages: {
-    signIn: "/signin", // Redirect to your custom sign-in page
+    signIn: "/signin",
     signOut: "/signin",
     error: "/signin",
   },
@@ -72,15 +99,14 @@ const handler = NextAuth({
         session.user.email = token.email;
         session.user.role = token.role;
       }
-      console.log("Session in session callback:", session);
       return session;
     },
   },
   secret: `${process.env.SESSION_SECRET}`,
   session: {
     strategy: "jwt",
-    maxAge: 30 * 24 * 60 * 60, // 30 days
-    updateAge: 1 * 24 * 60 * 60, // 1 days
+    maxAge: 30 * 24 * 60 * 60,
+    updateAge: 1 * 24 * 60 * 60,
   },
 });
 

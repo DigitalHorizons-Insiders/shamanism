@@ -69,6 +69,7 @@ export const fetchZodiacSigns = async (): Promise<ZodiacSign[]> => {
     const { data }: APIResponse = await response.json();
 
     const transformedData: ZodiacSign[] = data.map((sign) => {
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
       const { __v, ...rest } = sign;
       return {
         ...rest,

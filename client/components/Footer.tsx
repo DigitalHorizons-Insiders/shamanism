@@ -1,6 +1,5 @@
 import React from "react";
 
-import Link from "next/link";
 import { toast, Toaster } from "sonner";
 
 import { FaFacebook, FaTwitter, FaYoutube, FaInstagram } from "react-icons/fa";
@@ -19,13 +18,6 @@ const footerLinks = {
 const Footer = () => {
   const [isButtonDisabled, setIsButtonDisabled] =
     React.useState<boolean>(false);
-  const [status, setStatus] = React.useState<{
-    message: string;
-    type: "success" | "error" | "";
-  }>({
-    message: "",
-    type: "",
-  });
 
   const [email, setEmail] = React.useState<string>("");
 
@@ -61,17 +53,12 @@ const Footer = () => {
       toast.success(
         "The spirits have acknowledged your presence. Thank you for subscribing!"
       );
-      setStatus({
-        message:
-          "The spirits have acknowledged your presence. Thank you for subscribing!",
-        type: "success",
-      });
     } catch (error) {
       toast.dismiss();
 
       if (
-        error?.response?.data?.message &&
-        error?.response?.data?.message === "Subscriber already exists"
+        axios.isAxiosError(error) &&
+        error.response?.data?.message === "Subscriber already exists"
       ) {
         toast.error("You are already subscribed to our newsletter.");
         return;

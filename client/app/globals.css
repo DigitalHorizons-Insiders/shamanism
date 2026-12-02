@@ -1,7 +1,7 @@
 @import "@fontsource/inter/400.css"; /* Regular */
 @import "@fontsource/inter/600.css"; /* Semi-bold */
 @import "@fontsource/satisfy"; /* Defaults to weight 400 */
-@import url("https://fonts.googleapis.com/css2?family=Cookie&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cookie&family=Playfair+Display:ital@0;1&display=swap");
 
 @tailwind base;
 @tailwind components;
@@ -274,6 +274,248 @@
   line-height: 1.625;
   font-size: 1.5rem;
   letter-spacing: -0.025em;
+}
+
+/* Article detail: articles written in the admin panel's editor, styled like the designed
+   pages from the old uploader */
+.article-detail {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  line-height: 1.8;
+  color: #2c1810;
+}
+
+.article-hero {
+  position: relative;
+  overflow: hidden;
+  margin: 2rem 0;
+  padding: 10rem 2rem;
+  border-radius: 20px;
+  background: #2a0845;
+  text-align: center;
+}
+
+.article-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(42, 8, 69, 0.6);
+}
+
+/* The gradient is clipped to the text of the heading, subheading and author together */
+.article-hero-text {
+  position: relative;
+  padding: 30px;
+  font-family: "Arial Black", Arial, sans-serif;
+  font-size: clamp(1.4rem, 5.2vw, 3.5rem);
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: 2px;
+  overflow-wrap: break-word;
+  background: linear-gradient(
+    45deg,
+    #ff6b6b,
+    #4ecdc4,
+    #45b7d1,
+    #96ceb4,
+    #feca57,
+    #ff9ff3,
+    #54a0ff
+  );
+  background-size: 400% 400%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+  filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.3));
+  transform: perspective(500px) rotateX(15deg);
+}
+
+.article-hero-heading {
+  font-family: Arial, sans-serif;
+  font-size: 1.714em;
+  font-style: italic;
+  font-weight: bold;
+  text-shadow: 0 0 20px #26833e;
+}
+
+.article-hero-subheading {
+  margin-top: 0.75rem;
+  font-size: 1.05rem;
+  font-style: italic;
+}
+
+.article-hero-author {
+  margin-top: 1.5rem;
+  font-size: 0.833em;
+  font-style: italic;
+}
+
+.article-body {
+  margin: 4rem 0;
+  padding: 3rem;
+  font-family: "Inter", sans-serif;
+  font-size: 1.05rem;
+  overflow-wrap: break-word;
+}
+
+.article-body p,
+.article-body ul,
+.article-body ol,
+.article-body table {
+  margin-bottom: 1.5rem;
+}
+
+.article-body h1,
+.article-body h2,
+.article-body h3,
+.article-body h4 {
+  margin-bottom: 1rem;
+  font-family: "Playfair Display", serif;
+  line-height: 1.3;
+  color: #2a0845;
+}
+
+.article-body h1 {
+  font-size: 2.5rem;
+}
+
+.article-body h2 {
+  margin-top: 2rem;
+  font-size: 1.8rem;
+}
+
+.article-body h3,
+.article-body h4 {
+  margin-top: 2rem;
+  font-size: 1.4rem;
+}
+
+.article-body strong,
+.article-body b {
+  font-weight: 600;
+}
+
+.article-body a {
+  color: #6441a5;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.article-body a:hover {
+  color: #2a0845;
+}
+
+.article-body ul,
+.article-body ol {
+  padding-left: 1.5em;
+}
+
+.article-body ul {
+  list-style: disc;
+}
+
+.article-body ol {
+  list-style: decimal;
+}
+
+.article-body li + li {
+  margin-top: 0.5em;
+}
+
+.article-body li::marker {
+  color: #6441a5;
+}
+
+.article-body blockquote {
+  margin: 2.5rem 0;
+  padding: 1.5rem;
+  border-radius: 15px;
+  background: rgba(240, 230, 255, 0.3);
+  font-family: "Playfair Display", serif;
+  font-size: 1.3rem;
+  font-style: italic;
+  line-height: 1.6;
+  color: #2a0845;
+}
+
+.article-body img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 80vh;
+  margin: 2.5rem auto;
+  border-radius: 15px;
+}
+
+.article-body hr {
+  height: 2px;
+  margin: 4rem 0;
+  border: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(42, 8, 69, 0.2),
+    rgba(100, 65, 165, 0.2),
+    rgba(42, 8, 69, 0.2),
+    transparent
+  );
+}
+
+.article-body table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 1rem;
+}
+
+.article-body th,
+.article-body td {
+  padding: 0.6em 0.9em;
+  border: 1px solid rgba(42, 8, 69, 0.15);
+  text-align: left;
+}
+
+.article-body th {
+  background: rgba(240, 230, 255, 0.3);
+  font-weight: 600;
+  color: #2a0845;
+}
+
+@media (max-width: 768px) {
+  .article-detail {
+    padding: 0 1rem;
+  }
+
+  .article-hero {
+    padding: 5rem 1rem;
+  }
+
+  .article-hero-text {
+    padding: 0.5rem;
+  }
+
+  .article-body {
+    margin: 2.5rem 0;
+    padding: 0 0.5rem;
+    font-size: 1rem;
+  }
+
+  .article-body h1 {
+    font-size: 2rem;
+  }
+
+  .article-body h2 {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .article-hero {
+    padding: 3rem 1rem;
+  }
 }
 
 @layer base {

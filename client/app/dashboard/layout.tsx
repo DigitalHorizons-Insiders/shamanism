@@ -15,7 +15,7 @@ export default function DashboardLayout({
 }) {
   const router = useRouter();
   const pathname = usePathname();
-  const { data: session, status } = useSession(); // Using useSession to check for active session
+  const { status } = useSession(); // Using useSession to check for active session
   const [toggle, setToggle] = useState(false);
   const [isClient, setIsClient] = useState(false);
 

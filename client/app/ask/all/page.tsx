@@ -36,7 +36,7 @@ interface Pagination {
 }
 
 // Month names array
-export const validMonths = [
+const validMonths = [
   "January", "February", "March", "April", "May", "June", 
   "July", "August", "September", "October", "November", "December",
 ];
@@ -138,7 +138,7 @@ const AllQnA = () => {
     }
     
     // Always include first, last and current page
-    let pages = [1, pagination.page, pagination.pages];
+    const pages = [1, pagination.page, pagination.pages];
     
     // Add adjacent pages
     if (pagination.page > 1) pages.push(pagination.page - 1);

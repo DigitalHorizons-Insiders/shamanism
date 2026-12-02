@@ -6,7 +6,7 @@ import Image from 'next/image';
 interface AdjacentArticle {
   _id: string;
   heading: string;
-  backgroundImageUrl: string;
+  backgroundImageUrl: string | null;
 }
 
 interface ArticleNavigationProps {
@@ -34,6 +34,8 @@ const ArticleNavigation: React.FC<ArticleNavigationProps> = ({ adjacentArticles 
     }
   };
 
+  if (!previous && !next) return null;
+
   return (
     <div className="w-full bg-gray-100 mt-8 py-4 sm:mt-12 sm:py-8">
       <div className="max-w-[95%] mx-auto flex flex-col sm:flex-row justify-between items-center gap-4 sm:max-w-[90%] xl:max-w-[70%]">
@@ -45,13 +47,15 @@ const ArticleNavigation: React.FC<ArticleNavigationProps> = ({ adjacentArticles 
             className="group flex items-center space-x-2 sm:space-x-4 hover:opacity-90 transition-all disabled:opacity-50 bg-white rounded-lg overflow-hidden shadow-md w-full sm:w-[300px]"
             aria-label="Previous Article"
           >
-            <div className="relative w-16 h-16 sm:w-24 sm:h-24">
-              <Image
-                src={previous.backgroundImageUrl}
-                alt={previous.heading}
-                fill
-                className="object-cover"
-              />
+            <div className="relative w-16 h-16 sm:w-24 sm:h-24 bg-gray-200">
+              {previous.backgroundImageUrl && (
+                <Image
+                  src={previous.backgroundImageUrl}
+                  alt={previous.heading}
+                  fill
+                  className="object-cover"
+                />
+              )}
             </div>
             <div className="flex items-center p-2 sm:p-4 flex-1">
               <ChevronLeft className={`w-4 h-4 sm:w-6 sm:h-6 flex-shrink-0 ${isNavigating ? 'opacity-50' : ''}`} />
@@ -84,13 +88,15 @@ const ArticleNavigation: React.FC<ArticleNavigationProps> = ({ adjacentArticles 
               </div>
               <ChevronRight className={`w-4 h-4 sm:w-6 sm:h-6 flex-shrink-0 ${isNavigating ? 'opacity-50' : ''}`} />
             </div>
-            <div className="relative w-16 h-16 sm:w-24 sm:h-24">
-              <Image
-                src={next.backgroundImageUrl}
-                alt={next.heading}
-                fill
-                className="object-cover"
-              />
+            <div className="relative w-16 h-16 sm:w-24 sm:h-24 bg-gray-200">
+              {next.backgroundImageUrl && (
+                <Image
+                  src={next.backgroundImageUrl}
+                  alt={next.heading}
+                  fill
+                  className="object-cover"
+                />
+              )}
             </div>
           </button>
         ) : (

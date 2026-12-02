@@ -11,33 +11,13 @@ import GifLoader from "@/components/ui/loader"; // Import the GifLoader componen
 
 const Retreats = () => {
   const [retreats, setRetreats] = useState<Retreat[]>([]);
-  const [error, setError] = useState<string | null>(null);
   const [isHovered, setIsHovered] = useState(false);
-  const [currentSlide, setCurrentSlide] = useState(0);
   const [isLoading, setIsLoading] = useState(true); // Add loading state
-  const sliderRef = useRef(null);
-
-  const months = [
-    "January",
-    "February",
-    "March",
-    "April",
-    "May",
-    "June",
-    "July",
-    "August",
-    "September",
-    "October",
-    "November",
-    "December",
-  ];
+  const sliderRef = useRef<Slider>(null);
 
   const currentDate = new Date();
   const filterYear = currentDate.getFullYear();
   const filterMonth = currentDate.toLocaleString("default", { month: "long" });
-  const years = Array.from({ length: 5 }, (_, i) =>
-    (currentDate.getFullYear() - i).toString()
-  );
 
   // Settings for the carousel
   const slickSettings = {
@@ -49,7 +29,6 @@ const Retreats = () => {
     autoplay: true,
     autoplaySpeed: 3000,
     pauseOnHover: true,
-    beforeChange: (_, next) => setCurrentSlide(next),
     arrows: false,
     responsive: [
       {
@@ -106,10 +85,10 @@ const Retreats = () => {
           setRetreats(data);
           console.log(data);
         } else {
-          setError("Failed to fetch retreats data.");
+          console.error("Failed to fetch retreats data.");
         }
-      } catch (err: any) {
-        setError(err.message || "Failed to fetch retreats.");
+      } catch (err) {
+        console.error("Failed to fetch retreats.", err);
       } finally {
         // Add a small delay to ensure smooth transition
         setTimeout(() => {

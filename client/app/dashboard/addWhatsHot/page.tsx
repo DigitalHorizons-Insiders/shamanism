@@ -1,5 +1,5 @@
 "use client"
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Loader2, X, ImagePlus } from 'lucide-react';
@@ -37,8 +37,6 @@ export default function PostForm() {
             formData.append('file', file);
             formData.append("type", "retreats");
 
-            let uploadedUrl: string | undefined;
-
             try {
                 const response = await fetch(`${process.env.BACKEND_BASE_URL}/file/upload`, {
                     method: "POST",
@@ -67,16 +65,14 @@ export default function PostForm() {
                         if (line.startsWith("data: ")) {
                             const data = JSON.parse(line.slice(6));
                             if (data.status === "complete") {
-                                uploadedUrl = data.url;
-
                                 setLoading(prev => ({ ...prev, [loadingKey]: false }));
 
                                 if (itemIndex !== undefined) {
                                     const newItems = [...items];
-                                    newItems[itemIndex].image = uploadedUrl;
+                                    newItems[itemIndex].image = data.url;
                                     setItems(newItems);
                                 } else {
-                                    setPost({ ...post, coverImage: uploadedUrl });
+                                    setPost({ ...post, coverImage: data.url });
                                 }
                             } else if (data.status === "error") {
                                 setLoading(prev => ({ ...prev, [loadingKey]: false }));

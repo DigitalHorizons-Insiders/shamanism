@@ -31,7 +31,7 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
-import { ExternalLink, Calendar, MapPin } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import Link from "next/link";
 
@@ -74,7 +74,7 @@ interface QNAResponse {
 interface Retreat {
   number: string;
   website: string | undefined;
-  topPara: any;
+  topPara: string[];
   inn: string;
   _id: string;
   location: string;
@@ -110,7 +110,6 @@ export default function ContentPage() {
   const [hotItems, setHotItems] = useState<HotItem[]>([]);
   const [totalPages, setTotalPages] = useState(0);
   const [selectedArticle, setSelectedArticle] = useState<Article | null>(null);
-  const [selectedRetreat, setSelectedRetreat] = useState<Retreat | null>(null);
   const [expandedQna, setExpandedQna] = useState<{
     id: string;
     expanded: boolean;
@@ -154,8 +153,8 @@ export default function ContentPage() {
   const fetchQnas = async () => {
     try {
       setLoading(true);
-      let monthIndex = parseInt(selectedMonth);
-      let monthSelected = qnamonth[monthIndex - 1];
+      const monthIndex = parseInt(selectedMonth);
+      const monthSelected = qnamonth[monthIndex - 1];
       const response = await axios.post<QNAResponse>(
         `${process.env.BACKEND_BASE_URL}/qna/search`,
         {
@@ -185,8 +184,8 @@ export default function ContentPage() {
   const fetchRetreats = async () => {
     try {
       setLoading(true);
-      let monthIndex = parseInt(selectedMonth);
-      let monthSelected = qnamonth[monthIndex - 1];
+      const monthIndex = parseInt(selectedMonth);
+      const monthSelected = qnamonth[monthIndex - 1];
       const response = await axios.get<RetreatsResponse>(
         `${process.env.BACKEND_BASE_URL}/retreats/byMonthandYear?year=${selectedYear}&month=${monthSelected}`
       );
@@ -204,8 +203,8 @@ export default function ContentPage() {
   const fetchHotItems = async () => {
     try {
       setLoading(true);
-      let monthIndex = parseInt(selectedMonth);
-      let monthSelected = qnamonth[monthIndex - 1];
+      const monthIndex = parseInt(selectedMonth);
+      const monthSelected = qnamonth[monthIndex - 1];
       const response = await axios.get(
         `${process.env.BACKEND_BASE_URL}/posts/fetchPostOnly?year=${selectedYear}&month=${monthSelected}`
       );
@@ -260,13 +259,6 @@ export default function ContentPage() {
     );
   };
 
-  const openRetreatPage = (retreatId: string) => {
-    window.open(
-      `https://theshamanicpath.co.uk/retreats/${retreatId}`,
-      "_blank"
-    );
-  };
-
   const handleArticleSelect = (article: Article) => {
     setSelectedArticle(article);
   };
@@ -291,7 +283,7 @@ export default function ContentPage() {
             : "text-gray-600"
         }`}
       >
-        WHAT'S HOT {item.month} {item.year}
+        WHAT&apos;S HOT {item.month} {item.year}
       </div>
 
       <h2 className="text-lg sm:text-xl lg:text-2xl font-medium tracking-tight text-gray-900 font-primary ">

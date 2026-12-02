@@ -5,8 +5,6 @@ import { FaCircle } from "react-icons/fa";
 import Masonry from "react-responsive-masonry";
 import Image from "next/image";
 import axios from "axios";
-import { format } from "date-fns";
-import { enUS } from "date-fns/locale";
 import Link from "next/link";
 import { Book, FileText, Mic, Video, CircleChevronRight } from "lucide-react";
 import GifLoader from "@/components/ui/loader";
@@ -47,7 +45,7 @@ const bgColors = [
 ];
 
 // Helper function to convert numeric month to name
-const getMonthName = (monthNumber) => {
+const getMonthName = (monthNumber: number) => {
   if (!monthNumber || monthNumber < 1 || monthNumber > 12) return "Unknown";
 
   const months = [
@@ -192,7 +190,7 @@ const Articles = () => {
   const [isLoading, setIsLoading] = useState(true);
 
   // Updated to display "Month Issue, Year" format
-  const getIssueDisplay = (article) => {
+  const getIssueDisplay = (article: Article) => {
     // Default fallback
     let displayText = "Latest Issue";
 
@@ -248,7 +246,6 @@ const Articles = () => {
       subHeading,
       content,
       author,
-      createdAt,
       category,
       backgroundImageUrl,
       _id,

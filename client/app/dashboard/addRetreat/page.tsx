@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { useForm } from "react-hook-form";
+import { Control, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { Input } from "@/components/ui/input";
@@ -62,7 +62,7 @@ type FormValues = z.infer<typeof formSchema>;
 
 interface DynamicParagraphsFieldProps {
   name: "topPara" | "bottomPara";
-  control: any;
+  control: Control<FormValues>;
   label: string;
   resetTrigger: boolean;
 }
@@ -257,7 +257,7 @@ export default function Page() {
           }
         }
       }
-    } catch (error) {
+    } catch {
       toast.error("Upload failed", {
         id: loadingToast,
       });
@@ -295,7 +295,7 @@ export default function Page() {
       toast.success("Retreat created successfully", { id: loadingToast });
       form.reset();
       setResetTrigger((prev) => !prev);
-    } catch (error) {
+    } catch {
       toast.error("Failed to create retreat", { id: loadingToast });
     } finally {
       setIsLoading(false);

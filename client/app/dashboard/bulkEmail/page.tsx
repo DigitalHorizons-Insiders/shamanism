@@ -26,7 +26,6 @@ import {
   Dialog,
   DialogActions,
   DialogContent,
-  DialogContentText,
   DialogTitle,
 } from "@mui/material";
 import EmailIcon from "@mui/icons-material/Email";
@@ -136,14 +135,16 @@ const BulkEmailTrigger = () => {
 
         setMagazines(magazineData);
         setSelectedMagazine(magazineData[0]?._id || "");
-      } catch (error: any) {
+      } catch (error) {
         console.error("Magazine fetch error:", error);
         let errorMessage = "Failed to fetch magazines";
 
-        if (error.response) {
-          errorMessage = error.response.data?.message || errorMessage;
-        } else if (error.request) {
-          errorMessage = "No response received from server";
+        if (axios.isAxiosError(error)) {
+          if (error.response) {
+            errorMessage = error.response.data?.message || errorMessage;
+          } else if (error.request) {
+            errorMessage = "No response received from server";
+          }
         }
 
         setNotification({
@@ -323,16 +324,18 @@ const BulkEmailTrigger = () => {
       });
 
       setIsProcessing(true);
-    } catch (error: any) {
+    } catch (error) {
       console.error("Email send error:", error);
 
       let errorMessage = "Failed to send bulk emails";
-      if (error.response) {
-        errorMessage = error.response.data?.message || errorMessage;
-        console.log("Error response data:", error.response.data);
-        console.log("Error status:", error.response.status);
-      } else if (error.request) {
-        errorMessage = "No response received from server";
+      if (axios.isAxiosError(error)) {
+        if (error.response) {
+          errorMessage = error.response.data?.message || errorMessage;
+          console.log("Error response data:", error.response.data);
+          console.log("Error status:", error.response.status);
+        } else if (error.request) {
+          errorMessage = "No response received from server";
+        }
       }
 
       setNotification({
@@ -397,7 +400,7 @@ const BulkEmailTrigger = () => {
 
         <Grid container spacing={3}>
           {/* Magazine Selection */}
-          <Grid item xs={12}>
+          <Grid size={12}>
             <FormControl fullWidth disabled={isLoading || isProcessing}>
               <InputLabel id="magazine-select-label">
                 Select Magazine
@@ -453,7 +456,7 @@ const BulkEmailTrigger = () => {
           </Grid>
 
           {/* Mode Selection */}
-          <Grid item xs={12}>
+          <Grid size={12}>
             <FormControl
               component="fieldset"
               disabled={isLoading || isProcessing}
@@ -481,7 +484,7 @@ const BulkEmailTrigger = () => {
 
           {/* Test Email Fields */}
           {mode === "test" && (
-            <Grid item xs={12}>
+            <Grid size={12}>
               <Box sx={{ mb: 2 }}>
                 <Typography variant="subtitle1">
                   Test Emails
@@ -547,7 +550,7 @@ const BulkEmailTrigger = () => {
           )}
 
           {/* Submit Button */}
-          <Grid item xs={12} sx={{ mt: 2 }}>
+          <Grid size={12} sx={{ mt: 2 }}>
             <Button
               variant="contained"
               color="primary"

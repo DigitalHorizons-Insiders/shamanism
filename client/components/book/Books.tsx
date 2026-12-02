@@ -4,7 +4,17 @@ import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
-const MovingBanner = ({ direction = "left", speed = 20, children }) => {
+interface MovingBannerProps {
+  direction?: "left" | "right";
+  speed?: number;
+  children: React.ReactNode;
+}
+
+const MovingBanner = ({
+  direction = "left",
+  speed = 20,
+  children,
+}: MovingBannerProps) => {
   const [isHovered, setIsHovered] = useState(false);
   const duration = isHovered ? speed / 30 : speed;
   const initialX = direction === "left" ? "0%" : "-100%";
@@ -53,10 +63,10 @@ const MovingBanner = ({ direction = "left", speed = 20, children }) => {
 };
 
 const BookCarousel = () => {
-  const sliderRef = useRef(null);
-  const carouselRef = useRef(null);
+  const sliderRef = useRef<Slider>(null);
+  const carouselRef = useRef<HTMLDivElement>(null);
 
-  const handleKeyDown = (e) => {
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
     switch (e.key) {
       case "ArrowLeft":
         e.preventDefault();
@@ -182,7 +192,7 @@ const BookCarousel = () => {
     <div className="w-full bg-white">
       <MovingBanner direction="right" speed={20}>
   <h2 className="text-2xl font-semibold text-white flex items-center">
-    <span>What's Trending in Books?</span>
+    <span>What&apos;s Trending in Books?</span>
     <span className="mx-3">🔥</span>
     <span>New & Noteworthy Reads</span>
     <span className="mx-3">📚</span>
