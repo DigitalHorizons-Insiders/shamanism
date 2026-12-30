@@ -1,12 +1,10 @@
 type Rgb = [number, number, number];
 
 export interface AccentColors {
-  /** The colour as chosen in the editor, for text on white */
-  accent: string;
   /** Lightened until readable on the dark banner */
   onDark: string;
-  /** Darkened until white text on it is readable */
-  box: string;
+  /** Darkened until readable on white, and as a background for white text */
+  onLight: string;
 }
 
 const MIN_CONTRAST = 4.5; // WCAG AA
@@ -14,14 +12,39 @@ const WHITE: Rgb = [255, 255, 255];
 // Typical banner background: a dark photo under the purple overlay
 const BANNER: Rgb = [51, 30, 67];
 
+/** Let the browser convert any CSS colour (hex, rgb, hsl, oklch, names) */
 const parseColor = (value: string): Rgb | null => {
-  const hex = value.match(/^#([0-9a-f]{6}|[0-9a-f]{3})$/i)?.[1];
-  if (hex) {
-    const full = hex.length === 3 ? hex.replace(/./g, "$&$&") : hex;
-    return [0, 2, 4].map((i) => parseInt(full.slice(i, i + 2), 16)) as Rgb;
-  }
-  const rgb = value.match(/^rgba?\(\s*(\d+)[,\s]+(\d+)[,\s]+(\d+)/i);
-  return rgb ? [Number(rgb[1]), Number(rgb[2]), Number(rgb[3])] : null;
+  if (/^(inherit|initial|unset|revert|currentcolor|var\()/i.test(value)) return null;
+  if (!CSS.supports("color", value)) return null;
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = 1;
+  const context = canvas.getContext("2d", { willReadFrequently: true });
+  if (!context) return null;
+  context.fillStyle = value;
+  context.fillRect(0, 0, 1, 1);
+  const [r, g, b, alpha] = context.getImageData(0, 0, 1, 1).data;
+  return alpha === 255 ? [r, g, b] : null;
+};
+
+/**
+ * The article's colour: the first data-color set in the editor, whatever it is.
+ * Without one, the first inline text colour, preferring real colours because
+ * pasted text often carries plain black or grey.
+ */
+const findArticleColor = (html: string): Rgb | null => {
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  const parseAll = (selector: string) =>
+    Array.from(doc.querySelectorAll<HTMLElement>(selector))
+      .map((el) => parseColor(el.style.color || el.dataset.color || ""))
+      .filter((color): color is Rgb => color !== null);
+
+  // On <mark>, data-color is the highlight colour rather than the text colour
+  const [chosen] = parseAll("[data-color]:not(mark)");
+  if (chosen) return chosen;
+
+  const inline = parseAll('[style*="color"]:not(mark)');
+  const isVivid = (color: Rgb) => Math.max(...color) - Math.min(...color) >= 30;
+  return inline.find(isVivid) || inline[0] || null;
 };
 
 const luminance = (rgb: Rgb) => {
@@ -32,7 +55,7 @@ const luminance = (rgb: Rgb) => {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 };
 
-export const contrast = (a: Rgb, b: Rgb) => {
+const contrast = (a: Rgb, b: Rgb) => {
   const [light, dark] = [luminance(a), luminance(b)].sort((x, y) => y - x);
   return (light + 0.05) / (dark + 0.05);
 };
@@ -64,7 +87,7 @@ const makeReadable = (color: Rgb, background: Rgb, step: number): Rgb => {
   const [h, s, start] = toHsl(color);
   let result = color;
   let l = start;
-  while (contrast(result, background) < MIN_CONTRAST && l > 0 && l < 1) {
+  while (contrast(result, background) < MIN_CONTRAST && (step > 0 ? l < 1 : l > 0)) {
     l = Math.min(1, Math.max(0, l + step));
     result = fromHsl([h, s, l]);
   }
@@ -73,19 +96,13 @@ const makeReadable = (color: Rgb, background: Rgb, step: number): Rgb => {
 
 const toCss = (rgb: Rgb) => `rgb(${rgb.join(", ")})`;
 
-/** First real colour (not black, white or grey) used for text in the article */
+/** Browser only: returns null during server rendering */
 export const getAccentColors = (html?: string | null): AccentColors | null => {
-  const matches = (html || "").matchAll(
-    /(?:^|[;"'\s])color:\s*(#[0-9a-f]{3,6}\b|rgba?\([^)]*\))/gi
-  );
-  for (const match of Array.from(matches)) {
-    const color = parseColor(match[1]);
-    if (!color || Math.max(...color) - Math.min(...color) < 30) continue;
-    return {
-      accent: toCss(color),
-      onDark: toCss(makeReadable(color, BANNER, 0.02)),
-      box: toCss(makeReadable(color, WHITE, -0.02)),
-    };
-  }
-  return null;
+  if (!html || typeof window === "undefined") return null;
+  const color = findArticleColor(html);
+  if (!color) return null;
+  return {
+    onDark: toCss(makeReadable(color, BANNER, 0.02)),
+    onLight: toCss(makeReadable(color, WHITE, -0.02)),
+  };
 };

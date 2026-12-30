@@ -48,13 +48,12 @@ export default function ArticleTemplate({
 }: ArticleTemplateProps) {
   const title = heading.trim();
   const intro = getIntro(content, subHeading, htmlContent);
-  // Without a colour in the article, the CSS falls back to the default palette
+  // Without a colour in the article, the CSS falls back to neutral colours
   const colors = getAccentColors(htmlContent);
   const colorVars = colors
     ? ({
-        "--article-accent": colors.accent,
         "--article-on-dark": colors.onDark,
-        "--article-box": colors.box,
+        "--article-on-light": colors.onLight,
       } as React.CSSProperties)
     : undefined;
 
