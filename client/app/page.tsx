@@ -108,6 +108,8 @@ const PageContent = () => {
   const [latestMagazine, setLatestMagazine] = useState<Magazine | null>(null);
   const [articles, setArticles] = useState<Article[]>([]);
   const [error, setError] = useState<string | null>(null);
+  const [magazineLoading, setMagazineLoading] = useState(true);
+  const [articlesLoaded, setArticlesLoaded] = useState(false);
 
   useEffect(() => {
     const fetchLatestMagazine = async () => {
@@ -115,6 +117,8 @@ const PageContent = () => {
         const response = await fetch(
           `${process.env.BACKEND_BASE_URL}/magazine/latest`
         );
+        // 404 means no magazine has been published yet, which is not an error
+        if (response.status === 404) return;
         if (!response.ok) throw new Error("Failed to fetch latest magazine");
         const data = await response.json();
         setLatestMagazine(data);
@@ -125,6 +129,8 @@ const PageContent = () => {
         } else {
           toast.error("An unknown error occurred.");
         }
+      } finally {
+        setMagazineLoading(false);
       }
     };
 
@@ -194,6 +200,7 @@ const PageContent = () => {
             });
           }
           setArticles(data.articles);
+          setArticlesLoaded(true);
         } else {
           console.error("Invalid data format:", data);
           toast.error("Error loading articles");
@@ -210,7 +217,8 @@ const PageContent = () => {
   }, []);
 
   const handleRead = (magazineFilePath: string | undefined) => {
-    const flipBookRoute = btoa(magazineFilePath!);
+    if (!magazineFilePath) return;
+    const flipBookRoute = btoa(magazineFilePath);
     router.push("/magazine?route=" + flipBookRoute);
   };
 
@@ -262,7 +270,7 @@ const PageContent = () => {
                   width={400}
                   src={
                     (latestMagazine && latestMagazine.coverImage) ||
-                    "/images/homepage/magazine.jpg"
+                    "/images/homepage/shamanic_magazine_cover.jpg"
                   }
                   className="w-full xl:w-[250px] 2xl:w-[350px] rounded-lg overflow-hidden shadow-xl object-contain border-2"
                 />
@@ -272,9 +280,14 @@ const PageContent = () => {
               </div>
               <Button
                 className="bg-[#F2842D] font-mono uppercase 2xl:text-md 2xl:rounded-xl hover:bg-[#F2842D]/80 xl:text-xs 2xl:text-lg xl:py-4 xl:w-[250px] 2xl:w-[360px] xl:rounded-lg mt-4 max-sm:w-[80%] flex 2xl:py-6 items-center justify-center w-full"
+                disabled={!latestMagazine?.filePath}
                 onClick={() => handleRead(latestMagazine?.filePath)}
               >
-                Read this month&apos;s issue
+                {magazineLoading || latestMagazine?.filePath
+                  ? "Read this month's issue"
+                  : error
+                  ? "Latest issue unavailable"
+                  : "New issue coming soon"}
               </Button>
 
               <Button
@@ -428,7 +441,13 @@ const PageContent = () => {
               </Link>
             </div>
 
-            {articles && articles.length >= 0 && (
+            {articlesLoaded && articles.length === 0 && (
+              <p className="text-center text-gray-500 font-secondary py-10">
+                No articles published yet. Please check back soon.
+              </p>
+            )}
+
+            {articles.length > 0 && (
               <>
                 {/* Mobile View (Less than lg breakpoint) */}
                 <div className="lg:hidden space-y-8">
@@ -446,7 +465,7 @@ const PageContent = () => {
                             height={300}
                             src={
                               article?.backgroundImageUrl ||
-                              "/placeholder-image.jpg"
+                              "/images/homepage/homepage_1.jpg"
                             }
                             alt={article?.heading}
                             className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
@@ -505,7 +524,7 @@ const PageContent = () => {
                                 height={90}
                                 src={
                                   article?.backgroundImageUrl ||
-                                  "/placeholder-image.jpg"
+                                  "/images/homepage/homepage_1.jpg"
                                 }
                                 alt={article?.heading}
                                 className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
@@ -555,7 +574,7 @@ const PageContent = () => {
                             <Image
                               width={200}
                               height={200}
-                              src={article.backgroundImageUrl}
+                              src={article.backgroundImageUrl || "/images/homepage/homepage_1.jpg"}
                               alt={article?.heading}
                               className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
                             />
@@ -611,7 +630,7 @@ const PageContent = () => {
                               <Image
                                 width={100}
                                 height={80}
-                                src={article?.backgroundImageUrl}
+                                src={article?.backgroundImageUrl || "/images/homepage/homepage_1.jpg"}
                                 alt={article?.heading}
                                 className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
                               />

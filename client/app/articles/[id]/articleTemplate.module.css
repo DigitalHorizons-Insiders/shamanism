@@ -1,0 +1,234 @@
+.container {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  color: #2c1810;
+  line-height: 1.8;
+}
+
+/* Banner */
+.header {
+  position: relative;
+  overflow: hidden;
+  margin: 2rem 0;
+  padding: 10rem 2rem;
+  border-radius: 20px;
+  background: #2a0845 center / cover no-repeat;
+  text-align: center;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(42, 8, 69, 0.6);
+}
+
+.headerContent {
+  position: relative;
+  font-family: "Arial Black", Arial, sans-serif;
+  font-style: italic;
+  letter-spacing: 2px;
+  overflow-wrap: break-word;
+}
+
+.title {
+  font-family: Arial, sans-serif;
+  font-size: clamp(2.25rem, 6vw, 6rem);
+  font-weight: bold;
+  line-height: 1.2;
+  color: var(--article-on-dark, #2bab8c);
+  text-shadow: 0 0 20px var(--article-box, #0b7a4b), 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.longTitle {
+  font-size: clamp(1.6rem, 3.4vw, 3.75rem);
+}
+
+.subtitle {
+  max-width: 900px;
+  margin: 1rem auto 0;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--article-on-dark, #5cc3d6);
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.8);
+}
+
+.author {
+  margin-top: 2rem;
+  font-size: clamp(1.3rem, 3vw, 2.6rem);
+  line-height: 1.2;
+  color: var(--article-on-dark, #5cc3d6);
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.8);
+}
+
+/* Body */
+.section {
+  margin: 4rem 0;
+  padding: 3rem;
+}
+
+.intro {
+  margin-bottom: 1.5rem;
+  padding: 2rem 2rem 0.5rem;
+  border-radius: 20px;
+  background: var(--article-box, #0b7a4b);
+  color: #fff;
+  font-weight: bold;
+}
+
+.intro p,
+.content p {
+  margin-bottom: 1.5rem;
+  font-size: 1.05rem;
+}
+
+/* Colours set in the editor are kept; only alignment is normalised */
+.content p {
+  text-align: left !important;
+}
+
+.content p:empty {
+  display: none;
+}
+
+.content h1,
+.content h2,
+.content h3,
+.content h4 {
+  margin: 2rem 0 1rem;
+  font-family: "Playfair Display", serif;
+  font-size: 1.8rem;
+  font-weight: 400;
+  line-height: 1.8;
+  text-align: left !important;
+  color: var(--article-accent, #2a0845);
+}
+
+.content :is(h1, h2, h3, h4) * {
+  font-weight: inherit;
+}
+
+.content img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  margin: 2.5rem 0;
+  border-radius: 15px;
+}
+
+.content ul,
+.content ol {
+  margin: 0 0 1.5rem 1.5rem;
+  list-style: disc;
+}
+
+.content ol {
+  list-style: decimal;
+}
+
+.content a {
+  color: var(--article-accent, #6441a5);
+  text-decoration: underline;
+}
+
+.content blockquote {
+  margin: 2rem 0;
+  padding: 2rem 2rem 0.5rem;
+  border: 2px solid rgba(42, 8, 69, 0.25);
+  border-radius: 20px;
+  background: rgba(42, 8, 69, 0.04);
+  font-style: italic;
+}
+
+.divider {
+  position: relative;
+  height: 2px;
+  margin: 4rem 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(42, 8, 69, 0.2),
+    rgba(100, 65, 165, 0.2),
+    rgba(42, 8, 69, 0.2),
+    transparent
+  );
+}
+
+.divider::before,
+.divider::after {
+  content: "✧";
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.5rem;
+  color: var(--article-accent, #6441a5);
+}
+
+.divider::before {
+  left: 30%;
+}
+
+.divider::after {
+  right: 30%;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 1rem;
+  }
+
+  .header {
+    padding: 5rem 1rem;
+  }
+
+  .headerContent {
+    letter-spacing: 1px;
+  }
+
+  .subtitle {
+    font-size: 0.9rem;
+  }
+
+  .section {
+    margin: 2rem 0;
+    padding: 1rem 0.5rem;
+  }
+
+  .intro {
+    padding: 1.5rem 1.5rem 0.25rem;
+  }
+
+  .content :is(h1, h2, h3, h4) {
+    font-size: 1.5rem;
+    line-height: 1.4;
+  }
+}
+
+/* Articles with their own design use fixed inline banner sizes that overflow
+   on phones, so !important is needed to scale them down */
+@media (max-width: 768px) {
+  .ownDesign :global(.header) {
+    padding: 4rem 1rem !important;
+  }
+
+  .ownDesign :global(.header) h1 {
+    padding: 0 !important;
+    font-size: clamp(1.3rem, 5.5vw, 2.5rem) !important;
+    letter-spacing: 1px !important;
+    overflow-wrap: break-word;
+  }
+
+  .ownDesign :global(.header) h1 span {
+    font-size: clamp(1.75rem, 9vw, 4rem) !important;
+  }
+}
+
+/* New articles: wide tables scroll inside their own area instead of running off the screen */
+.content table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}

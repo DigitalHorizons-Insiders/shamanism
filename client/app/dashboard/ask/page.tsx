@@ -172,7 +172,12 @@ export default function Page() {
     try {
       setIsLoading(true);
       const response = await axios.delete(
-        `${process.env.BACKEND_BASE_URL}/qna/deleteqna/${questionId}`
+        `${process.env.BACKEND_BASE_URL}/qna/deleteqna/${questionId}`,
+        {
+          headers: {
+            Authorization: `Bearer ${session?.user?.token || ""}`,
+          },
+        }
       );
 
       if (response.status === 200 && response.data.success) {

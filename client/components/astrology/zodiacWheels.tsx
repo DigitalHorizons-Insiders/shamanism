@@ -229,7 +229,13 @@ export const ZodiacWheel: React.FC<ZodiacWheelProps> = ({
     </div>
   );
 
-  // Loading indicator component
+  if (!isLoading && zodiacSigns.length === 0) {
+    return (
+      <p className="text-center text-gray-500 py-20">
+        Zodiac signs are not available right now.
+      </p>
+    );
+  }
 
   if (isMobile) {
     return (

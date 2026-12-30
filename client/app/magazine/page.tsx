@@ -1,13 +1,24 @@
 "use client";
 
-import { useRouter, useSearchParams } from "next/navigation";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 
+// The route param is the base64-encoded URL of the flipbook
+const decodeRoute = (route: string | null) => {
+  if (!route) return null;
+  try {
+    const url = atob(route);
+    return /^https?:\/\//i.test(url) ? url : null;
+  } catch {
+    return null;
+  }
+};
+
 function FlipBookViewMagazine() {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const flipBookRoute = searchParams.get("route");
-  const decodedFlipBookRoute = atob(flipBookRoute as string);
+  const decodedFlipBookRoute = decodeRoute(flipBookRoute);
 
   if (decodedFlipBookRoute) {
     return (
@@ -30,10 +41,8 @@ function FlipBookViewMagazine() {
               top: 0,
             }}
             src={`${decodedFlipBookRoute}`}
-            seamless="seamless"
             scrolling="no"
             frameBorder="0"
-            allowTransparency="true"
             allowFullScreen={true}
             title="Flipbook Viewer"
           ></iframe>
@@ -41,6 +50,15 @@ function FlipBookViewMagazine() {
       </>
     );
   }
+
+  return (
+    <div className="flex flex-col items-center justify-center min-h-screen gap-4">
+      <p className="text-gray-600">This magazine is not available.</p>
+      <Link href="/magazines" className="text-[#F2842D] underline">
+        View all magazines
+      </Link>
+    </div>
+  );
 }
 
 export default function Page() {
