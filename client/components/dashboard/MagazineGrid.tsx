@@ -77,7 +77,7 @@ export function MagazineGrid() {
     setSaving(true);
     try {
       const response = await axios.patch(
-        `${process.env.BACKEND_BASE_URL}/updatemagazine/${selectedMagazine._id}`,
+        `${process.env.BACKEND_BASE_URL}/magazine/updatemagazine/${selectedMagazine._id}`,
         {
           emailSubject,
           emailHtmlContent,

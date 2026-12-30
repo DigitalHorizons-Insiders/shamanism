@@ -3,3 +3,5 @@
 *lock.json  
 .next
 next.config.ts
+# local env files
+.env*.local

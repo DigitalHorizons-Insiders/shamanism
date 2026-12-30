@@ -56,7 +56,7 @@ interface EmailPayload {
 
 const BulkEmailTrigger = () => {
   // Define a consistent API base URL
-  const API_BASE_URL = "https://api.theshamanicpath.co.uk/api";
+  const API_BASE_URL = process.env.BACKEND_BASE_URL;
 
   // Email API key - Replace with your actual key or preferably load from env variable
   // This should be the base64 encoded version of your EMAIL_API_KEY

@@ -6,7 +6,7 @@ dotenv.config();
 // Verify required AWS credentials
 if (!process.env.AWS_ACCESS_KEY_ID || !process.env.AWS_SECRET_ACCESS_KEY) {
   throw new Error(
-    "AWS credentials are required. Set AWS_ACCESS_KEY and AWS_SECRET_ACCESS_KEY"
+    "AWS credentials are required. Set AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY"
   );
 }
 

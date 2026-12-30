@@ -6,6 +6,8 @@ import axios from "axios";
 import Image from "next/image";
 import parse from "html-react-parser";
 import ArticleNavigation from "./articlenavigation";
+import ArticleTemplate, { hasOwnDesign } from "./ArticleTemplate";
+import styles from "./articleTemplate.module.css";
 import GifLoader from "@/components/ui/loader";
 
 interface Article {
@@ -18,6 +20,7 @@ interface Article {
   authorInfo?: string;
   authorBookImgUrl?: string;
   htmlContent?: string;
+  content?: string;
   adjacentArticles?: {
     next: {
       _id: string;
@@ -150,7 +153,7 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
   }, [articleInfo, isNavigating]);
 
   const renderHTMLContent = (htmlContent: string) => {
-    return <div>{parse(htmlContent)}</div>;
+    return <div className={styles.ownDesign}>{parse(htmlContent)}</div>;
   };
 
   const navigateToArticle = async (articleId: string) => {
@@ -184,6 +187,7 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
       authorInfo,
       authorBookImgUrl,
       htmlContent,
+      content,
       adjacentArticles,
     } = articleInfo;
 
@@ -199,9 +203,18 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
         {/* Article Section */}
         <section className="max-lg:max-w-[100%] lg:max-w-[70%] xl:max-w-[65%] 2xl:max-w-[70%] mx-auto mb-[4rem] font-inter">
           <div>
-            {htmlContent &&
-              htmlContent.trim() !== "" &&
-              renderHTMLContent(htmlContent)}
+            {htmlContent && hasOwnDesign(htmlContent) ? (
+              renderHTMLContent(htmlContent)
+            ) : (
+              <ArticleTemplate
+                heading={heading}
+                subHeading={subHeading}
+                author={author}
+                content={content}
+                htmlContent={htmlContent}
+                backgroundImageUrl={backgroundImageUrl}
+              />
+            )}
           </div>
         </section>
 
